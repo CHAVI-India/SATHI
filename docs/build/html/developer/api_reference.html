@@ -25,6 +25,22 @@
   
 
   </head><body>
+<div style="text-align: center; padding: 10px 0; background: #0066cc; margin-bottom: 10px;">
+  <a id="sathi-back-to-site" href="/" rel="home"
+     style="color: #ffffff; font-size: 1.1em; font-weight: bold; text-decoration: underline;">
+    &larr; Back to the SATHI main site
+  </a>
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var i = p.indexOf('/docs/');
+      if (i > 0) {
+        document.getElementById('sathi-back-to-site').href = p.slice(0, i) + '/';
+      }
+    })();
+  </script>
+</div>
+
   
 
     <div class="document">
@@ -817,10 +833,58 @@ Returns an integer count.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="patientapp.views.redcap_export_download">
 <span class="sig-prename descclassname"><span class="pre">patientapp.views.</span></span><span class="sig-name descname"><span class="pre">redcap_export_download</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapping_pk</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/patientapp/views.html#redcap_export_download"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#patientapp.views.redcap_export_download" title="Link to this definition">¶</a></dt>
-<dd><p>Serve a pending CSV export file stored in the session (temp file).</p>
-<p>The file is deleted from disk after being served. This is used when the
-CSV export had validation warnings — the user is redirected to the export
-page to see the warnings, and can then download the file via this view.</p>
+<dd><p>Serve the pending CSV export archive recorded in the session.</p>
+<p>Used when the CSV export had validation warnings: the user is redirected to
+the export page to read them and downloads the file from there. The session
+pointer is only cleared once the bytes are on their way to the browser, so
+the button on that page cannot be consumed by the page view itself.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="patientapp.views.ExportFormResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">patientapp.views.</span></span><span class="sig-name descname"><span class="pre">ExportFormResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">warnings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">issues</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skipped_rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blanked_cells</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/patientapp/views.html#ExportFormResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#patientapp.views.ExportFormResult" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Everything one form mapping contributed to one export run.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="patientapp.views.ExportFormResult.fm">
+<span class="sig-name descname"><span class="pre">fm</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span><a class="headerlink" href="#patientapp.views.ExportFormResult.fm" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="patientapp.views.ExportFormResult.rows">
+<span class="sig-name descname"><span class="pre">rows</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><a class="headerlink" href="#patientapp.views.ExportFormResult.rows" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="patientapp.views.ExportFormResult.columns">
+<span class="sig-name descname"><span class="pre">columns</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><a class="headerlink" href="#patientapp.views.ExportFormResult.columns" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="patientapp.views.ExportFormResult.warnings">
+<span class="sig-name descname"><span class="pre">warnings</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><a class="headerlink" href="#patientapp.views.ExportFormResult.warnings" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="patientapp.views.ExportFormResult.issues">
+<span class="sig-name descname"><span class="pre">issues</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><a class="headerlink" href="#patientapp.views.ExportFormResult.issues" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="patientapp.views.ExportFormResult.skipped_rows">
+<span class="sig-name descname"><span class="pre">skipped_rows</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#patientapp.views.ExportFormResult.skipped_rows" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="patientapp.views.ExportFormResult.blanked_cells">
+<span class="sig-name descname"><span class="pre">blanked_cells</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#patientapp.views.ExportFormResult.blanked_cells" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="patientapp.views.ExportFormResult.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><span class="pre">object</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">warnings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">issues</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skipped_rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blanked_cells</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#patientapp.views.ExportFormResult.__init__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
 </dd></dl>
 
 </section>
@@ -4587,12 +4651,6 @@ If so, it activates that language and redirects to the appropriate language URL 
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="promapp.views.add_item_form">
-<span class="sig-prename descclassname"><span class="pre">promapp.views.</span></span><span class="sig-name descname"><span class="pre">add_item_form</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/promapp/views.html#add_item_form"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#promapp.views.add_item_form" title="Link to this definition">¶</a></dt>
-<dd><p>View to add a new item</p>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="promapp.views.create_likert_scale">
 <span class="sig-prename descclassname"><span class="pre">promapp.views.</span></span><span class="sig-name descname"><span class="pre">create_likert_scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/promapp/views.html#create_likert_scale"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#promapp.views.create_likert_scale" title="Link to this definition">¶</a></dt>
 <dd><p>View to create a new likert scale</p>
@@ -7571,6 +7629,21 @@ class built by <code class="docutils literal notranslate"><span class="pre">crea
 <span class="sig-name descname"><span class="pre">MEDIA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Media'</span></span></dt>
 <dd></dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">DATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Date'</span></span></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">TIME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Time'</span></span></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">DATETIME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DateTime'</span></span></dt>
+<dd></dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -10186,6 +10259,54 @@ is saved manually at a later time. Return the model instance.</p>
 
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="promapp.forms.serialize_response_value">
+<span class="sig-prename descclassname"><span class="pre">promapp.forms.</span></span><span class="sig-name descname"><span class="pre">serialize_response_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/promapp/forms.html#serialize_response_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#promapp.forms.serialize_response_value" title="Link to this definition">¶</a></dt>
+<dd><p>Convert a form-cleaned response value to the text stored in
+QuestionnaireItemResponse.response_value.</p>
+<p>date/time/datetime objects are written with the canonical storage
+formats above using explicit format recipes, so Python’s default
+conversions (e.g. ‘0:00:00’ for midnight, microseconds on datetimes)
+never reach the database.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="promapp.forms.assemble_temporal_from_parts">
+<span class="sig-prename descclassname"><span class="pre">promapp.forms.</span></span><span class="sig-name descname"><span class="pre">assemble_temporal_from_parts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/promapp/forms.html#assemble_temporal_from_parts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#promapp.forms.assemble_temporal_from_parts" title="Link to this definition">¶</a></dt>
+<dd><p>Build a date/time/datetime object from component input fields.</p>
+<p>Reads <code class="docutils literal notranslate"><span class="pre">&lt;base_name&gt;_day/_month/_year</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;base_name&gt;_hour/_minute/</span>
+<span class="pre">_second</span></code> from the raw POST data (the patient answer screen submits date
+answers as separate component boxes; the hidden combined field is filled
+by JavaScript when scripting is available, so this assembly is also the
+no-JavaScript fallback and the value of record server-side).</p>
+<p>Seconds are optional and default to :00.</p>
+<dl class="simple">
+<dt>Returns a <code class="docutils literal notranslate"><span class="pre">(value,</span> <span class="pre">error)</span></code> tuple:</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">(datetime_object,</span> <span class="pre">None)</span></code> on success</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">(None,</span> <span class="pre">None)</span></code> when the question was left completely unanswered</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">(None,</span> <span class="pre">error_message)</span></code> when the entry is incomplete or invalid</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="promapp.forms.parse_rule_temporal_value">
+<span class="sig-prename descclassname"><span class="pre">promapp.forms.</span></span><span class="sig-name descname"><span class="pre">parse_rule_temporal_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/promapp/forms.html#parse_rule_temporal_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#promapp.forms.parse_rule_temporal_value" title="Link to this definition">¶</a></dt>
+<dd><p>Parse a rule operand (stored answer or comparison value) for a
+Date/Time/DateTime question into a comparable date/time/datetime object.</p>
+<p>Raises ValueError when the value cannot be parsed; callers treat that as
+“rule not evaluable” (the question stays visible).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="promapp.forms.coerce_rule_operands">
+<span class="sig-prename descclassname"><span class="pre">promapp.forms.</span></span><span class="sig-name descname"><span class="pre">coerce_rule_operands</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_response</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw_comparison</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/promapp/forms.html#coerce_rule_operands"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#promapp.forms.coerce_rule_operands" title="Link to this definition">¶</a></dt>
+<dd><p>Return comparable (dependent_value, comparison_value) for a rule.</p>
+<p>Number/Likert/Range are compared as floats; Date/Time/DateTime are parsed
+into real date/time objects; everything else compares as text.</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="promapp.forms.QuestionnaireResponseForm">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">promapp.forms.</span></span><span class="sig-name descname"><span class="pre">QuestionnaireResponseForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/promapp/forms.html#QuestionnaireResponseForm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#promapp.forms.QuestionnaireResponseForm" title="Link to this definition">¶</a></dt>
@@ -11111,6 +11232,18 @@ score needs clinical attention.”</p>
 Used for ‘Other Construct Scores’ section to reduce verbosity.</p>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="promapp.templatetags.prom_filters.format_temporal_response">
+<span class="sig-prename descclassname"><span class="pre">promapp.templatetags.prom_filters.</span></span><span class="sig-name descname"><span class="pre">format_temporal_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/promapp/templatetags/prom_filters.html#format_temporal_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#promapp.templatetags.prom_filters.format_temporal_response" title="Link to this definition">¶</a></dt>
+<dd><p>Format a stored Date/Time/DateTime answer for human display.</p>
+<dl class="simple">
+<dt>Stored canonical formats (see docs/DATE_TIME_QUESTION_TYPES_PLAN.md):</dt><dd><p>YYYY-MM-DD, HH:MM:SS, YYYY-MM-DD HH:MM:SS</p>
+</dd>
+</dl>
+<p>Rendered as e.g. ‘14 Mar 2025’, ‘2:30 PM’, ‘14 Mar 2025 2:30 PM’.
+Values that do not parse are returned unchanged (never hides data).</p>
+</dd></dl>
+
 </section>
 <section id="module-promapp.ai_utils.utils">
 <span id="ai-utilities"></span><h3><a class="toc-backref" href="#id15" role="doc-backlink">AI Utilities</a><a class="headerlink" href="#module-promapp.ai_utils.utils" title="Link to this heading">¶</a></h3>
@@ -11553,11 +11686,12 @@ For local development: Falls back to REMOTE_ADDR when parent returns None</p>
       </div>
       <div class="clearer"></div>
     </div>
+
     <div class="footer">
       &#169;2026, CHAVI Team.
       
       |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
       &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
       
       |

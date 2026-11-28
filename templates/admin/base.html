@@ -1,0 +1,6 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin_overrides.css' %}">
+{% endblock %}

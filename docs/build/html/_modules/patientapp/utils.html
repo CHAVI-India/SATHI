@@ -380,6 +380,22 @@ window.runMermaid = runMermaid;</script>
   
 
   </head><body>
+<div style="text-align: center; padding: 10px 0; background: #0066cc; margin-bottom: 10px;">
+  <a id="sathi-back-to-site" href="/" rel="home"
+     style="color: #ffffff; font-size: 1.1em; font-weight: bold; text-decoration: underline;">
+    &larr; Back to the SATHI main site
+  </a>
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var i = p.indexOf('/docs/');
+      if (i > 0) {
+        document.getElementById('sathi-back-to-site').href = p.slice(0, i) + '/';
+      }
+    })();
+  </script>
+</div>
+
   
 
     <div class="document">
@@ -1790,6 +1806,10 @@ window.runMermaid = runMermaid;</script>
     <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">response_type</span> <span class="o">==</span> <span class="s1">'Likert'</span> <span class="ow">and</span> <span class="n">item</span><span class="o">.</span><span class="n">likert_response</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">create_likert_response_plot</span><span class="p">(</span><span class="n">historical_responses</span><span class="p">,</span> <span class="n">item</span><span class="p">,</span> <span class="n">patient</span><span class="p">,</span> <span class="n">start_date_reference</span><span class="p">,</span> <span class="n">time_interval</span><span class="p">,</span> <span class="n">selected_indicators</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Text and temporal (Date/Time/DateTime) responses are handled the</span>
+        <span class="c1"># same way: there is no numeric scale to plot on the y-axis, so they</span>
+        <span class="c1"># follow the text-response path below. Non-numeric values are skipped</span>
+        <span class="c1"># (never drawn as misleading zeros) by create_numeric_response_plot.</span>
         <span class="k">return</span> <span class="n">create_numeric_response_plot</span><span class="p">(</span><span class="n">historical_responses</span><span class="p">,</span> <span class="n">item</span><span class="p">,</span> <span class="n">patient</span><span class="p">,</span> <span class="n">start_date_reference</span><span class="p">,</span> <span class="n">time_interval</span><span class="p">,</span> <span class="n">selected_indicators</span><span class="p">)</span></div>
 
 
@@ -3197,6 +3217,7 @@ window.runMermaid = runMermaid;</script>
       </div>
       <div class="clearer"></div>
     </div>
+
     <div class="footer">
       &#169;2026, CHAVI Team.
       

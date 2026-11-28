@@ -102,7 +102,9 @@
             <a href="{% url 'project_list' %}" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">{% translate "Projects" %}</a>
             <a href="{% url 'admin:index' %}" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">{% translate "Admin" %}</a>
             {% endif %}
+            {% if user.is_staff or not user.patient %}
             <a href="/docs/" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium" target="_blank">{% translate "Documentation" %}</a>
+            {% endif %}
             {% if user.is_authenticated and user.patient %}
             <a href="{% url 'my_questionnaire_list' %}" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">
               {% translate "Complete a Questionnaire" %}
@@ -115,21 +117,6 @@
         </div>
       </div>
       <div class="hidden lg:flex items-center space-x-4">
-        <!-- Language Selector -->
-        <form action="{% url 'set_language' %}" method="post" class="inline">
-          {% csrf_token %}
-          <input name="next" type="hidden" value="{{ redirect_to }}">
-          <select name="language" onchange="this.form.submit()" class="bg-blue-700 text-white px-2 py-1 rounded text-sm">
-            {% get_current_language as CURRENT_LANGUAGE %}
-            {% get_available_languages as LANGUAGES %}
-            {% for lang_code, lang_name in LANGUAGES %}
-              <option value="{{ lang_code }}" {% if lang_code == CURRENT_LANGUAGE %}selected{% endif %}>
-                {{ lang_name }}
-              </option>
-            {% endfor %}
-          </select>
-        </form>
-        
         <!-- Authentication Links -->
         <div class="ml-4 flex items-center">
           {% if user.is_authenticated %}
@@ -301,7 +288,9 @@
       <a href="{% url 'project_list' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">{% translate "Projects" %}</a>
       <a href="{% url 'admin:index' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">{% translate "Admin" %}</a>
       {% endif %}
+      {% if user.is_staff or not user.patient %}
       <a href="/docs/" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium" target="_blank">{% translate "Documentation" %}</a>
+      {% endif %}
       {% if user.is_authenticated and user.patient %}
       <a href="{% url 'my_questionnaire_list' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">
         {% translate "Complete a Questionnaire" %}
@@ -310,24 +299,6 @@
         {% translate "My Portal" %}
       </a>
       {% endif %}
-      
-      <!-- Language Selector (Mobile) -->
-      <div class="py-2 px-3">
-        <form action="{% url 'set_language' %}" method="post">
-          {% csrf_token %}
-          <input name="next" type="hidden" value="{{ redirect_to }}">
-          <select name="language" onchange="this.form.submit()" class="bg-blue-700 text-white px-2 py-1 rounded w-full">
-            {% get_current_language as CURRENT_LANGUAGE %}
-            {% get_available_languages as LANGUAGES %}
-            {% for lang_code, lang_name in LANGUAGES %}
-              <option value="{{ lang_code }}" {% if lang_code == CURRENT_LANGUAGE %}selected{% endif %}>
-                {{ lang_name }}
-              </option>
-            {% endfor %}
-          </select>
-        </form>
-      </div>
-      
       {% if user.is_authenticated %}
         <div class="py-2">
           <div class="text-white px-3 py-2 font-medium">{{ user.username }}</div>

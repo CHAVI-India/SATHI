@@ -380,6 +380,22 @@ window.runMermaid = runMermaid;</script>
   
 
   </head><body>
+<div style="text-align: center; padding: 10px 0; background: #0066cc; margin-bottom: 10px;">
+  <a id="sathi-back-to-site" href="/" rel="home"
+     style="color: #ffffff; font-size: 1.1em; font-weight: bold; text-decoration: underline;">
+    &larr; Back to the SATHI main site
+  </a>
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var i = p.indexOf('/docs/');
+      if (i > 0) {
+        document.getElementById('sathi-back-to-site').href = p.slice(0, i) + '/';
+      }
+    })();
+  </script>
+</div>
+
   
 
     <div class="document">
@@ -419,7 +435,7 @@ window.runMermaid = runMermaid;</script>
     <span class="n">import_records</span> <span class="k">as</span> <span class="n">redcap_import_records</span><span class="p">,</span>
     <span class="n">parse_redcap_choices</span><span class="p">,</span>
     <span class="n">has_auto_validation</span><span class="p">,</span>
-    <span class="n">validate_and_format_response_value</span><span class="p">,</span>
+    <span class="n">safe_validate_and_format_response_value</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">PatientForm</span><span class="p">,</span> <span class="n">TreatmentForm</span><span class="p">,</span> <span class="n">DiagnosisForm</span><span class="p">,</span> <span class="n">PatientRestrictedUpdateForm</span><span class="p">,</span>
@@ -440,9 +456,11 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">zipfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.http</span><span class="w"> </span><span class="kn">import</span> <span class="n">HttpResponse</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">bokeh.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">Resources</span>  <span class="c1"># Serve Bokeh from local static files</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">patientapp.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_filtered_patients_for_aggregation</span>
@@ -777,7 +795,7 @@ window.runMermaid = runMermaid;</script>
         <span class="n">response</span><span class="o">.</span><span class="n">bokeh_plot</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># Initialize bokeh_plot for all responses</span>
 
         <span class="c1"># Type-specific processing</span>
-        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">questionnaire_item</span><span class="o">.</span><span class="n">item</span><span class="o">.</span><span class="n">response_type</span> <span class="o">==</span> <span class="s1">'Numeric'</span> <span class="ow">and</span> <span class="n">response</span><span class="o">.</span><span class="n">questionnaire_item</span><span class="o">.</span><span class="n">item</span><span class="o">.</span><span class="n">range_response</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">questionnaire_item</span><span class="o">.</span><span class="n">item</span><span class="o">.</span><span class="n">response_type</span> <span class="o">==</span> <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">NUMBER</span> <span class="ow">and</span> <span class="n">response</span><span class="o">.</span><span class="n">questionnaire_item</span><span class="o">.</span><span class="n">item</span><span class="o">.</span><span class="n">range_response</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">numeric_value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">response_value</span><span class="p">)</span> <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">response_value</span> <span class="k">else</span> <span class="kc">None</span>
                 <span class="n">response</span><span class="o">.</span><span class="n">numeric_response</span> <span class="o">=</span> <span class="n">numeric_value</span>
@@ -2228,7 +2246,7 @@ window.runMermaid = runMermaid;</script>
             <span class="n">current_value_for_change_calc</span> <span class="o">=</span> <span class="kc">None</span>
             
             <span class="c1"># Type-specific processing</span>
-            <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">questionnaire_item</span><span class="o">.</span><span class="n">item</span><span class="o">.</span><span class="n">response_type</span> <span class="o">==</span> <span class="s1">'Numeric'</span> <span class="ow">and</span> <span class="n">response</span><span class="o">.</span><span class="n">questionnaire_item</span><span class="o">.</span><span class="n">item</span><span class="o">.</span><span class="n">range_response</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">questionnaire_item</span><span class="o">.</span><span class="n">item</span><span class="o">.</span><span class="n">response_type</span> <span class="o">==</span> <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">NUMBER</span> <span class="ow">and</span> <span class="n">response</span><span class="o">.</span><span class="n">questionnaire_item</span><span class="o">.</span><span class="n">item</span><span class="o">.</span><span class="n">range_response</span><span class="p">:</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">numeric_value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">response_value</span><span class="p">)</span> <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">response_value</span> <span class="k">else</span> <span class="kc">None</span>
                     <span class="n">response</span><span class="o">.</span><span class="n">numeric_response</span> <span class="o">=</span> <span class="n">numeric_value</span>
@@ -5186,6 +5204,9 @@ window.runMermaid = runMermaid;</script>
         <span class="n">selected_fm_ids</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">POST</span><span class="o">.</span><span class="n">getlist</span><span class="p">(</span><span class="s1">'form_mapping_ids'</span><span class="p">)</span>
         <span class="n">selected_patient_pks</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">POST</span><span class="o">.</span><span class="n">getlist</span><span class="p">(</span><span class="s1">'patient_pks'</span><span class="p">)</span>
         <span class="n">export_type</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">POST</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'export_type'</span><span class="p">,</span> <span class="n">ExportTypeChoices</span><span class="o">.</span><span class="n">MANUAL</span><span class="p">)</span>
+        <span class="n">on_invalid</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">POST</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'on_invalid_field'</span><span class="p">,</span> <span class="n">ON_INVALID_SKIP_ROW</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">on_invalid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ON_INVALID_CHOICES</span><span class="p">:</span>
+            <span class="n">on_invalid</span> <span class="o">=</span> <span class="n">ON_INVALID_SKIP_ROW</span>
         <span class="n">selected_fms</span> <span class="o">=</span> <span class="n">form_mappings</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk__in</span><span class="o">=</span><span class="n">selected_fm_ids</span><span class="p">)</span>
 
         <span class="n">full_id_map</span> <span class="o">=</span> <span class="p">{</span>
@@ -5227,12 +5248,17 @@ window.runMermaid = runMermaid;</script>
         <span class="c1"># are automatically excluded from the export in _collect_export_rows_per_fm()</span>
 
         <span class="k">if</span> <span class="n">export_type</span> <span class="o">==</span> <span class="n">ExportTypeChoices</span><span class="o">.</span><span class="n">MANUAL</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">_build_csv_export</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">_build_csv_export</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">,</span> <span class="n">on_invalid</span><span class="o">=</span><span class="n">on_invalid</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">_run_api_export</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">,</span> <span class="n">mapping_pk</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">_run_api_export</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">,</span> <span class="n">mapping_pk</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">,</span>
+                                   <span class="n">on_invalid</span><span class="o">=</span><span class="n">on_invalid</span><span class="p">)</span>
 
     <span class="n">export_warnings</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'redcap_export_warnings'</span><span class="p">,</span> <span class="p">[])</span>
-    <span class="n">export_download</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'redcap_export_download'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="c1"># Read-only lookup: this page draws the download button, and taking the</span>
+    <span class="c1"># pointer out of the session here used to leave that button pointing at</span>
+    <span class="c1"># nothing ('No export file available for download'). Only the download view</span>
+    <span class="c1"># clears it, and the next export run replaces it.</span>
+    <span class="n">export_download</span> <span class="o">=</span> <span class="n">_pending_export_download</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">'patientapp/redcap/redcap_export.html'</span><span class="p">,</span> <span class="p">{</span>
         <span class="s1">'project'</span><span class="p">:</span> <span class="n">project</span><span class="p">,</span>
@@ -5247,17 +5273,143 @@ window.runMermaid = runMermaid;</script>
 
 
 
+<span class="n">REDCAP_EXPORT_DIR_NAME</span> <span class="o">=</span> <span class="s1">'redcap_exports'</span>
+<span class="c1"># Pending archives are files of patient data; anything nobody downloaded is</span>
+<span class="c1"># swept once it is older than this.</span>
+<span class="n">REDCAP_EXPORT_TTL_SECONDS</span> <span class="o">=</span> <span class="mi">6</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_redcap_export_dir</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Directory for export archives waiting to be downloaded.</span>
+
+<span class="sd">    Deliberately outside MEDIA_ROOT: these files hold patient data and reach a</span>
+<span class="sd">    browser only through the staff-guarded download view below. If a private</span>
+<span class="sd">    directory cannot be created we fall back to the temp dir itself, which is</span>
+<span class="sd">    where these archives used to sit — an export must never fail because of it.</span>
+<span class="sd">    """</span>
+    <span class="n">temp_root</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">gettempdir</span><span class="p">()</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">temp_root</span><span class="p">,</span> <span class="n">REDCAP_EXPORT_DIR_NAME</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="mo">0o700</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">path</span>
+    <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">temp_root</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_redcap_export_sweep</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Delete pending exports that were never downloaded. Returns the count."""</span>
+    <span class="n">directory</span> <span class="o">=</span> <span class="n">_redcap_export_dir</span><span class="p">()</span>
+    <span class="n">cutoff</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">timestamp</span><span class="p">()</span> <span class="o">-</span> <span class="n">REDCAP_EXPORT_TTL_SECONDS</span>
+    <span class="n">removed</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">removed</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.zip'</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">full</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">directory</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getmtime</span><span class="p">(</span><span class="n">full</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">cutoff</span><span class="p">:</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
+                <span class="n">removed</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+            <span class="k">continue</span>
+    <span class="c1"># Archives written by an older deployment landed straight in the temp dir.</span>
+    <span class="n">temp_root</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">gettempdir</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">root_names</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">temp_root</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">removed</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">root_names</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'redcap_export_'</span><span class="p">)</span> <span class="ow">and</span> <span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.zip'</span><span class="p">)):</span>
+            <span class="k">continue</span>
+        <span class="n">full</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">temp_root</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">full</span><span class="p">)</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getmtime</span><span class="p">(</span><span class="n">full</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">cutoff</span><span class="p">:</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
+                <span class="n">removed</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+            <span class="k">continue</span>
+    <span class="k">return</span> <span class="n">removed</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_redcap_write_pending</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">filename</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Persist an export archive, remember it in the session, and return it.</span>
+
+<span class="sd">    Any archive still pending for this session is replaced and deleted, so</span>
+<span class="sd">    repeated runs cannot pile up patient data on disk.</span>
+<span class="sd">    """</span>
+    <span class="n">previous</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'redcap_export_download'</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">previous_path</span> <span class="o">=</span> <span class="n">previous</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'path'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">previous_path</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">previous_path</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="n">_redcap_export_sweep</span><span class="p">()</span>
+    <span class="n">directory</span> <span class="o">=</span> <span class="n">_redcap_export_dir</span><span class="p">()</span>
+    <span class="n">fd</span><span class="p">,</span> <span class="n">tmp_path</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span>
+        <span class="n">suffix</span><span class="o">=</span><span class="s1">'.zip'</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">'redcap_export_'</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="n">directory</span>
+    <span class="p">)</span>
+    <span class="k">with</span> <span class="n">os</span><span class="o">.</span><span class="n">fdopen</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'token'</span><span class="p">:</span> <span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span>
+        <span class="s1">'path'</span><span class="p">:</span> <span class="n">tmp_path</span><span class="p">,</span>
+        <span class="s1">'filename'</span><span class="p">:</span> <span class="n">filename</span><span class="p">,</span>
+        <span class="s1">'created'</span><span class="p">:</span> <span class="n">timezone</span><span class="o">.</span><span class="n">localtime</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'</span><span class="si">%d</span><span class="s1"> %b %Y %H:%M'</span><span class="p">),</span>
+    <span class="p">}</span>
+    <span class="n">session</span><span class="p">[</span><span class="s1">'redcap_export_download'</span><span class="p">]</span> <span class="o">=</span> <span class="n">payload</span>
+    <span class="k">return</span> <span class="n">payload</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pending_export_is_ours</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""True only for a file inside our own pending-export directory.</span>
+
+<span class="sd">    A pointer from an older deployment, or a doctored session value, must never</span>
+<span class="sd">    make this endpoint read some other file on the server.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+            <span class="o">==</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">_redcap_export_dir</span><span class="p">()))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pending_export_download</span><span class="p">(</span><span class="n">session</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the pending export payload, or None, without consuming it.</span>
+
+<span class="sd">    Read-only by design: the export page needs to look at the pointer to draw</span>
+<span class="sd">    its download button, and consuming it there (which is what this used to do)</span>
+<span class="sd">    left the button pointing at nothing. A pointer whose file has already been</span>
+<span class="sd">    swept is dropped so the page stops offering a download that cannot work.</span>
+<span class="sd">    """</span>
+    <span class="n">pending</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'redcap_export_download'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">pending</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">pending</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'path'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_pending_export_is_ours</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+        <span class="n">session</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'redcap_export_download'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">pending</span>
+
+
 <div class="viewcode-block" id="redcap_export_download">
 <a class="viewcode-back" href="../../developer/api_reference.html#patientapp.views.redcap_export_download">[docs]</a>
 <span class="nd">@login_required</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">redcap_export_download</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">,</span> <span class="n">mapping_pk</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Serve a pending CSV export file stored in the session (temp file).</span>
+<span class="w">    </span><span class="sd">"""Serve the pending CSV export archive recorded in the session.</span>
 
-<span class="sd">    The file is deleted from disk after being served. This is used when the</span>
-<span class="sd">    CSV export had validation warnings — the user is redirected to the export</span>
-<span class="sd">    page to see the warnings, and can then download the file via this view.</span>
+<span class="sd">    Used when the CSV export had validation warnings: the user is redirected to</span>
+<span class="sd">    the export page to read them and downloads the file from there. The session</span>
+<span class="sd">    pointer is only cleared once the bytes are on their way to the browser, so</span>
+<span class="sd">    the button on that page cannot be consumed by the page view itself.</span>
 <span class="sd">    """</span>
-    <span class="n">download</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'redcap_export_download'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">guard</span> <span class="o">=</span> <span class="n">_staff_required</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">guard</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">guard</span>
+
+    <span class="n">download</span> <span class="o">=</span> <span class="n">_pending_export_download</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">download</span><span class="p">:</span>
         <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s1">'No export file available for download.'</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'redcap_export'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span> <span class="n">mapping_pk</span><span class="o">=</span><span class="n">mapping_pk</span><span class="p">)</span>
@@ -5268,17 +5420,20 @@ window.runMermaid = runMermaid;</script>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">IOError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">):</span>
+        <span class="c1"># Drop the dead pointer so the page stops offering a broken download.</span>
+        <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'redcap_export_download'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s1">'The export file is no longer available. Please re-run the export.'</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'redcap_export'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span> <span class="n">mapping_pk</span><span class="o">=</span><span class="n">mapping_pk</span><span class="p">)</span>
-    <span class="k">finally</span><span class="p">:</span>
-        <span class="c1"># Clean up the temp file regardless of success/failure.</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">)</span>
-        <span class="k">except</span> <span class="p">(</span><span class="ne">IOError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">):</span>
-            <span class="k">pass</span>
 
     <span class="n">response</span> <span class="o">=</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">content_type</span><span class="o">=</span><span class="s1">'application/zip'</span><span class="p">)</span>
     <span class="n">response</span><span class="p">[</span><span class="s1">'Content-Disposition'</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'attachment; filename="</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s1">"'</span>
+
+    <span class="c1"># Single use: forget the pointer and delete the file now that it is served.</span>
+    <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'redcap_export_download'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">IOError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">):</span>
+        <span class="k">pass</span>
     <span class="k">return</span> <span class="n">response</span></div>
 
 
@@ -5312,9 +5467,141 @@ window.runMermaid = runMermaid;</script>
             <span class="c1"># Remove trailing zeros: format to enough precision then strip</span>
             <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">f</span><span class="si">:</span><span class="s1">.10f</span><span class="si">}</span><span class="s1">'</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'0'</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">result</span>
-    <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">OverflowError</span><span class="p">):</span>
         <span class="k">pass</span>
     <span class="k">return</span> <span class="n">raw</span>
+
+
+<span class="c1"># ── What to do when a stored answer fails REDCap validation ────────────</span>
+<span class="c1"># skip_row:   drop that patient/form record from the export. Safe default: a</span>
+<span class="c1">#             REDCap import never sees a partially blank record.</span>
+<span class="c1"># blank_cell: keep the record but leave the offending cell empty. On import</span>
+<span class="c1">#             REDCap clears whatever that field held, so this is opt-in only.</span>
+<span class="n">ON_INVALID_SKIP_ROW</span> <span class="o">=</span> <span class="s1">'skip_row'</span>
+<span class="n">ON_INVALID_BLANK_CELL</span> <span class="o">=</span> <span class="s1">'blank_cell'</span>
+<span class="n">ON_INVALID_CHOICES</span> <span class="o">=</span> <span class="p">(</span><span class="n">ON_INVALID_SKIP_ROW</span><span class="p">,</span> <span class="n">ON_INVALID_BLANK_CELL</span><span class="p">)</span>
+
+<span class="c1"># Columns of the validation report written next to the form CSVs in the archive.</span>
+<span class="n">VALIDATION_ERROR_COLUMNS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'study_id'</span><span class="p">,</span> <span class="s1">'redcap_form'</span><span class="p">,</span> <span class="s1">'redcap_event_name'</span><span class="p">,</span> <span class="s1">'redcap_repeat_instance'</span><span class="p">,</span>
+    <span class="s1">'redcap_field'</span><span class="p">,</span> <span class="s1">'questionnaire_item'</span><span class="p">,</span> <span class="s1">'stored_value'</span><span class="p">,</span> <span class="s1">'transformed_value'</span><span class="p">,</span>
+    <span class="s1">'issue_type'</span><span class="p">,</span> <span class="s1">'error'</span><span class="p">,</span> <span class="s1">'action'</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<div class="viewcode-block" id="ExportFormResult">
+<a class="viewcode-back" href="../../developer/api_reference.html#patientapp.views.ExportFormResult">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ExportFormResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Everything one form mapping contributed to one export run."""</span>
+    <span class="n">fm</span><span class="p">:</span> <span class="nb">object</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span>
+    <span class="n">columns</span><span class="p">:</span> <span class="nb">list</span>
+    <span class="n">warnings</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">issues</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">skipped_rows</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">blanked_cells</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_item_label</span><span class="p">(</span><span class="n">questionnaire_item</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Best-effort 'Q7: item text' label for export reports; never raises."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">questionnaire_item</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>  <span class="c1"># noqa: BLE001 — a report label must not break an export</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">questionnaire_item</span><span class="p">,</span> <span class="s1">'question_number'</span><span class="p">,</span> <span class="s1">''</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_safe_zip_stem</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""REDCap instrument name → filesystem/zip-safe CSV stem."""</span>
+    <span class="n">stem</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">'[^0-9A-Za-z._-]+'</span><span class="p">,</span> <span class="s1">'_'</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span> <span class="ow">or</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">stem</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'._'</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">'form'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unique_zip_name</span><span class="p">(</span><span class="n">used_names</span><span class="p">,</span> <span class="n">stem</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return a distinct archive member name for `stem`.</span>
+
+<span class="sd">    Two form mappings may legitimately share a REDCap form name (the unique</span>
+<span class="sd">    constraint is form name + questionnaire), and `safe_name` could collapse two</span>
+<span class="sd">    different names to one. Without this, the second writestr silently</span>
+<span class="sd">    overwrote the first form's entire CSV.</span>
+<span class="sd">    """</span>
+    <span class="n">candidate</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s1">.csv'</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">used_names</span><span class="p">:</span>
+        <span class="n">candidate</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">.csv'</span>
+        <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">used_names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">candidate</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_expected_csv_columns</span><span class="p">(</span><span class="n">mapping</span><span class="p">,</span> <span class="n">fm</span><span class="p">,</span> <span class="n">field_maps</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Columns REDCap expects for this form mapping, in the order the row</span>
+<span class="sd">    builder writes them.</span>
+
+<span class="sd">    Used as the header when no row of that form survived validation, so the</span>
+<span class="sd">    archive still describes the shape of the form instead of omitting it.</span>
+<span class="sd">    """</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">mapping</span><span class="o">.</span><span class="n">redcap_study_id_field</span> <span class="ow">or</span> <span class="s1">'record_id'</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">fm</span><span class="o">.</span><span class="n">redcap_form_is_in_event</span><span class="p">:</span>
+        <span class="n">cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'redcap_event_name'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fm</span><span class="o">.</span><span class="n">redcap_form_is_repeating</span> <span class="ow">or</span> <span class="n">fm</span><span class="o">.</span><span class="n">redcap_event_is_repeating</span><span class="p">:</span>
+        <span class="n">cols</span> <span class="o">+=</span> <span class="p">[</span><span class="s1">'redcap_repeat_instrument'</span><span class="p">,</span> <span class="s1">'redcap_repeat_instance'</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">fm</span><span class="o">.</span><span class="n">submission_date_field</span><span class="p">:</span>
+        <span class="n">cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fm</span><span class="o">.</span><span class="n">submission_date_field</span><span class="p">)</span>
+    <span class="n">cols</span> <span class="o">+=</span> <span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">redcap_field_name</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">field_maps</span><span class="p">]</span>
+    <span class="n">seen</span><span class="p">,</span> <span class="n">ordered</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(),</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cols</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">col</span> <span class="ow">and</span> <span class="n">col</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+            <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">col</span><span class="p">)</span>
+            <span class="n">ordered</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">col</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ordered</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_apply_field_mappings</span><span class="p">(</span><span class="n">field_maps</span><span class="p">,</span> <span class="n">responses</span><span class="p">,</span> <span class="n">field_meta_lookup</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Map one submission's stored answers onto that form's REDCap fields.</span>
+
+<span class="sd">    Returns (cells, cell_errors) where `cells` holds only the mapped REDCap</span>
+<span class="sd">    fields — the caller merges it into the row that already carries record_id,</span>
+<span class="sd">    redcap_event_name, repeat instance and the submission date. A field whose</span>
+<span class="sd">    value fails REDCap validation is written as '' *and reported* in</span>
+<span class="sd">    cell_errors, instead of aborting the row — so one bad answer no longer</span>
+<span class="sd">    hides the problems in the fields after it.</span>
+
+<span class="sd">    `cell_errors` entries: {'field', 'item_label', 'raw', 'normalized', 'message'}.</span>
+<span class="sd">    """</span>
+    <span class="n">row</span><span class="p">,</span> <span class="n">cell_errors</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">fm_field</span> <span class="ow">in</span> <span class="n">field_maps</span><span class="p">:</span>
+        <span class="n">raw</span> <span class="o">=</span> <span class="n">responses</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">fm_field</span><span class="o">.</span><span class="n">questionnaire_item_id</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+        <span class="c1"># Apply the manual response_transform first to normalize the stored</span>
+        <span class="c1"># value (e.g. '3.00' → '3' via to_int) so it can match REDCap choice</span>
+        <span class="c1"># codes and numeric validations. Auto-validation then validates and</span>
+        <span class="c1"># reformats the normalized value.</span>
+        <span class="n">normalized</span> <span class="o">=</span> <span class="n">_apply_response_transform</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">fm_field</span><span class="o">.</span><span class="n">response_transform</span><span class="p">)</span>
+        <span class="n">meta</span> <span class="o">=</span> <span class="n">field_meta_lookup</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">fm_field</span><span class="o">.</span><span class="n">redcap_field_name</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">meta</span> <span class="ow">and</span> <span class="n">has_auto_validation</span><span class="p">(</span><span class="n">meta</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">meta</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+            <span class="c1"># Auto-validation takes precedence for final formatting, and it</span>
+            <span class="c1"># never raises: an unexpected value or metadata problem becomes a</span>
+            <span class="c1"># per-cell error instead of killing the whole export.</span>
+            <span class="n">formatted</span><span class="p">,</span> <span class="n">err</span> <span class="o">=</span> <span class="n">safe_validate_and_format_response_value</span><span class="p">(</span>
+                <span class="n">normalized</span><span class="p">,</span> <span class="n">meta</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">meta</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">err</span><span class="p">:</span>
+                <span class="n">cell_errors</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                    <span class="s1">'field'</span><span class="p">:</span> <span class="n">fm_field</span><span class="o">.</span><span class="n">redcap_field_name</span><span class="p">,</span>
+                    <span class="s1">'item_label'</span><span class="p">:</span> <span class="n">_item_label</span><span class="p">(</span><span class="n">fm_field</span><span class="o">.</span><span class="n">questionnaire_item</span><span class="p">),</span>
+                    <span class="s1">'raw'</span><span class="p">:</span> <span class="n">raw</span><span class="p">,</span>
+                    <span class="s1">'normalized'</span><span class="p">:</span> <span class="n">normalized</span><span class="p">,</span>
+                    <span class="s1">'message'</span><span class="p">:</span> <span class="n">err</span><span class="p">,</span>
+                <span class="p">})</span>
+                <span class="n">row</span><span class="p">[</span><span class="n">fm_field</span><span class="o">.</span><span class="n">redcap_field_name</span><span class="p">]</span> <span class="o">=</span> <span class="s1">''</span>
+                <span class="k">continue</span>
+            <span class="n">row</span><span class="p">[</span><span class="n">fm_field</span><span class="o">.</span><span class="n">redcap_field_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">formatted</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Plain text/notes or no metadata: use the normalized value.</span>
+            <span class="n">row</span><span class="p">[</span><span class="n">fm_field</span><span class="o">.</span><span class="n">redcap_field_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">normalized</span> <span class="k">if</span> <span class="n">normalized</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s1">''</span>
+    <span class="k">return</span> <span class="n">row</span><span class="p">,</span> <span class="n">cell_errors</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_build_field_meta_lookup</span><span class="p">(</span><span class="n">mapping</span><span class="p">,</span> <span class="n">fm</span><span class="p">):</span>
@@ -5343,17 +5630,27 @@ window.runMermaid = runMermaid;</script>
     <span class="k">return</span> <span class="n">lookup</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_collect_export_rows_per_fm</span><span class="p">(</span><span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_collect_export_rows_per_fm</span><span class="p">(</span><span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">,</span>
+                                <span class="n">on_invalid</span><span class="o">=</span><span class="n">ON_INVALID_SKIP_ROW</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Build per-form rows for REDCap import, grouped by form mapping.</span>
 
-<span class="sd">    Returns a dict: {fm.pk: (fm, rows_list, warnings_list)}.</span>
+<span class="sd">    Returns a dict: {fm.pk: ExportFormResult}.</span>
+
+<span class="sd">    `on_invalid` decides what happens to a submission whose stored answer fails</span>
+<span class="sd">    REDCap validation: ON_INVALID_SKIP_ROW drops that record, ON_INVALID_BLANK_CELL</span>
+<span class="sd">    keeps it with the offending cell left empty. Either way every failing cell of</span>
+<span class="sd">    every submission is reported, and one bad answer never truncates the export of</span>
+<span class="sd">    the other rows or forms.</span>
+
 <span class="sd">    For non-repeating forms, if a patient has multiple submissions in the same</span>
-<span class="sd">    event, that patient is skipped for that form and a warning string is added.</span>
+<span class="sd">    event, that patient is skipped for that form and reported as an issue.</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">promapp.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuestionnaireSubmission</span><span class="p">,</span> <span class="n">QuestionnaireItemResponse</span>
+    <span class="n">blank_cells</span> <span class="o">=</span> <span class="n">on_invalid</span> <span class="o">==</span> <span class="n">ON_INVALID_BLANK_CELL</span>
     <span class="n">result</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">fm</span> <span class="ow">in</span> <span class="n">selected_fms</span><span class="p">:</span>
-        <span class="n">field_maps</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">fm</span><span class="o">.</span><span class="n">redcapfieldtoitemmapping_set</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'questionnaire_item'</span><span class="p">))</span>
+        <span class="n">field_maps</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">fm</span><span class="o">.</span><span class="n">redcapfieldtoitemmapping_set</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span>
+            <span class="s1">'questionnaire_item'</span><span class="p">,</span> <span class="s1">'questionnaire_item__item'</span><span class="p">))</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">field_maps</span><span class="p">:</span>
             <span class="k">continue</span>
         <span class="n">submissions</span> <span class="o">=</span> <span class="n">QuestionnaireSubmission</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
@@ -5371,10 +5668,27 @@ window.runMermaid = runMermaid;</script>
             <span class="p">)</span>
         <span class="p">}</span>
 
-        <span class="n">date_fmt</span> <span class="o">=</span> <span class="n">_SUBMISSION_DATE_FORMATS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">fm</span><span class="o">.</span><span class="n">submission_date_format</span><span class="p">)</span> <span class="k">if</span> <span class="n">fm</span><span class="o">.</span><span class="n">submission_date_format</span> <span class="k">else</span> <span class="kc">None</span>
-
         <span class="n">fm_rows</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">warnings</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">issues</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">skipped_rows</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">blanked_cells_count</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="c1"># A form can name a submission-date column without picking a format (or</span>
+        <span class="c1"># with one we do not know); REDCap expects Y-M-D, so fall back to that</span>
+        <span class="c1"># instead of leaving the column empty in every row.</span>
+        <span class="n">date_fmt</span> <span class="o">=</span> <span class="n">_SUBMISSION_DATE_FORMATS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">fm</span><span class="o">.</span><span class="n">submission_date_format</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fm</span><span class="o">.</span><span class="n">submission_date_field</span> <span class="ow">and</span> <span class="n">date_fmt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">date_fmt</span> <span class="o">=</span> <span class="n">_SUBMISSION_DATE_FORMATS</span><span class="p">[</span><span class="s1">'date_ymd'</span><span class="p">]</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s1">'Form "</span><span class="si">{</span><span class="n">fm</span><span class="o">.</span><span class="n">redcap_form_name</span><span class="si">}</span><span class="s1">": submission date format '</span>
+                <span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="n">fm</span><span class="o">.</span><span class="n">submission_date_format</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s2">"(not set)"</span><span class="si">}</span><span class="s1">" is not recognised — '</span>
+                <span class="sa">f</span><span class="s1">'dates for "</span><span class="si">{</span><span class="n">fm</span><span class="o">.</span><span class="n">submission_date_field</span><span class="si">}</span><span class="s1">" written as YYYY-MM-DD.'</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Columns REDCap expects for this form, so the CSV still gets a header</span>
+        <span class="c1"># when no row of this form passed validation.</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="n">_expected_csv_columns</span><span class="p">(</span><span class="n">mapping</span><span class="p">,</span> <span class="n">fm</span><span class="p">,</span> <span class="n">field_maps</span><span class="p">)</span>
 
         <span class="c1"># Build per-field REDCap metadata lookup for auto-validation/formatting.</span>
         <span class="n">field_meta_lookup</span> <span class="o">=</span> <span class="n">_build_field_meta_lookup</span><span class="p">(</span><span class="n">mapping</span><span class="p">,</span> <span class="n">fm</span><span class="p">)</span>
@@ -5452,7 +5766,7 @@ window.runMermaid = runMermaid;</script>
                 <span class="k">continue</span>
 
             <span class="c1"># Duplicate detection for non-repeating forms:</span>
-            <span class="c1"># If the same (study_id, event_name) already has a row, skip and warn</span>
+            <span class="c1"># If the same (study_id, event_name) already has a row, skip and report</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">_is_repeating</span><span class="p">:</span>
                 <span class="n">dedup_key</span> <span class="o">=</span> <span class="p">(</span><span class="n">study_id</span><span class="p">,</span> <span class="n">event_name</span> <span class="ow">or</span> <span class="s1">''</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">dedup_key</span> <span class="ow">in</span> <span class="n">seen_keys</span><span class="p">:</span>
@@ -5463,6 +5777,22 @@ window.runMermaid = runMermaid;</script>
                         <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s1">' in event "</span><span class="si">{</span><span class="n">event_name</span><span class="si">}</span><span class="s1">"'</span> <span class="k">if</span> <span class="n">event_name</span> <span class="k">else</span> <span class="s1">''</span><span class="p">)</span>
                         <span class="o">+</span> <span class="s1">' — skipped to avoid duplicate import.'</span>
                     <span class="p">)</span>
+                    <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                        <span class="s1">'study_id'</span><span class="p">:</span> <span class="n">study_id</span><span class="p">,</span>
+                        <span class="s1">'redcap_form'</span><span class="p">:</span> <span class="n">fm</span><span class="o">.</span><span class="n">redcap_form_name</span><span class="p">,</span>
+                        <span class="s1">'redcap_event_name'</span><span class="p">:</span> <span class="n">event_name</span> <span class="ow">or</span> <span class="s1">''</span><span class="p">,</span>
+                        <span class="s1">'redcap_repeat_instance'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'redcap_repeat_instance'</span><span class="p">,</span> <span class="s1">''</span><span class="p">),</span>
+                        <span class="s1">'redcap_field'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+                        <span class="s1">'questionnaire_item'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+                        <span class="s1">'stored_value'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+                        <span class="s1">'transformed_value'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+                        <span class="s1">'issue_type'</span><span class="p">:</span> <span class="s1">'duplicate_submission'</span><span class="p">,</span>
+                        <span class="s1">'error'</span><span class="p">:</span> <span class="s1">'This patient has more than one submission for this form'</span>
+                                 <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s1">' in event "</span><span class="si">{</span><span class="n">event_name</span><span class="si">}</span><span class="s1">"'</span> <span class="k">if</span> <span class="n">event_name</span> <span class="k">else</span> <span class="s1">''</span><span class="p">)</span>
+                                 <span class="o">+</span> <span class="s1">'; only one record can be imported.'</span><span class="p">,</span>
+                        <span class="s1">'action'</span><span class="p">:</span> <span class="s1">'row_skipped'</span><span class="p">,</span>
+                    <span class="p">})</span>
+                    <span class="n">skipped_rows</span> <span class="o">+=</span> <span class="mi">1</span>
                     <span class="k">continue</span>
                 <span class="n">seen_keys</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">dedup_key</span><span class="p">)</span>
 
@@ -5474,69 +5804,85 @@ window.runMermaid = runMermaid;</script>
                 <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">QuestionnaireItemResponse</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">questionnaire_submission</span><span class="o">=</span><span class="n">sub</span><span class="p">)</span>
             <span class="p">}</span>
             <span class="n">patient_name</span> <span class="o">=</span> <span class="n">sub</span><span class="o">.</span><span class="n">patient</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">sub</span><span class="o">.</span><span class="n">patient</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">patient_id</span><span class="p">)</span>
-            <span class="n">skip_row</span> <span class="o">=</span> <span class="kc">False</span>
-            <span class="k">for</span> <span class="n">fm_field</span> <span class="ow">in</span> <span class="n">field_maps</span><span class="p">:</span>
-                <span class="n">raw</span> <span class="o">=</span> <span class="n">responses</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">fm_field</span><span class="o">.</span><span class="n">questionnaire_item_id</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
-                <span class="c1"># Apply the manual response_transform first to normalize the stored</span>
-                <span class="c1"># value (e.g. '3.00' → '3' via to_int) so it can match REDCap choice</span>
-                <span class="c1"># codes and numeric validations. Auto-validation then validates and</span>
-                <span class="c1"># reformats the normalized value.</span>
-                <span class="n">normalized</span> <span class="o">=</span> <span class="n">_apply_response_transform</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">fm_field</span><span class="o">.</span><span class="n">response_transform</span><span class="p">)</span>
-                <span class="n">meta</span> <span class="o">=</span> <span class="n">field_meta_lookup</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">fm_field</span><span class="o">.</span><span class="n">redcap_field_name</span><span class="p">)</span>
+            <span class="c1"># Merge the mapped answers into the row built above; the identifiers</span>
+            <span class="c1"># (study ID, event name, repeat instance, submission date) are the</span>
+            <span class="c1"># keys REDCap matches the record on and must not be thrown away.</span>
+            <span class="n">cells</span><span class="p">,</span> <span class="n">cell_errors</span> <span class="o">=</span> <span class="n">_apply_field_mappings</span><span class="p">(</span><span class="n">field_maps</span><span class="p">,</span> <span class="n">responses</span><span class="p">,</span> <span class="n">field_meta_lookup</span><span class="p">)</span>
+            <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">cells</span><span class="p">)</span>
 
-                <span class="k">if</span> <span class="n">meta</span> <span class="ow">and</span> <span class="n">has_auto_validation</span><span class="p">(</span><span class="n">meta</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">meta</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
-                    <span class="c1"># Auto-validation takes precedence for final formatting, but</span>
-                    <span class="c1"># operates on the normalized value (post-manual-transform).</span>
-                    <span class="n">formatted</span><span class="p">,</span> <span class="n">err</span> <span class="o">=</span> <span class="n">validate_and_format_response_value</span><span class="p">(</span>
-                        <span class="n">normalized</span><span class="p">,</span> <span class="n">meta</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">meta</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-                    <span class="p">)</span>
-                    <span class="k">if</span> <span class="n">err</span><span class="p">:</span>
-                        <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                            <span class="sa">f</span><span class="s1">'Patient "</span><span class="si">{</span><span class="n">patient_name</span><span class="si">}</span><span class="s1">" (study ID </span><span class="si">{</span><span class="n">study_id</span><span class="si">}</span><span class="s1">): '</span>
-                            <span class="sa">f</span><span class="s1">'field "</span><span class="si">{</span><span class="n">fm_field</span><span class="o">.</span><span class="n">redcap_field_name</span><span class="si">}</span><span class="s1">" — </span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s1"> '</span>
-                            <span class="sa">f</span><span class="s1">'(value: "</span><span class="si">{</span><span class="n">raw</span><span class="si">}</span><span class="s1">"). Row skipped.'</span>
-                        <span class="p">)</span>
-                        <span class="n">skip_row</span> <span class="o">=</span> <span class="kc">True</span>
-                        <span class="k">break</span>
-                    <span class="n">row</span><span class="p">[</span><span class="n">fm_field</span><span class="o">.</span><span class="n">redcap_field_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">formatted</span>
+            <span class="c1"># Report every failing cell of this submission, then apply the</span>
+            <span class="c1"># chosen policy: blank the cells or drop the record.</span>
+            <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">cell_errors</span><span class="p">:</span>
+                <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s1">'Patient "</span><span class="si">{</span><span class="n">patient_name</span><span class="si">}</span><span class="s1">" (study ID </span><span class="si">{</span><span class="n">study_id</span><span class="si">}</span><span class="s1">): '</span>
+                    <span class="sa">f</span><span class="s1">'field "</span><span class="si">{</span><span class="n">cell</span><span class="p">[</span><span class="s2">"field"</span><span class="p">]</span><span class="si">}</span><span class="s1">" — </span><span class="si">{</span><span class="n">cell</span><span class="p">[</span><span class="s2">"message"</span><span class="p">]</span><span class="si">}</span><span class="s1"> '</span>
+                    <span class="sa">f</span><span class="s1">'(value: "</span><span class="si">{</span><span class="n">cell</span><span class="p">[</span><span class="s2">"raw"</span><span class="p">]</span><span class="si">}</span><span class="s1">"). '</span>
+                    <span class="o">+</span> <span class="p">(</span><span class="s1">'Cell left blank.'</span> <span class="k">if</span> <span class="n">blank_cells</span> <span class="k">else</span> <span class="s1">'Row skipped.'</span><span class="p">)</span>
+                <span class="p">)</span>
+                <span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                    <span class="s1">'study_id'</span><span class="p">:</span> <span class="n">study_id</span><span class="p">,</span>
+                    <span class="s1">'redcap_form'</span><span class="p">:</span> <span class="n">fm</span><span class="o">.</span><span class="n">redcap_form_name</span><span class="p">,</span>
+                    <span class="s1">'redcap_event_name'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'redcap_event_name'</span><span class="p">,</span> <span class="s1">''</span><span class="p">),</span>
+                    <span class="s1">'redcap_repeat_instance'</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'redcap_repeat_instance'</span><span class="p">,</span> <span class="s1">''</span><span class="p">),</span>
+                    <span class="s1">'redcap_field'</span><span class="p">:</span> <span class="n">cell</span><span class="p">[</span><span class="s1">'field'</span><span class="p">],</span>
+                    <span class="s1">'questionnaire_item'</span><span class="p">:</span> <span class="n">cell</span><span class="p">[</span><span class="s1">'item_label'</span><span class="p">],</span>
+                    <span class="s1">'stored_value'</span><span class="p">:</span> <span class="n">cell</span><span class="p">[</span><span class="s1">'raw'</span><span class="p">]</span> <span class="k">if</span> <span class="n">cell</span><span class="p">[</span><span class="s1">'raw'</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s1">''</span><span class="p">,</span>
+                    <span class="s1">'transformed_value'</span><span class="p">:</span> <span class="n">cell</span><span class="p">[</span><span class="s1">'normalized'</span><span class="p">]</span> <span class="k">if</span> <span class="n">cell</span><span class="p">[</span><span class="s1">'normalized'</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s1">''</span><span class="p">,</span>
+                    <span class="s1">'issue_type'</span><span class="p">:</span> <span class="s1">'validation'</span><span class="p">,</span>
+                    <span class="s1">'error'</span><span class="p">:</span> <span class="n">cell</span><span class="p">[</span><span class="s1">'message'</span><span class="p">],</span>
+                    <span class="s1">'action'</span><span class="p">:</span> <span class="s1">'cell_blanked'</span> <span class="k">if</span> <span class="n">blank_cells</span> <span class="k">else</span> <span class="s1">'row_skipped'</span><span class="p">,</span>
+                <span class="p">})</span>
+            <span class="k">if</span> <span class="n">cell_errors</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">blank_cells</span><span class="p">:</span>
+                    <span class="n">blanked_cells_count</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">cell_errors</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="c1"># Plain text/notes or no metadata: use the normalized value.</span>
-                    <span class="n">row</span><span class="p">[</span><span class="n">fm_field</span><span class="o">.</span><span class="n">redcap_field_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">normalized</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">skip_row</span><span class="p">:</span>
-                <span class="n">fm_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
-        <span class="n">result</span><span class="p">[</span><span class="n">fm</span><span class="o">.</span><span class="n">pk</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">fm</span><span class="p">,</span> <span class="n">fm_rows</span><span class="p">,</span> <span class="n">warnings</span><span class="p">)</span>
+                    <span class="n">skipped_rows</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="k">continue</span>
+            <span class="n">fm_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="n">result</span><span class="p">[</span><span class="n">fm</span><span class="o">.</span><span class="n">pk</span><span class="p">]</span> <span class="o">=</span> <span class="n">ExportFormResult</span><span class="p">(</span>
+            <span class="n">fm</span><span class="o">=</span><span class="n">fm</span><span class="p">,</span>
+            <span class="n">rows</span><span class="o">=</span><span class="n">fm_rows</span><span class="p">,</span>
+            <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">,</span>
+            <span class="n">warnings</span><span class="o">=</span><span class="n">warnings</span><span class="p">,</span>
+            <span class="n">issues</span><span class="o">=</span><span class="n">issues</span><span class="p">,</span>
+            <span class="n">skipped_rows</span><span class="o">=</span><span class="n">skipped_rows</span><span class="p">,</span>
+            <span class="n">blanked_cells</span><span class="o">=</span><span class="n">blanked_cells_count</span><span class="p">,</span>
+        <span class="p">)</span>
     <span class="k">return</span> <span class="n">result</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_build_csv_export</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Return a ZIP HttpResponse containing one CSV per form mapping and log the export."""</span>
-    <span class="n">grouped</span> <span class="o">=</span> <span class="n">_collect_export_rows_per_fm</span><span class="p">(</span><span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">)</span>
-    <span class="n">all_rows</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="n">all_warnings</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">fm</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">warnings</span> <span class="ow">in</span> <span class="n">grouped</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-        <span class="n">all_rows</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
-        <span class="n">all_warnings</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">warnings</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">all_rows</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">all_warnings</span><span class="p">:</span>
-            <span class="n">messages</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span>
-                <span class="s1">'No data found for the selected form mappings. '</span>
-                <span class="s1">'See the warnings below for details on which fields failed validation.'</span>
-            <span class="p">))</span>
-            <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="p">[</span><span class="s1">'redcap_export_warnings'</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_warnings</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">messages</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s1">'No data found for the selected form mappings.'</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_build_csv_export</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">,</span>
+                      <span class="n">on_invalid</span><span class="o">=</span><span class="n">ON_INVALID_SKIP_ROW</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return a ZIP HttpResponse containing one CSV per form mapping and log the export.</span>
+
+<span class="sd">    Every selected form mapping contributes a CSV — headers only when none of its</span>
+<span class="sd">    rows passed validation — and anything that was skipped or blanked is listed in</span>
+<span class="sd">    `validation_errors.csv` inside the archive. A handful of badly entered answers</span>
+<span class="sd">    therefore costs the export those cells or rows, never the whole file.</span>
+<span class="sd">    """</span>
+    <span class="n">grouped</span> <span class="o">=</span> <span class="n">_collect_export_rows_per_fm</span><span class="p">(</span>
+        <span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">,</span> <span class="n">on_invalid</span><span class="o">=</span><span class="n">on_invalid</span>
+    <span class="p">)</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">grouped</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">all_warnings</span> <span class="o">=</span> <span class="p">[</span><span class="n">w</span> <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">warnings</span><span class="p">]</span>
+    <span class="n">all_issues</span> <span class="o">=</span> <span class="p">[</span><span class="n">issue</span> <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span> <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">]</span>
+    <span class="n">rows_exported</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span> <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span><span class="p">)</span>
+    <span class="n">skipped_rows</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">skipped_rows</span> <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span><span class="p">)</span>
+    <span class="n">blanked_cells</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">blanked_cells</span> <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">rows_exported</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">all_issues</span><span class="p">:</span>
+        <span class="n">messages</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s1">'No data found for the selected form mappings.'</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
 
     <span class="c1"># Build ZIP in memory with one CSV per form mapping</span>
     <span class="n">buf</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">()</span>
     <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZIP_DEFLATED</span><span class="p">)</span> <span class="k">as</span> <span class="n">zf</span><span class="p">:</span>
-        <span class="k">for</span> <span class="n">fm</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">warnings</span> <span class="ow">in</span> <span class="n">grouped</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">rows</span><span class="p">:</span>
-                <span class="k">continue</span>
-            <span class="c1"># Collect field names preserving first-appearance order</span>
-            <span class="n">all_keys</span> <span class="o">=</span> <span class="p">[]</span>
-            <span class="n">seen</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
-            <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">used_names</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
+            <span class="c1"># Column order REDCap expects, plus anything a row added on top.</span>
+            <span class="n">all_keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+            <span class="n">seen</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">all_keys</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
                         <span class="n">all_keys</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
@@ -5544,10 +5890,21 @@ window.runMermaid = runMermaid;</script>
             <span class="n">csv_buf</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
             <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">csv_buf</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="n">all_keys</span><span class="p">,</span> <span class="n">extrasaction</span><span class="o">=</span><span class="s1">'ignore'</span><span class="p">)</span>
             <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
-            <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
-            <span class="c1"># Sanitize form name for filename</span>
-            <span class="n">safe_name</span> <span class="o">=</span> <span class="n">fm</span><span class="o">.</span><span class="n">redcap_form_name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span> <span class="s1">'_'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="s1">'_'</span><span class="p">)</span>
-            <span class="n">zf</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">safe_name</span><span class="si">}</span><span class="s1">.csv'</span><span class="p">,</span> <span class="n">csv_buf</span><span class="o">.</span><span class="n">getvalue</span><span class="p">())</span>
+            <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">rows</span><span class="p">)</span>
+            <span class="c1"># Distinct name per form mapping: two mappings may share a REDCap</span>
+            <span class="c1"># form name, which used to overwrite one form's whole CSV.</span>
+            <span class="n">member</span> <span class="o">=</span> <span class="n">_unique_zip_name</span><span class="p">(</span><span class="n">used_names</span><span class="p">,</span> <span class="n">_safe_zip_stem</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">fm</span><span class="o">.</span><span class="n">redcap_form_name</span><span class="p">))</span>
+            <span class="n">zf</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="n">member</span><span class="p">,</span> <span class="n">csv_buf</span><span class="o">.</span><span class="n">getvalue</span><span class="p">())</span>
+
+        <span class="k">if</span> <span class="n">all_issues</span><span class="p">:</span>
+            <span class="n">report_buf</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
+            <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span>
+                <span class="n">report_buf</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="n">VALIDATION_ERROR_COLUMNS</span><span class="p">,</span> <span class="n">extrasaction</span><span class="o">=</span><span class="s1">'ignore'</span>
+            <span class="p">)</span>
+            <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+            <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">all_issues</span><span class="p">)</span>
+            <span class="n">zf</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="n">_unique_zip_name</span><span class="p">(</span><span class="n">used_names</span><span class="p">,</span> <span class="s1">'validation_errors'</span><span class="p">),</span>
+                        <span class="n">report_buf</span><span class="o">.</span><span class="n">getvalue</span><span class="p">())</span>
     <span class="n">buf</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 
     <span class="n">filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'redcap_export_</span><span class="si">{</span><span class="n">mapping</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">project_name</span><span class="si">}</span><span class="s1">.zip'</span>
@@ -5557,9 +5914,8 @@ window.runMermaid = runMermaid;</script>
     <span class="n">patient_map</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="o">.</span><span class="n">pk</span><span class="p">:</span> <span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">Patient</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk__in</span><span class="o">=</span><span class="n">id_map</span><span class="o">.</span><span class="n">keys</span><span class="p">())}</span>
     <span class="n">now</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
     <span class="n">log_entries</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">fm</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">warnings</span> <span class="ow">in</span> <span class="n">grouped</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">fm</span><span class="o">.</span><span class="n">redcapfieldtoitemmapping_set</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-            <span class="k">continue</span>
+    <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
+        <span class="n">fm</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">fm</span>
         <span class="c1"># Only log for patients who actually have submissions for this fm</span>
         <span class="n">patient_ids_with_subs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
             <span class="n">_QS</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
@@ -5567,75 +5923,96 @@ window.runMermaid = runMermaid;</script>
                 <span class="n">patient__in</span><span class="o">=</span><span class="n">id_map</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span>
             <span class="p">)</span><span class="o">.</span><span class="n">values_list</span><span class="p">(</span><span class="s1">'patient_id'</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="p">)</span>
+        <span class="n">log_note</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'CSV export: </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s1">'</span>
+        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">:</span>
+            <span class="n">log_note</span> <span class="o">+=</span> <span class="p">(</span><span class="sa">f</span><span class="s1">' — </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">skipped_rows</span><span class="si">}</span><span class="s1"> row(s) skipped, '</span>
+                         <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">blanked_cells</span><span class="si">}</span><span class="s1"> cell(s) left blank'</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">patient_id</span> <span class="ow">in</span> <span class="n">patient_ids_with_subs</span><span class="p">:</span>
-            <span class="n">patient</span> <span class="o">=</span> <span class="n">patient_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">patient_id</span><span class="p">)</span>
             <span class="n">log_entries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">RedcapDataExportLog</span><span class="p">(</span>
                 <span class="n">redcap_form_to_questionnaire_mapping</span><span class="o">=</span><span class="n">fm</span><span class="p">,</span>
-                <span class="n">patient</span><span class="o">=</span><span class="n">patient</span><span class="p">,</span>
+                <span class="n">patient</span><span class="o">=</span><span class="n">patient_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">patient_id</span><span class="p">),</span>
                 <span class="n">user_exporting_data</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">,</span>
                 <span class="n">export_type</span><span class="o">=</span><span class="n">ExportTypeChoices</span><span class="o">.</span><span class="n">MANUAL</span><span class="p">,</span>
                 <span class="n">datetime_export_start</span><span class="o">=</span><span class="n">now</span><span class="p">,</span>
                 <span class="n">datetime_export_completed</span><span class="o">=</span><span class="n">now</span><span class="p">,</span>
-                <span class="n">export_status</span><span class="o">=</span><span class="n">ExportStatusChoices</span><span class="o">.</span><span class="n">COMPLETED</span><span class="p">,</span>
-                <span class="n">export_log</span><span class="o">=</span><span class="sa">f</span><span class="s1">'CSV export: </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
+                <span class="c1"># A run that had to drop or blank data is not a clean export.</span>
+                <span class="n">export_status</span><span class="o">=</span><span class="p">(</span><span class="n">ExportStatusChoices</span><span class="o">.</span><span class="n">INCOMPLETE</span> <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span>
+                               <span class="k">else</span> <span class="n">ExportStatusChoices</span><span class="o">.</span><span class="n">COMPLETED</span><span class="p">),</span>
+                <span class="n">export_log</span><span class="o">=</span><span class="n">log_note</span><span class="p">,</span>
             <span class="p">))</span>
     <span class="n">RedcapDataExportLog</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">bulk_create</span><span class="p">(</span><span class="n">log_entries</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">all_warnings</span><span class="p">:</span>
-        <span class="c1"># Store the ZIP in a temp file so we can redirect (showing warnings)</span>
-        <span class="c1"># while still offering the file for download afterwards.</span>
-        <span class="n">token</span> <span class="o">=</span> <span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span>
-        <span class="n">fd</span><span class="p">,</span> <span class="n">tmp_path</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s1">'.zip'</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">'redcap_export_'</span><span class="p">)</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="k">with</span> <span class="n">os</span><span class="o">.</span><span class="n">fdopen</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">buf</span><span class="o">.</span><span class="n">getvalue</span><span class="p">())</span>
-        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fd</span><span class="p">)</span>
-            <span class="k">raise</span>
-        <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="p">[</span><span class="s1">'redcap_export_warnings'</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_warnings</span>
-        <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="p">[</span><span class="s1">'redcap_export_download'</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s1">'token'</span><span class="p">:</span> <span class="n">token</span><span class="p">,</span>
-            <span class="s1">'path'</span><span class="p">:</span> <span class="n">tmp_path</span><span class="p">,</span>
-            <span class="s1">'filename'</span><span class="p">:</span> <span class="n">filename</span><span class="p">,</span>
-        <span class="p">}</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">all_warnings</span><span class="p">:</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="n">buf</span><span class="o">.</span><span class="n">getvalue</span><span class="p">(),</span> <span class="n">content_type</span><span class="o">=</span><span class="s1">'application/zip'</span><span class="p">)</span>
+        <span class="n">response</span><span class="p">[</span><span class="s1">'Content-Disposition'</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'attachment; filename="</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s1">"'</span>
+        <span class="k">return</span> <span class="n">response</span>
+
+    <span class="c1"># Store the ZIP on disk so we can redirect (showing warnings) while still</span>
+    <span class="c1"># offering the file for download afterwards.</span>
+    <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="p">[</span><span class="s1">'redcap_export_warnings'</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_warnings</span>
+    <span class="n">_redcap_write_pending</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="p">,</span> <span class="n">buf</span><span class="o">.</span><span class="n">getvalue</span><span class="p">(),</span> <span class="n">filename</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rows_exported</span><span class="p">:</span>
         <span class="n">messages</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span>
-            <span class="s1">'Export completed with </span><span class="si">%(skipped)s</span><span class="s1"> warning(s). Some rows were skipped — '</span>
-            <span class="s1">'see the warnings below. Your export file is ready for download.'</span>
-        <span class="p">)</span> <span class="o">%</span> <span class="p">{</span><span class="s1">'skipped'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_warnings</span><span class="p">)})</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+            <span class="s1">'Exported </span><span class="si">%(rows)s</span><span class="s1"> row(s); </span><span class="si">%(skipped)s</span><span class="s1"> row(s) skipped and </span><span class="si">%(blanked)s</span><span class="s1"> cell(s) '</span>
+            <span class="s1">'left blank because their stored answers do not fit the REDCap field format. '</span>
+            <span class="s1">'See the warnings below and validation_errors.csv inside the archive. '</span>
+            <span class="s1">'Your export file is ready for download.'</span>
+        <span class="p">)</span> <span class="o">%</span> <span class="p">{</span><span class="s1">'rows'</span><span class="p">:</span> <span class="n">rows_exported</span><span class="p">,</span> <span class="s1">'skipped'</span><span class="p">:</span> <span class="n">skipped_rows</span><span class="p">,</span> <span class="s1">'blanked'</span><span class="p">:</span> <span class="n">blanked_cells</span><span class="p">})</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span>
+            <span class="s1">'Nothing could be exported: every row failed validation '</span>
+            <span class="s1">'(</span><span class="si">%(skipped)s</span><span class="s1"> row(s) skipped). The archive contains the column headers and '</span>
+            <span class="s1">'validation_errors.csv, so you can fix the answers or the field mappings and '</span>
+            <span class="s1">'run the export again.'</span>
+        <span class="p">)</span> <span class="o">%</span> <span class="p">{</span><span class="s1">'skipped'</span><span class="p">:</span> <span class="n">skipped_rows</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
 
-    <span class="n">response</span> <span class="o">=</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="n">buf</span><span class="o">.</span><span class="n">getvalue</span><span class="p">(),</span> <span class="n">content_type</span><span class="o">=</span><span class="s1">'application/zip'</span><span class="p">)</span>
-    <span class="n">response</span><span class="p">[</span><span class="s1">'Content-Disposition'</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'attachment; filename="</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s1">"'</span>
-    <span class="k">return</span> <span class="n">response</span>
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_run_api_export</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">,</span> <span class="n">mapping_pk</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">,</span>
+                    <span class="n">on_invalid</span><span class="o">=</span><span class="n">ON_INVALID_SKIP_ROW</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Export via REDCap API using PyCap and log results.</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_run_api_export</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">,</span> <span class="n">mapping_pk</span><span class="p">,</span> <span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Export via REDCap API using PyCap and log results."""</span>
-    <span class="n">grouped</span> <span class="o">=</span> <span class="n">_collect_export_rows_per_fm</span><span class="p">(</span><span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">)</span>
-    <span class="n">all_rows</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="n">all_warnings</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">fm</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">warnings</span> <span class="ow">in</span> <span class="n">grouped</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-        <span class="n">all_rows</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
-        <span class="n">all_warnings</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">warnings</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">all_rows</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">all_warnings</span><span class="p">:</span>
-            <span class="n">messages</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span>
-                <span class="s1">'No data found for the selected form mappings. '</span>
-                <span class="s1">'See the warnings below for details on which fields failed validation.'</span>
-            <span class="p">))</span>
-            <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="p">[</span><span class="s1">'redcap_export_warnings'</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_warnings</span>
+<span class="sd">    Uses the same validation policy as the CSV export: rows whose answers fail</span>
+<span class="sd">    validation are skipped (or blanked when opted in) and reported, and a form</span>
+<span class="sd">    mapping whose rows all failed is left out of the API call instead of failing</span>
+<span class="sd">    the whole run.</span>
+<span class="sd">    """</span>
+    <span class="n">grouped</span> <span class="o">=</span> <span class="n">_collect_export_rows_per_fm</span><span class="p">(</span>
+        <span class="n">mapping</span><span class="p">,</span> <span class="n">selected_fms</span><span class="p">,</span> <span class="n">id_map</span><span class="p">,</span> <span class="n">on_invalid</span><span class="o">=</span><span class="n">on_invalid</span>
+    <span class="p">)</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">grouped</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">exportable</span> <span class="o">=</span> <span class="p">[</span><span class="n">result</span> <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span> <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">rows</span><span class="p">]</span>
+    <span class="n">all_warnings</span> <span class="o">=</span> <span class="p">[</span><span class="n">w</span> <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">warnings</span><span class="p">]</span>
+    <span class="n">all_issues</span> <span class="o">=</span> <span class="p">[</span><span class="n">issue</span> <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span> <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">]</span>
+    <span class="n">skipped_rows</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">skipped_rows</span> <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span><span class="p">)</span>
+    <span class="n">blanked_cells</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">blanked_cells</span> <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">all_warnings</span><span class="p">:</span>
+        <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="p">[</span><span class="s1">'redcap_export_warnings'</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_warnings</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">exportable</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">all_issues</span><span class="p">:</span>
+            <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span>
+                <span class="s1">'Nothing was sent to REDCap: every row failed validation '</span>
+                <span class="s1">'(</span><span class="si">%(skipped)s</span><span class="s1"> row(s) skipped). See the warnings below for the fields '</span>
+                <span class="s1">'and values to fix.'</span>
+            <span class="p">)</span> <span class="o">%</span> <span class="p">{</span><span class="s1">'skipped'</span><span class="p">:</span> <span class="n">skipped_rows</span><span class="p">})</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">messages</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s1">'No data found for the selected form mappings.'</span><span class="p">))</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'redcap_export'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span> <span class="n">mapping_pk</span><span class="o">=</span><span class="n">mapping_pk</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">all_warnings</span><span class="p">:</span>
-        <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="p">[</span><span class="s1">'redcap_export_warnings'</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_warnings</span>
+        <span class="n">messages</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span>
+            <span class="s1">'</span><span class="si">%(skipped)s</span><span class="s1"> row(s) were skipped and </span><span class="si">%(blanked)s</span><span class="s1"> cell(s) left blank before the '</span>
+            <span class="s1">'API push because their stored answers do not fit the REDCap field format. '</span>
+            <span class="s1">'See the warnings below.'</span>
+        <span class="p">)</span> <span class="o">%</span> <span class="p">{</span><span class="s1">'skipped'</span><span class="p">:</span> <span class="n">skipped_rows</span><span class="p">,</span> <span class="s1">'blanked'</span><span class="p">:</span> <span class="n">blanked_cells</span><span class="p">})</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">promapp.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuestionnaireSubmission</span> <span class="k">as</span> <span class="n">_QS</span>
     <span class="n">patient_map</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="o">.</span><span class="n">pk</span><span class="p">:</span> <span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">Patient</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk__in</span><span class="o">=</span><span class="n">id_map</span><span class="o">.</span><span class="n">keys</span><span class="p">())}</span>
-    <span class="k">for</span> <span class="n">fm</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">warnings</span> <span class="ow">in</span> <span class="n">grouped</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">fm</span><span class="o">.</span><span class="n">redcapfieldtoitemmapping_set</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-            <span class="k">continue</span>
+    <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">exportable</span><span class="p">:</span>
+        <span class="n">fm</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">fm</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">rows</span>
         <span class="n">patient_ids_with_subs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
             <span class="n">_QS</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
                 <span class="n">patient_questionnaire__questionnaire</span><span class="o">=</span><span class="n">fm</span><span class="o">.</span><span class="n">questionnaire</span><span class="p">,</span>
@@ -5657,8 +6034,13 @@ window.runMermaid = runMermaid;</script>
         <span class="p">]</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">response_data</span> <span class="o">=</span> <span class="n">redcap_import_records</span><span class="p">(</span><span class="n">mapping</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
-            <span class="n">final_status</span> <span class="o">=</span> <span class="n">ExportStatusChoices</span><span class="o">.</span><span class="n">COMPLETED</span>
+            <span class="c1"># A run that had to drop or blank data is not a clean export.</span>
+            <span class="n">final_status</span> <span class="o">=</span> <span class="p">(</span><span class="n">ExportStatusChoices</span><span class="o">.</span><span class="n">INCOMPLETE</span> <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span>
+                            <span class="k">else</span> <span class="n">ExportStatusChoices</span><span class="o">.</span><span class="n">COMPLETED</span><span class="p">)</span>
             <span class="n">log_text</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">response_data</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">:</span>
+                <span class="n">log_text</span> <span class="o">+=</span> <span class="p">(</span><span class="sa">f</span><span class="s1">' | </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">skipped_rows</span><span class="si">}</span><span class="s1"> row(s) skipped, '</span>
+                             <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">blanked_cells</span><span class="si">}</span><span class="s1"> cell(s) left blank by validation'</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="n">final_status</span> <span class="o">=</span> <span class="n">ExportStatusChoices</span><span class="o">.</span><span class="n">FAILED</span>
             <span class="n">log_text</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
@@ -5671,7 +6053,6 @@ window.runMermaid = runMermaid;</script>
 
     <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s1">'API export completed. Check the log below for details.'</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">'redcap_export'</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span> <span class="n">mapping_pk</span><span class="o">=</span><span class="n">mapping_pk</span><span class="p">)</span>
-
 </pre></div>
 
           </div>
@@ -5727,11 +6108,12 @@ window.runMermaid = runMermaid;</script>
       </div>
       <div class="clearer"></div>
     </div>
+
     <div class="footer">
       &#169;2026, CHAVI Team.
       
       |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
       &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
       
     </div>

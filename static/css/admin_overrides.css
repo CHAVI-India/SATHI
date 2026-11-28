@@ -1,0 +1,61 @@
+/* Project-level fixes for the Django admin layout.
+   Loaded from templates/admin/base.html (see extrastyle block). */
+
+/*
+ * Header user-tools links.
+ * The stock admin lets "Welcome, X. View site / Change password / Log out"
+ * wrap freely, so on narrow viewports the links stack one per line.
+ * Keep them on a single line at desktop widths, and compact + scrollable
+ * on phones instead of stacking.
+ */
+@media (min-width: 768px) {
+  #user-tools {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 767px) {
+  #header {
+    padding: 12px 15px;
+  }
+
+  #user-tools {
+    font-size: 0.625rem;
+    white-space: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}
+
+/*
+ * Aligned form rows.
+ * At intermediate desktop widths the help-text column is squeezed next to
+ * the label and input, wrapping word-per-line and making rows with help
+ * text much taller than rows without it. Below 1200px, stack the help
+ * text under the field at full width and keep it to a single line so all
+ * rows keep a uniform height.
+ */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .aligned .form-row .flex-container {
+    flex-wrap: wrap;
+  }
+
+  .aligned .form-row .flex-container .help {
+    order: 3;
+    flex-basis: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Same height normalization for phones, where the help text is already
+   stacked under the field. */
+@media (max-width: 767px) {
+  .aligned .form-row .help div,
+  .aligned .form-row .help p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

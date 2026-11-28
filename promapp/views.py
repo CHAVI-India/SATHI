@@ -2329,6 +2329,14 @@ class MyQuestionnaireListView(LoginRequiredMixin, ListView):
                 # Future assessments should be grayed out
                 is_available = (is_past or is_today) and not submission_found
                 
+                # Simplified status: completed / available / not_available
+                if submission_found:
+                    schedule_status = 'completed'
+                elif is_available:
+                    schedule_status = 'available'
+                else:
+                    schedule_status = 'not_available'
+
                 schedule_data = {
                     'schedule': schedule,
                     'date': schedule_date,
@@ -2338,8 +2346,10 @@ class MyQuestionnaireListView(LoginRequiredMixin, ListView):
                     'is_future': is_future,
                     'is_completed': submission_found,
                     'is_available': is_available,
+                    'status': schedule_status,
                     'questionnaire_name': pq.questionnaire.safe_translation_getter('name', any_language=True) or str(pq.questionnaire),
-                    'questionnaire_id': str(pq.id)
+                    'questionnaire_id': str(pq.id),
+                    'questionnaire_url': reverse('questionnaire_response', kwargs={'pk': pq.id})
                 }
                 
                 scheduled_assessments_data.append(schedule_data)
@@ -2350,8 +2360,13 @@ class MyQuestionnaireListView(LoginRequiredMixin, ListView):
             # Keep the original for backward compatibility
             pq.scheduled_assessments = [s['schedule'] for s in scheduled_assessments_data if s['is_future'] or s['is_today']]
         
-        # Add consolidated schedule data to context
+        # Add consolidated schedule data to context (ordered by assessment date/time)
+        all_schedules_consolidated.sort(key=lambda item: item['datetime'])
         context['all_schedules_consolidated'] = all_schedules_consolidated
+        context['available_schedule_count'] = sum(
+            1 for item in all_schedules_consolidated if item['status'] == 'available'
+        )
+        context['today'] = timezone.now().date()
         
         return context
 

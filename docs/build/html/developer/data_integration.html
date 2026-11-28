@@ -25,6 +25,22 @@
   
 
   </head><body>
+<div style="text-align: center; padding: 10px 0; background: #0066cc; margin-bottom: 10px;">
+  <a id="sathi-back-to-site" href="/" rel="home"
+     style="color: #ffffff; font-size: 1.1em; font-weight: bold; text-decoration: underline;">
+    &larr; Back to the SATHI main site
+  </a>
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var i = p.indexOf('/docs/');
+      if (i > 0) {
+        document.getElementById('sathi-back-to-site').href = p.slice(0, i) + '/';
+      }
+    })();
+  </script>
+</div>
+
   
 
     <div class="document">
@@ -736,11 +752,12 @@ python<span class="w"> </span>manage.py<span class="w"> </span>migrate
       </div>
       <div class="clearer"></div>
     </div>
+
     <div class="footer">
       &#169;2026, CHAVI Team.
       
       |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
       &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
       
       |

@@ -380,6 +380,22 @@ window.runMermaid = runMermaid;</script>
   
 
   </head><body>
+<div style="text-align: center; padding: 10px 0; background: #0066cc; margin-bottom: 10px;">
+  <a id="sathi-back-to-site" href="/" rel="home"
+     style="color: #ffffff; font-size: 1.1em; font-weight: bold; text-decoration: underline;">
+    &larr; Back to the SATHI main site
+  </a>
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var i = p.indexOf('/docs/');
+      if (i > 0) {
+        document.getElementById('sathi-back-to-site').href = p.slice(0, i) + '/';
+      }
+    })();
+  </script>
+</div>
+
   
 
     <div class="document">
@@ -443,6 +459,8 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="developer/api_reference.html#patientapp.utils.ConstructScoreData.__init__">(patientapp.utils.ConstructScoreData method)</a>
 </li>
+        <li><a href="developer/api_reference.html#patientapp.views.ExportFormResult.__init__">(patientapp.views.ExportFormResult method)</a>
+</li>
         <li><a href="developer/api_reference.html#promapp.equation_parser.EquationTransformer.__init__">(promapp.equation_parser.EquationTransformer method)</a>
 </li>
         <li><a href="developer/api_reference.html#promapp.equation_parser.EquationValidator.__init__">(promapp.equation_parser.EquationValidator method)</a>
@@ -498,16 +516,14 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developer/api_reference.html#patientapp.utils.add_clinical_indicators_to_plot">add_clinical_indicators_to_plot() (in module patientapp.utils)</a>
 </li>
-      <li><a href="developer/api_reference.html#promapp.views.add_item_form">add_item_form() (in module promapp.views)</a>
-</li>
       <li><a href="developer/api_reference.html#promapp.views.add_likert_option">add_likert_option() (in module promapp.views)</a>
 </li>
       <li><a href="developer/api_reference.html#promapp.views.add_to_equation">add_to_equation() (in module promapp.views)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="developer/api_reference.html#patientapp.models.Patient.age">age (patientapp.models.Patient attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="developer/api_reference.html#patientapp.utils.aggregate_construct_scores_by_time_interval">aggregate_construct_scores_by_time_interval() (in module patientapp.utils)</a>
 </li>
       <li><a href="developer/api_reference.html#promapp.forms.AIAPIConfigurationForm">AIAPIConfigurationForm (class in promapp.forms)</a>
@@ -515,6 +531,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="developer/api_reference.html#promapp.forms.AIAPIConfigurationForm.Meta">AIAPIConfigurationForm.Meta (class in promapp.forms)</a>
 </li>
       <li><a href="developer/api_reference.html#promapp.equation_parser.EquationTransformer.and_op">and_op() (promapp.equation_parser.EquationTransformer method)</a>
+</li>
+      <li><a href="developer/api_reference.html#promapp.forms.assemble_temporal_from_parts">assemble_temporal_from_parts() (in module promapp.forms)</a>
 </li>
       <li><a href="developer/api_reference.html#promapp.equation_parser.EquationTransformer.assignment">assignment() (promapp.equation_parser.EquationTransformer method)</a>
 </li>
@@ -596,6 +614,10 @@ window.runMermaid = runMermaid;</script>
         <li><a href="developer/api_reference.html#promapp.schedule_forms.QuestionnaireScheduleForm.base_fields">(promapp.schedule_forms.QuestionnaireScheduleForm attribute)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer/api_reference.html#patientapp.views.ExportFormResult.blanked_cells">blanked_cells (patientapp.views.ExportFormResult attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -687,6 +709,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developer/api_reference.html#patientapp.utils.clear_plotting_log">clear_plotting_log() (in module patientapp.utils)</a>
 </li>
+      <li><a href="developer/api_reference.html#promapp.forms.coerce_rule_operands">coerce_rule_operands() (in module promapp.forms)</a>
+</li>
+      <li><a href="developer/api_reference.html#patientapp.views.ExportFormResult.columns">columns (patientapp.views.ExportFormResult attribute)</a>
+</li>
       <li><a href="developer/api_reference.html#patientapp.models.ExportStatusChoices.COMPLETED">COMPLETED (patientapp.models.ExportStatusChoices attribute)</a>
 </li>
       <li><a href="developer/api_reference.html#promapp.views.CompositeConstructScaleScoringCreateView">CompositeConstructScaleScoringCreateView (class in promapp.views)</a>
@@ -711,10 +737,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developer/api_reference.html#promapp.views.ConstructScaleDeleteView">ConstructScaleDeleteView (class in promapp.views)</a>
 </li>
-      <li><a href="developer/api_reference.html#promapp.forms.ConstructScaleForm">ConstructScaleForm (class in promapp.forms)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer/api_reference.html#promapp.forms.ConstructScaleForm">ConstructScaleForm (class in promapp.forms)</a>
+</li>
       <li><a href="developer/api_reference.html#promapp.forms.ConstructScaleForm.Meta">ConstructScaleForm.Meta (class in promapp.forms)</a>
 </li>
       <li><a href="developer/api_reference.html#promapp.views.ConstructScaleListView">ConstructScaleListView (class in promapp.views)</a>
@@ -1017,10 +1043,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developer/api_reference.html#promapp.views.evaluate_question_rules">evaluate_question_rules() (in module promapp.views)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="developer/api_reference.html#patientapp.models.RedcapDataExportLog.export_log">export_log (patientapp.models.RedcapDataExportLog attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="developer/api_reference.html#promapp.views.export_questionnaire_responses">export_questionnaire_responses() (in module promapp.views)</a>
 </li>
       <li><a href="developer/api_reference.html#patientapp.models.RedcapDataExportLog.export_status">export_status (patientapp.models.RedcapDataExportLog attribute)</a>
@@ -1031,6 +1057,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="developer/api_reference.html#patientapp.models.RedcapDataExportLog.export_type">(patientapp.models.RedcapDataExportLog attribute)</a>
 </li>
       </ul></li>
+      <li><a href="developer/api_reference.html#patientapp.views.ExportFormResult">ExportFormResult (class in patientapp.views)</a>
+</li>
       <li><a href="developer/api_reference.html#patientapp.models.ExportStatusChoices">ExportStatusChoices (class in patientapp.models)</a>
 </li>
       <li><a href="developer/api_reference.html#patientapp.models.ExportTypeChoices">ExportTypeChoices (class in patientapp.models)</a>
@@ -1114,6 +1142,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="developer/api_reference.html#patientapp.utils.filter_positive_intervals_composite">filter_positive_intervals_composite() (in module patientapp.utils)</a>
 </li>
       <li><a href="developer/api_reference.html#patientapp.utils.filter_positive_intervals_construct">filter_positive_intervals_construct() (in module patientapp.utils)</a>
+</li>
+      <li><a href="developer/api_reference.html#patientapp.views.ExportFormResult.fm">fm (patientapp.views.ExportFormResult attribute)</a>
 </li>
       <li><a href="developer/api_reference.html#patientapp.views.DiagnosisCreateView.form_class">form_class (patientapp.views.DiagnosisCreateView attribute)</a>
 
@@ -1213,6 +1243,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="developer/api_reference.html#promapp.views.RangeScaleTranslationView.form_valid">(promapp.views.RangeScaleTranslationView method)</a>
 </li>
       </ul></li>
+      <li><a href="developer/api_reference.html#promapp.templatetags.prom_filters.format_temporal_response">format_temporal_response() (in module promapp.templatetags.prom_filters)</a>
+</li>
       <li><a href="developer/api_reference.html#promapp.equation_parser.EquationTransformer.func">func() (promapp.equation_parser.EquationTransformer method)</a>
 </li>
   </ul></td>
@@ -1747,6 +1779,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developer/api_reference.html#patientapp.utils.is_provider_user">is_provider_user() (in module patientapp.utils)</a>
 </li>
+      <li><a href="developer/api_reference.html#patientapp.views.ExportFormResult.issues">issues (patientapp.views.ExportFormResult attribute)</a>
+</li>
       <li><a href="developer/api_reference.html#promapp.views.ItemCreateView">ItemCreateView (class in promapp.views)</a>
 </li>
       <li><a href="developer/api_reference.html#promapp.forms.ItemForm">ItemForm (class in promapp.forms)</a>
@@ -2245,6 +2279,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       </ul></li>
       <li><a href="developer/api_reference.html#patientapp.models.TreatmentIntentChoices.PALLIATIVE">PALLIATIVE (patientapp.models.TreatmentIntentChoices attribute)</a>
+</li>
+      <li><a href="developer/api_reference.html#promapp.forms.parse_rule_temporal_value">parse_rule_temporal_value() (in module promapp.forms)</a>
 </li>
       <li><a href="developer/api_reference.html#patientapp.models.Patient">Patient (class in patientapp.models)</a>
 </li>
@@ -2826,10 +2862,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developer/api_reference.html#patientapp.models.RedcapInstanceToSubmissionMapping.redcap_repeat_event">redcap_repeat_event (patientapp.models.RedcapInstanceToSubmissionMapping attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="developer/api_reference.html#patientapp.models.RedcapInstanceToSubmissionMapping.redcap_repeat_instance">redcap_repeat_instance (patientapp.models.RedcapInstanceToSubmissionMapping attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="developer/api_reference.html#patientapp.models.ProjectRedcapMapping.redcap_secondary_id_field">redcap_secondary_id_field (patientapp.models.ProjectRedcapMapping attribute)</a>
 </li>
       <li><a href="developer/api_reference.html#patientapp.views.redcap_setup_wizard">redcap_setup_wizard() (in module patientapp.views)</a>
@@ -2924,6 +2960,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developer/api_reference.html#patientapp.models.ResponseTransformChoices.ROUND_INT">ROUND_INT (patientapp.models.ResponseTransformChoices attribute)</a>
 </li>
+      <li><a href="developer/api_reference.html#patientapp.views.ExportFormResult.rows">rows (patientapp.views.ExportFormResult attribute)</a>
+</li>
       <li><a href="developer/api_reference.html#promapp.views.rule_group_summary">rule_group_summary() (in module promapp.views)</a>
 </li>
       <li><a href="developer/api_reference.html#promapp.views.rule_summary">rule_summary() (in module promapp.views)</a>
@@ -2954,6 +2992,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developer/api_reference.html#promapp.views.search_construct_scales">search_construct_scales() (in module promapp.views)</a>
 </li>
+      <li><a href="developer/api_reference.html#promapp.forms.serialize_response_value">serialize_response_value() (in module promapp.forms)</a>
+</li>
+      <li><a href="developer/api_reference.html#patientapp.views.ExportFormResult.skipped_rows">skipped_rows (patientapp.views.ExportFormResult attribute)</a>
+</li>
       <li><a href="developer/api_reference.html#promapp.equation_parser.EquationTransformer.sqrt">sqrt() (promapp.equation_parser.EquationTransformer method)</a>
 </li>
       <li><a href="developer/api_reference.html#promapp.forms.StaffQuestionnaireResponseForm">StaffQuestionnaireResponseForm (class in promapp.forms)</a>
@@ -2962,10 +3004,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="developer/api_reference.html#promapp.equation_parser.EquationTransformer.start">start() (promapp.equation_parser.EquationTransformer method)</a>
 </li>
-      <li><a href="developer/api_reference.html#promapp.equation_parser.EquationTransformer.statements">statements() (promapp.equation_parser.EquationTransformer method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer/api_reference.html#promapp.equation_parser.EquationTransformer.statements">statements() (promapp.equation_parser.EquationTransformer method)</a>
+</li>
       <li><a href="developer/api_reference.html#promapp.views.StatisticsView">StatisticsView (class in promapp.views)</a>
 </li>
       <li><a href="developer/api_reference.html#patientapp.models.ResponseTransformChoices.STRIP_ZEROS">STRIP_ZEROS (patientapp.models.ResponseTransformChoices attribute)</a>
@@ -3236,6 +3278,8 @@ window.runMermaid = runMermaid;</script>
 <h2 id="W">W</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="developer/api_reference.html#patientapp.views.ExportFormResult.warnings">warnings (patientapp.views.ExportFormResult attribute)</a>
+</li>
       <li><a href="developer/api_reference.html#patientapp.forms.DiagnosisForm.Meta.widgets">widgets (patientapp.forms.DiagnosisForm.Meta attribute)</a>
 
       <ul>
@@ -3336,11 +3380,12 @@ window.runMermaid = runMermaid;</script>
       </div>
       <div class="clearer"></div>
     </div>
+
     <div class="footer">
       &#169;2026, CHAVI Team.
       
       |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
       &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
       
     </div>

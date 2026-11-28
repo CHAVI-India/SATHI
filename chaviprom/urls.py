@@ -21,7 +21,7 @@ from django.conf.urls.i18n import i18n_patterns
 from django.contrib.auth import views as auth_views
 from django.conf import settings
 from django.conf.urls.static import static
-from chaviprom.views import IndexView
+from chaviprom.views import IndexView, PatientLoginView
 #from two_factor.urls import urlpatterns as tf_urls
 
 #from chaviprom.secure_otp_views import RateLimitedLoginView, RateLimitedPasswordResetView
@@ -34,6 +34,8 @@ urlpatterns = [
 
 urlpatterns += i18n_patterns(
     # path('account/login/', RateLimitedLoginView.as_view(), name='login'),
+    # Custom login view: patients are redirected to My Questionnaires after login
+    path('account/login/', PatientLoginView.as_view(), name='patient_login'),
     # path('',include(tf_urls)),  # Use standard two-factor auth (enhanced by middleware)
     path('account/', include('allauth.urls')),
     path('', IndexView.as_view(), name='index'),

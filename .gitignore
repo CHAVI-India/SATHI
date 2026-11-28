@@ -8,7 +8,7 @@ media/
 logs/
 *.log.*
 *.code-workspace
-
+celerybeat-schedule*
 # Backup files # 
 *.bak 
 

@@ -1,0 +1,23 @@
+{%- extends "alabaster/layout.html" %}
+
+{# Prominent banner linking back to the main SATHI site, shown on every docs page.
+   The main site is served under a language prefix (e.g. /en-gb/), so the href is
+   computed from the current URL at runtime to preserve the active language. #}
+{% block content %}
+<div style="text-align: center; padding: 10px 0; background: #0066cc; margin-bottom: 10px;">
+  <a id="sathi-back-to-site" href="/" rel="home"
+     style="color: #ffffff; font-size: 1.1em; font-weight: bold; text-decoration: underline;">
+    &larr; Back to the SATHI main site
+  </a>
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var i = p.indexOf('/docs/');
+      if (i > 0) {
+        document.getElementById('sathi-back-to-site').href = p.slice(0, i) + '/';
+      }
+    })();
+  </script>
+</div>
+{{ super() }}
+{% endblock %}

@@ -380,6 +380,22 @@ window.runMermaid = runMermaid;</script>
   
 
   </head><body>
+<div style="text-align: center; padding: 10px 0; background: #0066cc; margin-bottom: 10px;">
+  <a id="sathi-back-to-site" href="/" rel="home"
+     style="color: #ffffff; font-size: 1.1em; font-weight: bold; text-decoration: underline;">
+    &larr; Back to the SATHI main site
+  </a>
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var i = p.indexOf('/docs/');
+      if (i > 0) {
+        document.getElementById('sathi-back-to-site').href = p.slice(0, i) + '/';
+      }
+    })();
+  </script>
+</div>
+
   
 
     <div class="document">
@@ -415,7 +431,8 @@ window.runMermaid = runMermaid;</script>
     <span class="n">LikertScaleResponseOptionForm</span><span class="p">,</span> <span class="n">RangeScaleForm</span><span class="p">,</span>
     <span class="n">QuestionnaireResponseForm</span><span class="p">,</span> <span class="n">StaffQuestionnaireResponseForm</span><span class="p">,</span> <span class="n">QuestionnaireItemRuleForm</span><span class="p">,</span> <span class="n">QuestionnaireItemRuleGroupForm</span><span class="p">,</span>
     <span class="n">ItemTranslationForm</span><span class="p">,</span> <span class="n">QuestionnaireTranslationForm</span><span class="p">,</span> <span class="n">LikertScaleResponseOptionTranslationForm</span><span class="p">,</span> <span class="n">RangeScaleTranslationForm</span><span class="p">,</span>
-    <span class="n">TranslationSearchForm</span><span class="p">,</span> <span class="n">ConstructEquationForm</span><span class="p">,</span> <span class="n">CompositeConstructScaleScoringForm</span>
+    <span class="n">TranslationSearchForm</span><span class="p">,</span> <span class="n">ConstructEquationForm</span><span class="p">,</span> <span class="n">CompositeConstructScaleScoringForm</span><span class="p">,</span>
+    <span class="n">serialize_response_value</span><span class="p">,</span> <span class="n">coerce_rule_operands</span><span class="p">,</span> <span class="n">parse_rule_temporal_value</span><span class="p">,</span> <span class="n">TEMPORAL_RESPONSE_TYPES</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.schedule_forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuestionnaireScheduleForm</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_language</span>
@@ -1213,19 +1230,10 @@ window.runMermaid = runMermaid;</script>
     <span class="k">return</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="n">html</span><span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="add_item_form">
-<a class="viewcode-back" href="../../developer/api_reference.html#promapp.views.add_item_form">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">add_item_form</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">'''</span>
-<span class="sd">    View to add a new item</span>
-<span class="sd">    '''</span>
-    <span class="n">item_form</span> <span class="o">=</span> <span class="n">ItemForm</span><span class="p">()</span>
-    <span class="n">html</span> <span class="o">=</span> <span class="n">render_to_string</span><span class="p">(</span><span class="s1">'questionnaire/item_form.html'</span><span class="p">,</span> <span class="p">{</span>
-        <span class="s1">'item_form'</span><span class="p">:</span> <span class="n">item_form</span><span class="p">,</span>
-        <span class="s1">'forloop'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'counter'</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">GET</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'counter'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)}</span>
-    <span class="p">})</span>
-    <span class="k">return</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="n">html</span><span class="p">)</span></div>
-
+<span class="c1"># NOTE: the former add_item_form helper view was removed here. It rendered</span>
+<span class="c1"># 'questionnaire/item_form.html', a template that no longer exists, and was</span>
+<span class="c1"># not wired to any URL or template reference (Part 14 of</span>
+<span class="c1"># docs/DATE_TIME_QUESTION_TYPES_PLAN.md).</span>
 
 <div class="viewcode-block" id="create_likert_scale">
 <a class="viewcode-back" href="../../developer/api_reference.html#promapp.views.create_likert_scale">[docs]</a>
@@ -2379,7 +2387,7 @@ window.runMermaid = runMermaid;</script>
                         <span class="n">QuestionnaireItemResponse</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
                             <span class="n">questionnaire_submission</span><span class="o">=</span><span class="n">submission</span><span class="p">,</span>
                             <span class="n">questionnaire_item</span><span class="o">=</span><span class="n">qi</span><span class="p">,</span>
-                            <span class="n">response_value</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">response_value</span><span class="p">)</span> <span class="k">if</span> <span class="n">response_value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                            <span class="n">response_value</span><span class="o">=</span><span class="n">serialize_response_value</span><span class="p">(</span><span class="n">response_value</span><span class="p">),</span>
                             <span class="n">response_media</span><span class="o">=</span><span class="n">response_media</span>
                         <span class="p">)</span>
                     
@@ -3952,7 +3960,10 @@ window.runMermaid = runMermaid;</script>
             <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">TEXT</span><span class="p">,</span> 
             <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">NUMBER</span><span class="p">,</span>
             <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">LIKERT</span><span class="p">,</span>
-            <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">RANGE</span>
+            <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">RANGE</span><span class="p">,</span>
+            <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">DATE</span><span class="p">,</span>
+            <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">TIME</span><span class="p">,</span>
+            <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">DATETIME</span>
         <span class="p">]:</span>
             <span class="c1"># Use only abbreviated_item_id in the header if available, otherwise use question number and name</span>
             <span class="k">if</span> <span class="n">qi</span><span class="o">.</span><span class="n">item</span><span class="o">.</span><span class="n">abbreviated_item_id</span><span class="p">:</span>
@@ -4013,7 +4024,10 @@ window.runMermaid = runMermaid;</script>
                 <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">TEXT</span><span class="p">,</span> 
                 <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">NUMBER</span><span class="p">,</span>
                 <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">LIKERT</span><span class="p">,</span>
-                <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">RANGE</span>
+                <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">RANGE</span><span class="p">,</span>
+                <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">DATE</span><span class="p">,</span>
+                <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">TIME</span><span class="p">,</span>
+                <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">DATETIME</span>
             <span class="p">]:</span>
                 <span class="k">continue</span>
                 
@@ -4062,6 +4076,8 @@ window.runMermaid = runMermaid;</script>
         <span class="c1"># Return appropriate feedback based on response type</span>
         <span class="k">if</span> <span class="n">response_type</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'Number'</span><span class="p">,</span> <span class="s1">'Likert'</span><span class="p">,</span> <span class="s1">'Range'</span><span class="p">]:</span>
             <span class="k">return</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"Valid operator for numeric comparison."</span><span class="p">))</span>
+        <span class="k">elif</span> <span class="n">response_type</span> <span class="ow">in</span> <span class="n">TEMPORAL_RESPONSE_TYPES</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"Valid operator for date/time comparison (before/after/on)."</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"Valid operator for text comparison."</span><span class="p">))</span>
     <span class="k">except</span> <span class="n">QuestionnaireItem</span><span class="o">.</span><span class="n">DoesNotExist</span><span class="p">:</span>
@@ -4110,6 +4126,17 @@ window.runMermaid = runMermaid;</script>
                         <span class="n">range_scale</span><span class="o">.</span><span class="n">min_value</span><span class="p">,</span> <span class="n">range_scale</span><span class="o">.</span><span class="n">max_value</span><span class="p">))</span>
             <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"Please enter a valid number."</span><span class="p">))</span>
+        <span class="k">elif</span> <span class="n">response_type</span> <span class="ow">in</span> <span class="n">TEMPORAL_RESPONSE_TYPES</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">parse_rule_temporal_value</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">response_type</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"Valid date/time value."</span><span class="p">))</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
+                <span class="n">examples</span> <span class="o">=</span> <span class="p">{</span>
+                    <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">DATE</span><span class="p">:</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Please enter a date like 2025-03-14 (YYYY-MM-DD)."</span><span class="p">),</span>
+                    <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">TIME</span><span class="p">:</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Please enter a time like 14:30:00 (HH:MM:SS)."</span><span class="p">),</span>
+                    <span class="n">ResponseTypeChoices</span><span class="o">.</span><span class="n">DATETIME</span><span class="p">:</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Please enter a date and time like 2025-03-14 14:30:00 (YYYY-MM-DD HH:MM:SS)."</span><span class="p">),</span>
+                <span class="p">}</span>
+                <span class="k">return</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="n">examples</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">response_type</span><span class="p">,</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Please enter a valid date/time value."</span><span class="p">)))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">HttpResponse</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"Valid text value."</span><span class="p">))</span>
     <span class="k">except</span> <span class="n">QuestionnaireItem</span><span class="o">.</span><span class="n">DoesNotExist</span><span class="p">:</span>
@@ -4436,12 +4463,9 @@ window.runMermaid = runMermaid;</script>
                 <span class="k">continue</span>
             
             <span class="k">try</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">rule</span><span class="o">.</span><span class="n">dependent_item</span><span class="o">.</span><span class="n">item</span><span class="o">.</span><span class="n">response_type</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'Number'</span><span class="p">,</span> <span class="s1">'Likert'</span><span class="p">,</span> <span class="s1">'Range'</span><span class="p">]:</span>
-                    <span class="n">dependent_value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">dependent_response</span><span class="p">)</span>
-                    <span class="n">comparison_value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rule</span><span class="o">.</span><span class="n">comparison_value</span><span class="p">)</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">dependent_value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">dependent_response</span><span class="p">)</span>
-                    <span class="n">comparison_value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">rule</span><span class="o">.</span><span class="n">comparison_value</span><span class="p">)</span>
+                <span class="n">dependent_value</span><span class="p">,</span> <span class="n">comparison_value</span> <span class="o">=</span> <span class="n">coerce_rule_operands</span><span class="p">(</span>
+                    <span class="n">dependent_response</span><span class="p">,</span> <span class="n">rule</span><span class="o">.</span><span class="n">comparison_value</span><span class="p">,</span>
+                    <span class="n">rule</span><span class="o">.</span><span class="n">dependent_item</span><span class="o">.</span><span class="n">item</span><span class="o">.</span><span class="n">response_type</span><span class="p">)</span>
                 
                 <span class="n">result</span> <span class="o">=</span> <span class="kc">False</span>
                 <span class="k">if</span> <span class="n">rule</span><span class="o">.</span><span class="n">operator</span> <span class="o">==</span> <span class="s1">'EQUALS'</span><span class="p">:</span>
@@ -4480,12 +4504,9 @@ window.runMermaid = runMermaid;</script>
                     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[Group </span><span class="si">{</span><span class="n">group</span><span class="o">.</span><span class="n">group_order</span><span class="si">}</span><span class="s2">] No response for dependent item </span><span class="si">{</span><span class="n">rule</span><span class="o">.</span><span class="n">dependent_item</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">. Skipping rule."</span><span class="p">)</span>
                     <span class="k">continue</span>
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="n">rule</span><span class="o">.</span><span class="n">dependent_item</span><span class="o">.</span><span class="n">item</span><span class="o">.</span><span class="n">response_type</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'Number'</span><span class="p">,</span> <span class="s1">'Likert'</span><span class="p">,</span> <span class="s1">'Range'</span><span class="p">]:</span>
-                        <span class="n">dependent_value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">dependent_response</span><span class="p">)</span>
-                        <span class="n">comparison_value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">rule</span><span class="o">.</span><span class="n">comparison_value</span><span class="p">)</span>
-                    <span class="k">else</span><span class="p">:</span>
-                        <span class="n">dependent_value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">dependent_response</span><span class="p">)</span>
-                        <span class="n">comparison_value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">rule</span><span class="o">.</span><span class="n">comparison_value</span><span class="p">)</span>
+                    <span class="n">dependent_value</span><span class="p">,</span> <span class="n">comparison_value</span> <span class="o">=</span> <span class="n">coerce_rule_operands</span><span class="p">(</span>
+                        <span class="n">dependent_response</span><span class="p">,</span> <span class="n">rule</span><span class="o">.</span><span class="n">comparison_value</span><span class="p">,</span>
+                        <span class="n">rule</span><span class="o">.</span><span class="n">dependent_item</span><span class="o">.</span><span class="n">item</span><span class="o">.</span><span class="n">response_type</span><span class="p">)</span>
                     <span class="n">result</span> <span class="o">=</span> <span class="kc">False</span>
                     <span class="k">if</span> <span class="n">rule</span><span class="o">.</span><span class="n">operator</span> <span class="o">==</span> <span class="s1">'EQUALS'</span><span class="p">:</span>
                         <span class="n">result</span> <span class="o">=</span> <span class="n">dependent_value</span> <span class="o">==</span> <span class="n">comparison_value</span>
@@ -6191,7 +6212,7 @@ window.runMermaid = runMermaid;</script>
                         <span class="n">QuestionnaireItemResponse</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
                             <span class="n">questionnaire_submission</span><span class="o">=</span><span class="n">submission</span><span class="p">,</span>
                             <span class="n">questionnaire_item</span><span class="o">=</span><span class="n">qi</span><span class="p">,</span>
-                            <span class="n">response_value</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">response_value</span><span class="p">)</span> <span class="k">if</span> <span class="n">response_value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                            <span class="n">response_value</span><span class="o">=</span><span class="n">serialize_response_value</span><span class="p">(</span><span class="n">response_value</span><span class="p">),</span>
                             <span class="n">response_media</span><span class="o">=</span><span class="n">response_media</span>
                         <span class="p">)</span>
                     
@@ -6383,6 +6404,7 @@ window.runMermaid = runMermaid;</script>
       </div>
       <div class="clearer"></div>
     </div>
+
     <div class="footer">
       &#169;2026, CHAVI Team.
       
