@@ -114,27 +114,24 @@ for native-speaker review with higher priority than the other three.
 
 ## Task 1 — Fix the i18n tooling and re-extract
 
-- Add `setup.cfg` at project root:
-  ```ini
-  [i18n]
-  ignore_patterns =
-      docs/build/*
-      *.mo
-  ```
-  (Verify Django 6.1 reads it; if not, fall back to
-  `manage.py makemessages -e 'docs/build/*'` and document the command.)
-- Run extraction for all four locales (keeps `dz` structurally synced):
+- Django 6.1's `makemessages` does **not** read `setup.cfg` `ignore_patterns`
+  (verified in the vendored source — CLI `--ignore` only). The working
+  command (documented here as canonical):
   ```bash
-  venv/bin/python manage.py makemessages -l bn -l dz -l hi -l ne
+  venv/bin/python manage.py makemessages -l bn -l dz -l hi -l ne \
+      -i "docs/build/*" -i "venv/*"
   ```
-- Post-run sanity:
-  - `git diff --stat locale/` — sane size (new msgids ~ the draft-feature
-    strings + pre-existing missing strings; no wholesale reformatting).
-  - Obsolete count per locale (expect small; report if large).
-  - New patient-facing msgids present (spot-check "Resume answering",
-    "In progress", "Your answers are saved automatically").
-- **Commit 1**: `i18n: fix makemessages (ignore docs/build) + re-extract catalogs`
-  (`setup.cfg` + all four `django.po`).
+  **Both** ignores are required: `docs/build` (Sphinx `.txt` artifacts crash
+  the template extractor) and `venv` (site-packages `.py` would pollute the
+  catalogs with thousands of third-party msgids).
+- Post-run sanity (verified):
+  - 1,949 → 1,974 msgids (+25, all first-party patient/staff strings).
+  - 0 obsolete entries.
+  - Pre-existing `msgstr` values byte-preserved (spot-checked).
+  - New draft strings present ("Resume answering", "In progress",
+    "Your answers are saved automatically as you go", "Auto-saved",
+    "Start over").
+- **Commit 1**: `i18n: re-extract catalogs (exclude docs/build + venv) + plan`
 
 ## Task 2 — Audit script + per-locale worklists
 

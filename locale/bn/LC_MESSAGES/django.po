@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 23:06+0530\n"
+"POT-Creation-Date: 2026-11-29 03:24+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Santam Chakraborty <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -175,7 +175,7 @@ msgstr ""
 msgid "Date Exited"
 msgstr ""
 
-#: patientapp/forms.py:339 patientapp/views.py:2816
+#: patientapp/forms.py:339 patientapp/views.py:2820
 msgid "This patient is already assigned to this project."
 msgstr ""
 
@@ -376,31 +376,31 @@ msgstr "শেষের তারিখ ভবিষ্যতে হতে প�
 msgid "End date is required when treatment is not ongoing."
 msgstr "চিকিৎসা চলমান না থাকলে শেষের তারিখ প্রয়োজন।"
 
-#: patientapp/views.py:878 templates/promapp/components/filters_section.html:81
+#: patientapp/views.py:880 templates/promapp/components/filters_section.html:81
 msgid "3 submissions"
 msgstr "৩টি উত্তর"
 
-#: patientapp/views.py:879 templates/promapp/components/filters_section.html:82
+#: patientapp/views.py:881 templates/promapp/components/filters_section.html:82
 msgid "5 submissions"
 msgstr "৫টি উত্তর"
 
-#: patientapp/views.py:880 templates/promapp/components/filters_section.html:83
+#: patientapp/views.py:882 templates/promapp/components/filters_section.html:83
 msgid "10 submissions"
 msgstr "১০টি উত্তর"
 
-#: patientapp/views.py:881 templates/promapp/components/filters_section.html:84
+#: patientapp/views.py:883 templates/promapp/components/filters_section.html:84
 msgid "15 submissions"
 msgstr "১৫টি উত্তর"
 
-#: patientapp/views.py:882 templates/promapp/components/filters_section.html:85
+#: patientapp/views.py:884 templates/promapp/components/filters_section.html:85
 msgid "All submissions"
 msgstr "সব উত্তর"
 
-#: patientapp/views.py:1667
+#: patientapp/views.py:1670
 msgid "You do not have patient access."
 msgstr "আপনার রুগীদের তথ্য দেখার অনুমতি নেই।"
 
-#: patientapp/views.py:2217 promapp/views.py:2089
+#: patientapp/views.py:2221 promapp/views.py:2216
 #: templates/patientapp/partials/patient_table.html:91
 #: templates/patientapp/partials/patient_table.html:109
 #: templates/patientapp/partials/patient_table.html:129
@@ -411,19 +411,19 @@ msgstr "আপনার রুগীদের তথ্য দেখার অ�
 msgid "None"
 msgstr "কোনোটি নয়"
 
-#: patientapp/views.py:2218 promapp/views.py:2090
+#: patientapp/views.py:2222 promapp/views.py:2217
 msgid "1-5"
 msgstr "১-৫"
 
-#: patientapp/views.py:2219 promapp/views.py:2091
+#: patientapp/views.py:2223 promapp/views.py:2218
 msgid "6-10"
 msgstr "৬-১০"
 
-#: patientapp/views.py:2220 promapp/views.py:2092
+#: patientapp/views.py:2224 promapp/views.py:2219
 msgid "10+"
 msgstr "১০+"
 
-#: patientapp/views.py:2224 promapp/views.py:2096
+#: patientapp/views.py:2228 promapp/views.py:2223
 #: templates/patientapp/patient_detail.html:71
 #: templates/patientapp/patient_list.html:132
 #: templates/promapp/global_schedule_calendar.html:299
@@ -433,359 +433,358 @@ msgstr "১০+"
 msgid "Name"
 msgstr "নাম"
 
-#: patientapp/views.py:2225 promapp/views.py:2097
+#: patientapp/views.py:2229 promapp/views.py:2224
 msgid "Name (Z-A)"
 msgstr "নাম (জ-অ)"
 
-#: patientapp/views.py:2226 promapp/views.py:2098
+#: patientapp/views.py:2230 promapp/views.py:2225
 msgid "Questionnaire Count"
 msgstr "প্রশ্নাবলীর সংখ্যা"
 
-#: patientapp/views.py:2227 promapp/views.py:2099
+#: patientapp/views.py:2231 promapp/views.py:2226
 msgid "Questionnaire Count (High-Low)"
 msgstr "প্রশ্নাবলীর সংখ্যা (বেশি-কম)"
 
-#: patientapp/views.py:2453
+#: patientapp/views.py:2457
 msgid "Patient created successfully."
 msgstr "রোগী সফলভাবে তৈরি হয়েছে।"
 
-#: patientapp/views.py:2458
+#: patientapp/views.py:2462
 msgid "An error occurred while creating the patient."
 msgstr "রোগী তৈরি করার সময় একটি ত্রুটি ঘটেছে।"
 
-#: patientapp/views.py:2469
+#: patientapp/views.py:2473
 msgid "Add New Patient"
 msgstr "নতুন রোগী যোগ করুন"
 
-#: patientapp/views.py:2542 templates/patientapp/patient_detail.html:39
+#: patientapp/views.py:2546 templates/patientapp/patient_detail.html:39
 #: templates/patientapp/patient_restricted_update_form.html:45
 msgid "Edit Patient Details"
 msgstr "রোগীর বিবরণ সম্পাদনা করুন"
 
-#: patientapp/views.py:2554
+#: patientapp/views.py:2558
 msgid "Patient basic details updated successfully."
 msgstr "রোগীর মৌলিক বিবরণ সফলভাবে আপডেট হয়েছে।"
 
-#: patientapp/views.py:2558
+#: patientapp/views.py:2562
 msgid "An error occurred while updating the patient basic details."
 msgstr "রোগীর মৌলিক বিবরণ আপডেট করার সময় একটি ত্রুটি ঘটেছে।"
 
-#: patientapp/views.py:2576 templates/patientapp/diagnosis_form.html:44
+#: patientapp/views.py:2580 templates/patientapp/diagnosis_form.html:44
 #: templates/patientapp/patient_detail.html:117
 msgid "Add Diagnosis"
 msgstr "রোগ নির্ণয় যোগ করুন"
 
-#: patientapp/views.py:2583
+#: patientapp/views.py:2587
 msgid "Diagnosis added successfully."
 msgstr "রোগ নির্ণয় সফলভাবে যোগ করা হয়েছে।"
 
-#: patientapp/views.py:2604 templates/patientapp/diagnosis_form.html:44
+#: patientapp/views.py:2608 templates/patientapp/diagnosis_form.html:44
 #: templates/patientapp/patient_detail.html:145
 msgid "Edit Diagnosis"
 msgstr "রোগ নির্ণয় সম্পাদনা করুন"
 
-#: patientapp/views.py:2622 templates/patientapp/diagnosis_form.html:59
+#: patientapp/views.py:2626 templates/patientapp/diagnosis_form.html:59
 msgid "Add New Diagnosis Type"
 msgstr "নতুন রোগ নির্ণয়ের ধরন যোগ করুন"
 
-#: patientapp/views.py:2628
+#: patientapp/views.py:2632
 msgid "Diagnosis type added successfully."
 msgstr "রোগ নির্ণয়ের ধরন সফলভাবে যোগ করা হয়েছে।"
 
-#: patientapp/views.py:2664 templates/patientapp/patient_detail.html:150
+#: patientapp/views.py:2668 templates/patientapp/patient_detail.html:150
 msgid "Add Treatment"
 msgstr "চিকিৎসা যোগ করুন"
 
-#: patientapp/views.py:2672
+#: patientapp/views.py:2676
 msgid "Treatment added successfully."
 msgstr "চিকিৎসা সফলভাবে যোগ করা হয়েছে।"
 
-#: patientapp/views.py:2695
+#: patientapp/views.py:2699
 msgid "Edit Treatment"
 msgstr "চিকিৎসা সম্পাদনা করুন"
 
-#: patientapp/views.py:2721 templates/patientapp/treatment_type_form.html:11
+#: patientapp/views.py:2725 templates/patientapp/treatment_type_form.html:11
 #: templates/patientapp/treatment_type_list.html:13
 msgid "Add Treatment Type"
 msgstr "চিকিৎসার ধরন যোগ করুন"
 
-#: patientapp/views.py:2751 templates/patientapp/treatment_type_form.html:11
+#: patientapp/views.py:2755 templates/patientapp/treatment_type_form.html:11
 msgid "Edit Treatment Type"
 msgstr "চিকিৎসার ধরন সম্পাদনা করুন"
 
-#: patientapp/views.py:2763 templates/patientapp/treatment_type_list.html:10
+#: patientapp/views.py:2767 templates/patientapp/treatment_type_list.html:10
 msgid "Treatment Types"
 msgstr "চিকিৎসার ধরনসমূহ"
 
-#: patientapp/views.py:2813
+#: patientapp/views.py:2817
 #, fuzzy
 #| msgid "Patient created successfully."
 msgid "Patient successfully assigned to project."
 msgstr "রোগী সফলভাবে তৈরি হয়েছে।"
 
-#: patientapp/views.py:2823
+#: patientapp/views.py:2827
 #, fuzzy
 #| msgid "Assign Questionnaire to Patient"
 msgid "Assign Patient to Project"
 msgstr "রোগীর কাছে প্রশ্নাবলী বরাদ্দ করুন"
 
-#: patientapp/views.py:2843
+#: patientapp/views.py:2847
 #, fuzzy
 #| msgid "Patient basic details updated successfully."
 msgid "Patient project assignment updated successfully."
 msgstr "রোগীর মৌলিক বিবরণ সফলভাবে আপডেট হয়েছে।"
 
-#: patientapp/views.py:2852
+#: patientapp/views.py:2856
 msgid "Update Patient Project Assignment"
 msgstr ""
 
-#: patientapp/views.py:2872
+#: patientapp/views.py:2876
 #, python-format
 msgid "Patient removed from project: %(project)s."
 msgstr ""
 
-#: patientapp/views.py:2878
+#: patientapp/views.py:2882
 #, fuzzy
 #| msgid "Select Patients for Export"
 msgid "Remove Patient from Project"
 msgstr "রপ্তানির জন্য রোগী নির্বাচন করুন"
 
-#: patientapp/views.py:2900
+#: patientapp/views.py:2904
 #, fuzzy
 #| msgid "You do not have permission to submit responses."
 msgid "You do not have permission to create projects."
 msgstr "আপনার উত্তর জমা দেওয়ার অনুমতি নেই।"
 
-#: patientapp/views.py:2907
+#: patientapp/views.py:2911
 #, fuzzy
 #| msgid "Patient created successfully."
 msgid "Project created successfully."
 msgstr "রোগী সফলভাবে তৈরি হয়েছে।"
 
-#: patientapp/views.py:2914
+#: patientapp/views.py:2918
 #, fuzzy
 #| msgid "Create New Item"
 msgid "Create New Project"
 msgstr "নতুন আইটেম তৈরি করুন"
 
-#: patientapp/views.py:2926
+#: patientapp/views.py:2930
 #, fuzzy
 #| msgid "You do not have permission to submit responses."
 msgid "You do not have permission to edit projects."
 msgstr "আপনার উত্তর জমা দেওয়ার অনুমতি নেই।"
 
-#: patientapp/views.py:2935
+#: patientapp/views.py:2939
 #, fuzzy
 #| msgid "Patient created successfully."
 msgid "Project updated successfully."
 msgstr "রোগী সফলভাবে তৈরি হয়েছে।"
 
-#: patientapp/views.py:2946 templates/patientapp/project_form.html:79
+#: patientapp/views.py:2950 templates/patientapp/project_form.html:79
 #, fuzzy
 #| msgid "Update Patient"
 msgid "Update Project"
 msgstr "রোগী আপডেট করুন"
 
-#: patientapp/views.py:2960
+#: patientapp/views.py:2964
 #, fuzzy
 #| msgid "You do not have permission to submit responses."
 msgid "You do not have permission to access REDCap configuration."
 msgstr "আপনার উত্তর জমা দেওয়ার অনুমতি নেই।"
 
-#: patientapp/views.py:2977
+#: patientapp/views.py:2981
 #, fuzzy
 #| msgid ""
 #| "You do not have permission to submit questionnaires for this patient."
 msgid "You do not have permission to perform this action."
 msgstr "এই রোগীর জন্য প্রশ্নাবলী জমা দেওয়ার অনুমতি আপনার নেই।"
 
-#: patientapp/views.py:3044
+#: patientapp/views.py:3048
 msgid "REDCap configuration created. Please fetch project metadata next."
 msgstr ""
 
-#: patientapp/views.py:3051
+#: patientapp/views.py:3055
 #: templates/patientapp/redcap/redcap_dashboard.html:22
 #: templates/patientapp/redcap/redcap_dashboard.html:228
 msgid "Add REDCap Configuration"
 msgstr ""
 
-#: patientapp/views.py:3068
+#: patientapp/views.py:3072
 msgid "REDCap configuration updated."
 msgstr ""
 
-#: patientapp/views.py:3076
+#: patientapp/views.py:3080
 msgid "Edit REDCap Configuration"
 msgstr ""
 
-#: patientapp/views.py:3093
+#: patientapp/views.py:3097
 #, python-brace-format
 msgid "REDCap configuration \"{name}\" deleted."
 msgstr ""
 
-#: patientapp/views.py:3111
+#: patientapp/views.py:3115
 msgid "Please fetch REDCap metadata first before selecting ID fields."
 msgstr ""
 
-#: patientapp/views.py:3117
+#: patientapp/views.py:3121
 msgid "ID field mappings saved."
 msgstr ""
 
-#: patientapp/views.py:3367
+#: patientapp/views.py:3371
 msgid "Form mapping created."
 msgstr ""
 
-#: patientapp/views.py:3375
+#: patientapp/views.py:3379
 #: templates/patientapp/redcap/redcap_form_mappings.html:20
 #: templates/patientapp/redcap/redcap_form_mappings.html:159
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:141
 msgid "Add Form Mapping"
 msgstr ""
 
-#: patientapp/views.py:3395
+#: patientapp/views.py:3399
 msgid "Form mapping updated."
 msgstr ""
 
-#: patientapp/views.py:3404
+#: patientapp/views.py:3408
 #: templates/patientapp/redcap/redcap_form_mappings.html:82
 msgid "Edit Form Mapping"
 msgstr ""
 
-#: patientapp/views.py:3424
+#: patientapp/views.py:3428
 #, python-brace-format
 msgid "Form mapping \"{name}\" deleted."
 msgstr ""
 
-#: patientapp/views.py:3533
+#: patientapp/views.py:3537
 #, fuzzy
 #| msgid "Remove this media file"
 msgid "Remove that mapping first."
 msgstr "এই মিডিয়া ফাইল মুছুন"
 
-#: patientapp/views.py:3539
+#: patientapp/views.py:3543
 msgid "Mapping updated."
 msgstr ""
 
-#: patientapp/views.py:3541
+#: patientapp/views.py:3545
 #, fuzzy
 #| msgid "Individual Questions for Questionnaires"
 msgid "Invalid mapping or questionnaire item."
 msgstr "প্রশ্নাবলীর জন্য আলাদা প্রশ্ন"
 
-#: patientapp/views.py:3548
+#: patientapp/views.py:3552
 msgid "Field mapping removed."
 msgstr ""
 
-#: patientapp/views.py:3752
+#: patientapp/views.py:3756
 msgid "Patient ID mapping cleared."
 msgstr ""
 
-#: patientapp/views.py:3789
+#: patientapp/views.py:3793
 #, python-brace-format
 msgid "{count} auto-matched patient ID(s) saved."
 msgstr ""
 
-#: patientapp/views.py:3791
+#: patientapp/views.py:3795
 msgid "No auto-matched patients were saved."
 msgstr ""
 
-#: patientapp/views.py:3804
+#: patientapp/views.py:3808
 #, fuzzy
 #| msgid "Patient Information"
 msgid "Patient not found."
 msgstr "রোগীর তথ্য"
 
-#: patientapp/views.py:3828
+#: patientapp/views.py:3832
 msgid "Auto-matched patient ID saved."
 msgstr ""
 
-#: patientapp/views.py:3830
+#: patientapp/views.py:3834
 #, fuzzy
 #| msgid "No questionnaires available for this patient."
 msgid "No auto-match found for this patient."
 msgstr "এই রোগীর জন্য কোন প্রশ্নাবলী উপলব্ধ নেই।"
 
-#: patientapp/views.py:3844
+#: patientapp/views.py:3848
 #, fuzzy
 #| msgid "Patient Details"
 msgid "Patient ID mapping saved."
 msgstr "রোগীর বিবরণ"
 
-#: patientapp/views.py:4005
+#: patientapp/views.py:4009
 #, python-brace-format
 msgid "Study ID mapping for {patient} cleared."
 msgstr ""
 
-#: patientapp/views.py:4008
+#: patientapp/views.py:4012
 #, fuzzy
 #| msgid "No questionnaires available for this patient."
 msgid "No mapping exists for this patient."
 msgstr "এই রোগীর জন্য কোন প্রশ্নাবলী উপলব্ধ নেই।"
 
-#: patientapp/views.py:4049
+#: patientapp/views.py:4053
 msgid "Patient is not enrolled in this project."
 msgstr ""
 
-#: patientapp/views.py:4066
+#: patientapp/views.py:4070
 msgid ""
 "Please assign a REDCap study ID to this patient before matching submissions."
 msgstr ""
 
-#: patientapp/views.py:4375
+#: patientapp/views.py:4379
 #, fuzzy, python-brace-format
 #| msgid "No submissions available."
 msgid "{count} submission match(es) saved."
 msgstr "কোন জমা দেওয়া উপলব্ধ নেই।"
 
-#: patientapp/views.py:4377
+#: patientapp/views.py:4381
 #, fuzzy
 #| msgid "No responses for selected items"
 msgid "No submissions were selected to save."
 msgstr "নির্বাচিত আইটেমগুলির জন্য কোন প্রতিক্রিয়া নেই"
 
-#: patientapp/views.py:4470
+#: patientapp/views.py:4474
 #, python-brace-format
 msgid "{count} submission match(es) cleared."
 msgstr ""
 
-#: patientapp/views.py:4472 patientapp/views.py:4508
+#: patientapp/views.py:4476 patientapp/views.py:4512
 msgid "No saved matches to clear."
 msgstr ""
 
-#: patientapp/views.py:4585
+#: patientapp/views.py:4589
 #, fuzzy
 #| msgid "Please select at least one rule."
 msgid "Please select at least one form mapping to export."
 msgstr "অনুগ্রহ করে অন্তত একটি নিয়ম নির্বাচন করুন।"
 
-#: patientapp/views.py:4589
+#: patientapp/views.py:4593
 #, fuzzy
 #| msgid "No patients with responses found."
 msgid "No patients selected or no mapped patients found."
 msgstr "প্রতিক্রিয়াসহ কোন রোগী পাওয়া যায়নি।"
 
-#: patientapp/views.py:4597
+#: patientapp/views.py:4601
 #, python-format
 msgid ""
 "The following form mappings have no field mappings configured and will "
 "produce empty rows: %(names)s"
 msgstr ""
 
-#: patientapp/views.py:4634
+#: patientapp/views.py:4768
 #, fuzzy
 #| msgid "No likert scales available."
 msgid "No export file available for download."
 msgstr "কোন লিকার্ট স্কেল উপলব্ধ নেই।"
 
-#: patientapp/views.py:4643
+#: patientapp/views.py:4779
 msgid "The export file is no longer available. Please re-run the export."
 msgstr ""
 
-#: patientapp/views.py:5071 patientapp/views.py:5210
-#: tmp/redcap_export_tail.py:21 tmp/redcap_export_tail.py:160
+#: patientapp/views.py:5224 patientapp/views.py:5351
 msgid "No data found for the selected form mappings."
 msgstr ""
 
-#: patientapp/views.py:5165 tmp/redcap_export_tail.py:115
+#: patientapp/views.py:5306
 #, python-format
 msgid ""
 "Exported %(rows)s row(s); %(skipped)s row(s) skipped and %(blanked)s cell(s) "
@@ -794,7 +793,7 @@ msgid ""
 "export file is ready for download."
 msgstr ""
 
-#: patientapp/views.py:5172 tmp/redcap_export_tail.py:122
+#: patientapp/views.py:5313
 #, python-format
 msgid ""
 "Nothing could be exported: every row failed validation (%(skipped)s row(s) "
@@ -802,14 +801,14 @@ msgid ""
 "so you can fix the answers or the field mappings and run the export again."
 msgstr ""
 
-#: patientapp/views.py:5205 tmp/redcap_export_tail.py:155
+#: patientapp/views.py:5346
 #, python-format
 msgid ""
 "Nothing was sent to REDCap: every row failed validation (%(skipped)s row(s) "
 "skipped). See the warnings below for the fields and values to fix."
 msgstr ""
 
-#: patientapp/views.py:5215 tmp/redcap_export_tail.py:165
+#: patientapp/views.py:5356
 #, python-format
 msgid ""
 "%(skipped)s row(s) were skipped and %(blanked)s cell(s) left blank before "
@@ -817,7 +816,7 @@ msgid ""
 "format. See the warnings below."
 msgstr ""
 
-#: patientapp/views.py:5263 tmp/redcap_export_tail.py:213
+#: patientapp/views.py:5404
 msgid "API export completed. Check the log below for details."
 msgstr ""
 
@@ -847,28 +846,28 @@ msgstr "মৌলিক তথ্য"
 msgid "Configure scoring direction, thresholds, and normative values"
 msgstr "স্কোরিং দিক, থ্রেশহোল্ড এবং আদর্শ মান কনফিগার করুন"
 
-#: promapp/forms.py:590 templates/promapp/questionnaire_response.html:1055
+#: promapp/forms.py:590 templates/promapp/questionnaire_response.html:1557
 msgid ""
 "Please complete all parts of the answer, or leave them all blank to skip "
 "this question."
 msgstr ""
 
-#: promapp/forms.py:594 templates/promapp/questionnaire_response.html:1056
+#: promapp/forms.py:594 templates/promapp/questionnaire_response.html:1558
 msgid ""
 "The date you entered is not valid. Please check the day, month and year."
 msgstr ""
 
-#: promapp/forms.py:598 templates/promapp/questionnaire_response.html:1057
+#: promapp/forms.py:598 templates/promapp/questionnaire_response.html:1559
 msgid ""
 "The time you entered is not valid. Please check the hour, minute and second."
 msgstr ""
 
-#: promapp/forms.py:722 templates/promapp/questionnaire_response.html:208
+#: promapp/forms.py:722 templates/promapp/questionnaire_response.html:222
 msgid "Enter your response here..."
 msgstr "এখানে আপনার উত্তর লিখুন..."
 
 #: promapp/forms.py:730 promapp/forms.py:1510
-#: templates/promapp/questionnaire_response.html:217
+#: templates/promapp/questionnaire_response.html:232
 #: templates/promapp/staff_questionnaire_response.html:191
 msgid "Enter a number..."
 msgstr "একটি সংখ্যা লিখুন..."
@@ -878,7 +877,7 @@ msgstr "একটি সংখ্যা লিখুন..."
 msgid "Select Rules"
 msgstr "নিয়ম নির্বাচন করুন"
 
-#: promapp/forms.py:1074 promapp/views.py:3470
+#: promapp/forms.py:1074 promapp/views.py:3624
 msgid "All rules must belong to the same questionnaire item."
 msgstr "সমস্ত নিয়ম একই প্রশ্নাবলীর আইটেমের অন্তর্গত হতে হবে।"
 
@@ -902,7 +901,7 @@ msgstr "এই যৌগিক স্কেলের জন্য স্কো�
 
 #: promapp/forms.py:1473
 #: templates/patientapp/patient_project_confirm_delete.html:37
-#: templates/patientapp/redcap/redcap_export.html:186
+#: templates/patientapp/redcap/redcap_export.html:188
 #: templates/patientapp/redcap/redcap_patient_ids.html:112
 #: templates/patientapp/redcap/redcap_patient_ids.html:321
 #: templates/patientapp/redcap/redcap_patient_ids.html:397
@@ -959,11 +958,11 @@ msgstr "সময়সূচীর জন্য অন্তত একটি �
 msgid "Invalid date format. Please use the calendar widget."
 msgstr "অবৈধ তারিখ ফর্ম্যাট। অনুগ্রহ করে ক্যালেন্ডার উইজেট ব্যবহার করুন।"
 
-#: promapp/views.py:1679
+#: promapp/views.py:1694
 msgid "Redirecting to the next available questionnaire."
 msgstr "পরবর্তী উপলব্ধ প্রশ্নাবলীতে পুনর্নির্দেশ করা হচ্ছে।"
 
-#: promapp/views.py:1684
+#: promapp/views.py:1699
 #, python-format
 msgid ""
 "You cannot answer this questionnaire yet. You can answer it again in "
@@ -972,25 +971,25 @@ msgstr ""
 "আপনি এখনও এই প্রশ্নাবলীর উত্তর দিতে পারবেন না। আপনি %(time)s পরে আবার উত্তর দিতে "
 "পারবেন।"
 
-#: promapp/views.py:1798 promapp/views.py:5177
+#: promapp/views.py:1866 promapp/views.py:5519
 msgid "You do not have permission to submit responses."
 msgstr "আপনার উত্তর জমা দেওয়ার অনুমতি নেই।"
 
-#: promapp/views.py:1849
+#: promapp/views.py:1976
 msgid ""
 "Your responses have been saved successfully. Please continue with the next "
 "questionnaire."
 msgstr ""
 "আপনার উত্তরগুলি সফলভাবে সংরক্ষিত হয়েছে। অনুগ্রহ করে পরবর্তী প্রশ্নাবলী চালিয়ে যান।"
 
-#: promapp/views.py:1854
+#: promapp/views.py:1981
 msgid ""
 "Your responses have been saved successfully. You have completed all "
 "available questionnaires."
 msgstr ""
 "আপনার উত্তরগুলি সফলভাবে সংরক্ষিত হয়েছে। আপনি সব উপলব্ধ প্রশ্নাবলী সম্পন্ন করেছেন।"
 
-#: promapp/views.py:1860
+#: promapp/views.py:1987
 msgid ""
 "An error occurred while saving your responses. Please try again or contact "
 "support if the problem persists."
@@ -998,39 +997,39 @@ msgstr ""
 "আপনার উত্তর সংরক্ষণ করার সময় একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন অথবা "
 "সমস্যা থাকলে সাপোর্টে যোগাযোগ করুন।"
 
-#: promapp/views.py:1866
+#: promapp/views.py:1993
 msgid "There was an error saving your responses. Please try again."
 msgstr "আপনার উত্তর সংরক্ষণে ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
 
-#: promapp/views.py:1959
+#: promapp/views.py:2086
 msgid "Schedule deleted successfully."
 msgstr "সময়সূচী সফলভাবে মুছে ফেলা হয়েছে।"
 
-#: promapp/views.py:1961
+#: promapp/views.py:2088
 msgid "Schedule not found."
 msgstr "সময়সূচী পাওয়া যায়নি।"
 
-#: promapp/views.py:1963
+#: promapp/views.py:2090
 msgid "An error occurred while deleting the schedule."
 msgstr "সময়সূচী মুছে ফেলার সময় একটি ত্রুটি ঘটেছে।"
 
-#: promapp/views.py:1983
+#: promapp/views.py:2110
 msgid "Questionnaire assigned successfully."
 msgstr "প্রশ্নাবলী সফলভাবে বরাদ্দ করা হয়েছে।"
 
-#: promapp/views.py:1997
+#: promapp/views.py:2124
 msgid "Questionnaire not found."
 msgstr "প্রশ্নাবলী পাওয়া যায়নি।"
 
-#: promapp/views.py:1999
+#: promapp/views.py:2126
 msgid "Questionnaire assignment not found."
 msgstr "প্রশ্নাবলী নির্ধারণ পাওয়া যায়নি।"
 
-#: promapp/views.py:2001
+#: promapp/views.py:2128
 msgid "An error occurred. Please try again."
 msgstr "একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
 
-#: promapp/views.py:3239 templates/patientapp/patient_detail.html:65
+#: promapp/views.py:3392 templates/patientapp/patient_detail.html:65
 #: templates/promapp/global_schedule_calendar.html:300
 #: templates/promapp/questionnaire_export_patient_list.html:62
 #: templates/promapp/schedule_statistics.html:123
@@ -1038,196 +1037,196 @@ msgstr "একটি ত্রুটি ঘটেছে। অনুগ্রহ
 msgid "Patient ID"
 msgstr "রোগীর আইডি"
 
-#: promapp/views.py:3240 templates/patientapp/patient_detail.html:89
+#: promapp/views.py:3393 templates/patientapp/patient_detail.html:89
 #: templates/patientapp/patient_list.html:83
 #: templates/promapp/questionnaire_export_patient_list.html:68
 msgid "Institution"
 msgstr "প্রতিষ্ঠান"
 
-#: promapp/views.py:3241 templates/promapp/components/results_container.html:13
+#: promapp/views.py:3394 templates/promapp/components/results_container.html:13
 msgid "Submission Date"
 msgstr "জমা দেওয়ার তারিখ"
 
-#: promapp/views.py:3337
+#: promapp/views.py:3491
 msgid "Please select a dependent item."
 msgstr "অনুগ্রহ করে একটি নির্ভরশীল আইটেম নির্বাচন করুন।"
 
-#: promapp/views.py:3341
+#: promapp/views.py:3495
 msgid "Selected item: {}"
 msgstr "নির্বাচিত আইটেম: {}"
 
-#: promapp/views.py:3343
+#: promapp/views.py:3497
 msgid "Invalid item selected."
 msgstr "অবৈধ আইটেম নির্বাচিত।"
 
-#: promapp/views.py:3351
+#: promapp/views.py:3505
 msgid "Please select an operator."
 msgstr "অনুগ্রহ করে একটি অপারেটর নির্বাচন করুন।"
 
-#: promapp/views.py:3359
+#: promapp/views.py:3513
 msgid "Valid operator for numeric comparison."
 msgstr "সংখ্যাগত তুলনার জন্য বৈধ অপারেটর।"
 
-#: promapp/views.py:3361
+#: promapp/views.py:3515
 #, fuzzy
 #| msgid "Valid operator for text comparison."
 msgid "Valid operator for date/time comparison (before/after/on)."
 msgstr "পাঠ্য তুলনার জন্য বৈধ অপারেটর।"
 
-#: promapp/views.py:3363
+#: promapp/views.py:3517
 msgid "Valid operator for text comparison."
 msgstr "পাঠ্য তুলনার জন্য বৈধ অপারেটর।"
 
-#: promapp/views.py:3365 promapp/views.py:3421
+#: promapp/views.py:3519 promapp/views.py:3575
 msgid "Invalid dependent item."
 msgstr "অবৈধ নির্ভরশীল আইটেম।"
 
-#: promapp/views.py:3373
+#: promapp/views.py:3527
 msgid "Please enter a comparison value."
 msgstr "অনুগ্রহ করে একটি তুলনামূলক মান লিখুন।"
 
-#: promapp/views.py:3382
+#: promapp/views.py:3536
 msgid "Valid numeric value."
 msgstr "বৈধ সংখ্যাগত মান।"
 
-#: promapp/views.py:3384 promapp/views.py:3395 promapp/views.py:3406
-#: promapp/views.py:3441 promapp/views.py:3454
+#: promapp/views.py:3538 promapp/views.py:3549 promapp/views.py:3560
+#: promapp/views.py:3595 promapp/views.py:3608
 msgid "Please enter a valid number."
 msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
 
-#: promapp/views.py:3391
+#: promapp/views.py:3545
 msgid "Valid Likert scale value."
 msgstr "বৈধ লিকার্ট স্কেল মান।"
 
-#: promapp/views.py:3393
+#: promapp/views.py:3547
 msgid "Please enter a valid Likert scale value."
 msgstr "অনুগ্রহ করে একটি বৈধ লিকার্ট স্কেল মান লিখুন।"
 
-#: promapp/views.py:3401
+#: promapp/views.py:3555
 msgid "Valid range value."
 msgstr "বৈধ পরিসীমা মান।"
 
-#: promapp/views.py:3403
+#: promapp/views.py:3557
 msgid "Value must be between {} and {}."
 msgstr "মান {} এবং {} এর মধ্যে হতে হবে।"
 
-#: promapp/views.py:3410
+#: promapp/views.py:3564
 #, fuzzy
 #| msgid "Valid text value."
 msgid "Valid date/time value."
 msgstr "বৈধ পাঠ্য মান।"
 
-#: promapp/views.py:3413
+#: promapp/views.py:3567
 msgid "Please enter a date like 2025-03-14 (YYYY-MM-DD)."
 msgstr ""
 
-#: promapp/views.py:3414
+#: promapp/views.py:3568
 msgid "Please enter a time like 14:30:00 (HH:MM:SS)."
 msgstr ""
 
-#: promapp/views.py:3415
+#: promapp/views.py:3569
 msgid ""
 "Please enter a date and time like 2025-03-14 14:30:00 (YYYY-MM-DD HH:MM:SS)."
 msgstr ""
 
-#: promapp/views.py:3417
+#: promapp/views.py:3571
 #, fuzzy
 #| msgid "Please enter a valid Likert scale value."
 msgid "Please enter a valid date/time value."
 msgstr "অনুগ্রহ করে একটি বৈধ লিকার্ট স্কেল মান লিখুন।"
 
-#: promapp/views.py:3419
+#: promapp/views.py:3573
 msgid "Valid text value."
 msgstr "বৈধ পাঠ্য মান।"
 
-#: promapp/views.py:3427
+#: promapp/views.py:3581
 msgid "Please select a logical operator."
 msgstr "অনুগ্রহ করে একটি যুক্তিগত অপারেটর নির্বাচন করুন।"
 
-#: promapp/views.py:3428
+#: promapp/views.py:3582
 msgid "Valid logical operator."
 msgstr "বৈধ যুক্তিগত অপারেটর।"
 
-#: promapp/views.py:3434
+#: promapp/views.py:3588
 msgid "Please enter a rule order."
 msgstr "অনুগ্রহ করে একটি নিয়মের ক্রম লিখুন।"
 
-#: promapp/views.py:3438 promapp/views.py:3451
+#: promapp/views.py:3592 promapp/views.py:3605
 msgid "Order must be greater than 0."
 msgstr "ক্রম ০ এর চেয়ে বড় হতে হবে।"
 
-#: promapp/views.py:3439
+#: promapp/views.py:3593
 msgid "Valid rule order."
 msgstr "বৈধ নিয়মের ক্রম।"
 
-#: promapp/views.py:3447
+#: promapp/views.py:3601
 msgid "Please enter a group order."
 msgstr "অনুগ্রহ করে একটি গ্রুপের ক্রম লিখুন।"
 
-#: promapp/views.py:3452
+#: promapp/views.py:3606
 msgid "Valid group order."
 msgstr "বৈধ গ্রুপের ক্রম।"
 
-#: promapp/views.py:3460
+#: promapp/views.py:3614
 msgid "Please select at least one rule."
 msgstr "অনুগ্রহ করে অন্তত একটি নিয়ম নির্বাচন করুন।"
 
-#: promapp/views.py:3465
+#: promapp/views.py:3619
 msgid "One or more invalid rules selected."
 msgstr "এক বা একাধিক অবৈধ নিয়ম নির্বাচিত।"
 
-#: promapp/views.py:3472
+#: promapp/views.py:3626
 msgid "Valid rule selection."
 msgstr "বৈধ নিয়ম নির্বাচন।"
 
-#: promapp/views.py:3474
+#: promapp/views.py:3628
 msgid "Error validating rules."
 msgstr "নিয়ম যাচাইকরণে ত্রুটি।"
 
-#: promapp/views.py:3918 promapp/views.py:4126 promapp/views.py:4333
-#: promapp/views.py:4509
+#: promapp/views.py:4260 promapp/views.py:4468 promapp/views.py:4675
+#: promapp/views.py:4851
 msgid "Translation saved successfully."
 msgstr "অনুবাদ সফলভাবে সংরক্ষিত হয়েছে।"
 
-#: promapp/views.py:4760
+#: promapp/views.py:5102
 msgid "Equation saved successfully."
 msgstr "সমীকরণ সফলভাবে সংরক্ষিত হয়েছে।"
 
-#: promapp/views.py:4802
+#: promapp/views.py:5144
 msgid "Construct scale updated successfully."
 msgstr "কনস্ট্রাক্ট স্কেল সফলভাবে আপডেট হয়েছে।"
 
-#: promapp/views.py:4816
+#: promapp/views.py:5158
 msgid "Construct scale deleted successfully."
 msgstr "কনস্ট্রাক্ট স্কেল সফলভাবে মুছে ফেলা হয়েছে।"
 
-#: promapp/views.py:4983
+#: promapp/views.py:5325
 msgid "Composite construct scale scoring created successfully."
 msgstr "যৌগিক কনস্ট্রাক্ট স্কেল স্কোরিং সফলভাবে তৈরি হয়েছে।"
 
-#: promapp/views.py:4987 promapp/views.py:5008
+#: promapp/views.py:5329 promapp/views.py:5350
 msgid "Please correct the errors below."
 msgstr "অনুগ্রহ করে নিচের ত্রুটিগুলি সংশোধন করুন।"
 
-#: promapp/views.py:5004
+#: promapp/views.py:5346
 msgid "Composite construct scale scoring updated successfully."
 msgstr "যৌগিক কনস্ট্রাক্ট স্কেল স্কোরিং সফলভাবে আপডেট হয়েছে।"
 
-#: promapp/views.py:5023
+#: promapp/views.py:5365
 msgid "Composite construct scale scoring deleted successfully."
 msgstr "যৌগিক কনস্ট্রাক্ট স্কেল স্কোরিং সফলভাবে মুছে ফেলা হয়েছে।"
 
-#: promapp/views.py:5200
+#: promapp/views.py:5542
 msgid "You do not have permission to submit questionnaires for this patient."
 msgstr "এই রোগীর জন্য প্রশ্নাবলী জমা দেওয়ার অনুমতি আপনার নেই।"
 
-#: promapp/views.py:5240
+#: promapp/views.py:5583
 #, python-format
 msgid ""
 "Questionnaire responses have been saved successfully for patient: %(patient)s"
 msgstr "রোগী: %(patient)s এর জন্য প্রশ্নাবলীর প্রতিক্রিয়া সফলভাবে সংরক্ষিত হয়েছে।"
 
-#: promapp/views.py:5246
+#: promapp/views.py:5589
 msgid ""
 "An error occurred while saving the responses. Please try again or contact "
 "support if the problem persists."
@@ -1235,7 +1234,7 @@ msgstr ""
 "প্রতিক্রিয়া সংরক্ষণ করার সময় একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন অথবা "
 "সমস্যা থাকলে সাপোর্টে যোগাযোগ করুন।"
 
-#: promapp/views.py:5252
+#: promapp/views.py:5595
 msgid ""
 "There was an error with the form. Please check all fields and try again."
 msgstr "ফর্মে একটি ত্রুটি হয়েছে। অনুগ্রহ করে সব ফিল্ড যাচাই করে আবার চেষ্টা করুন।"
@@ -1373,8 +1372,8 @@ msgstr ""
 "আপনার অ্যাকাউন্ট সক্রিয় না হওয়া পর্যন্ত আপনি অ্যাপ্লিকেশনটি অ্যাক্সেস করতে পারবেন না।"
 
 #: templates/account/inactive.html:45 templates/account/logout.html:5
-#: templates/account/logout.html:25 templates/navbar.html:200
-#: templates/navbar.html:363 templates/usersessions/usersession_list.html:114
+#: templates/account/logout.html:25 templates/navbar.html:187
+#: templates/navbar.html:334 templates/usersessions/usersession_list.html:114
 msgid "Sign Out"
 msgstr "সাইন আউট"
 
@@ -1483,8 +1482,8 @@ msgstr "বাতিল করুন"
 #: templates/account/password_change.html:5
 #: templates/account/password_change.html:12
 #: templates/account/password_change.html:93
-#: templates/account/password_reset_from_key.html:5 templates/navbar.html:162
-#: templates/navbar.html:341
+#: templates/account/password_reset_from_key.html:5 templates/navbar.html:149
+#: templates/navbar.html:312
 msgid "Change Password"
 msgstr "পাসওয়ার্ড পরিবর্তন করুন"
 
@@ -1910,19 +1909,19 @@ msgstr "কোন অনুবাদ নেই - যোগ করতে ক্�
 msgid "View Results"
 msgstr "ফলাফল দেখুন"
 
-#: templates/index.html:5 templates/index.html:23
+#: templates/index.html:5 templates/index.html:24
 msgid "SATHI"
 msgstr "সাথী"
 
-#: templates/index.html:16
+#: templates/index.html:17
 msgid "SAATHI App Image"
 msgstr "সাথী অ্যাপ চিত্র"
 
-#: templates/index.html:26
+#: templates/index.html:27
 msgid "Self Reported Assessment and Tracking for Health Insights"
 msgstr "স্বাস্থ্য সম্পর্কে অন্তর্দৃষ্টির জন্য নিজস্ব মূল্যায়ন ও পর্যবেক্ষণ"
 
-#: templates/index.html:30
+#: templates/index.html:31
 msgid ""
 "SATHI allows patients to answer questionnaires about their health and well-"
 "being. Healthcare workers can view these answers to gain a better "
@@ -1931,8 +1930,8 @@ msgstr ""
 "সাথী রোগীদের তাদের স্বাস্থ্য ও সুস্থতা সম্পর্কে প্রশ্নাবলীর উত্তর দিতে সাহায্য করে। "
 "স্বাস্থ্যকর্মীরা এই উত্তরগুলি দেখে রোগীদের স্বাস্থ্য সম্পর্কে আরও ভালোভাবে বুঝতে পারেন।"
 
-#: templates/index.html:49 templates/index.html:279 templates/navbar.html:17
-#: templates/navbar.html:231 templates/patientapp/patient_list.html:6
+#: templates/index.html:51 templates/index.html:282 templates/navbar.html:17
+#: templates/navbar.html:218 templates/patientapp/patient_list.html:6
 #: templates/patientapp/patient_list.html:27
 #: templates/promapp/components/aggregation_metadata_card.html:72
 #: templates/promapp/components/aggregation_metadata_card.html:112
@@ -1944,7 +1943,7 @@ msgstr ""
 msgid "Patients"
 msgstr "রোগী"
 
-#: templates/index.html:52
+#: templates/index.html:54
 msgid ""
 "Answer questionnaires about your health and well-being using your phone or "
 "computer."
@@ -1952,86 +1951,88 @@ msgstr ""
 "আপনার ফোন বা কম্পিউটার ব্যবহার করে আপনার স্বাস্থ্য ও সুস্থতা সম্পর্কে প্রশ্নাবলীর উত্তর "
 "দিন।"
 
-#: templates/index.html:56 templates/index.html:77 templates/index.html:98
+#: templates/index.html:58 templates/index.html:79 templates/index.html:100
 msgid "Login to Start"
 msgstr "শুরু করতে লগইন করুন"
 
-#: templates/index.html:70
+#: templates/index.html:72
 msgid "Healthcare Providers"
 msgstr "স্বাস্থ্যসেবকদের জন্য"
 
-#: templates/index.html:73
+#: templates/index.html:75
 msgid "Understand the important health issues during treatment and followup."
 msgstr ""
 "চিকিৎসা এবং চিকিৎসার পরে পর্যবেক্ষণের সময় স্বাস্থ্য সম্পর্কিত অসুবিধার ব্যাপারে জানুন"
 
-#: templates/index.html:91
+#: templates/index.html:93
 msgid "Questionnaire Creators"
 msgstr "প্রশ্নাবলী নির্দেশনা"
 
-#: templates/index.html:94
+#: templates/index.html:96
 msgid ""
 "Add electronic versions of Patient Reported Outcome / Experience Measures"
 msgstr "রোগী দ্বারা বর্ণিত ফলাফল ও অভিজ্ঞতা পরিমাপের ইলেকট্রনিক সংস্করণ যোগ করুন"
 
-#: templates/index.html:120
+#: templates/index.html:122
 msgid "Answer Questionnaires"
 msgstr "প্রশ্নাবলীর উত্তর দিন"
 
-#: templates/index.html:123
+#: templates/index.html:125
 msgid "Answer questionnaires about your health and well-being"
 msgstr "আপনার স্বাস্থ্য ও সুস্থতা সম্পর্কে প্রশ্নাবলীর উত্তর দিন"
 
-#: templates/index.html:129 templates/promapp/my_questionnaire_list.html:5
+#: templates/index.html:131 templates/promapp/my_questionnaire_list.html:4
+#: templates/promapp/my_questionnaire_list.html:23
+#: templates/promapp/my_questionnaire_list.html:30
 msgid "My Questionnaires"
 msgstr "আমার প্রশ্নাবলী"
 
-#: templates/index.html:145 templates/navbar.html:111 templates/navbar.html:310
+#: templates/index.html:147 templates/navbar.html:113 templates/navbar.html:299
 #: templates/patientapp/patient_portal.html:5
 msgid "My Portal"
 msgstr "আমার পোর্টাল"
 
-#: templates/index.html:148
+#: templates/index.html:150
 msgid "View the answers you have provided in the past."
 msgstr "পূর্বে দেওয়া উত্তরগুলি দেখুন"
 
-#: templates/index.html:154
+#: templates/index.html:156
 msgid "Patient Portal"
 msgstr "রোগী পোর্টাল"
 
-#: templates/index.html:172
+#: templates/index.html:174
 msgid "Healthcare Provider Dashboard"
 msgstr "স্বাস্থ্যসেবা প্রদানকারী ড্যাশবোর্ড"
 
-#: templates/index.html:175
+#: templates/index.html:177
 msgid "Review patient outcomes and responses"
 msgstr "রোগীর ফলাফল ও উত্তরগুলি দেখুন"
 
-#: templates/index.html:181
+#: templates/index.html:183
 msgid "View Patients"
 msgstr "রোগী দেখুন"
 
-#: templates/index.html:199
+#: templates/index.html:201
 msgid "Questionnaire Management"
 msgstr "প্রশ্নাবলী ব্যবস্থাপনা"
 
-#: templates/index.html:202
+#: templates/index.html:204
 msgid "Create and manage electronic patient-reported outcome questionnaires"
 msgstr "ইলেক্ট্রনিক রোগী-রিপোর্টকৃত ফলাফল প্রশ্নাবলী তৈরি এবং পরিচালনা করুন"
 
-#: templates/index.html:208 templates/navbar.html:74 templates/navbar.html:278
+#: templates/index.html:210 templates/navbar.html:74 templates/navbar.html:265
 msgid "Questionnaire Guidance"
 msgstr "প্রশ্নাবলী নির্দেশনা"
 
-#: templates/index.html:221
+#: templates/index.html:223
 msgid "Goals and Features"
 msgstr "লক্ষ্য ও বৈশিষ্ট্য"
 
-#: templates/index.html:228
+#: templates/index.html:230
 msgid "Our Goals"
 msgstr "আমাদের লক্ষ্য"
 
-#: templates/index.html:233
+#: templates/index.html:235
 msgid ""
 "SATHI aims to improve patient care by enabling integration of electronic "
 "patient-reported outcome and experience measures in routine clinical "
@@ -2050,21 +2051,21 @@ msgstr ""
 "করা এবং স্বাস্থ্যসেবা প্রদানকারীদের এই বিষয়গুলি সম্পর্কে অন্তর্দৃষ্টি প্রদান করে রোগী-"
 "প্রদানকারী সম্পর্ক উন্নত করা।"
 
-#: templates/index.html:241
+#: templates/index.html:243
 msgid "Key Features"
 msgstr "মূল বৈশিষ্ট্য"
 
-#: templates/index.html:245
+#: templates/index.html:247
 msgid ""
 "Any type of patient reported outcome and experience measures can be "
 "integrated."
 msgstr "যেকোনো ধরনের রোগী দ্বারা বর্ণিত ফলাফল ও অভিজ্ঞতা পরিমাপ সংযোজন করা যায়।"
 
-#: templates/index.html:246
+#: templates/index.html:248
 msgid "Translations can be integrated for each questionnaire "
 msgstr "প্রতিটি প্রশ্নাবলীর জন্য অনুবাদ সংযোজন করা যায়"
 
-#: templates/index.html:247
+#: templates/index.html:249
 msgid ""
 "Native multi-lingual support and internationalization thanks to the awesome "
 "Django Project which currently supports "
@@ -2072,7 +2073,7 @@ msgstr ""
 "চমৎকার Django প্রজেক্টের জন্য স্থানীয় বহুভাষিক সমর্থন ও আন্তর্জাতিকীকরণ যা বর্তমানে "
 "সমর্থন করে"
 
-#: templates/index.html:248
+#: templates/index.html:250
 msgid ""
 "Integration of media elements like audio, video and images in the questions "
 "to enable design of modern questionnaires."
@@ -2080,18 +2081,18 @@ msgstr ""
 "আধুনিক প্রশ্নাবলী ডিজাইন করতে প্রশ্নে অডিও, ভিডিও এবং ছবির মতো মিডিয়া উপাদান "
 "সংযোজন।"
 
-#: templates/index.html:249
+#: templates/index.html:251
 msgid "Providers can review responses provided over a period of time."
 msgstr ""
 "প্রদানকারীরা একটি নির্দিষ্ট সময়ের মধ্যে দেওয়া উত্তরগুলি পর্যালোচনা করতে পারেন।"
 
-#: templates/index.html:250
+#: templates/index.html:252
 msgid ""
 "Automatic guidance about the important healthcare issues based on the PROMs."
 msgstr ""
 "PROM-এর উপর ভিত্তি করে গুরুত্বপূর্ণ স্বাস্থ্যসেবা বিষয়গুলি সম্পর্কে স্বয়ংক্রিয় নির্দেশনা।"
 
-#: templates/index.html:251
+#: templates/index.html:253
 msgid ""
 "Ability to view aggregated responses obtained from other patients to the "
 "same questionnaire during their healthcare journey and compare it with the "
@@ -2100,11 +2101,11 @@ msgstr ""
 "অন্যান্য রোগীদের স্বাস্থ্যসেবা যাত্রায় একই প্রশ্নাবলীতে প্রাপ্ত সমন্বিত উত্তরগুলি দেখার "
 "এবং বর্তমান রোগীর সাথে তুলনা করার ক্ষমতা।"
 
-#: templates/index.html:263
+#: templates/index.html:266
 msgid "System Statistics"
 msgstr "সিস্টেম পরিসংখ্যান"
 
-#: templates/index.html:296 templates/navbar.html:53 templates/navbar.html:259
+#: templates/index.html:299 templates/navbar.html:53 templates/navbar.html:246
 #: templates/patientapp/partials/patient_table.html:33
 #: templates/patientapp/partials/patient_table.html:71
 #: templates/patientapp/patient_list.html:99
@@ -2116,11 +2117,11 @@ msgstr "সিস্টেম পরিসংখ্যান"
 msgid "Questionnaires"
 msgstr "প্রশ্নাবলী"
 
-#: templates/index.html:313 templates/promapp/questionnaire_rules.html:65
+#: templates/index.html:316 templates/promapp/questionnaire_rules.html:65
 msgid "Questions"
 msgstr "প্রশ্নসমূহ"
 
-#: templates/index.html:330 templates/patientapp/patient_portal.html:27
+#: templates/index.html:333 templates/patientapp/patient_portal.html:27
 #: templates/promapp/components/aggregated_results_section.html:51
 #: templates/promapp/components/aggregation_metadata_card.html:156
 #: templates/promapp/components/aggregation_metadata_card.html:196
@@ -2188,7 +2189,7 @@ msgstr "সক্রিয় করুন"
 
 #: templates/mfa/authenticate.html:5 templates/mfa/authenticate.html:11
 #: templates/mfa/index.html:5 templates/mfa/index.html:12
-#: templates/navbar.html:182 templates/navbar.html:351
+#: templates/navbar.html:169 templates/navbar.html:322
 msgid "Two-Factor Authentication"
 msgstr "দুই-ফ্যাক্টর প্রমাণীকরণ"
 
@@ -2581,16 +2582,16 @@ msgstr ""
 "ফ্যাক্টর প্রমাণীকরণ এড়িয়ে যাবে। শুধুমাত্র আপনার নিজের এবং নিয়মিত ব্যবহৃত ডিভাইসে "
 "বিশ্বাস করুন।"
 
-#: templates/navbar.html:15 templates/navbar.html:229
+#: templates/navbar.html:15 templates/navbar.html:216
 msgid "Home"
 msgstr "হোম"
 
-#: templates/navbar.html:18 templates/navbar.html:232
+#: templates/navbar.html:18 templates/navbar.html:219
 #: templates/patientapp/patient_list.html:37
 msgid "Schedule Calendar"
 msgstr "তফসিল ক্যালেন্ডার"
 
-#: templates/navbar.html:20 templates/navbar.html:234
+#: templates/navbar.html:20 templates/navbar.html:221
 #: templates/promapp/global_schedule_calendar.html:98
 #: templates/promapp/schedule_statistics.html:5
 #: templates/promapp/schedule_statistics.html:11
@@ -2599,11 +2600,11 @@ msgstr "তফসিল ক্যালেন্ডার"
 msgid "Statistics"
 msgstr "সিস্টেম পরিসংখ্যান"
 
-#: templates/navbar.html:26 templates/navbar.html:239
+#: templates/navbar.html:26 templates/navbar.html:226
 msgid "Instruments"
 msgstr "যন্ত্র"
 
-#: templates/navbar.html:35 templates/navbar.html:242
+#: templates/navbar.html:35 templates/navbar.html:229
 #: templates/patientapp/patient_list.html:46
 #: templates/promapp/questionnaire_create.html:6
 #: templates/promapp/questionnaire_create.html:215
@@ -2611,14 +2612,14 @@ msgstr "যন্ত্র"
 msgid "Create Questionnaire"
 msgstr "প্রশ্নাবলী তৈরি করুন"
 
-#: templates/navbar.html:39 templates/navbar.html:245
+#: templates/navbar.html:39 templates/navbar.html:232
 #: templates/promapp/construct_scale_list.html:5
 #: templates/promapp/construct_scale_list.html:12
 #: templates/promapp/questionnaire_guidance.html:580
 msgid "Construct Scales"
 msgstr "স্কেল তৈরি করুন"
 
-#: templates/navbar.html:44 templates/navbar.html:250
+#: templates/navbar.html:44 templates/navbar.html:237
 msgid "Composite Construct Scales"
 msgstr "যৌগিক কনস্ট্রাক্ট স্কেল"
 
@@ -2629,37 +2630,37 @@ msgstr "যৌগিক কনস্ট্রাক্ট স্কেল"
 msgid "Items (Questions)"
 msgstr "আইটেম (প্রশ্নসমূহ)"
 
-#: templates/navbar.html:57 templates/navbar.html:263
+#: templates/navbar.html:57 templates/navbar.html:250
 #: templates/promapp/likert_scale_list.html:5
 #: templates/promapp/likert_scale_list.html:12
 msgid "Likert Scales"
 msgstr "লিকার্ট স্কেল"
 
-#: templates/navbar.html:62 templates/navbar.html:268
+#: templates/navbar.html:62 templates/navbar.html:255
 #: templates/promapp/range_scale_list.html:5
 #: templates/promapp/range_scale_list.html:12
 msgid "Range Scales"
 msgstr "পরিসীমা স্কেল"
 
-#: templates/navbar.html:71 templates/navbar.html:276
+#: templates/navbar.html:71 templates/navbar.html:263
 msgid "Help & Guidance"
 msgstr "সহায়তা ও নির্দেশনা"
 
-#: templates/navbar.html:82 templates/navbar.html:285
+#: templates/navbar.html:82 templates/navbar.html:272
 msgid "Manage Questionnaire"
 msgstr "প্রশ্নাবলী পরিচালনা করুন"
 
-#: templates/navbar.html:86 templates/navbar.html:288
+#: templates/navbar.html:86 templates/navbar.html:275
 msgid "Assign Questionnaire to Patient"
 msgstr "রোগীর কাছে প্রশ্নাবলী বরাদ্দ করুন"
 
-#: templates/navbar.html:92 templates/navbar.html:294
+#: templates/navbar.html:92 templates/navbar.html:281
 #: templates/promapp/questionnaire_export_list.html:5
 #: templates/promapp/questionnaire_export_list.html:12
 msgid "Export Questionnaire Responses"
 msgstr "প্রশ্নাবলীর প্রতিক্রিয়া রপ্তানি করুন"
 
-#: templates/navbar.html:102 templates/navbar.html:301
+#: templates/navbar.html:102 templates/navbar.html:288
 #: templates/patientapp/patient_detail.html:232
 #: templates/patientapp/project_list.html:5
 #: templates/patientapp/project_list.html:10
@@ -2667,51 +2668,51 @@ msgstr "প্রশ্নাবলীর প্রতিক্রিয়া �
 msgid "Projects"
 msgstr ""
 
-#: templates/navbar.html:103 templates/navbar.html:302
+#: templates/navbar.html:103 templates/navbar.html:289
 msgid "Admin"
 msgstr "প্রশাসক"
 
-#: templates/navbar.html:105 templates/navbar.html:304
+#: templates/navbar.html:106 templates/navbar.html:292
 msgid "Documentation"
 msgstr "ডকুমেন্টেশন"
 
-#: templates/navbar.html:108 templates/navbar.html:307
+#: templates/navbar.html:110 templates/navbar.html:296
 #: templates/patientapp/partials/patient_portal_plots.html:141
 msgid "Complete a Questionnaire"
 msgstr "একটি প্রশ্নাবলী পূরণ করুন"
 
-#: templates/navbar.html:150 templates/navbar.html:336
+#: templates/navbar.html:137 templates/navbar.html:307
 msgid "Account Settings"
 msgstr "অ্যাকাউন্ট সেটিংস"
 
-#: templates/navbar.html:156 templates/navbar.html:338
+#: templates/navbar.html:143 templates/navbar.html:309
 msgid "Change Email"
 msgstr "ইমেইল পরিবর্তন করুন"
 
-#: templates/navbar.html:168 templates/navbar.html:344
+#: templates/navbar.html:155 templates/navbar.html:315
 #: templates/socialaccount/connections.html:5
 #: templates/socialaccount/connections.html:12
 msgid "Account Connections"
 msgstr "অ্যাকাউন্ট সংযোগসমূহ"
 
-#: templates/navbar.html:176 templates/navbar.html:349
+#: templates/navbar.html:163 templates/navbar.html:320
 msgid "Security"
 msgstr "নিরাপত্তা"
 
-#: templates/navbar.html:188 templates/navbar.html:354
+#: templates/navbar.html:175 templates/navbar.html:325
 #: templates/usersessions/usersession_list.html:6
 msgid "Sessions"
 msgstr "সেশনসমূহ"
 
-#: templates/navbar.html:207 templates/navbar.html:369
+#: templates/navbar.html:194 templates/navbar.html:340
 msgid "Login"
 msgstr "লগইন"
 
-#: templates/navbar.html:217
+#: templates/navbar.html:204
 msgid "Open main menu"
 msgstr "প্রধান মেনু খুলুন"
 
-#: templates/navbar.html:255
+#: templates/navbar.html:242
 msgid "Items"
 msgstr "আইটেম"
 
@@ -3004,7 +3005,7 @@ msgid "Started"
 msgstr "শুরু হয়েছে"
 
 #: templates/patientapp/patient_detail.html:184
-#: templates/patientapp/redcap/redcap_export.html:188
+#: templates/patientapp/redcap/redcap_export.html:190
 #: templates/patientapp/redcap/redcap_match_submissions.html:127
 #: templates/patientapp/redcap/redcap_patient_ids.html:115
 #: templates/promapp/patient_questionnaire_management.html:187
@@ -3019,6 +3020,8 @@ msgstr "চলমান"
 #: templates/patientapp/patient_detail.html:191
 #: templates/promapp/global_schedule_calendar.html:311
 #: templates/promapp/global_schedule_calendar.html:329
+#: templates/promapp/my_questionnaire_list.html:139
+#: templates/promapp/my_questionnaire_list.html:188
 msgid "Completed"
 msgstr "সম্পন্ন"
 
@@ -3195,7 +3198,6 @@ msgid "Complete Questionnaires"
 msgstr "প্রশ্নাবলীর উত্তর দিন"
 
 #: templates/patientapp/patient_portal.html:47
-#: templates/promapp/my_questionnaire_list.html:100
 msgid "Available Questionnaires"
 msgstr "উপলব্ধ প্রশ্নাবলী"
 
@@ -3423,7 +3425,7 @@ msgid "Created"
 msgstr "তৈরি করা হয়েছে"
 
 #: templates/patientapp/project_list.html:33
-#: templates/patientapp/redcap/redcap_export.html:190
+#: templates/patientapp/redcap/redcap_export.html:192
 #: templates/patientapp/redcap/redcap_field_mappings.html:193
 #: templates/patientapp/redcap/redcap_patient_ids.html:118
 #: templates/patientapp/treatment_type_list.html:41
@@ -3667,6 +3669,7 @@ msgstr "রপ্তানি"
 #: templates/patientapp/redcap/wizard/step2_id_fields.html:37
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:366
 #: templates/promapp/construct_scale_form.html:31
+#: templates/promapp/questionnaire_response.html:769
 msgid "Back"
 msgstr "ফিরে যান"
 
@@ -3686,133 +3689,133 @@ msgstr ""
 msgid "Your export file is ready for download."
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:46
+#: templates/patientapp/redcap/redcap_export.html:48
 #, fuzzy
 #| msgid "Download codes"
 msgid "Download CSV Export"
 msgstr "কোড ডাউনলোড করুন"
 
-#: templates/patientapp/redcap/redcap_export.html:53
+#: templates/patientapp/redcap/redcap_export.html:55
 msgid ""
 "No form mappings configured yet. Please set up form and field mappings first."
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:61
+#: templates/patientapp/redcap/redcap_export.html:63
 #, fuzzy
 #| msgid "Select Patients for Export"
 msgid "Select Forms to Export"
 msgstr "রপ্তানির জন্য রোগী নির্বাচন করুন"
 
-#: templates/patientapp/redcap/redcap_export.html:73
+#: templates/patientapp/redcap/redcap_export.html:75
 #: templates/patientapp/redcap/redcap_match_reset_confirm.html:39
 #: templates/patientapp/redcap/redcap_match_submissions.html:249
 msgid "Event"
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:74
+#: templates/patientapp/redcap/redcap_export.html:76
 #: templates/patientapp/redcap/redcap_match_submissions.html:61
 #, fuzzy
 #| msgid "Repeat Password"
 msgid "Repeating form"
 msgstr "পাসওয়ার্ড পুনরাবৃত্তি করুন"
 
-#: templates/patientapp/redcap/redcap_export.html:75
+#: templates/patientapp/redcap/redcap_export.html:77
 #: templates/patientapp/redcap/redcap_match_submissions.html:64
 msgid "Repeating event"
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:76
+#: templates/patientapp/redcap/redcap_export.html:78
 msgid "field mappings"
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:81
+#: templates/patientapp/redcap/redcap_export.html:83
 #, fuzzy
 #| msgid "No items available."
 msgid "No form mappings available."
 msgstr "কোন আইটেম উপলব্ধ নেই।"
 
-#: templates/patientapp/redcap/redcap_export.html:86
+#: templates/patientapp/redcap/redcap_export.html:88
 #, fuzzy
 #| msgid "Select Patients for Export"
 msgid "Select Patients to Export"
 msgstr "রপ্তানির জন্য রোগী নির্বাচন করুন"
 
-#: templates/patientapp/redcap/redcap_export.html:89
+#: templates/patientapp/redcap/redcap_export.html:91
 #, python-format
 msgid "%(n)s patient with a REDCap study ID mapped."
 msgid_plural "%(n)s patients with a REDCap study ID mapped."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/patientapp/redcap/redcap_export.html:89
+#: templates/patientapp/redcap/redcap_export.html:91
 msgid "Leave all unchecked to export all."
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:91
+#: templates/patientapp/redcap/redcap_export.html:93
 #, fuzzy
 #| msgid "Select Rules"
 msgid "Select All"
 msgstr "নিয়ম নির্বাচন করুন"
 
-#: templates/patientapp/redcap/redcap_export.html:93
+#: templates/patientapp/redcap/redcap_export.html:95
 #, fuzzy
 #| msgid "selected"
 msgid "Deselect All"
 msgstr "নির্বাচিত"
 
-#: templates/patientapp/redcap/redcap_export.html:110
+#: templates/patientapp/redcap/redcap_export.html:112
 msgid ""
 "No patients with a REDCap study ID mapping found. Please assign study IDs on "
 "the Patient IDs page first."
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:114
+#: templates/patientapp/redcap/redcap_export.html:116
 #, fuzzy
 #| msgid "Export"
 msgid "Export Method"
 msgstr "রপ্তানি"
 
-#: templates/patientapp/redcap/redcap_export.html:127
+#: templates/patientapp/redcap/redcap_export.html:129
 msgid "Manual CSV Export"
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:128
+#: templates/patientapp/redcap/redcap_export.html:130
 msgid ""
 "Download a CSV file formatted for REDCap import. You will upload it manually "
 "in REDCap."
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:140
+#: templates/patientapp/redcap/redcap_export.html:142
 msgid "Direct API Export"
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:141
+#: templates/patientapp/redcap/redcap_export.html:143
 msgid ""
 "Push data directly to REDCap via API. Requires an API token with import "
 "privileges."
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:143
+#: templates/patientapp/redcap/redcap_export.html:145
 msgid ""
 "API export is configured but the token does not have import privileges. "
 "Please update the REDCap configuration."
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:148
+#: templates/patientapp/redcap/redcap_export.html:150
 msgid "Export method is set in the"
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:150
+#: templates/patientapp/redcap/redcap_export.html:152
 #, fuzzy
 #| msgid "Date of Registration"
 msgid "REDCap configuration"
 msgstr "নিবন্ধনের তারিখ"
 
-#: templates/patientapp/redcap/redcap_export.html:155
+#: templates/patientapp/redcap/redcap_export.html:157
 msgid "Invalid Answers"
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:157
+#: templates/patientapp/redcap/redcap_export.html:159
 msgid ""
 "When a stored answer cannot be converted into the format the mapped REDCap "
 "field expects (for example a number written into a date field), that value "
@@ -3820,61 +3823,61 @@ msgid ""
 "archive."
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:163
+#: templates/patientapp/redcap/redcap_export.html:165
 msgid "Keep the record and leave only the invalid answer blank"
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:165
+#: templates/patientapp/redcap/redcap_export.html:167
 msgid ""
 "By default the whole record is left out of the export. Tick this to export "
 "the record with the invalid cell empty instead, so one badly entered item "
 "cannot hold back the rest of the data."
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:167
+#: templates/patientapp/redcap/redcap_export.html:169
 msgid ""
 "On import REDCap clears any value already stored in a blanked field — use "
 "this only when that is what you want."
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:173
+#: templates/patientapp/redcap/redcap_export.html:175
 #, fuzzy
 #| msgid "Export"
 msgid "Run Export"
 msgstr "রপ্তানি"
 
-#: templates/patientapp/redcap/redcap_export.html:179
+#: templates/patientapp/redcap/redcap_export.html:181
 msgid "Recent Export Log"
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:184
-#: templates/promapp/questionnaire_response.html:568
+#: templates/patientapp/redcap/redcap_export.html:186
+#: templates/promapp/questionnaire_response.html:586
 #, fuzzy
 #| msgid "End Date"
 msgid "Date"
 msgstr "শেষ তারিখ"
 
-#: templates/patientapp/redcap/redcap_export.html:185
+#: templates/patientapp/redcap/redcap_export.html:187
 #, fuzzy
 #| msgid "Format:"
 msgid "Form"
 msgstr "ফরম্যাট:"
 
-#: templates/patientapp/redcap/redcap_export.html:187
+#: templates/patientapp/redcap/redcap_export.html:189
 msgid "Type"
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:189
+#: templates/patientapp/redcap/redcap_export.html:191
 msgid "By"
 msgstr ""
 
-#: templates/patientapp/redcap/redcap_export.html:217
+#: templates/patientapp/redcap/redcap_export.html:219
 #, fuzzy
 #| msgid "No questionnaires available for this patient."
 msgid "Go to match page for this patient"
 msgstr "এই রোগীর জন্য কোন প্রশ্নাবলী উপলব্ধ নেই।"
 
-#: templates/patientapp/redcap/redcap_export.html:217
+#: templates/patientapp/redcap/redcap_export.html:219
 #, fuzzy
 #| msgid "Match"
 msgid "Match →"
@@ -5081,6 +5084,7 @@ msgstr "জনসংখ্যার তুলনা"
 #: templates/promapp/components/aggregated_results_section.html:23
 #: templates/promapp/global_schedule_calendar.html:315
 #: templates/promapp/global_schedule_calendar.html:331
+#: templates/promapp/my_questionnaire_list.html:180
 msgid "Available"
 msgstr "উপলব্ধ"
 
@@ -5278,7 +5282,7 @@ msgid ""
 msgstr "ব্যক্তিগত ফলাফল তুলনার জন্য অনুরূপ রোগীদের সমষ্টিগত ডেটার সাথে দেখানো হয়"
 
 #: templates/promapp/components/aggregation_metadata_card.html:200
-#: templates/promapp/questionnaire_response.html:600
+#: templates/promapp/questionnaire_response.html:618
 msgid "Time"
 msgstr "সময়"
 
@@ -7362,62 +7366,104 @@ msgstr "অপশন মিডিয়া"
 msgid "No media"
 msgstr "কোন মিডিয়া নেই"
 
-#: templates/promapp/my_questionnaire_list.html:109
-msgid "Assessment Schedule Calendar"
+#: templates/promapp/my_questionnaire_list.html:37
+#, fuzzy
+#| msgid "Assessment Schedule Calendar"
+msgid "Assessment Schedule"
 msgstr "মূল্যায়ন সময়সূচী ক্যালেন্ডার"
 
-#: templates/promapp/my_questionnaire_list.html:116
-msgid "Available (Click to Answer)"
-msgstr "উপলব্ধ (উত্তর দিতে ক্লিক করুন)"
+#: templates/promapp/my_questionnaire_list.html:68
+#, fuzzy
+#| msgid "Available"
+msgid "Available now"
+msgstr "উপলব্ধ"
 
-#: templates/promapp/my_questionnaire_list.html:120
-msgid "Not Available"
+#: templates/promapp/my_questionnaire_list.html:73
+msgid "Not available"
 msgstr "অনুপলব্ধ"
 
-#: templates/promapp/my_questionnaire_list.html:168
+#: templates/promapp/my_questionnaire_list.html:79
+msgid "In progress"
+msgstr ""
+
+#: templates/promapp/my_questionnaire_list.html:87
 msgid "Last answered:"
 msgstr "শেষ উত্তর দেওয়া:"
 
-#: templates/promapp/my_questionnaire_list.html:172
+#: templates/promapp/my_questionnaire_list.html:91
 msgid "Never"
 msgstr "কখনো নয়"
 
-#: templates/promapp/my_questionnaire_list.html:179
-#: templates/promapp/my_questionnaire_list.html:188
-msgid "Answer Questionnaire"
-msgstr "প্রশ্নাবলীর উত্তর দিন"
+#: templates/promapp/my_questionnaire_list.html:96
+#, python-format
+msgid ""
+"Draft in progress — last saved %(saved_ago)s ago. Your button below resumes "
+"it, it does not start over."
+msgstr ""
 
-#: templates/promapp/my_questionnaire_list.html:184
+#: templates/promapp/my_questionnaire_list.html:101
 msgid "You can answer this questionnaire again in:"
 msgstr "আপনি এই প্রশ্নাবলীর উত্তর আবার দিতে পারবেন:"
 
-#: templates/promapp/my_questionnaire_list.html:198
+#: templates/promapp/my_questionnaire_list.html:103
+#, python-format
+msgid "(after %(available_date)s)"
+msgstr ""
+
+#: templates/promapp/my_questionnaire_list.html:110
+msgid "Resume answering"
+msgstr ""
+
+#: templates/promapp/my_questionnaire_list.html:110
+#: templates/promapp/my_questionnaire_list.html:114
+msgid "Answer Questionnaire"
+msgstr "প্রশ্নাবলীর উত্তর দিন"
+
+#: templates/promapp/my_questionnaire_list.html:123
 msgid "No questionnaires are currently available for you."
 msgstr "বর্তমানে আপনার জন্য কোন প্রশ্নাবলী উপলব্ধ নেই।"
 
-#: templates/promapp/my_questionnaire_list.html:276
-msgid "This assessment has already been completed."
-msgstr "এই মূল্যায়ন ইতিমধ্যে সম্পন্ন হয়েছে।"
+#: templates/promapp/my_questionnaire_list.html:135
+#, fuzzy
+#| msgid "Available (Click to Answer)"
+msgid "Available now (click to answer)"
+msgstr "উপলব্ধ (উত্তর দিতে ক্লিক করুন)"
 
-#: templates/promapp/my_questionnaire_list.html:278
-msgid "This assessment is not yet available."
-msgstr "এই মূল্যায়ন এখনও উপলব্ধ নয়।"
+#: templates/promapp/my_questionnaire_list.html:143
+msgid "Not yet available (future schedule)"
+msgstr ""
 
-#: templates/promapp/my_questionnaire_list.html:280
-msgid "This assessment is not available."
-msgstr "এই মূল্যায়ন উপলব্ধ নয়।"
+#: templates/promapp/my_questionnaire_list.html:155
+#: templates/promapp/my_questionnaire_list.html:159
+#: templates/promapp/questionnaire_response.html:609
+msgid "Today"
+msgstr ""
 
-#: templates/promapp/my_questionnaire_list.html:291
-msgid "Click to answer"
-msgstr "উত্তর দিতে ক্লিক করুন"
+#: templates/promapp/my_questionnaire_list.html:163
+msgid "Upcoming"
+msgstr ""
 
-#: templates/promapp/my_questionnaire_list.html:295
-msgid "Already completed"
-msgstr "ইতিমধ্যে সম্পন্ন"
+#: templates/promapp/my_questionnaire_list.html:167
+msgid "Past"
+msgstr ""
 
-#: templates/promapp/my_questionnaire_list.html:297
-msgid "Not available"
+#: templates/promapp/my_questionnaire_list.html:183
+#, fuzzy
+#| msgid "Last answered:"
+msgid "Answer"
+msgstr "শেষ উত্তর দেওয়া:"
+
+#: templates/promapp/my_questionnaire_list.html:193
+#, fuzzy
+#| msgid "Not available"
+msgid "Not yet available"
 msgstr "অনুপলব্ধ"
+
+#: templates/promapp/my_questionnaire_list.html:204
+#, fuzzy
+#| msgid "All Scheduled Assessments"
+msgid "No scheduled assessments yet."
+msgstr "সব নির্ধারিত মূল্যায়ন"
 
 #: templates/promapp/partials/composite_construct_scale_scoring_list_table.html:32
 msgid "Scoring Type:"
@@ -9599,73 +9645,93 @@ msgstr ""
 "আপনি এখনও এই প্রশ্নাবলীর উত্তর দিতে পারবেন না। আপনি "
 "%(next_available|timeuntil)s পর আবার এর উত্তর দিতে পারবেন।"
 
-#: templates/promapp/questionnaire_response.html:571
+#: templates/promapp/questionnaire_response.html:54
+msgid "Your answers are saved automatically as you go"
+msgstr ""
+
+#: templates/promapp/questionnaire_response.html:58
+#, fuzzy
+#| msgid "Started"
+msgid "Start over"
+msgstr "শুরু হয়েছে"
+
+#: templates/promapp/questionnaire_response.html:589
 #, fuzzy
 #| msgid "Days"
 msgid "Day"
 msgstr "দিন"
 
-#: templates/promapp/questionnaire_response.html:577
+#: templates/promapp/questionnaire_response.html:595
 #, fuzzy
 #| msgid "Months"
 msgid "Month"
 msgstr "মাস"
 
-#: templates/promapp/questionnaire_response.html:584
+#: templates/promapp/questionnaire_response.html:602
 #, fuzzy
 #| msgid "Years"
 msgid "Year"
 msgstr "বছর"
 
-#: templates/promapp/questionnaire_response.html:591
-msgid "Today"
-msgstr ""
-
-#: templates/promapp/questionnaire_response.html:592
+#: templates/promapp/questionnaire_response.html:610
 #, fuzzy
 #| msgid "Registered"
 msgid "Yesterday"
 msgstr "নিবন্ধিত"
 
-#: templates/promapp/questionnaire_response.html:593
+#: templates/promapp/questionnaire_response.html:611
 msgid "One week ago"
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:603
+#: templates/promapp/questionnaire_response.html:621
 msgid "Hour"
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:610
+#: templates/promapp/questionnaire_response.html:628
 msgid "Minute"
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:617
+#: templates/promapp/questionnaire_response.html:635
 msgid "Second"
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:623
+#: templates/promapp/questionnaire_response.html:643
 #, fuzzy
 #| msgid "None"
 msgid "Now"
 msgstr "কোনোটি নয়"
 
-#: templates/promapp/questionnaire_response.html:628
+#: templates/promapp/questionnaire_response.html:648
 msgid "Seconds are optional - if left blank, :00 is used."
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:651
+#: templates/promapp/questionnaire_response.html:662
+#, fuzzy
+#| msgid "No rules defined for this question yet."
+msgid "You have a saved recording for this question."
+msgstr "এই প্রশ্নের জন্য এখনও কোন নিয়ম নির্ধারিত নেই।"
+
+#: templates/promapp/questionnaire_response.html:668
+msgid "Keep this recording, or record a new one to replace it."
+msgstr ""
+
+#: templates/promapp/questionnaire_response.html:682
 msgid "Previous Question"
 msgstr "পূর্ববর্তী প্রশ্ন"
 
-#: templates/promapp/questionnaire_response.html:655
+#: templates/promapp/questionnaire_response.html:686
+msgid "Save & Continue"
+msgstr ""
+
+#: templates/promapp/questionnaire_response.html:692
 msgid "Next Question"
 msgstr "পরবর্তী প্রশ্ন"
 
-#: templates/promapp/questionnaire_response.html:661
+#: templates/promapp/questionnaire_response.html:698
 msgid "Skip to Submit"
 msgstr "জমা দিতে এড়িয়ে যান"
 
-#: templates/promapp/questionnaire_response.html:685
+#: templates/promapp/questionnaire_response.html:722
 #, python-format
 msgid ""
 "\n"
@@ -9676,7 +9742,7 @@ msgstr ""
 "                এই %(questionnaire_name)s এর উত্তর দেওয়ার জন্য ধন্যবাদ।\n"
 "              "
 
-#: templates/promapp/questionnaire_response.html:690
+#: templates/promapp/questionnaire_response.html:728
 msgid ""
 "You may now submit your answers by clicking on the red submit button. If you "
 "wish to review your answers please click on the back to questionnaire button "
@@ -9686,17 +9752,82 @@ msgstr ""
 "যদি আপনার উত্তরগুলি পর্যালোচনা করতে চান তাহলে অনুগ্রহ করে প্রশ্নাবলীতে ফিরে যান "
 "বোতামে ক্লিক করুন যা আপনাকে আপনার সমস্ত প্রতিক্রিয়া পর্যালোচনা করতে দেবে।"
 
-#: templates/promapp/questionnaire_response.html:697
-#: templates/promapp/staff_questionnaire_response.html:294
-msgid "Submit Responses"
-msgstr "প্রতিক্রিয়া জমা দিন"
-
-#: templates/promapp/questionnaire_response.html:700
+#: templates/promapp/questionnaire_response.html:738
 #: templates/promapp/questionnaire_rules.html:35
 msgid "Back to Questionnaire"
 msgstr "প্রশ্নাবলীতে ফিরে যান"
 
-#: templates/promapp/questionnaire_response.html:1025
+#: templates/promapp/questionnaire_response.html:745
+#, fuzzy
+#| msgid "Score improved from previous submission"
+msgid "Preview before submission"
+msgstr "পূর্ববর্তী জমা থেকে স্কোর উন্নতি হয়েছে"
+
+#: templates/promapp/questionnaire_response.html:748
+#: templates/promapp/questionnaire_response.html:775
+#: templates/promapp/staff_questionnaire_response.html:294
+msgid "Submit Responses"
+msgstr "প্রতিক্রিয়া জমা দিন"
+
+#: templates/promapp/questionnaire_response.html:763
+msgid "Preview of your answers"
+msgstr ""
+
+#: templates/promapp/questionnaire_response.html:914
+msgid "Welcome back — your saved answers were restored."
+msgstr ""
+
+#: templates/promapp/questionnaire_response.html:962
+#, fuzzy
+#| msgid "Loading..."
+msgid "Saving…"
+msgstr "লোড হচ্ছে..."
+
+#: templates/promapp/questionnaire_response.html:972
+msgid "Your progress is no longer available. Please reload the page."
+msgstr ""
+
+#: templates/promapp/questionnaire_response.html:976
+#, fuzzy
+#| msgid ""
+#| "The uploaded file is too large. Please record a shorter video or contact "
+#| "your administrator."
+msgid "The recorded file is too large to save. Please record a shorter file."
+msgstr ""
+"আপলোড করা ফাইলটি অত্যন্ত বড়। অনুগ্রহ করে একটি ছোট ভিডিও রেকর্ড করুন অথবা আপনার "
+"প্রশাসকের সাথে যোগাযোগ করুন।"
+
+#: templates/promapp/questionnaire_response.html:979
+msgid "Could not save your progress."
+msgstr ""
+
+#: templates/promapp/questionnaire_response.html:993
+msgid "Auto-saved"
+msgstr ""
+
+#: templates/promapp/questionnaire_response.html:996
+msgid "Could not save your progress — check your connection."
+msgstr ""
+
+#: templates/promapp/questionnaire_response.html:1073
+#, fuzzy, python-brace-format
+#| msgid "No patients with responses for this questionnaire."
+msgid "You have answered all {COUNT} questions in this questionnaire."
+msgstr "এই প্রশ্নাবলীর জন্য প্রতিক্রিয়াসহ কোন রোগী নেই।"
+
+#: templates/promapp/questionnaire_response.html:1074
+#, python-brace-format
+msgid ""
+"You have answered {ANSWERED} of {TOTAL} questions in this questionnaire."
+msgstr ""
+
+#: templates/promapp/questionnaire_response.html:1162
+#, fuzzy
+#| msgid "Last answered:"
+msgid "Not answered"
+msgstr "শেষ উত্তর দেওয়া:"
+
+#: templates/promapp/questionnaire_response.html:1449
 msgid ""
 "The uploaded file is too large. Please record a shorter video or contact "
 "your administrator."
@@ -9704,60 +9835,72 @@ msgstr ""
 "আপলোড করা ফাইলটি অত্যন্ত বড়। অনুগ্রহ করে একটি ছোট ভিডিও রেকর্ড করুন অথবা আপনার "
 "প্রশাসকের সাথে যোগাযোগ করুন।"
 
-#: templates/promapp/questionnaire_response.html:1028
-#: templates/promapp/questionnaire_response.html:1032
+#: templates/promapp/questionnaire_response.html:1452
+#: templates/promapp/questionnaire_response.html:1456
 msgid "There was an error submitting your responses. Please try again."
 msgstr "আপনার প্রতিক্রিয়া জমা দেওয়ায় ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
 
-#: templates/promapp/questionnaire_response.html:1049
+#: templates/promapp/questionnaire_response.html:1481
+msgid "Discard your saved answers and start over?"
+msgstr ""
+
+#: templates/promapp/questionnaire_response.html:1512
+msgid "Could not discard the saved answers. Please reload."
+msgstr ""
+
+#: templates/promapp/questionnaire_response.html:1515
+msgid "Could not discard the saved answers."
+msgstr ""
+
+#: templates/promapp/questionnaire_response.html:1551
 msgid "January"
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:1049
+#: templates/promapp/questionnaire_response.html:1551
 msgid "February"
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:1049
+#: templates/promapp/questionnaire_response.html:1551
 #, fuzzy
 #| msgid "Search"
 msgid "March"
 msgstr "খুঁজুন"
 
-#: templates/promapp/questionnaire_response.html:1050
+#: templates/promapp/questionnaire_response.html:1552
 msgid "April"
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:1050
+#: templates/promapp/questionnaire_response.html:1552
 msgid "May"
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:1050
+#: templates/promapp/questionnaire_response.html:1552
 msgid "June"
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:1051
+#: templates/promapp/questionnaire_response.html:1553
 msgid "July"
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:1051
+#: templates/promapp/questionnaire_response.html:1553
 msgid "August"
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:1051
+#: templates/promapp/questionnaire_response.html:1553
 #, fuzzy
 #| msgid "Remember me"
 msgid "September"
 msgstr "আমাকে মনে রাখুন"
 
-#: templates/promapp/questionnaire_response.html:1052
+#: templates/promapp/questionnaire_response.html:1554
 msgid "October"
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:1052
+#: templates/promapp/questionnaire_response.html:1554
 msgid "November"
 msgstr ""
 
-#: templates/promapp/questionnaire_response.html:1052
+#: templates/promapp/questionnaire_response.html:1554
 #, fuzzy
 #| msgid "Remember me"
 msgid "December"
@@ -10345,6 +10488,24 @@ msgstr ""
 "আপনার নিরাপত্তার জন্য, আপনি চিনতে পারছেন না বা আর ব্যবহার করছেন না এমন সেশন "
 "থেকে সাইন আউট করুন।"
 
+#~ msgid "Not Available"
+#~ msgstr "অনুপলব্ধ"
+
+#~ msgid "This assessment has already been completed."
+#~ msgstr "এই মূল্যায়ন ইতিমধ্যে সম্পন্ন হয়েছে।"
+
+#~ msgid "This assessment is not yet available."
+#~ msgstr "এই মূল্যায়ন এখনও উপলব্ধ নয়।"
+
+#~ msgid "This assessment is not available."
+#~ msgstr "এই মূল্যায়ন উপলব্ধ নয়।"
+
+#~ msgid "Click to answer"
+#~ msgstr "উত্তর দিতে ক্লিক করুন"
+
+#~ msgid "Already completed"
+#~ msgstr "ইতিমধ্যে সম্পন্ন"
+
 #~ msgid "Questionnaire unassigned successfully."
 #~ msgstr "প্রশ্নাবলী সফলভাবে বরাদ্দ বাতিল করা হয়েছে।"
 
@@ -10627,9 +10788,6 @@ msgstr ""
 
 #~ msgid "Legend:"
 #~ msgstr "কিংবদন্তি:"
-
-#~ msgid "Score improved from previous submission"
-#~ msgstr "পূর্ববর্তী জমা থেকে স্কোর উন্নতি হয়েছে"
 
 #~ msgid "Score declined from previous submission"
 #~ msgstr "পূর্ববর্তী জমা থেকে স্কোর হ্রাস পেয়েছে"
