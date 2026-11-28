@@ -448,3 +448,132 @@ class DraftEndpointTests(TestCase):
         r = self.client.post(url)
         self.assertEqual(r.status_code, 200)
         self.assertTrue(QuestionnaireSubmission.objects.filter(pk=final.pk).exists())
+
+
+@override_settings(FIELD_ENCRYPTION_KEY=TEST_ENCRYPTION_KEY)
+class DraftViewTests(TestCase):
+    def setUp(self):
+        self.institution = Institution.objects.create(name='Inst')
+        self.patient = make_patient(self.institution, 'view', grant_perms=True)
+        self.q = make_questionnaire('View')
+        self.qi1 = make_item(self.q, 1, 'Q1', ResponseTypeChoices.TEXT)
+        self.qi2 = make_item(self.q, 2, 'Q2', ResponseTypeChoices.NUMBER)
+        self.qi_media = make_item(self.q, 3, 'Q3 media', ResponseTypeChoices.MEDIA)
+        self.pq = PatientQuestionnaire.objects.create(
+            patient=self.patient, questionnaire=self.q,
+            display_questionnaire=True,
+        )
+        self.url = reverse('questionnaire_response', args=[self.pq.id])
+        self.client.force_login(self.patient.user)
+
+    def _make_draft(self, with_media=False):
+        from promapp.models import QuestionnaireItemResponse, QuestionnaireSubmission
+        sub = QuestionnaireSubmission.objects.create(
+            patient=self.patient, patient_questionnaire=self.pq,
+            current_question=self.qi2)
+        QuestionnaireItemResponse.objects.create(
+            questionnaire_submission=sub, questionnaire_item=self.qi1,
+            response_value='hello')
+        if with_media:
+            QuestionnaireItemResponse.objects.create(
+                questionnaire_submission=sub,
+                questionnaire_item=self.qi_media,
+                response_media=make_media_file())
+        return sub
+
+    def test_get_prefills_draft_resume_and_media(self):
+        self._make_draft(with_media=True)
+        r = self.client.get(self.url)
+        self.assertEqual(r.status_code, 200)
+        dd = r.context['draft_data']
+        self.assertEqual(dd['responses'][str(self.qi1.id)], 'hello')
+        self.assertEqual(dd['responses'][str(self.qi_media.id)], 'media_file_uploaded')  # rule sentinel
+        # UX: resume lands on the LAST ANSWERED question — answers are on
+        # qi1 (idx 0) and the media item (idx 2) -> 2
+        self.assertEqual(dd['resume_index'], 2)
+        self.assertEqual(dd['media'][str(self.qi_media.id)]['type'], 'video')
+        self.assertIsNotNone(dd['attempt_id'])
+        self.assertEqual(r.context['items_with_translations'][0]['draft_value'], 'hello')
+
+    def test_get_without_draft(self):
+        r = self.client.get(self.url)
+        self.assertIsNone(r.context['draft'])
+        self.assertIsNone(r.context['draft_data']['attempt_id'])
+        self.assertEqual(r.context['draft_data']['resume_index'], 0)
+
+    def test_post_finalizes_existing_draft_submission(self):
+        draft = self._make_draft()
+        from promapp.models import QuestionnaireItemResponse, QuestionnaireSubmission
+        r = self.client.post(self.url, data={
+            f'response_{self.qi1.id}': 'final answer',
+            f'response_{self.qi2.id}': '5',
+        })
+        self.assertEqual(r.status_code, 302)  # redirect on success
+        subs = list(QuestionnaireSubmission.objects.filter(
+            patient_questionnaire=self.pq).order_by('created_date'))
+        self.assertEqual(len(subs), 1)  # NO new row: the draft was finalized
+        self.assertEqual(subs[0].submission_state, 'final')
+        self.assertIsNotNone(subs[0].submission_date)
+        self.assertIsNone(subs[0].current_question)
+        # one row per item (unanswered items get None rows as today)
+        self.assertEqual(QuestionnaireItemResponse.objects.count(), 3)
+        self.assertEqual(subs[0].id, draft.id)
+
+    def test_post_without_draft_creates_final_directly(self):
+        from promapp.models import QuestionnaireItemResponse, QuestionnaireSubmission
+        r = self.client.post(self.url, data={
+            f'response_{self.qi1.id}': 'final answer',
+        })
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(QuestionnaireSubmission.objects.count(), 1)
+        sub = QuestionnaireSubmission.objects.first()
+        self.assertEqual(sub.submission_state, 'final')
+        self.assertIsNotNone(sub.submission_date)
+        self.assertEqual(QuestionnaireItemResponse.objects.count(), 3)
+
+    def test_post_keeps_saved_recording_when_no_fresh_upload(self):
+        from django.core.files.storage import default_storage
+        draft = self._make_draft(with_media=True)
+        from promapp.models import QuestionnaireItemResponse, QuestionnaireSubmission
+        kept_path = QuestionnaireItemResponse.objects.get(
+            questionnaire_item=self.qi_media).response_media.name
+        r = self.client.post(self.url, data={
+            f'response_{self.qi1.id}': 'final',
+        })  # no media upload: patient kept the saved recording
+        self.assertEqual(r.status_code, 302)
+        prod = QuestionnaireItemResponse.objects.get(
+            questionnaire_submission=QuestionnaireSubmission.objects.first(),
+            questionnaire_item=self.qi_media)
+        self.assertEqual(prod.response_media.name, kept_path)  # same file, no copy
+        self.assertTrue(default_storage.exists(kept_path))
+
+    def test_post_fresh_upload_replaces_draft_recording_and_deletes_old_file(self):
+        from django.core.files.storage import default_storage
+        self._make_draft(with_media=True)
+        from promapp.models import QuestionnaireItemResponse, QuestionnaireSubmission
+        old_path = QuestionnaireItemResponse.objects.get(
+            questionnaire_item=self.qi_media).response_media.name
+        r = self.client.post(self.url, data={
+            f'response_{self.qi1.id}': 'final',
+            f'response_media_{self.qi_media.id}': make_media_file('new.mp4', b'fresh'),
+        })
+        self.assertEqual(r.status_code, 302)
+        sub = QuestionnaireSubmission.objects.first()
+        prod = QuestionnaireItemResponse.objects.get(
+            questionnaire_submission=sub, questionnaire_item=self.qi_media)
+        self.assertEqual(prod.response_media.size, 5)
+        self.assertFalse(default_storage.exists(old_path))
+
+    def test_post_deleted_recording_stores_no_media(self):
+        self._make_draft(with_media=True)
+        from promapp.models import QuestionnaireItemResponse
+        r = self.client.post(self.url, data={
+            f'response_{self.qi1.id}': 'final',
+            f'media_cleared_{self.qi_media.id}': '1',
+        })
+        self.assertEqual(r.status_code, 302)
+        from promapp.models import QuestionnaireSubmission
+        sub = QuestionnaireSubmission.objects.first()
+        row = QuestionnaireItemResponse.objects.get(
+            questionnaire_submission=sub, questionnaire_item=self.qi_media)
+        self.assertFalse(row.response_media)  # row kept, media cleared

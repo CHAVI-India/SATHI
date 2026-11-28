@@ -1612,6 +1612,9 @@ class ConstructScaleListView(LoginRequiredMixin, PermissionRequiredMixin, ListVi
         # Otherwise, return the full page as usual
         return super().get(request, *args, **kwargs)
 
+# Video extensions for draft media previews (audio is the fallback).
+VIDEO_EXTENSIONS = {'.mp4', '.mov', '.avi', '.mkv', '.webm', '.m4v', '.wmv', '.flv'}
+
 def check_questionnaire_interval(patient_questionnaire):
     """Finals-only interval check, shared by every patient-facing flow
     (questionnaire response view, draft autosave endpoint, list views).
@@ -1768,11 +1771,64 @@ class QuestionnaireResponseView(LoginRequiredMixin, PermissionRequiredMixin, Use
         # Create the form with the questionnaire items
         form = QuestionnaireResponseForm(questionnaire_items=questionnaire_items)
         
+        # --- Draft (in-progress submission) prefill -------------------------
+        # If this patient has a partially-filled attempt for this
+        # PatientQuestionnaire, expose its answers so the template can
+        # prefill them (works without JS) and the JS can resume autosave
+        # against the same row. Media answers use the 'media_file_uploaded'
+        # sentinel (same as mid-session) so skip-logic rules evaluate
+        # identically; the saved file is exposed for the preview player.
+        draft = QuestionnaireSubmission.objects.filter(
+            patient_questionnaire=self.object,
+            submission_state=SubmissionStateChoices.IN_PROGRESS,
+        ).first()
+        draft_map = {}
+        draft_media = {}
+        if draft:
+            for d in draft.questionnaireitemresponse_set.select_related('questionnaire_item'):
+                if d.response_media:
+                    draft_map[str(d.questionnaire_item_id)] = 'media_file_uploaded'
+                    ext = os.path.splitext(d.response_media.name)[1].lower()
+                    draft_media[str(d.questionnaire_item_id)] = {
+                        'url': d.response_media.url,
+                        'type': 'video' if ext in VIDEO_EXTENSIONS else 'audio',
+                    }
+                elif d.response_value:
+                    draft_map[str(d.questionnaire_item_id)] = d.response_value
+
+        for item_data in items_with_translations:
+            item_data['draft_value'] = draft_map.get(
+                str(item_data['questionnaire_item'].id))
+            item_data['draft_media_url'] = (
+                draft_media.get(str(item_data['questionnaire_item'].id)) or {}).get('url')
+            item_data['draft_media_type'] = (
+                draft_media.get(str(item_data['questionnaire_item'].id)) or {}).get('type')
+
+        # UX: land on the LAST ANSWERED question (earlier answered questions
+        # are skipped; Back navigation still reaches them for editing).
+        # All items answered -> last question (ready to submit). None
+        # answered -> 0.
+        resume_index = 0
+        if draft and draft_map:
+            last_answered = -1
+            for i, item_data in enumerate(items_with_translations):
+                if str(item_data['questionnaire_item'].id) in draft_map:
+                    last_answered = i
+            resume_index = max(last_answered, 0)
+        
         context.update({
             'form': form,
             'questionnaire_items': questionnaire_items,
             'items_with_translations': items_with_translations,
-            'can_answer': True
+            'can_answer': True,
+            'draft': draft,
+            'draft_data': {
+                'responses': draft_map,
+                'media': draft_media,
+                'resume_index': resume_index,
+                'saved_at': draft.modified_date.isoformat() if draft else None,
+                'attempt_id': str(draft.id) if draft else None,
+            },
         })
         return context
 
@@ -1823,39 +1879,93 @@ class QuestionnaireResponseView(LoginRequiredMixin, PermissionRequiredMixin, Use
         if form.is_valid():
             try:
                 with transaction.atomic():
-                    # Create a new submission record (final — the patient's
-                    # final submit button is the only patient-side transition;
-                    # Task 4 of the drafts feature turns this into
-                    # finalize-or-create when an in-progress draft exists).
-                    submission = QuestionnaireSubmission.objects.create(
-                        patient=request.user.patient,
+                    # Finalize-or-create: if the patient has an in-progress
+                    # draft for this PQ, flip THAT row to final (the attempt
+                    # they were answering — never a second row); otherwise
+                    # create a final submission directly (today's path).
+                    submission = QuestionnaireSubmission.objects.filter(
                         patient_questionnaire=patient_questionnaire,
-                        user_submitting_questionnaire=request.user,
-                        submission_date=timezone.now(),
-                        submission_state=SubmissionStateChoices.FINAL,
-                    )
+                        submission_state=SubmissionStateChoices.IN_PROGRESS,
+                    ).first()
+                    if submission is None:
+                        submission = QuestionnaireSubmission.objects.create(
+                            patient=request.user.patient,
+                            patient_questionnaire=patient_questionnaire,
+                            user_submitting_questionnaire=request.user,
+                        )
+                    submission.submission_state = SubmissionStateChoices.FINAL
+                    submission.submission_date = timezone.now()
+                    submission.current_question = None
+                    submission.save()
                     
-                    # Create responses for all items, including unanswered ones
+                    qi_by_str_id = {str(qi.id): qi for qi in questionnaire_items}
+                    cleared_media = {qi_by_str_id[qid[len('media_cleared_'):]].id
+                                     for qid, val in request.POST.items()
+                                     if qid.startswith('media_cleared_') and val == '1'
+                                     and qid[len('media_cleared_'):] in qi_by_str_id}
+                    
+                    # Upsert one row per item (the invariant consumers rely on):
+                    # answered values, kept/fresh media, None rows for
+                    # unanswered items.
                     for qi in questionnaire_items:
                         response_value = form.cleaned_data.get(f'response_{qi.id}')
-                        response_media = None
                         
-                        # Handle media files for Media response type
                         if qi.item.response_type == 'Media':
                             response_media = form.cleaned_data.get(f'response_media_{qi.id}')
+                            row = QuestionnaireItemResponse.objects.filter(
+                                questionnaire_submission=submission,
+                                questionnaire_item=qi).first()
+                            if qi.id in cleared_media:
+                                # Patient explicitly deleted the saved recording
+                                # before submitting (media_cleared_ sentinel).
+                                # The row is KEPT (one-row-per-item final
+                                # invariant) with no media; the old file is
+                                # deleted explicitly.
+                                if row is None:
+                                    QuestionnaireItemResponse.objects.create(
+                                        questionnaire_submission=submission,
+                                        questionnaire_item=qi)
+                                else:
+                                    if row.response_media:
+                                        row.response_media.delete(save=False)
+                                    row.response_media = None
+                                    row.response_value = None
+                                    row.save()
+                            elif response_media and row is not None:
+                                # Fresh upload replaces the draft recording;
+                                # the old file must be deleted explicitly.
+                                if row.response_media and row.response_media.name != response_media.name:
+                                    row.response_media.delete(save=False)
+                                row.response_media = response_media
+                                row.response_value = None
+                                row.save()
+                            else:
+                                # No fresh upload: keep the saved recording as
+                                #-is (same row, no copy) or store none.
+                                if row is None:
+                                    QuestionnaireItemResponse.objects.create(
+                                        questionnaire_submission=submission,
+                                        questionnaire_item=qi,
+                                        response_media=response_media)
+                            continue
                         
-                        # Create record for every question, even if unanswered
-                        QuestionnaireItemResponse.objects.create(
+                        # Create/update record for every question, even if unanswered
+                        QuestionnaireItemResponse.objects.update_or_create(
                             questionnaire_submission=submission,
                             questionnaire_item=qi,
-                            response_value=serialize_response_value(response_value),
-                            response_media=response_media
+                            defaults={'response_value': serialize_response_value(response_value)}
                         )
                     
-                    # Construct scores will be calculated automatically by the post_save signal
-                    # on QuestionnaireItemResponse (see models.py trigger_score_calculation_on_response)
+                    # Scores are computed exactly once on the state->final
+                    # transition: the post_save signal already fired when the
+                    # last row was created; call explicitly only if no rows
+                    # were created at finalization (all answers were saved
+                    # during the draft) so scoring still happens exactly once.
+                    if not QuestionnaireConstructScore.objects.filter(
+                            questionnaire_submission=submission).exists():
+                        calculate_scores_for_submission(submission)
                     
-                    logger.info(f"Submission {submission.id} created successfully for questionnaire {patient_questionnaire.questionnaire.id}")
+                    logger.info(f"Submission {submission.id} finalized successfully for questionnaire {patient_questionnaire.questionnaire.id}")
                     
                     # Find the next available questionnaire in sequence
                     next_questionnaire = self.get_next_available_questionnaire(patient_questionnaire)
