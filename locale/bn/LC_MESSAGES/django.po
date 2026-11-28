@@ -258,14 +258,14 @@ msgstr ""
 
 #: patientapp/forms.py:470
 msgid ""
-"Optional. Only relevant when the form is part of an event, a repeating form, "
-"or a repeating event. When set, the system uses this field's existing date "
+"Optional. Only relevant when the form is part of an event, a repeating form,"
+" or a repeating event. When set, the system uses this field's existing date "
 "value in REDCap to automatically suggest which questionnaire submission "
-"corresponds to which event or instance. For example, if a visit form records "
-"the visit date and your quality-of-life form is in the same event, assigning "
-"the visit date field here lets the system match submissions by date "
-"proximity. This field may belong to a different REDCap form — the system "
-"resolves the correct form from metadata."
+"corresponds to which event or instance. For example, if a visit form records"
+" the visit date and your quality-of-life form is in the same event, "
+"assigning the visit date field here lets the system match submissions by "
+"date proximity. This field may belong to a different REDCap form — the "
+"system resolves the correct form from metadata."
 msgstr ""
 
 #: patientapp/forms.py:483
@@ -376,23 +376,28 @@ msgstr "শেষের তারিখ ভবিষ্যতে হতে প�
 msgid "End date is required when treatment is not ongoing."
 msgstr "চিকিৎসা চলমান না থাকলে শেষের তারিখ প্রয়োজন।"
 
-#: patientapp/views.py:880 templates/promapp/components/filters_section.html:81
+#: patientapp/views.py:880
+#: templates/promapp/components/filters_section.html:81
 msgid "3 submissions"
 msgstr "৩টি উত্তর"
 
-#: patientapp/views.py:881 templates/promapp/components/filters_section.html:82
+#: patientapp/views.py:881
+#: templates/promapp/components/filters_section.html:82
 msgid "5 submissions"
 msgstr "৫টি উত্তর"
 
-#: patientapp/views.py:882 templates/promapp/components/filters_section.html:83
+#: patientapp/views.py:882
+#: templates/promapp/components/filters_section.html:83
 msgid "10 submissions"
 msgstr "১০টি উত্তর"
 
-#: patientapp/views.py:883 templates/promapp/components/filters_section.html:84
+#: patientapp/views.py:883
+#: templates/promapp/components/filters_section.html:84
 msgid "15 submissions"
 msgstr "১৫টি উত্তর"
 
-#: patientapp/views.py:884 templates/promapp/components/filters_section.html:85
+#: patientapp/views.py:884
+#: templates/promapp/components/filters_section.html:85
 msgid "All submissions"
 msgstr "সব উত্তর"
 
@@ -787,9 +792,9 @@ msgstr ""
 #: patientapp/views.py:5306
 #, python-format
 msgid ""
-"Exported %(rows)s row(s); %(skipped)s row(s) skipped and %(blanked)s cell(s) "
-"left blank because their stored answers do not fit the REDCap field format. "
-"See the warnings below and validation_errors.csv inside the archive. Your "
+"Exported %(rows)s row(s); %(skipped)s row(s) skipped and %(blanked)s cell(s)"
+" left blank because their stored answers do not fit the REDCap field format."
+" See the warnings below and validation_errors.csv inside the archive. Your "
 "export file is ready for download."
 msgstr ""
 
@@ -797,8 +802,8 @@ msgstr ""
 #, python-format
 msgid ""
 "Nothing could be exported: every row failed validation (%(skipped)s row(s) "
-"skipped). The archive contains the column headers and validation_errors.csv, "
-"so you can fix the answers or the field mappings and run the export again."
+"skipped). The archive contains the column headers and validation_errors.csv,"
+" so you can fix the answers or the field mappings and run the export again."
 msgstr ""
 
 #: patientapp/views.py:5346
@@ -851,16 +856,17 @@ msgid ""
 "Please complete all parts of the answer, or leave them all blank to skip "
 "this question."
 msgstr ""
+"উত্তরের সব অংশ পূরণ করুন, অথবা এই প্রশ্নটি এড়িয়ে যেতে সবগুলোই খালি রাখুন।"
 
 #: promapp/forms.py:594 templates/promapp/questionnaire_response.html:1558
 msgid ""
 "The date you entered is not valid. Please check the day, month and year."
-msgstr ""
+msgstr "আপনি যে তারিখ দিয়েছেন তা সঠিক নয়। দিন, মাস ও বছর যাচাই করুন।"
 
 #: promapp/forms.py:598 templates/promapp/questionnaire_response.html:1559
 msgid ""
 "The time you entered is not valid. Please check the hour, minute and second."
-msgstr ""
+msgstr "আপনি যে সময় দিয়েছেন তা সঠিক নয়। ঘণ্টা, মিনিট ও সেকেন্ড যাচাই করুন।"
 
 #: promapp/forms.py:722 templates/promapp/questionnaire_response.html:222
 msgid "Enter your response here..."
@@ -897,7 +903,8 @@ msgstr "কনস্ট্রাক্ট স্কেল নির্বাচ�
 msgid ""
 "Configure scoring direction, thresholds, and normative values for this "
 "composite scale"
-msgstr "এই যৌগিক স্কেলের জন্য স্কোরিং দিক, থ্রেশহোল্ড এবং আদর্শ মান কনফিগার করুন"
+msgstr ""
+"এই যৌগিক স্কেলের জন্য স্কোরিং দিক, থ্রেশহোল্ড এবং আদর্শ মান কনফিগার করুন"
 
 #: promapp/forms.py:1473
 #: templates/patientapp/patient_project_confirm_delete.html:37
@@ -968,8 +975,8 @@ msgid ""
 "You cannot answer this questionnaire yet. You can answer it again in "
 "%(time)s."
 msgstr ""
-"আপনি এখনও এই প্রশ্নাবলীর উত্তর দিতে পারবেন না। আপনি %(time)s পরে আবার উত্তর দিতে "
-"পারবেন।"
+"আপনি এখনও এই প্রশ্নাবলীর উত্তর দিতে পারবেন না। আপনি %(time)s পরে আবার উত্তর "
+"দিতে পারবেন।"
 
 #: promapp/views.py:1866 promapp/views.py:5519
 msgid "You do not have permission to submit responses."
@@ -980,22 +987,24 @@ msgid ""
 "Your responses have been saved successfully. Please continue with the next "
 "questionnaire."
 msgstr ""
-"আপনার উত্তরগুলি সফলভাবে সংরক্ষিত হয়েছে। অনুগ্রহ করে পরবর্তী প্রশ্নাবলী চালিয়ে যান।"
+"আপনার উত্তরগুলি সফলভাবে সংরক্ষিত হয়েছে। অনুগ্রহ করে পরবর্তী প্রশ্নাবলী "
+"চালিয়ে যান।"
 
 #: promapp/views.py:1981
 msgid ""
 "Your responses have been saved successfully. You have completed all "
 "available questionnaires."
 msgstr ""
-"আপনার উত্তরগুলি সফলভাবে সংরক্ষিত হয়েছে। আপনি সব উপলব্ধ প্রশ্নাবলী সম্পন্ন করেছেন।"
+"আপনার উত্তরগুলি সফলভাবে সংরক্ষিত হয়েছে। আপনি সব উপলব্ধ প্রশ্নাবলী সম্পন্ন "
+"করেছেন।"
 
 #: promapp/views.py:1987
 msgid ""
 "An error occurred while saving your responses. Please try again or contact "
 "support if the problem persists."
 msgstr ""
-"আপনার উত্তর সংরক্ষণ করার সময় একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন অথবা "
-"সমস্যা থাকলে সাপোর্টে যোগাযোগ করুন।"
+"আপনার উত্তর সংরক্ষণ করার সময় একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা "
+"করুন অথবা সমস্যা থাকলে সাপোর্টে যোগাযোগ করুন।"
 
 #: promapp/views.py:1993
 msgid "There was an error saving your responses. Please try again."
@@ -1043,7 +1052,8 @@ msgstr "রোগীর আইডি"
 msgid "Institution"
 msgstr "প্রতিষ্ঠান"
 
-#: promapp/views.py:3394 templates/promapp/components/results_container.html:13
+#: promapp/views.py:3394
+#: templates/promapp/components/results_container.html:13
 msgid "Submission Date"
 msgstr "জমা দেওয়ার তারিখ"
 
@@ -1223,21 +1233,24 @@ msgstr "এই রোগীর জন্য প্রশ্নাবলী জ�
 #: promapp/views.py:5583
 #, python-format
 msgid ""
-"Questionnaire responses have been saved successfully for patient: %(patient)s"
-msgstr "রোগী: %(patient)s এর জন্য প্রশ্নাবলীর প্রতিক্রিয়া সফলভাবে সংরক্ষিত হয়েছে।"
+"Questionnaire responses have been saved successfully for patient: "
+"%(patient)s"
+msgstr ""
+"রোগী: %(patient)s এর জন্য প্রশ্নাবলীর প্রতিক্রিয়া সফলভাবে সংরক্ষিত হয়েছে।"
 
 #: promapp/views.py:5589
 msgid ""
 "An error occurred while saving the responses. Please try again or contact "
 "support if the problem persists."
 msgstr ""
-"প্রতিক্রিয়া সংরক্ষণ করার সময় একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন অথবা "
-"সমস্যা থাকলে সাপোর্টে যোগাযোগ করুন।"
+"প্রতিক্রিয়া সংরক্ষণ করার সময় একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা "
+"করুন অথবা সমস্যা থাকলে সাপোর্টে যোগাযোগ করুন।"
 
 #: promapp/views.py:5595
 msgid ""
 "There was an error with the form. Please check all fields and try again."
-msgstr "ফর্মে একটি ত্রুটি হয়েছে। অনুগ্রহ করে সব ফিল্ড যাচাই করে আবার চেষ্টা করুন।"
+msgstr ""
+"ফর্মে একটি ত্রুটি হয়েছে। অনুগ্রহ করে সব ফিল্ড যাচাই করে আবার চেষ্টা করুন।"
 
 #: templates/account/confirm_login_code.html:5
 msgid "Enter login code"
@@ -1245,11 +1258,11 @@ msgstr "লগইন কোড লিখুন"
 
 #: templates/account/confirm_login_code.html:18
 msgid ""
-"We've sent a login code to your email address. Please enter it below to sign "
-"in."
+"We've sent a login code to your email address. Please enter it below to sign"
+" in."
 msgstr ""
-"আমরা আপনার ইমেইল ঠিকানায় একটি লগইন কোড পাঠিয়েছি। সাইন ইন করতে অনুগ্রহ করে নীচে "
-"এটি লিখুন।"
+"আমরা আপনার ইমেইল ঠিকানায় একটি লগইন কোড পাঠিয়েছি। সাইন ইন করতে অনুগ্রহ করে "
+"নীচে এটি লিখুন।"
 
 #: templates/account/confirm_login_code.html:27
 msgid "Login code"
@@ -1324,13 +1337,14 @@ msgstr "ইমেল ঠিকানা নিশ্চিত করুন"
 #: templates/account/email_confirm.html:26
 #, python-format
 msgid ""
-"Please confirm that <strong>%(email)s</strong> is an e-mail address for user "
-"%(confirmation.email_address.user)s."
+"Please confirm that <strong>%(email)s</strong> is an e-mail address for user"
+" %(confirmation.email_address.user)s."
 msgstr ""
 "অনুগ্রহ করে নিশ্চিত করুন যে <strong>%(email)s</strong> ব্যবহারকারী "
 "%(confirmation.email_address.user)s-এর একটি ইমেল ঠিকানা।"
 
-#: templates/account/email_confirm.html:34 templates/mfa/reauthenticate.html:75
+#: templates/account/email_confirm.html:34
+#: templates/mfa/reauthenticate.html:75
 msgid "Confirm"
 msgstr "নিশ্চিত করুন"
 
@@ -1343,8 +1357,8 @@ msgid ""
 "This e-mail confirmation link expired or is invalid. Please request a new "
 "confirmation email."
 msgstr ""
-"এই ইমেইল নিশ্চিতকরণ লিংকটির মেয়াদ শেষ হয়ে গেছে বা এটি অবৈধ। অনুগ্রহ করে একটি "
-"নতুন নিশ্চিতকরণ ইমেইল অনুরোধ করুন।"
+"এই ইমেইল নিশ্চিতকরণ লিংকটির মেয়াদ শেষ হয়ে গেছে বা এটি অবৈধ। অনুগ্রহ করে "
+"একটি নতুন নিশ্চিতকরণ ইমেইল অনুরোধ করুন।"
 
 #: templates/account/email_confirm.html:66
 msgid "Request New Confirmation"
@@ -1352,7 +1366,8 @@ msgstr "নতুন নিশ্চিতকরণ অনুরোধ করু
 
 #: templates/account/email_confirm.html:81
 msgid "Email confirmation helps secure your account and enables all features."
-msgstr "ইমেল নিশ্চিতকরণ আপনার অ্যাকাউন্টটি সুরক্ষিত করে এবং সব ফিচার সক্রিয় করে।"
+msgstr ""
+"ইমেল নিশ্চিতকরণ আপনার অ্যাকাউন্টটি সুরক্ষিত করে এবং সব ফিচার সক্রিয় করে।"
 
 #: templates/account/inactive.html:5 templates/account/inactive.html:17
 msgid "Account Inactive"
@@ -1363,13 +1378,14 @@ msgid ""
 "Your account is currently inactive. Please contact your administrator to "
 "activate your account."
 msgstr ""
-"আপনার অ্যাকাউন্টটি বর্তমানে নিষ্ক্রিয়। অনুগ্রহ করে আপনার অ্যাকাউন্ট সক্রিয় করার জন্য "
-"আপনার প্রশাসকের সাথে যোগাযোগ করুন।"
+"আপনার অ্যাকাউন্টটি বর্তমানে নিষ্ক্রিয়। অনুগ্রহ করে আপনার অ্যাকাউন্ট সক্রিয়"
+" করার জন্য আপনার প্রশাসকের সাথে যোগাযোগ করুন।"
 
 #: templates/account/inactive.html:38
 msgid "You cannot access the application until your account is activated."
 msgstr ""
-"আপনার অ্যাকাউন্ট সক্রিয় না হওয়া পর্যন্ত আপনি অ্যাপ্লিকেশনটি অ্যাক্সেস করতে পারবেন না।"
+"আপনার অ্যাকাউন্ট সক্রিয় না হওয়া পর্যন্ত আপনি অ্যাপ্লিকেশনটি অ্যাক্সেস করতে"
+" পারবেন না।"
 
 #: templates/account/inactive.html:45 templates/account/logout.html:5
 #: templates/account/logout.html:25 templates/navbar.html:187
@@ -1404,7 +1420,7 @@ msgstr "ইমেল দ্বারা সাইন ইন করুন"
 
 #: templates/account/login_by_code.html:13
 msgid "Enter your email address and we'll send you a secure login code."
-msgstr "ইমেইল দ্বারা সাইন ইন"
+msgstr "আপনার ইমেইল ঠিকানা লিখুন এবং আমরা আপনাকে একটি সুরক্ষিত লগইন কোড পাঠাব"
 
 #: templates/account/login_by_code.html:22
 #: templates/account/login_by_code.html:29
@@ -1416,7 +1432,7 @@ msgstr "ইমেইল ঠিকানা"
 
 #: templates/account/login_by_code.html:41
 msgid "Send Login Code"
-msgstr "লগইন কোড পাঠিক করুন"
+msgstr "লগইন কোড পাঠান"
 
 #: templates/account/login_by_code.html:52
 msgid "Back to regular sign in"
@@ -1515,8 +1531,8 @@ msgid ""
 "Forgotten your password? Enter your email address below, and we'll email "
 "instructions for setting a new one."
 msgstr ""
-"পাসওয়ার্ড ভুলে গেছেন? নিচে আপনার ইমেইল ঠিকানা লিখুন, এবং আমরা নতুন পাসওয়ার্ড সেট "
-"করার নির্দেশনা ইমেইল করব।"
+"পাসওয়ার্ড ভুলে গেছেন? নিচে আপনার ইমেইল ঠিকানা লিখুন, এবং আমরা নতুন "
+"পাসওয়ার্ড সেট করার নির্দেশনা ইমেইল করব।"
 
 #: templates/account/password_reset.html:41
 msgid "Reset My Password"
@@ -1537,11 +1553,12 @@ msgstr "আপনার ইমেইল চেক করুন"
 
 #: templates/account/password_reset_done.html:23
 msgid ""
-"We've emailed you instructions for setting your password, if an account with "
-"that email address exists. You should receive them shortly."
+"We've emailed you instructions for setting your password, if an account with"
+" that email address exists. You should receive them shortly."
 msgstr ""
-"আপনি যদি প্রদানকৃত ইমেইল ঠিকানায় কোন অ্যাকাউন্ট থেকে থাকে, তাহলে আমরা আপনার "
-"পাসওয়ার্ড সেট করার জন্য নির্দেশাবলী ইমেইল করে দিয়েছি।আপনি শীঘ্রই এটি পাবেন।"
+"আপনি যদি প্রদানকৃত ইমেইল ঠিকানায় কোন অ্যাকাউন্ট থেকে থাকে, তাহলে আমরা আপনার"
+" পাসওয়ার্ড সেট করার জন্য নির্দেশাবলী ইমেইল করে দিয়েছি।আপনি শীঘ্রই এটি "
+"পাবেন।"
 
 #: templates/account/password_reset_done.html:29
 msgid ""
@@ -1549,7 +1566,8 @@ msgid ""
 "you registered with, and check your spam folder."
 msgstr ""
 "আপনি যদি ইমেইল না পান, অনুগ্রহ করে নিশ্চিত করুন যে আপনি সঠিক ইমেইল ঠিকানা "
-"দিয়েছেন যেটি দিয়ে আপনি নিবন্ধন করেছেন, এবং আপনার স্প্যাম ফোল্ডারটি পরীক্ষা করুন।"
+"দিয়েছেন যেটি দিয়ে আপনি নিবন্ধন করেছেন, এবং আপনার স্প্যাম ফোল্ডারটি পরীক্ষা"
+" করুন।"
 
 #: templates/account/password_reset_from_key.html:21
 msgid "Bad Token"
@@ -1560,8 +1578,8 @@ msgid ""
 "The password reset link was invalid, possibly because it has already been "
 "used. Please request a new password reset."
 msgstr ""
-"পাসওয়ার্ড রিসেট লিংকটি অবৈধ, সম্ভবত এটি ইতিমধ্যে ব্যবহার করা হয়েছে। অনুগ্রহ করে "
-"একটি নতুন পাসওয়ার্ড রিসেটের জন্য অনুরোধ করুন।"
+"পাসওয়ার্ড রিসেট লিংকটি অবৈধ, সম্ভবত এটি ইতিমধ্যে ব্যবহার করা হয়েছে। "
+"অনুগ্রহ করে একটি নতুন পাসওয়ার্ড রিসেটের জন্য অনুরোধ করুন।"
 
 #: templates/account/password_reset_from_key.html:30
 msgid "Request New Reset"
@@ -1572,8 +1590,8 @@ msgid ""
 "Please enter your new password twice so we can verify you typed it in "
 "correctly."
 msgstr ""
-"দয়া করে আপনার নতুন পাসওয়ার্ডটি দুবার লিখুন যাতে আমরা এটিকে সঠিকভাবে টাইপ করেছেন "
-"কিনা তা যাচাই করতে পারি।"
+"দয়া করে আপনার নতুন পাসওয়ার্ডটি দুবার লিখুন যাতে আমরা এটিকে সঠিকভাবে টাইপ "
+"করেছেন কিনা তা যাচাই করতে পারি।"
 
 #: templates/account/password_reset_from_key.html:46
 #: templates/account/password_reset_from_key.html:53
@@ -1604,7 +1622,8 @@ msgstr "পাসওয়ার্ড সফলভাবে পরিবর্�
 msgid "Your password has been set. You may go ahead and sign in now."
 msgstr "আপনি পাসওয়ার্ড সেট করেছেন। আপনি এখন সাইন ইন করতে পারেন।"
 
-#: templates/account/password_set.html:5 templates/account/password_set.html:12
+#: templates/account/password_set.html:5
+#: templates/account/password_set.html:12
 #: templates/account/password_set.html:76
 msgid "Set Password"
 msgstr "পাসওয়ার্ড সেট করুন"
@@ -1636,8 +1655,8 @@ msgid ""
 "For your security, please confirm your password before accessing sensitive "
 "account settings."
 msgstr ""
-"আপনার নিরাপত্তার জন্য, সংবেদনশীল অ্যাকাউন্ট সেটিংসে অ্যাক্সেস করার আগে অনুগ্রহ করে "
-"আপনার পাসওয়ার্ড নিশ্চিত করুন।"
+"আপনার নিরাপত্তার জন্য, সংবেদনশীল অ্যাকাউন্ট সেটিংসে অ্যাক্সেস করার আগে "
+"অনুগ্রহ করে আপনার পাসওয়ার্ড নিশ্চিত করুন।"
 
 #: templates/account/reauthenticate.html:50
 #: templates/mfa/activate_totp.html:113 templates/mfa/deactivate_totp.html:57
@@ -1649,8 +1668,10 @@ msgid "Enter your password"
 msgstr "আপনার পাসওয়ার্ড লিখুন"
 
 #: templates/account/reauthenticate.html:96
-msgid "This verification helps protect your account from unauthorized changes."
-msgstr "এই যাচাইকরণ আপনার অ্যাকাউন্টকে অনধিকৃত পরিবর্তন থেকে রক্ষা করতে সাহায্য করে।"
+msgid ""
+"This verification helps protect your account from unauthorized changes."
+msgstr ""
+"এই যাচাইকরণ আপনার অ্যাকাউন্টকে অনধিকৃত পরিবর্তন থেকে রক্ষা করতে সাহায্য করে।"
 
 #: templates/account/request_login_code.html:15
 msgid "Enter your email address and we'll send you a secure login code"
@@ -1685,13 +1706,14 @@ msgid ""
 "User registration is currently disabled. Please contact your administrator "
 "for access to this system."
 msgstr ""
-"ব্যবহারকারী নিবন্ধন বর্তমানে নিষ্ক্রিয় করা আছে। এই সিস্টেমে অ্যাক্সেসের জন্য অনুগ্রহ "
-"করে আপনার প্রশাসকের সাথে যোগাযোগ করুন।"
+"ব্যবহারকারী নিবন্ধন বর্তমানে নিষ্ক্রিয় করা আছে। এই সিস্টেমে অ্যাক্সেসের "
+"জন্য অনুগ্রহ করে আপনার প্রশাসকের সাথে যোগাযোগ করুন।"
 
 #: templates/account/signup.html:38
 msgid "If you already have an account, please use the login page instead."
 msgstr ""
-"আপনার যদি ইতিমধ্যে একটি অ্যাকাউন্ট থাকে, তাহলে অনুগ্রহ করে লগইন পেজ ব্যবহার করুন।"
+"আপনার যদি ইতিমধ্যে একটি অ্যাকাউন্ট থাকে, তাহলে অনুগ্রহ করে লগইন পেজ ব্যবহার "
+"করুন।"
 
 #: templates/account/signup.html:46
 msgid "Go to Login"
@@ -1712,9 +1734,9 @@ msgid ""
 "finalize the signup process. Please contact us if you do not receive it "
 "within a few minutes."
 msgstr ""
-"আমরা আপনাকে যাচাইকরণের জন্য একটি ইমেইল পাঠিয়েছি। সাইনআপ প্রক্রিয়া সম্পন্ন করতে "
-"প্রদত্ত লিংকটি অনুসরণ করুন। আপনি যদি কয়েক মিনিটের মধ্যে এটি না পান তবে আমাদের "
-"সাথে যোগাযোগ করুন।"
+"আমরা আপনাকে যাচাইকরণের জন্য একটি ইমেইল পাঠিয়েছি। সাইনআপ প্রক্রিয়া সম্পন্ন "
+"করতে প্রদত্ত লিংকটি অনুসরণ করুন। আপনি যদি কয়েক মিনিটের মধ্যে এটি না পান তবে"
+" আমাদের সাথে যোগাযোগ করুন।"
 
 #: templates/account/verification_sent.html:38
 msgid "Check your email inbox and spam folder for the verification link."
@@ -1722,7 +1744,7 @@ msgstr "আপনার ইমেইল ইনবক্স এবং স্প�
 
 #: templates/account/verification_sent.html:46
 msgid "Manage Email Addresses"
-msgstr "ইমেইল ঠিকানা সম্পাদন"
+msgstr "ইমেইল ঠিকানা পরিচালনা করুন"
 
 #: templates/account/verification_sent.html:60
 msgid "The verification link will expire after 24 hours for security reasons."
@@ -1732,13 +1754,14 @@ msgstr "নিরাপত্তার কারণে যাচাইকরণ 
 msgid "Select Language"
 msgstr "ভাষা নির্বাচন করুন"
 
-#: templates/cotton/action_buttons.html:16 templates/cotton/view_button.html:14
-#: templates/mfa/index.html:88
+#: templates/cotton/action_buttons.html:16
+#: templates/cotton/view_button.html:14 templates/mfa/index.html:88
 #: templates/promapp/partials/questionnaire_list_table.html:15
 msgid "View"
 msgstr "দেখুন"
 
-#: templates/cotton/action_buttons.html:29 templates/cotton/edit_button.html:13
+#: templates/cotton/action_buttons.html:29
+#: templates/cotton/edit_button.html:13
 #: templates/patientapp/patient_detail.html:199
 #: templates/patientapp/patient_detail.html:277
 #: templates/patientapp/project_list.html:47
@@ -1781,7 +1804,8 @@ msgstr "মুছে ফেলুন"
 msgid "Create Translations"
 msgstr "অনুবাদ তৈরি করুন"
 
-#: templates/cotton/action_buttons.html:87 templates/cotton/save_button.html:26
+#: templates/cotton/action_buttons.html:87
+#: templates/cotton/save_button.html:26
 #: templates/patientapp/redcap/redcap_field_mappings.html:315
 #: templates/patientapp/redcap/redcap_patient_ids.html:195
 #: templates/patientapp/redcap/redcap_patient_ids.html:360
@@ -1927,8 +1951,9 @@ msgid ""
 "being. Healthcare workers can view these answers to gain a better "
 "understanding about their patients health."
 msgstr ""
-"সাথী রোগীদের তাদের স্বাস্থ্য ও সুস্থতা সম্পর্কে প্রশ্নাবলীর উত্তর দিতে সাহায্য করে। "
-"স্বাস্থ্যকর্মীরা এই উত্তরগুলি দেখে রোগীদের স্বাস্থ্য সম্পর্কে আরও ভালোভাবে বুঝতে পারেন।"
+"সাথী রোগীদের তাদের স্বাস্থ্য ও সুস্থতা সম্পর্কে প্রশ্নাবলীর উত্তর দিতে "
+"সাহায্য করে। স্বাস্থ্যকর্মীরা এই উত্তরগুলি দেখে রোগীদের স্বাস্থ্য সম্পর্কে "
+"আরও ভালোভাবে বুঝতে পারেন।"
 
 #: templates/index.html:51 templates/index.html:282 templates/navbar.html:17
 #: templates/navbar.html:218 templates/patientapp/patient_list.html:6
@@ -1948,8 +1973,8 @@ msgid ""
 "Answer questionnaires about your health and well-being using your phone or "
 "computer."
 msgstr ""
-"আপনার ফোন বা কম্পিউটার ব্যবহার করে আপনার স্বাস্থ্য ও সুস্থতা সম্পর্কে প্রশ্নাবলীর উত্তর "
-"দিন।"
+"আপনার ফোন বা কম্পিউটার ব্যবহার করে আপনার স্বাস্থ্য ও সুস্থতা সম্পর্কে "
+"প্রশ্নাবলীর উত্তর দিন।"
 
 #: templates/index.html:58 templates/index.html:79 templates/index.html:100
 msgid "Login to Start"
@@ -1962,16 +1987,18 @@ msgstr "স্বাস্থ্যসেবকদের জন্য"
 #: templates/index.html:75
 msgid "Understand the important health issues during treatment and followup."
 msgstr ""
-"চিকিৎসা এবং চিকিৎসার পরে পর্যবেক্ষণের সময় স্বাস্থ্য সম্পর্কিত অসুবিধার ব্যাপারে জানুন"
+"চিকিৎসা এবং চিকিৎসার পরে পর্যবেক্ষণের সময় স্বাস্থ্য সম্পর্কিত অসুবিধার "
+"ব্যাপারে জানুন"
 
 #: templates/index.html:93
 msgid "Questionnaire Creators"
-msgstr "প্রশ্নাবলী নির্দেশনা"
+msgstr "প্রশ্নাবলী নির্মাতারা"
 
 #: templates/index.html:96
 msgid ""
 "Add electronic versions of Patient Reported Outcome / Experience Measures"
-msgstr "রোগী দ্বারা বর্ণিত ফলাফল ও অভিজ্ঞতা পরিমাপের ইলেকট্রনিক সংস্করণ যোগ করুন"
+msgstr ""
+"রোগী দ্বারা বর্ণিত ফলাফল ও অভিজ্ঞতা পরিমাপের ইলেকট্রনিক সংস্করণ যোগ করুন"
 
 #: templates/index.html:122
 msgid "Answer Questionnaires"
@@ -1987,8 +2014,8 @@ msgstr "আপনার স্বাস্থ্য ও সুস্থতা �
 msgid "My Questionnaires"
 msgstr "আমার প্রশ্নাবলী"
 
-#: templates/index.html:147 templates/navbar.html:113 templates/navbar.html:299
-#: templates/patientapp/patient_portal.html:5
+#: templates/index.html:147 templates/navbar.html:113
+#: templates/navbar.html:299 templates/patientapp/patient_portal.html:5
 msgid "My Portal"
 msgstr "আমার পোর্টাল"
 
@@ -2037,19 +2064,20 @@ msgid ""
 "SATHI aims to improve patient care by enabling integration of electronic "
 "patient-reported outcome and experience measures in routine clinical "
 "practice. The software is released under an open source Apache 2.0 liscence "
-"to accelerate developement and adoption. SATHI is also free software and can "
-"be installed and used by any organization. Our goal is to empower patients "
+"to accelerate developement and adoption. SATHI is also free software and can"
+" be installed and used by any organization. Our goal is to empower patients "
 "to actively participate in their healthcare journey while providing "
 "healthcare providers with insights into these issues to improve the patient-"
 "provider relationship."
 msgstr ""
-"সাথী'র লক্ষ্য হল নিয়মিত চিকিৎসা পদ্ধতিতে রোগী দ্বারা বর্ণিত ফলাফল ও অভিজ্ঞতা "
-"পরিমাপের ইলেকট্রনিক সংযোজন সক্ষম করে রোগীর যত্ন উন্নত করা। সফটওয়্যারটি উন্নয়ন ও "
-"গ্রহণযোগ্যতা ত্বরান্বিত করতে ওপেন সোর্স Apache 2.0 লাইসেন্সের অধীনে প্রকাশিত। সাথী "
-"একটি বিনামূল্যের সফটওয়্যার এবং যেকোনো প্রতিষ্ঠান এটি ইনস্টল ও ব্যবহার করতে পারে। "
-"আমাদের লক্ষ্য হল রোগীদের তাদের স্বাস্থ্যসেবা যাত্রায় সক্রিয়ভাবে অংশগ্রহণ করতে সক্ষম "
-"করা এবং স্বাস্থ্যসেবা প্রদানকারীদের এই বিষয়গুলি সম্পর্কে অন্তর্দৃষ্টি প্রদান করে রোগী-"
-"প্রদানকারী সম্পর্ক উন্নত করা।"
+"সাথী'র লক্ষ্য হল নিয়মিত চিকিৎসা পদ্ধতিতে রোগী দ্বারা বর্ণিত ফলাফল ও "
+"অভিজ্ঞতা পরিমাপের ইলেকট্রনিক সংযোজন সক্ষম করে রোগীর যত্ন উন্নত করা। "
+"সফটওয়্যারটি উন্নয়ন ও গ্রহণযোগ্যতা ত্বরান্বিত করতে ওপেন সোর্স Apache 2.0 "
+"লাইসেন্সের অধীনে প্রকাশিত। সাথী একটি বিনামূল্যের সফটওয়্যার এবং যেকোনো "
+"প্রতিষ্ঠান এটি ইনস্টল ও ব্যবহার করতে পারে। আমাদের লক্ষ্য হল রোগীদের তাদের "
+"স্বাস্থ্যসেবা যাত্রায় সক্রিয়ভাবে অংশগ্রহণ করতে সক্ষম করা এবং স্বাস্থ্যসেবা"
+" প্রদানকারীদের এই বিষয়গুলি সম্পর্কে অন্তর্দৃষ্টি প্রদান করে রোগী-প্রদানকারী"
+" সম্পর্ক উন্নত করা।"
 
 #: templates/index.html:243
 msgid "Key Features"
@@ -2059,7 +2087,8 @@ msgstr "মূল বৈশিষ্ট্য"
 msgid ""
 "Any type of patient reported outcome and experience measures can be "
 "integrated."
-msgstr "যেকোনো ধরনের রোগী দ্বারা বর্ণিত ফলাফল ও অভিজ্ঞতা পরিমাপ সংযোজন করা যায়।"
+msgstr ""
+"যেকোনো ধরনের রোগী দ্বারা বর্ণিত ফলাফল ও অভিজ্ঞতা পরিমাপ সংযোজন করা যায়।"
 
 #: templates/index.html:248
 msgid "Translations can be integrated for each questionnaire "
@@ -2070,27 +2099,29 @@ msgid ""
 "Native multi-lingual support and internationalization thanks to the awesome "
 "Django Project which currently supports "
 msgstr ""
-"চমৎকার Django প্রজেক্টের জন্য স্থানীয় বহুভাষিক সমর্থন ও আন্তর্জাতিকীকরণ যা বর্তমানে "
-"সমর্থন করে"
+"চমৎকার Django প্রজেক্টের জন্য স্থানীয় বহুভাষিক সমর্থন ও আন্তর্জাতিকীকরণ যা "
+"বর্তমানে সমর্থন করে"
 
 #: templates/index.html:250
 msgid ""
 "Integration of media elements like audio, video and images in the questions "
 "to enable design of modern questionnaires."
 msgstr ""
-"আধুনিক প্রশ্নাবলী ডিজাইন করতে প্রশ্নে অডিও, ভিডিও এবং ছবির মতো মিডিয়া উপাদান "
-"সংযোজন।"
+"আধুনিক প্রশ্নাবলী ডিজাইন করতে প্রশ্নে অডিও, ভিডিও এবং ছবির মতো মিডিয়া "
+"উপাদান সংযোজন।"
 
 #: templates/index.html:251
 msgid "Providers can review responses provided over a period of time."
 msgstr ""
-"প্রদানকারীরা একটি নির্দিষ্ট সময়ের মধ্যে দেওয়া উত্তরগুলি পর্যালোচনা করতে পারেন।"
+"প্রদানকারীরা একটি নির্দিষ্ট সময়ের মধ্যে দেওয়া উত্তরগুলি পর্যালোচনা করতে "
+"পারেন।"
 
 #: templates/index.html:252
 msgid ""
 "Automatic guidance about the important healthcare issues based on the PROMs."
 msgstr ""
-"PROM-এর উপর ভিত্তি করে গুরুত্বপূর্ণ স্বাস্থ্যসেবা বিষয়গুলি সম্পর্কে স্বয়ংক্রিয় নির্দেশনা।"
+"PROM-এর উপর ভিত্তি করে গুরুত্বপূর্ণ স্বাস্থ্যসেবা বিষয়গুলি সম্পর্কে "
+"স্বয়ংক্রিয় নির্দেশনা।"
 
 #: templates/index.html:253
 msgid ""
@@ -2098,8 +2129,8 @@ msgid ""
 "same questionnaire during their healthcare journey and compare it with the "
 "current patient."
 msgstr ""
-"অন্যান্য রোগীদের স্বাস্থ্যসেবা যাত্রায় একই প্রশ্নাবলীতে প্রাপ্ত সমন্বিত উত্তরগুলি দেখার "
-"এবং বর্তমান রোগীর সাথে তুলনা করার ক্ষমতা।"
+"অন্যান্য রোগীদের স্বাস্থ্যসেবা যাত্রায় একই প্রশ্নাবলীতে প্রাপ্ত সমন্বিত "
+"উত্তরগুলি দেখার এবং বর্তমান রোগীর সাথে তুলনা করার ক্ষমতা।"
 
 #: templates/index.html:266
 msgid "System Statistics"
@@ -2136,7 +2167,8 @@ msgstr "অথেন্টিকেটর অ্যাপ সক্রিয় 
 
 #: templates/mfa/activate_totp.html:10
 msgid "Set up two-factor authentication using an authenticator app"
-msgstr "একটি অথেন্টিকেটর অ্যাপ ব্যবহার করে দুই-ফ্যাক্টর প্রমাণীকরণ সেট আপ করুন"
+msgstr ""
+"একটি অথেন্টিকেটর অ্যাপ ব্যবহার করে দুই-ফ্যাক্টর প্রমাণীকরণ সেট আপ করুন"
 
 #: templates/mfa/activate_totp.html:25
 msgid "Download an Authenticator App"
@@ -2144,7 +2176,7 @@ msgstr "অথেন্টিকেটর অ্যাপ ডাউনলোড 
 
 #: templates/mfa/activate_totp.html:28
 msgid "Install one of these apps on your phone:"
-msgstr "একটি এস্প্লিকেশন আপলোড করুন:"
+msgstr "আপনার ফোনে এগুলো থেকে যেকোনো একটি অ্যাপ ইনস্টল করুন:"
 
 #: templates/mfa/activate_totp.html:48
 msgid "Scan the QR Code"
@@ -2174,7 +2206,8 @@ msgstr "এই কোডটি আপনার অথেন্টিকেটর
 msgid "Enter the Verification Code"
 msgstr "যাচাইকরণ কোডটি প্রবেশ করুন"
 
-#: templates/mfa/activate_totp.html:93 templates/mfa/totp/activate_form.html:91
+#: templates/mfa/activate_totp.html:93
+#: templates/mfa/totp/activate_form.html:91
 msgid "Enter the 6-digit code from your authenticator app:"
 msgstr "আপনার অথেন্টিকেটর অ্যাপ থেকে ৬-অঙ্কের কোডটি প্রবেশ করুন:"
 
@@ -2198,8 +2231,8 @@ msgid ""
 "Your account is protected by two-factor authentication. Please enter an "
 "authenticator code:"
 msgstr ""
-"আপনার অ্যাকাউন্টটি দুই-ফ্যাক্টর প্রমাণীকরণের সাহায্যে সুরক্ষিত। আপনার অথেন্টিকেটর "
-"কোডটি প্রবেশ করুন:"
+"আপনার অ্যাকাউন্টটি দুই-ফ্যাক্টর প্রমাণীকরণের সাহায্যে সুরক্ষিত। আপনার "
+"অথেন্টিকেটর কোডটি প্রবেশ করুন:"
 
 #: templates/mfa/authenticate.html:17
 msgid "Enter Authentication Code"
@@ -2222,8 +2255,9 @@ msgid ""
 "Open your authenticator app and enter the 6-digit code. If you don't have "
 "access to your authenticator, you can use a recovery code instead."
 msgstr ""
-"আপনার অথেন্টিকেটর অ্যাপ খুলুন এবং ৬-অঙ্কের কোডটি প্রবেশ করুন।আপনার যদি অথেন্টিকেটরে "
-"অ্যাক্সেস না থাকে, তাহলে আপনি একটি রিকভারি কোড ব্যবহার করতে পারেন।"
+"আপনার অথেন্টিকেটর অ্যাপ খুলুন এবং ৬-অঙ্কের কোডটি প্রবেশ করুন।আপনার যদি "
+"অথেন্টিকেটরে অ্যাক্সেস না থাকে, তাহলে আপনি একটি রিকভারি কোড ব্যবহার করতে "
+"পারেন।"
 
 #: templates/mfa/deactivate_totp.html:5 templates/mfa/deactivate_totp.html:10
 #: templates/mfa/totp/deactivate_form.html:5
@@ -2246,17 +2280,17 @@ msgid ""
 "Deactivating your authenticator app will reduce the security of your "
 "account. You will only need your password to log in."
 msgstr ""
-"আপনার অথেন্টিকেটর অ্যাপ নিষ্ক্রিয় করা আপনার অ্যাকাউন্টের নিরাপত্তা হ্রাস করবে।লগইন "
-"করতে আপনার শুধুমাত্র পাসওয়ার্ডের প্রয়োজন হবে।"
+"আপনার অথেন্টিকেটর অ্যাপ নিষ্ক্রিয় করা আপনার অ্যাকাউন্টের নিরাপত্তা হ্রাস "
+"করবে।লগইন করতে আপনার শুধুমাত্র পাসওয়ার্ডের প্রয়োজন হবে।"
 
 #: templates/mfa/deactivate_totp.html:39
 #: templates/mfa/totp/deactivate_form.html:49
 msgid ""
-"Are you sure you want to deactivate your authenticator app? This action will "
-"remove two-factor authentication from your account."
+"Are you sure you want to deactivate your authenticator app? This action will"
+" remove two-factor authentication from your account."
 msgstr ""
-"আপনি কি নিশ্চিত যে আপনি আপনার অথেন্টিকেটর অ্যাপ নিষ্ক্রিয় করতে চান?এই পদক্ষেপটি "
-"আপনার অ্যাকাউন্ট থেকে দুই-ফ্যাক্টর প্রমাণীকরণ সরিয়ে দেবে।"
+"আপনি কি নিশ্চিত যে আপনি আপনার অথেন্টিকেটর অ্যাপ নিষ্ক্রিয় করতে চান?এই "
+"পদক্ষেপটি আপনার অ্যাকাউন্ট থেকে দুই-ফ্যাক্টর প্রমাণীকরণ সরিয়ে দেবে।"
 
 #: templates/mfa/deactivate_totp.html:69
 msgid "Yes, Deactivate"
@@ -2286,8 +2320,8 @@ msgstr "নিরাপদ কী"
 #, python-format
 msgid "You have added %(count)s security key."
 msgid_plural "You have added %(count)s security keys."
-msgstr[0] "আপনি %(count)sটি নিরাপত্তা কী যোগ করেছেন।"
-msgstr[1] "আপনি %(count)sটি নিরাপত্তা কী যোগ করেছেন।"
+msgstr[0] "আপনি %(count)sটি নিরাপত্তা কী যুক্ত করেছেন।"
+msgstr[1] "আপনি %(count)sটি নিরাপত্তা কী যুক্ত করেছেন।"
 
 #: templates/mfa/index.html:54
 msgid "Manage"
@@ -2317,8 +2351,12 @@ msgid ""
 "There is %(unused_count)s out of %(total_count)s recovery codes available."
 msgid_plural ""
 "There are %(unused_count)s out of %(total_count)s recovery codes available."
-msgstr[0] "%(total_count)sটি রিকভারি কোডের মধ্যে %(unused_count)sটি উপলব্ধ।"
-msgstr[1] "%(total_count)sটি রিকভারি কোডের মধ্যে %(unused_count)sটি উপলব্ধ।"
+msgstr[0] ""
+"%(unused_count)sটি রিকভারি কোড এখনো ব্যবহারযোগ্য (মোট %(total_count)s-এর "
+"মধ্যে)।"
+msgstr[1] ""
+"%(unused_count)sটি রিকভারি কোড এখনো ব্যবহারযোগ্য (মোট %(total_count)s-এর "
+"মধ্যে)।"
 
 #: templates/mfa/index.html:78
 msgid "No recovery codes set up."
@@ -2358,12 +2396,14 @@ msgid ""
 "sensitive account settings. Enter the 6-digit code from your authenticator "
 "app."
 msgstr ""
-"নিরাপত্তার কারণে, সংবেদনশীল অ্যাকাউন্ট সেটিংসে অ্যাক্সেস করার আগে আপনার পরিচয় "
-"যাচাই করতে হবে। আপনার অথেন্টিকেটর অ্যাপ থেকে ৬-অঙ্কের কোডটি লিখুন।"
+"নিরাপত্তার কারণে, সংবেদনশীল অ্যাকাউন্ট সেটিংসে অ্যাক্সেস করার আগে আপনার "
+"পরিচয় যাচাই করতে হবে। আপনার অথেন্টিকেটর অ্যাপ থেকে ৬-অঙ্কের কোডটি লিখুন।"
 
 #: templates/mfa/recovery_codes/generate.html:12
-msgid "You are about to generate a new set of recovery codes for your account."
-msgstr "আপনি আপনার অ্যাকাউন্টের জন্য একটি নতুন রিকভারি কোড সেট তৈরি করতে যাচ্ছেন।"
+msgid ""
+"You are about to generate a new set of recovery codes for your account."
+msgstr ""
+"আপনি আপনার অ্যাকাউন্টের জন্য একটি নতুন রিকভারি কোড সেট তৈরি করতে যাচ্ছেন।"
 
 #: templates/mfa/recovery_codes/generate.html:17
 msgid "Generate New Recovery Codes"
@@ -2384,11 +2424,11 @@ msgstr "আপনি কি নিশ্চিত?"
 
 #: templates/mfa/recovery_codes/generate.html:54
 msgid ""
-"Generating new recovery codes will replace all existing codes. Make sure you "
-"have saved your current codes if needed."
+"Generating new recovery codes will replace all existing codes. Make sure you"
+" have saved your current codes if needed."
 msgstr ""
-"নতুন রিকভারি কোড তৈরি করলে সব বিদ্যমান কোড প্রতিস্থাপিত হবে। প্রয়োজন হলে আপনার "
-"বর্তমান কোডগুলি সংরক্ষণ করেছেন কিনা নিশ্চিত করুন।"
+"নতুন রিকভারি কোড তৈরি করলে সব বিদ্যমান কোড প্রতিস্থাপিত হবে। প্রয়োজন হলে "
+"আপনার বর্তমান কোডগুলি সংরক্ষণ করেছেন কিনা নিশ্চিত করুন।"
 
 #: templates/mfa/recovery_codes/generate.html:95
 msgid "What happens next?"
@@ -2424,8 +2464,8 @@ msgid ""
 "Store these recovery codes in a safe place. Each code can only be used once "
 "to access your account if you lose your authenticator device."
 msgstr ""
-"এই রিকভারি কোডগুলি একটি নিরাপদ স্থানে সংরক্ষণ করুন। আপনি যদি আপনার অথেন্টিকেটর "
-"ডিভাইস হারান, তাহলে প্রতিটি কোড মাত্র একবার ব্যবহার করা যাবে।"
+"এই রিকভারি কোডগুলি একটি নিরাপদ স্থানে সংরক্ষণ করুন। আপনি যদি আপনার "
+"অথেন্টিকেটর ডিভাইস হারান, তাহলে প্রতিটি কোড মাত্র একবার ব্যবহার করা যাবে।"
 
 #: templates/mfa/recovery_codes/index.html:45
 msgid "Unused codes"
@@ -2465,9 +2505,9 @@ msgid ""
 "below with your authenticator app. Then, input the verification code "
 "generated by the app below."
 msgstr ""
-"আপনার অ্যাকাউন্টকে দুই-ফ্যাক্টর প্রমাণীকরণ দিয়ে সুরক্ষিত করতে, আপনার অথেন্টিকেটর অ্যাপ "
-"দিয়ে নীচের QR কোডটি স্ক্যান করুন। তারপর, অ্যাপ দ্বারা তৈরি যাচাইকরণ কোডটি নীচে "
-"লিখুন।"
+"আপনার অ্যাকাউন্টকে দুই-ফ্যাক্টর প্রমাণীকরণ দিয়ে সুরক্ষিত করতে, আপনার "
+"অথেন্টিকেটর অ্যাপ দিয়ে নীচের QR কোডটি স্ক্যান করুন। তারপর, অ্যাপ দ্বারা "
+"তৈরি যাচাইকরণ কোডটি নীচে লিখুন।"
 
 #: templates/mfa/totp/activate_form.html:17
 msgid "Setup Two-Factor Authentication"
@@ -2500,8 +2540,8 @@ msgid ""
 "You can store this secret and use it to reinstall your authenticator app at "
 "a later time."
 msgstr ""
-"আপনি এই গোপনীয় কোডটি সংরক্ষণ করতে পারেন এবং পরে আপনার অথেন্টিকেটর অ্যাপ পুনরায় "
-"ইনস্টল করতে ব্যবহার করতে পারেন।"
+"আপনি এই গোপনীয় কোডটি সংরক্ষণ করতে পারেন এবং পরে আপনার অথেন্টিকেটর অ্যাপ "
+"পুনরায় ইনস্টল করতে ব্যবহার করতে পারেন।"
 
 #: templates/mfa/totp/activate_form.html:74
 msgid "Authenticator secret"
@@ -2509,11 +2549,11 @@ msgstr "অথেন্টিকেটর গোপনীয় কোড"
 
 #: templates/mfa/totp/activate_form.html:81
 msgid ""
-"Enter this code manually in your authenticator app if you cannot scan the QR "
-"code."
+"Enter this code manually in your authenticator app if you cannot scan the QR"
+" code."
 msgstr ""
-"আপনি QR কোড স্ক্যান করতে না পারলে আপনার অথেন্টিকেটর অ্যাপে এই কোডটি ম্যানুয়ালি "
-"লিখুন।"
+"আপনি QR কোড স্ক্যান করতে না পারলে আপনার অথেন্টিকেটর অ্যাপে এই কোডটি "
+"ম্যানুয়ালি লিখুন।"
 
 #: templates/mfa/totp/activate_form.html:89
 msgid "Enter Verification Code"
@@ -2525,19 +2565,20 @@ msgstr "নিরাপত্তা পরামর্শ"
 
 #: templates/mfa/totp/activate_form.html:138
 msgid ""
-"Keep your authenticator app secure and backed up. If you lose access to your "
-"device, you can use recovery codes to regain access to your account."
+"Keep your authenticator app secure and backed up. If you lose access to your"
+" device, you can use recovery codes to regain access to your account."
 msgstr ""
-"আপনার অথেন্টিকেটর অ্যাপ সুরক্ষিত এবং ব্যাকআপ রাখুন। আপনি যদি আপনার ডিভাইসে অ্যাক্সেস "
-"হারান, তাহলে আপনার অ্যাকাউন্টে পুনরায় অ্যাক্সেস পেতে রিকভারি কোড ব্যবহার করতে "
-"পারেন।"
+"আপনার অথেন্টিকেটর অ্যাপ সুরক্ষিত এবং ব্যাকআপ রাখুন। আপনি যদি আপনার ডিভাইসে "
+"অ্যাক্সেস হারান, তাহলে আপনার অ্যাকাউন্টে পুনরায় অ্যাক্সেস পেতে রিকভারি কোড "
+"ব্যবহার করতে পারেন।"
 
 #: templates/mfa/totp/deactivate_form.html:12
 msgid ""
 "You are about to deactivate authenticator app based authentication. Are you "
 "sure?"
 msgstr ""
-"আপনি অথেন্টিকেটর অ্যাপ ভিত্তিক প্রমাণীকরণ নিষ্ক্রিয় করতে যাচ্ছেন। আপনি কি নিশ্চিত?"
+"আপনি অথেন্টিকেটর অ্যাপ ভিত্তিক প্রমাণীকরণ নিষ্ক্রিয় করতে যাচ্ছেন। আপনি কি "
+"নিশ্চিত?"
 
 #: templates/mfa/totp/deactivate_form.html:17
 msgid "Confirm Deactivation"
@@ -2556,13 +2597,13 @@ msgid ""
 "If you choose to trust this browser, you will not be asked for a "
 "verification code the next time you sign in."
 msgstr ""
-"আপনি যদি এই ব্রাউজারকে বিশ্বাস করেন, তাহলে পরবর্তী সাইন ইনের সময় আপনার কাছে "
-"যাচাইকরণ কোড চাওয়া হবে না।"
+"আপনি যদি এই ব্রাউজারকে বিশ্বাস করেন, তাহলে পরবর্তী সাইন ইনের সময় আপনার কাছে"
+" যাচাইকরণ কোড চাওয়া হবে না।"
 
 #: templates/mfa/trust.html:60
 #, python-format
 msgid "Trust for %(period)s"
-msgstr "%(period)s এর জন্য বিশ্বাস করুন"
+msgstr "%(period)s এর জন্য বিশ্বস্ত রাখুন"
 
 #: templates/mfa/trust.html:70
 msgid "Don't Trust"
@@ -2578,9 +2619,9 @@ msgid ""
 "authentication for future logins. Only trust devices you own and use "
 "regularly."
 msgstr ""
-"এই ব্রাউজারকে বিশ্বাস করলে আপনার ডিভাইস মনে রাখা হবে এবং ভবিষ্যতের লগইনে দুই-"
-"ফ্যাক্টর প্রমাণীকরণ এড়িয়ে যাবে। শুধুমাত্র আপনার নিজের এবং নিয়মিত ব্যবহৃত ডিভাইসে "
-"বিশ্বাস করুন।"
+"এই ব্রাউজারকে বিশ্বাস করলে আপনার ডিভাইস মনে রাখা হবে এবং ভবিষ্যতের লগইনে "
+"দুই-ফ্যাক্টর প্রমাণীকরণ এড়িয়ে যাবে। শুধুমাত্র আপনার নিজের এবং নিয়মিত "
+"ব্যবহৃত ডিভাইসে বিশ্বাস করুন।"
 
 #: templates/navbar.html:15 templates/navbar.html:216
 msgid "Home"
@@ -2595,10 +2636,9 @@ msgstr "তফসিল ক্যালেন্ডার"
 #: templates/promapp/global_schedule_calendar.html:98
 #: templates/promapp/schedule_statistics.html:5
 #: templates/promapp/schedule_statistics.html:11
-#, fuzzy
 #| msgid "System Statistics"
 msgid "Statistics"
-msgstr "সিস্টেম পরিসংখ্যান"
+msgstr "পরিসংখ্যান"
 
 #: templates/navbar.html:26 templates/navbar.html:226
 msgid "Instruments"
@@ -2666,7 +2706,7 @@ msgstr "প্রশ্নাবলীর প্রতিক্রিয়া �
 #: templates/patientapp/project_list.html:10
 #: templates/promapp/questionnaire_export_patient_list.html:71
 msgid "Projects"
-msgstr ""
+msgstr "প্রকল্পসমূহ"
 
 #: templates/navbar.html:103 templates/navbar.html:289
 msgid "Admin"
@@ -2722,15 +2762,19 @@ msgstr "রোগ নির্ণয় মুছে ফেলুন"
 
 #: templates/patientapp/diagnosis_confirm_delete.html:20
 msgid ""
-"Are you sure you want to delete this diagnosis? This action cannot be undone."
+"Are you sure you want to delete this diagnosis? This action cannot be "
+"undone."
 msgstr ""
-"আপনি কি নিশ্চিত যে এই রোগ নির্ণয়টি মুছে ফেলতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো "
-"যাবে না।"
+"আপনি কি নিশ্চিত যে এই রোগ নির্ণয়টি মুছে ফেলতে চান? এই কাজটি পূর্বাবস্থায় "
+"ফেরানো যাবে না।"
 
 #: templates/patientapp/diagnosis_form.html:62
 msgid ""
-"Opens in a new tab. After adding, refresh this page to see the new diagnosis."
-msgstr "নতুন ট্যাবে খুলবে। যোগ করার পর, নতুন রোগ নির্ণয় দেখতে এই পেজটি রিফ্রেশ করুন।"
+"Opens in a new tab. After adding, refresh this page to see the new "
+"diagnosis."
+msgstr ""
+"নতুন ট্যাবে খুলবে। যোগ করার পর, নতুন রোগ নির্ণয় দেখতে এই পেজটি রিফ্রেশ "
+"করুন।"
 
 #: templates/patientapp/diagnosis_form.html:73
 #: templates/patientapp/treatment_form.html:143
@@ -2750,11 +2794,11 @@ msgstr "নতুন রোগ নির্ণয়ের ধরন যোগ �
 
 #: templates/patientapp/diagnosislist_form.html:14
 msgid ""
-"Add a new diagnosis type to the system. This will be available for selection "
-"when adding patient diagnoses."
+"Add a new diagnosis type to the system. This will be available for selection"
+" when adding patient diagnoses."
 msgstr ""
-"সিস্টেমে একটি নতুন রোগ নির্ণয়ের ধরন যোগ করুন। রোগীর রোগ নির্ণয় যোগ করার সময় এটি "
-"নির্বাচনের জন্য উপলব্ধ হবে।"
+"সিস্টেমে একটি নতুন রোগ নির্ণয়ের ধরন যোগ করুন। রোগীর রোগ নির্ণয় যোগ করার "
+"সময় এটি নির্বাচনের জন্য উপলব্ধ হবে।"
 
 #: templates/patientapp/diagnosislist_form.html:32
 msgid "Add Diagnosis Type"
@@ -2874,8 +2918,8 @@ msgid ""
 "You haven't responded to the selected items yet, or try selecting different "
 "items to view your response trends."
 msgstr ""
-"আপনি এখনও নির্বাচিত আইটেমগুলিতে প্রতিক্রিয়া জানাননি, অথবা আপনার প্রতিক্রিয়ার ধরন "
-"দেখতে বিভিন্ন আইটেম নির্বাচন করে দেখুন।"
+"আপনি এখনও নির্বাচিত আইটেমগুলিতে প্রতিক্রিয়া জানাননি, অথবা আপনার "
+"প্রতিক্রিয়ার ধরন দেখতে বিভিন্ন আইটেম নির্বাচন করে দেখুন।"
 
 #: templates/patientapp/partials/patient_portal_plots.html:132
 msgid "No response data yet"
@@ -2886,7 +2930,8 @@ msgid ""
 "Complete some questionnaires to see your response trends and patterns over "
 "time."
 msgstr ""
-"সময়ের সাথে আপনার প্রতিক্রিয়ার ধরন এবং প্যাটার্ন দেখতে কিছু প্রশ্নাবলী সম্পূর্ণ করুন।"
+"সময়ের সাথে আপনার প্রতিক্রিয়ার ধরন এবং প্যাটার্ন দেখতে কিছু প্রশ্নাবলী "
+"সম্পূর্ণ করুন।"
 
 #: templates/patientapp/partials/patient_table.html:27
 #: templates/promapp/components/filters_section.html:287
@@ -3277,11 +3322,11 @@ msgid_plural ""
 "                            "
 msgstr[0] ""
 "\n"
-"                            %(counter)s টি রেসপন্সের মধ্যে ১০টি দেখানো হচ্ছে\n"
+"                            মোট %(counter)sটি উত্তরের মধ্যে 10টি দেখানো হচ্ছে\n"
 "                            "
 msgstr[1] ""
 "\n"
-"                            %(counter)s টি রেসপন্সের মধ্যে ১০টি দেখানো হচ্ছে\n"
+"                            মোট %(counter)sটি উত্তরের মধ্যে 10টি দেখানো হচ্ছে\n"
 "                            "
 
 #: templates/patientapp/patient_portal.html:218
@@ -3353,14 +3398,14 @@ msgstr "সুরক্ষা সতর্কতা"
 #: templates/patientapp/patient_project_confirm_delete.html:72
 #, fuzzy
 #| msgid ""
-#| "Are you sure you want to delete this treatment type? This action cannot "
-#| "be undone."
+#| "Are you sure you want to delete this treatment type? This action cannot be "
+#| "undone."
 msgid ""
 "This action will remove the patient from the project. This action cannot be "
 "undone."
 msgstr ""
-"আপনি কি নিশ্চিত যে এই চিকিৎসার ধরন মুছে ফেলতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো "
-"যাবে না।"
+"আপনি কি নিশ্চিত যে এই চিকিৎসার ধরন মুছে ফেলতে চান? এই কাজটি পূর্বাবস্থায় "
+"ফেরানো যাবে না।"
 
 #: templates/patientapp/patient_project_confirm_delete.html:76
 msgid "The patient was enrolled on"
@@ -3607,8 +3652,8 @@ msgstr "রোগীর প্রশ্নাবলী পরিচালনা 
 #: templates/patientapp/redcap/redcap_dashboard.html:171
 msgid ""
 "Map REDCap study IDs to SATHI patients and match questionnaire submissions "
-"to REDCap events/instances. This step requires form mappings to be completed "
-"first."
+"to REDCap events/instances. This step requires form mappings to be completed"
+" first."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_dashboard.html:177
@@ -3697,7 +3742,8 @@ msgstr "কোড ডাউনলোড করুন"
 
 #: templates/patientapp/redcap/redcap_export.html:55
 msgid ""
-"No form mappings configured yet. Please set up form and field mappings first."
+"No form mappings configured yet. Please set up form and field mappings "
+"first."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:63
@@ -3765,8 +3811,8 @@ msgstr "নির্বাচিত"
 
 #: templates/patientapp/redcap/redcap_export.html:112
 msgid ""
-"No patients with a REDCap study ID mapping found. Please assign study IDs on "
-"the Patient IDs page first."
+"No patients with a REDCap study ID mapping found. Please assign study IDs on"
+" the Patient IDs page first."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:116
@@ -3781,8 +3827,8 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:130
 msgid ""
-"Download a CSV file formatted for REDCap import. You will upload it manually "
-"in REDCap."
+"Download a CSV file formatted for REDCap import. You will upload it manually"
+" in REDCap."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:142
@@ -3852,10 +3898,9 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:186
 #: templates/promapp/questionnaire_response.html:586
-#, fuzzy
 #| msgid "End Date"
 msgid "Date"
-msgstr "শেষ তারিখ"
+msgstr "তারিখ"
 
 #: templates/patientapp/redcap/redcap_export.html:187
 #, fuzzy
@@ -4023,8 +4068,7 @@ msgstr "MFA সেটিংসে ফিরে যান"
 #, python-format
 msgid ""
 "\n"
-"          You are about to delete the mapping between <strong>%(form_name)s</"
-"strong> and <strong>%(questionnaire_name)s</strong>.\n"
+"          You are about to delete the mapping between <strong>%(form_name)s</strong> and <strong>%(questionnaire_name)s</strong>.\n"
 "        "
 msgstr ""
 
@@ -4077,8 +4121,8 @@ msgstr ""
 #: templates/patientapp/redcap/redcap_form_mapping_form.html:48
 msgid ""
 "When a form is part of an event, repeating, or in a repeating event, the "
-"system cannot automatically determine which questionnaire submission maps to "
-"which REDCap instance. Setting this field allows the system to compare the "
+"system cannot automatically determine which questionnaire submission maps to"
+" which REDCap instance. Setting this field allows the system to compare the "
 "questionnaire submission date against an existing date already recorded in "
 "REDCap (e.g. a visit date in another form) and suggest the closest match "
 "automatically. This is optional — you can still assign matches manually."
@@ -4152,8 +4196,8 @@ msgstr "প্রশ্নাবলীর বিবরণ"
 
 #: templates/patientapp/redcap/redcap_form_mappings.html:36
 msgid ""
-"REDCap metadata has not been fetched yet. Go back and click 'Fetch Metadata' "
-"to load forms and fields from REDCap before adding mappings."
+"REDCap metadata has not been fetched yet. Go back and click 'Fetch Metadata'"
+" to load forms and fields from REDCap before adding mappings."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_form_mappings.html:52
@@ -4202,8 +4246,8 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_form_mappings.html:124
 msgid ""
-"No field mappings configured. Data export will not include any questionnaire "
-"responses."
+"No field mappings configured. Data export will not include any questionnaire"
+" responses."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_form_mappings.html:126
@@ -4272,8 +4316,7 @@ msgstr "ড্যাশবোর্ডে ফিরে যান"
 #, python-format
 msgid ""
 "\n"
-"          You are about to delete the configuration for <strong>%(url)s</"
-"strong>.\n"
+"          You are about to delete the configuration for <strong>%(url)s</strong>.\n"
 "        "
 msgstr ""
 
@@ -4343,9 +4386,7 @@ msgstr "জমা দেওয়ার তারিখ"
 #, python-format
 msgid ""
 "\n"
-"          You are about to clear <strong>%(count)s</strong> saved submission "
-"match(es) for patient <strong>%(patient_name)s</strong> (ID: "
-"%(patient_id)s).\n"
+"          You are about to clear <strong>%(count)s</strong> saved submission match(es) for patient <strong>%(patient_name)s</strong> (ID: %(patient_id)s).\n"
 "        "
 msgstr ""
 
@@ -4451,8 +4492,8 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_match_submissions.html:98
 msgid ""
-"Auto-suggestions unavailable. You may enter instance numbers manually or use "
-"sequential assignment."
+"Auto-suggestions unavailable. You may enter instance numbers manually or use"
+" sequential assignment."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_match_submissions.html:105
@@ -4570,8 +4611,7 @@ msgstr ""
 #, python-format
 msgid ""
 "\n"
-"          You are about to clear the REDCap study ID mapping for patient "
-"<strong>%(patient_name)s</strong> (ID: %(patient_id)s).\n"
+"          You are about to clear the REDCap study ID mapping for patient <strong>%(patient_name)s</strong> (ID: %(patient_id)s).\n"
 "        "
 msgstr ""
 
@@ -4651,9 +4691,9 @@ msgstr "জমা দেওয়ার তারিখ"
 #: templates/patientapp/redcap/redcap_patient_ids.html:71
 msgid ""
 "Shows how many questionnaire submissions are linked to REDCap instances. 'X "
-"of Y matched' means X submissions are linked to specific REDCap events/"
-"instances out of Y total submissions. Click 'Match Submissions' to link "
-"remaining submissions."
+"of Y matched' means X submissions are linked to specific REDCap "
+"events/instances out of Y total submissions. Click 'Match Submissions' to "
+"link remaining submissions."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_patient_ids.html:79
@@ -4809,8 +4849,8 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_patient_ids.html:391
 msgid ""
-"The following auto-matched patient IDs will be saved to the database. Please "
-"review before confirming."
+"The following auto-matched patient IDs will be saved to the database. Please"
+" review before confirming."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_patient_ids.html:413
@@ -5002,14 +5042,15 @@ msgstr ""
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:162
 msgid ""
 "The system uses this existing REDCap date field to automatically suggest "
-"which questionnaire submission maps to which event or instance, by comparing "
-"dates. Optional — you can still assign matches manually."
+"which questionnaire submission maps to which event or instance, by comparing"
+" dates. Optional — you can still assign matches manually."
 msgstr ""
 
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:75
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:168
 msgid ""
-"May belong to a different form — resolved automatically from REDCap metadata."
+"May belong to a different form — resolved automatically from REDCap "
+"metadata."
 msgstr ""
 
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:90
@@ -5040,10 +5081,11 @@ msgstr "চিকিৎসা মুছে দিন "
 
 #: templates/patientapp/treatment_confirm_delete.html:26
 msgid ""
-"Are you sure you want to delete this treatment? This action cannot be undone."
+"Are you sure you want to delete this treatment? This action cannot be "
+"undone."
 msgstr ""
-"আপনি কি নিশ্চিত যে এই চিকিৎসা মুছে ফেলতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো যাবে "
-"না।"
+"আপনি কি নিশ্চিত যে এই চিকিৎসা মুছে ফেলতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো "
+"যাবে না।"
 
 #: templates/patientapp/treatment_form.html:64
 msgid "Treatment Entry Guidelines"
@@ -5062,8 +5104,8 @@ msgid ""
 "Are you sure you want to delete this treatment type? This action cannot be "
 "undone."
 msgstr ""
-"আপনি কি নিশ্চিত যে এই চিকিৎসার ধরন মুছে ফেলতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো "
-"যাবে না।"
+"আপনি কি নিশ্চিত যে এই চিকিৎসার ধরন মুছে ফেলতে চান? এই কাজটি পূর্বাবস্থায় "
+"ফেরানো যাবে না।"
 
 #: templates/patientapp/treatment_type_list.html:35
 msgid "Created Date"
@@ -5220,11 +5262,12 @@ msgstr "পরামর্শ"
 #: templates/promapp/components/aggregation_metadata_card.html:89
 msgid ""
 "Try selecting 'Date of Registration' as the start date reference, or adjust "
-"the population filters to include more patients with the selected start date "
-"type."
+"the population filters to include more patients with the selected start date"
+" type."
 msgstr ""
-"শুরুর তারিখের রেফারেন্স হিসেবে 'নিবন্ধনের তারিখ' নির্বাচন করার চেষ্টা করুন, অথবা "
-"নির্বাচিত শুরুর তারিখের ধরন সহ আরও রোগী অন্তর্ভুক্ত করতে জনসংখ্যার ফিল্টার সমন্বয় করুন।"
+"শুরুর তারিখের রেফারেন্স হিসেবে 'নিবন্ধনের তারিখ' নির্বাচন করার চেষ্টা করুন, "
+"অথবা নির্বাচিত শুরুর তারিখের ধরন সহ আরও রোগী অন্তর্ভুক্ত করতে জনসংখ্যার "
+"ফিল্টার সমন্বয় করুন।"
 
 #: templates/promapp/components/aggregation_metadata_card.html:116
 msgid "With Data"
@@ -5240,18 +5283,19 @@ msgid ""
 "selecting a different questionnaire to include more responses in the "
 "aggregation."
 msgstr ""
-"সময়ের সীমা বাড়ানো, জমা দেওয়ার তারিখের ফিল্টার সমন্বয় করা, অথবা সমষ্টিতে আরও "
-"উত্তর অন্তর্ভুক্ত করতে একটি ভিন্ন প্রশ্নাবলী নির্বাচন করার চেষ্টা করুন।"
+"সময়ের সীমা বাড়ানো, জমা দেওয়ার তারিখের ফিল্টার সমন্বয় করা, অথবা সমষ্টিতে "
+"আরও উত্তর অন্তর্ভুক্ত করতে একটি ভিন্ন প্রশ্নাবলী নির্বাচন করার চেষ্টা করুন।"
 
 #: templates/promapp/components/aggregation_metadata_card.html:139
 #, fuzzy
 #| msgid ""
-#| "Individual results are shown with aggregated data from similar patients "
-#| "for comparison"
+#| "Individual results are shown with aggregated data from similar patients for "
+#| "comparison"
 msgid ""
 "Individual results are shown with aggregated data from similar patients for "
 "comparison. Detailed statistics will appear as plots load."
-msgstr "ব্যক্তিগত ফলাফল তুলনার জন্য অনুরূপ রোগীদের সমষ্টিগত ডেটার সাথে দেখানো হয়"
+msgstr ""
+"ব্যক্তিগত ফলাফল তুলনার জন্য অনুরূপ রোগীদের সমষ্টিগত ডেটার সাথে দেখানো হয়"
 
 #: templates/promapp/components/aggregation_metadata_card.html:152
 #: templates/promapp/components/aggregation_metadata_card.html:157
@@ -5279,7 +5323,8 @@ msgstr " প্লটে ত্রুটির বার সহ বিন্দ�
 msgid ""
 "Individual results are shown with aggregated data from similar patients for "
 "comparison"
-msgstr "ব্যক্তিগত ফলাফল তুলনার জন্য অনুরূপ রোগীদের সমষ্টিগত ডেটার সাথে দেখানো হয়"
+msgstr ""
+"ব্যক্তিগত ফলাফল তুলনার জন্য অনুরূপ রোগীদের সমষ্টিগত ডেটার সাথে দেখানো হয়"
 
 #: templates/promapp/components/aggregation_metadata_card.html:200
 #: templates/promapp/questionnaire_response.html:618
@@ -5310,7 +5355,8 @@ msgid ""
 "Composite scores combine multiple construct scales to provide an overall "
 "assessment."
 msgstr ""
-"যৌগিক স্কোর একটি সামগ্রিক মূল্যায়ন প্রদান করতে একাধিক গঠন স্কেলকে একত্রিত করে।"
+"যৌগিক স্কোর একটি সামগ্রিক মূল্যায়ন প্রদান করতে একাধিক গঠন স্কেলকে একত্রিত "
+"করে।"
 
 #: templates/promapp/components/composite_scores_vertical_tabs.html:16
 msgid "Select Composite Score:"
@@ -5622,8 +5668,8 @@ msgid ""
 "Scores are represented as a line plot joining the scores at each time point "
 "for a given patient."
 msgstr ""
-"স্কোরগুলি একটি লাইন প্লট হিসাবে উপস্থাপিত যা প্রতিটি সময় বিন্দুতে রোগীর স্কোরগুলি "
-"সংযুক্ত করে।"
+"স্কোরগুলি একটি লাইন প্লট হিসাবে উপস্থাপিত যা প্রতিটি সময় বিন্দুতে রোগীর "
+"স্কোরগুলি সংযুক্ত করে।"
 
 #: templates/promapp/components/help_card.html:78
 msgid "Points:"
@@ -5632,11 +5678,11 @@ msgstr "বিন্দু:"
 #: templates/promapp/components/help_card.html:78
 msgid ""
 "Black solid circles representing the actual scores for each time point. You "
-"can hover over the point to see the actual score value at that specific time "
-"point along with the date on which the response was provided."
+"can hover over the point to see the actual score value at that specific time"
+" point along with the date on which the response was provided."
 msgstr ""
-"কালো ভরাট বৃত্ত প্রতিটি সময় বিন্দুতে প্রকৃত স্কোর নির্দেশ করে। নির্দিষ্ট সময়ের প্রকৃত "
-"স্কোর মান এবং উত্তর দেওয়ার তারিখ দেখতে বিন্দুর উপর হভার করুন।"
+"কালো ভরাট বৃত্ত প্রতিটি সময় বিন্দুতে প্রকৃত স্কোর নির্দেশ করে। নির্দিষ্ট "
+"সময়ের প্রকৃত স্কোর মান এবং উত্তর দেওয়ার তারিখ দেখতে বিন্দুর উপর হভার করুন।"
 
 #: templates/promapp/components/help_card.html:84
 msgid "Threshold Score Line:"
@@ -5649,9 +5695,10 @@ msgid ""
 "others, scores below the threshold indicate improvement (e.g., symptom "
 "severity). This is represented as a straight line in the plot."
 msgstr ""
-"এটি ক্লিনিক্যাল তাৎপর্যের থ্রেশহোল্ড। কিছু গঠনের জন্য, থ্রেশহোল্ডের উপরে স্কোর উন্নতি "
-"নির্দেশ করে (যেমন, জীবনযাত্রার মান), অন্যদের জন্য থ্রেশহোল্ডের নীচে স্কোর উন্নতি "
-"নির্দেশ করে (যেমন, লক্ষণের তীব্রতা)। এটি প্লটে একটি সরল রেখা হিসাবে উপস্থাপিত।"
+"এটি ক্লিনিক্যাল তাৎপর্যের থ্রেশহোল্ড। কিছু গঠনের জন্য, থ্রেশহোল্ডের উপরে "
+"স্কোর উন্নতি নির্দেশ করে (যেমন, জীবনযাত্রার মান), অন্যদের জন্য থ্রেশহোল্ডের "
+"নীচে স্কোর উন্নতি নির্দেশ করে (যেমন, লক্ষণের তীব্রতা)। এটি প্লটে একটি সরল "
+"রেখা হিসাবে উপস্থাপিত।"
 
 #: templates/promapp/components/help_card.html:90
 msgid "Normative Score Line:"
@@ -5659,12 +5706,13 @@ msgstr "আদর্শ স্কোর লাইন:"
 
 #: templates/promapp/components/help_card.html:90
 msgid ""
-"This represents the population mean score for the construct. For example, in "
-"the EORTC QLQ C30, the normative score for Global Health Status is 61.3, and "
-"for the CX24 Symptom Experience, it is 22.1."
+"This represents the population mean score for the construct. For example, in"
+" the EORTC QLQ C30, the normative score for Global Health Status is 61.3, "
+"and for the CX24 Symptom Experience, it is 22.1."
 msgstr ""
-"এটি গঠনের জনসংখ্যার গড় স্কোর নির্দেশ করে। যেমন, EORTC QLQ C30-এ গ্লোবাল হেলথ "
-"স্ট্যাটাসের আদর্শ স্কোর ১৬৩.৩ এবং CX24 সিম্পটম এক্সপেরিয়েন্সের জন্য এটি ২২.১।"
+"এটি গঠনের জনসংখ্যার গড় স্কোর নির্দেশ করে। যেমন, EORTC QLQ C30-এ গ্লোবাল "
+"হেলথ স্ট্যাটাসের আদর্শ স্কোর ১৬৩.৩ এবং CX24 সিম্পটম এক্সপেরিয়েন্সের জন্য "
+"এটি ২২.১।"
 
 #: templates/promapp/components/help_card.html:96
 msgid "Normative score standard deviation bands:"
@@ -5673,7 +5721,8 @@ msgstr "আদর্শ স্কোর স্ট্যান্ডার্ড 
 #: templates/promapp/components/help_card.html:96
 msgid ""
 "Gray shaded bands around the normative score showing population variation."
-msgstr "আদর্শ স্কোরের চারপাশে ধূসর ছায়াযুক্ত ব্যান্ড যা জনসংখ্যার ভিন্নতা দেখায়।"
+msgstr ""
+"আদর্শ স্কোরের চারপাশে ধূসর ছায়াযুক্ত ব্যান্ড যা জনসংখ্যার ভিন্নতা দেখায়।"
 
 #: templates/promapp/components/help_card.html:102
 msgid "Aggregated score line plot:"
@@ -5684,8 +5733,8 @@ msgid ""
 "Dashed gray lines representing scores from other similar patients in the "
 "system used to generate the aggregated line plot. These are patient "
 "responses for the same construct and have been calculated to ensure that "
-"time intervals match. For example data of all patients who have responded at "
-"three months from their start of treamtent will be aggregated together "
+"time intervals match. For example data of all patients who have responded at"
+" three months from their start of treamtent will be aggregated together "
 "irrespective of the actual start dates. You can select the type of date to "
 "limit the aggregation further in the filters section above. Doing this will "
 "ensure that data of patients who have that particular date type available "
@@ -5694,11 +5743,12 @@ msgid ""
 "adjuvant radiotherapy and data of other patients will be excluded from "
 "calculation of the aggregated line plot."
 msgstr ""
-"ড্যাশড ধূসর রেখা সিস্টেমে অন্যান্য সমান রোগীদের স্কোর নির্দেশ করে যা সমন্বিত লাইন "
-"প্লট তৈরি করতে ব্যবহৃত। এগুলি একই গঠনের জন্য রোগীর প্রতিক্রিয়া এবং সময়ের ব্যবধান "
-"মিলেছে কিনা তা নিশ্চিত করতে গণনা করা হয়েছে। যেমন, চিকিৎসা শুরুর তিন মাস পরে "
-"উত্তর দেওয়া সব রোগীর তথ্য প্রকৃত শুরুর তারিখ নির্বিশেষে একত্রিত হবে। আপনি উপরের "
-"ফিল্টার সেকশনে তারিখের ধরন নির্বাচন করে একত্রিতকরণ আরও সীমিত করতে পারেন।"
+"ড্যাশড ধূসর রেখা সিস্টেমে অন্যান্য সমান রোগীদের স্কোর নির্দেশ করে যা সমন্বিত"
+" লাইন প্লট তৈরি করতে ব্যবহৃত। এগুলি একই গঠনের জন্য রোগীর প্রতিক্রিয়া এবং "
+"সময়ের ব্যবধান মিলেছে কিনা তা নিশ্চিত করতে গণনা করা হয়েছে। যেমন, চিকিৎসা "
+"শুরুর তিন মাস পরে উত্তর দেওয়া সব রোগীর তথ্য প্রকৃত শুরুর তারিখ নির্বিশেষে "
+"একত্রিত হবে। আপনি উপরের ফিল্টার সেকশনে তারিখের ধরন নির্বাচন করে একত্রিতকরণ "
+"আরও সীমিত করতে পারেন।"
 
 #: templates/promapp/components/help_card.html:109
 msgid "Error bars:"
@@ -5713,10 +5763,11 @@ msgid ""
 "calculated after you select the corresponding option in the filter section "
 "above."
 msgstr ""
-"সমন্বিত স্কোর বক্ররেখার চারপাশে ধূসর রঙের বার যা ত্রুটি বার দেখায়। এই ত্রুটি বারগুলি "
-"আপনার পছন্দ অনুযায়ী স্ট্যান্ডার্ড ডেভিয়েশন, ইন্টারকোয়ার্টাইল রেঞ্জ বা গড়ের 95%% "
-"কনফিডেন্স ইন্টারভাল নির্দেশ করতে পারে এবং আপনি উপরের ফিল্টার সেকশনে সংশ্লিষ্ট "
-"বিকল্প নির্বাচন করার পর গণনা করা হবে।"
+"সমন্বিত স্কোর বক্ররেখার চারপাশে ধূসর রঙের বার যা ত্রুটি বার দেখায়। এই "
+"ত্রুটি বারগুলি আপনার পছন্দ অনুযায়ী স্ট্যান্ডার্ড ডেভিয়েশন, "
+"ইন্টারকোয়ার্টাইল রেঞ্জ বা গড়ের 95%% কনফিডেন্স ইন্টারভাল নির্দেশ করতে পারে "
+"এবং আপনি উপরের ফিল্টার সেকশনে সংশ্লিষ্ট বিকল্প নির্বাচন করার পর গণনা করা "
+"হবে।"
 
 #: templates/promapp/components/help_card.html:115
 msgid "Treatment and diagnosis date indicators:"
@@ -5727,8 +5778,8 @@ msgid ""
 "Dashed vertical lines indicating important medical events if selected by "
 "clicking the checkboxes in the patient information section below."
 msgstr ""
-"নীচের রোগীর তথ্য সেকশনে চেকবক্সে ক্লিক করে নির্বাচন করলে গুরুত্বপূর্ণ চিকিৎসা ঘটনা "
-"নির্দেশকারী ড্যাশড উলম্ব রেখা।"
+"নীচের রোগীর তথ্য সেকশনে চেকবক্সে ক্লিক করে নির্বাচন করলে গুরুত্বপূর্ণ "
+"চিকিৎসা ঘটনা নির্দেশকারী ড্যাশড উলম্ব রেখা।"
 
 #: templates/promapp/components/help_card.html:122
 msgid "Status Indicators:"
@@ -5827,7 +5878,8 @@ msgstr "চালান"
 #: templates/promapp/components/media_recorder.html:97
 msgid "Click record to start. Make sure to allow microphone/camera access."
 msgstr ""
-"রেকর্ড শুরু করতে ক্লিক করুন। মাইক্রোফোন/ক্যামেরা ব্যবহার করা অনুমতি দেওয়া নিশ্চিত করুন।"
+"রেকর্ড শুরু করতে ক্লিক করুন। মাইক্রোফোন/ক্যামেরা ব্যবহার করা অনুমতি দেওয়া "
+"নিশ্চিত করুন।"
 
 #: templates/promapp/components/media_recorder.html:109
 msgid "Preparing recording..."
@@ -6167,11 +6219,12 @@ msgstr "খুঁজুন"
 #: templates/promapp/components/topline_vertical_tabs.html:10
 msgid ""
 "Topline results show all construct scores which require attention as they "
-"have significantly worsened than before or they are worse than the threshold "
-"or normative score values."
+"have significantly worsened than before or they are worse than the threshold"
+" or normative score values."
 msgstr ""
-"টপলাইন ফলাফল সেই সব গঠন স্কোর দেখায় যেগুলির মনোযোগ প্রয়োজন কারণ সেগুলি আগের চেয়ে "
-"উল্লেখযোগ্যভাবে খারাপ হয়েছে বা থ্রেশহোল্ড বা আদর্শ স্কোর মানের চেয়ে খারাপ।"
+"টপলাইন ফলাফল সেই সব গঠন স্কোর দেখায় যেগুলির মনোযোগ প্রয়োজন কারণ সেগুলি "
+"আগের চেয়ে উল্লেখযোগ্যভাবে খারাপ হয়েছে বা থ্রেশহোল্ড বা আদর্শ স্কোর মানের "
+"চেয়ে খারাপ।"
 
 #: templates/promapp/components/topline_results_section.html:54
 msgid "Clinical Significance:"
@@ -6242,11 +6295,11 @@ msgstr "উত্তর দিতে হবে এমন আইটেমের �
 
 #: templates/promapp/construct_equation_form.html:46
 msgid ""
-"The minimum number of items that must be answered to calculate the score for "
-"this construct scale. Set to 0 if there is no minimum requirement."
+"The minimum number of items that must be answered to calculate the score for"
+" this construct scale. Set to 0 if there is no minimum requirement."
 msgstr ""
-"এই কনস্ট্রাক্ট স্কেলের স্কোর গণনা করার জন্য উত্তর দিতে হবে এমন আইটেমের সর্বনিম্ন "
-"সংখ্যা। কোন সর্বনিম্ন প্রয়োজনীয়তা না থাকলে ০ সেট করুন।"
+"এই কনস্ট্রাক্ট স্কেলের স্কোর গণনা করার জন্য উত্তর দিতে হবে এমন আইটেমের "
+"সর্বনিম্ন সংখ্যা। কোন সর্বনিম্ন প্রয়োজনীয়তা না থাকলে ০ সেট করুন।"
 
 #: templates/promapp/construct_equation_form.html:53
 msgid "Scale Equation"
@@ -6447,7 +6500,8 @@ msgstr "সম্পর্কিত শর্তগুলি একসাথে 
 
 #: templates/promapp/construct_equation_form.html:263
 msgid "Always include an else clause to handle unexpected cases"
-msgstr "অপ্রত্যাশিত ক্ষেত্রে পরিচালনা করতে সর্বদা একটি else ক্লজ অন্তর্ভুক্ত করুন"
+msgstr ""
+"অপ্রত্যাশিত ক্ষেত্রে পরিচালনা করতে সর্বদা একটি else ক্লজ অন্তর্ভুক্ত করুন"
 
 #: templates/promapp/construct_equation_form.html:264
 msgid "Use parentheses to clarify operator precedence"
@@ -6476,8 +6530,8 @@ msgstr "আইটেম কীভাবে যোগ করবেন:"
 
 #: templates/promapp/construct_equation_form.html:304
 msgid ""
-"Click on any item below to add it to your equation, or drag and drop it into "
-"the equation text area."
+"Click on any item below to add it to your equation, or drag and drop it into"
+" the equation text area."
 msgstr ""
 "আপনার সমীকরণে যোগ করতে নীচের যেকোনো আইটেমে ক্লিক করুন, অথবা সমীকরণ টেক্সট "
 "এলাকায় ড্র্যাগ অ্যান্ড ড্রপ করুন।"
@@ -6608,7 +6662,8 @@ msgstr "এক বা একাধিক গঠন স্কেল নির্�
 msgid ""
 "Select one or more construct scales. Use the search box to find scales "
 "quickly."
-msgstr "এক বা একাধিক গঠন স্কেল নির্বাচন করুন। দ্রুত খুঁজতে সার্চ বক্স ব্যবহার করুন।"
+msgstr ""
+"এক বা একাধিক গঠন স্কেল নির্বাচন করুন। দ্রুত খুঁজতে সার্চ বক্স ব্যবহার করুন।"
 
 #: templates/promapp/item_create.html:147
 #: templates/promapp/item_update.html:149
@@ -6624,12 +6679,13 @@ msgstr "সংক্ষিপ্ত আইটেম আইডি"
 #: templates/promapp/item_create.html:158
 #: templates/promapp/item_update.html:160
 msgid ""
-"This id is used to indicate the question when the answers are exported. Only "
-"lowercase letters, numbers, and underscores allowed. No spaces or special "
+"This id is used to indicate the question when the answers are exported. Only"
+" lowercase letters, numbers, and underscores allowed. No spaces or special "
 "characters."
 msgstr ""
-"উত্তর রপ্তানি করার সময় প্রশ্ন নির্দেশ করতে এই আইডি ব্যবহৃত হয়। শুধুমাত্র ছোট হাতের "
-"অক্ষর, সংখ্যা এবং আন্ডারস্কোর অনুমোদিত। কোন স্পেস বা বিশেষ অক্ষর নেই।"
+"উত্তর রপ্তানি করার সময় প্রশ্ন নির্দেশ করতে এই আইডি ব্যবহৃত হয়। শুধুমাত্র "
+"ছোট হাতের অক্ষর, সংখ্যা এবং আন্ডারস্কোর অনুমোদিত। কোন স্পেস বা বিশেষ অক্ষর "
+"নেই।"
 
 #: templates/promapp/item_create.html:162
 msgid "Item Name (Question Text)"
@@ -6654,7 +6710,8 @@ msgstr "আইটেম মিডিয়া (প্রশ্নের সা�
 msgid ""
 "Upload an image, video, or audio file to display with this item (Question)"
 msgstr ""
-"এই আইটেমের (প্রশ্ন) সাথে প্রদর্শনের জন্য একটি ছবি, ভিডিও বা অডিও ফাইল আপলোড করুন"
+"এই আইটেমের (প্রশ্ন) সাথে প্রদর্শনের জন্য একটি ছবি, ভিডিও বা অডিও ফাইল আপলোড "
+"করুন"
 
 #: templates/promapp/item_create.html:182
 #: templates/promapp/item_update.html:212
@@ -6663,11 +6720,11 @@ msgstr "অথবা প্রশ্নের পাঠ্য থেকে অ�
 
 #: templates/promapp/item_create.html:186
 msgid ""
-"Preview the generated audio below. You can upload it manually or generate it "
-"after creating the item."
+"Preview the generated audio below. You can upload it manually or generate it"
+" after creating the item."
 msgstr ""
-"নীচে তৈরি অডিও প্রিভিউ করুন। আপনি এটি ম্যানুয়ালি আপলোড করতে পারেন বা আইটেম তৈরির "
-"পরে তৈরি করতে পারেন।"
+"নীচে তৈরি অডিও প্রিভিউ করুন। আপনি এটি ম্যানুয়ালি আপলোড করতে পারেন বা আইটেম "
+"তৈরির পরে তৈরি করতে পারেন।"
 
 #: templates/promapp/item_create.html:190
 #: templates/promapp/item_create.html:436
@@ -6683,8 +6740,8 @@ msgid ""
 "Tip: Create the item first, then use the translation form to generate and "
 "save audio for each language."
 msgstr ""
-"টিপ: প্রথমে আইটেম তৈরি করুন, তারপর প্রতিটি ভাষার জন্য অডিও তৈরি এবং সংরক্ষণ করতে "
-"অনুবাদ ফর্ম ব্যবহার করুন।"
+"টিপ: প্রথমে আইটেম তৈরি করুন, তারপর প্রতিটি ভাষার জন্য অডিও তৈরি এবং সংরক্ষণ "
+"করতে অনুবাদ ফর্ম ব্যবহার করুন।"
 
 #: templates/promapp/item_create.html:210
 #: templates/promapp/item_update.html:254
@@ -6693,7 +6750,8 @@ msgstr "স্কোরিংয়ের জন্য প্রয়োজন�
 
 #: templates/promapp/item_create.html:216
 #: templates/promapp/item_update.html:260
-msgid "Check this if the item must be answered for construct score calculation"
+msgid ""
+"Check this if the item must be answered for construct score calculation"
 msgstr "গঠন স্কোর গণনার জন্য আইটেমটির উত্তর দেওয়া আবশ্যক হলে এটি চেক করুন"
 
 #: templates/promapp/item_create.html:221
@@ -6746,9 +6804,10 @@ msgid ""
 "be a Null when missing. This is usually the correct practice so do not set "
 "the value unless the scoring document specifies this explicitly."
 msgstr ""
-"আইটেমটির উত্তর না দেওয়া হলে সংরক্ষণ করার মান। এটি ২ দশমিক স্থান পর্যন্ত একটি "
-"সংখ্যা হবে। খালি রাখলে আইটেমটির মান অনুপস্থিত থাকলে Null হবে। এটি সাধারণত সঠিক "
-"অনুশীলন তাই স্কোরিং ডকুমেন্টে স্পষ্টভাবে উল্লেখ না থাকলে মান সেট করবেন না।"
+"আইটেমটির উত্তর না দেওয়া হলে সংরক্ষণ করার মান। এটি ২ দশমিক স্থান পর্যন্ত "
+"একটি সংখ্যা হবে। খালি রাখলে আইটেমটির মান অনুপস্থিত থাকলে Null হবে। এটি "
+"সাধারণত সঠিক অনুশীলন তাই স্কোরিং ডকুমেন্টে স্পষ্টভাবে উল্লেখ না থাকলে মান "
+"সেট করবেন না।"
 
 #: templates/promapp/item_create.html:289
 #: templates/promapp/item_update.html:322
@@ -6798,7 +6857,9 @@ msgstr "সর্বনিম্ন ক্লিনিক্যাল গুর�
 msgid ""
 "The minimum difference between two scores that would be considered "
 "clinically important"
-msgstr "দুটি স্কোরের মধ্যে সর্বনিম্ন পার্থক্য যা ক্লিনিক্যালি গুরুত্বপূর্ণ বলে বিবেচিত হবে"
+msgstr ""
+"দুটি স্কোরের মধ্যে সর্বনিম্ন পার্থক্য যা ক্লিনিক্যালি গুরুত্বপূর্ণ বলে "
+"বিবেচিত হবে"
 
 #: templates/promapp/item_create.html:329
 #: templates/promapp/item_update.html:362
@@ -6846,8 +6907,8 @@ msgid ""
 "Audio preview ready! Save the item to use this audio, or upload a different "
 "file."
 msgstr ""
-"অডিও প্রিভিউ প্রস্তুত! এই অডিও ব্যবহার করতে আইটেম সংরক্ষণ করুন, বা ভিন্ন ফাইল আপলোড "
-"করুন।"
+"অডিও প্রিভিউ প্রস্তুত! এই অডিও ব্যবহার করতে আইটেম সংরক্ষণ করুন, বা ভিন্ন "
+"ফাইল আপলোড করুন।"
 
 #: templates/promapp/item_create.html:430
 #: templates/promapp/item_translation_form.html:402
@@ -7034,8 +7095,8 @@ msgid ""
 "Check this box and click 'Save Translation' to permanently delete the "
 "current media file. The file will not be deleted until you save the form."
 msgstr ""
-"বর্তমান মিডিয়া ফাইল স্থায়ীভাবে মুছতে এই বক্সে চেক করুন এবং 'অনুবাদ সংরক্ষণ করুন' "
-"ক্লিক করুন। ফর্ম সংরক্ষণ না করা পর্যন্ত ফাইলটি মুছে যাবে না।"
+"বর্তমান মিডিয়া ফাইল স্থায়ীভাবে মুছতে এই বক্সে চেক করুন এবং 'অনুবাদ সংরক্ষণ"
+" করুন' ক্লিক করুন। ফর্ম সংরক্ষণ না করা পর্যন্ত ফাইলটি মুছে যাবে না।"
 
 #: templates/promapp/item_translation_form.html:197
 msgid "Generate Audio from Text"
@@ -7046,7 +7107,8 @@ msgid ""
 "Convert the question text to speech and preview it before saving to the "
 "media field."
 msgstr ""
-"প্রশ্নের পাঠ্যকে বক্তৃতায় রূপান্তর করুন এবং মিডিয়া ফিল্ডে সংরক্ষণ করার আগে প্রিভিউ করুন।"
+"প্রশ্নের পাঠ্যকে বক্তৃতায় রূপান্তর করুন এবং মিডিয়া ফিল্ডে সংরক্ষণ করার আগে"
+" প্রিভিউ করুন।"
 
 #: templates/promapp/item_translation_form.html:207
 #: templates/promapp/item_translation_form.html:408
@@ -7121,11 +7183,11 @@ msgstr "অডিও তৈরি করার আগে অনুগ্রহ �
 
 #: templates/promapp/item_translation_form.html:397
 msgid ""
-"Audio generated successfully! Listen to the preview and click Save to add it "
-"to the media field."
+"Audio generated successfully! Listen to the preview and click Save to add it"
+" to the media field."
 msgstr ""
-"অডিও সফলভাবে তৈরি হয়েছে! প্রিভিউ শুনুন এবং মিডিয়া ফিল্ডে যোগ করতে সংরক্ষণ ক্লিক "
-"করুন।"
+"অডিও সফলভাবে তৈরি হয়েছে! প্রিভিউ শুনুন এবং মিডিয়া ফিল্ডে যোগ করতে সংরক্ষণ "
+"ক্লিক করুন।"
 
 #: templates/promapp/item_translation_form.html:405
 msgid "Error generating audio: "
@@ -7209,12 +7271,13 @@ msgid ""
 "Check this box to remove the current media file. This is useful if the "
 "current file has validation issues."
 msgstr ""
-"বর্তমান মিডিয়া ফাইল মুছতে এই বক্সে চেক করুন। বর্তমান ফাইলে যাচাইকরণ সমস্যা থাকলে "
-"এটি উপযোগী।"
+"বর্তমান মিডিয়া ফাইল মুছতে এই বক্সে চেক করুন। বর্তমান ফাইলে যাচাইকরণ সমস্যা "
+"থাকলে এটি উপযোগী।"
 
 #: templates/promapp/item_update.html:206
 msgid "Upload an image, video, or audio file to display with this item"
-msgstr "এই আইটেমের সাথে প্রদর্শনের জন্য একটি ছবি, ভিডিও বা অডিও ফাইল আপলোড করুন"
+msgstr ""
+"এই আইটেমের সাথে প্রদর্শনের জন্য একটি ছবি, ভিডিও বা অডিও ফাইল আপলোড করুন"
 
 #: templates/promapp/item_update.html:219
 msgid "No audio file currently saved. Generate and save audio below."
@@ -7223,7 +7286,8 @@ msgstr "বর্তমানে কোন অডিও ফাইল সংর�
 #: templates/promapp/item_update.html:225
 msgid "Audio file exists (shown above). Generating new audio will replace it."
 msgstr ""
-"অডিও ফাইল বিদ্যমান (উপরে দেখানো হয়েছে)। নতুন অডিও তৈরি করলে এটি প্রতিস্থাপিত হবে।"
+"অডিও ফাইল বিদ্যমান (উপরে দেখানো হয়েছে)। নতুন অডিও তৈরি করলে এটি "
+"প্রতিস্থাপিত হবে।"
 
 #: templates/promapp/item_update.html:237
 #: templates/promapp/item_update.html:519
@@ -7367,16 +7431,14 @@ msgid "No media"
 msgstr "কোন মিডিয়া নেই"
 
 #: templates/promapp/my_questionnaire_list.html:37
-#, fuzzy
 #| msgid "Assessment Schedule Calendar"
 msgid "Assessment Schedule"
-msgstr "মূল্যায়ন সময়সূচী ক্যালেন্ডার"
+msgstr "মূল্যায়ন সময়সূচি"
 
 #: templates/promapp/my_questionnaire_list.html:68
-#, fuzzy
 #| msgid "Available"
 msgid "Available now"
-msgstr "উপলব্ধ"
+msgstr "এখনই উপলব্ধ"
 
 #: templates/promapp/my_questionnaire_list.html:73
 msgid "Not available"
@@ -7384,7 +7446,7 @@ msgstr "অনুপলব্ধ"
 
 #: templates/promapp/my_questionnaire_list.html:79
 msgid "In progress"
-msgstr ""
+msgstr "চলমান"
 
 #: templates/promapp/my_questionnaire_list.html:87
 msgid "Last answered:"
@@ -7400,6 +7462,8 @@ msgid ""
 "Draft in progress — last saved %(saved_ago)s ago. Your button below resumes "
 "it, it does not start over."
 msgstr ""
+"খসড়া চলমান — শেষ সংরক্ষণ %(saved_ago)s আগে। নিচের বাটনটি তা আবার চালু করবে,"
+" নতুন করে শুরু করবে না।"
 
 #: templates/promapp/my_questionnaire_list.html:101
 msgid "You can answer this questionnaire again in:"
@@ -7408,11 +7472,11 @@ msgstr "আপনি এই প্রশ্নাবলীর উত্তর �
 #: templates/promapp/my_questionnaire_list.html:103
 #, python-format
 msgid "(after %(available_date)s)"
-msgstr ""
+msgstr "(%(available_date)s-এর পরে)"
 
 #: templates/promapp/my_questionnaire_list.html:110
 msgid "Resume answering"
-msgstr ""
+msgstr "উত্তর দেওয়া আবার শুরু করুন"
 
 #: templates/promapp/my_questionnaire_list.html:110
 #: templates/promapp/my_questionnaire_list.html:114
@@ -7424,46 +7488,42 @@ msgid "No questionnaires are currently available for you."
 msgstr "বর্তমানে আপনার জন্য কোন প্রশ্নাবলী উপলব্ধ নেই।"
 
 #: templates/promapp/my_questionnaire_list.html:135
-#, fuzzy
 #| msgid "Available (Click to Answer)"
 msgid "Available now (click to answer)"
-msgstr "উপলব্ধ (উত্তর দিতে ক্লিক করুন)"
+msgstr "এখনই উপলব্ধ (উত্তর দিতে ক্লিক করুন)"
 
 #: templates/promapp/my_questionnaire_list.html:143
 msgid "Not yet available (future schedule)"
-msgstr ""
+msgstr "এখনো উপলব্ধ নয় (আগামী সময়সূচি)"
 
 #: templates/promapp/my_questionnaire_list.html:155
 #: templates/promapp/my_questionnaire_list.html:159
 #: templates/promapp/questionnaire_response.html:609
 msgid "Today"
-msgstr ""
+msgstr "আজ"
 
 #: templates/promapp/my_questionnaire_list.html:163
 msgid "Upcoming"
-msgstr ""
+msgstr "আসন্ন"
 
 #: templates/promapp/my_questionnaire_list.html:167
 msgid "Past"
-msgstr ""
+msgstr "অতীত"
 
 #: templates/promapp/my_questionnaire_list.html:183
-#, fuzzy
 #| msgid "Last answered:"
 msgid "Answer"
-msgstr "শেষ উত্তর দেওয়া:"
+msgstr "উত্তর দিন"
 
 #: templates/promapp/my_questionnaire_list.html:193
-#, fuzzy
 #| msgid "Not available"
 msgid "Not yet available"
-msgstr "অনুপলব্ধ"
+msgstr "এখনও উপলব্ধ নয়"
 
 #: templates/promapp/my_questionnaire_list.html:204
-#, fuzzy
 #| msgid "All Scheduled Assessments"
 msgid "No scheduled assessments yet."
-msgstr "সব নির্ধারিত মূল্যায়ন"
+msgstr "এখনও কোনো নির্ধারিত মূল্যায়ন নেই।"
 
 #: templates/promapp/partials/composite_construct_scale_scoring_list_table.html:32
 msgid "Scoring Type:"
@@ -7651,7 +7711,8 @@ msgstr "এর জন্য প্রশ্নাবলী পরিচালন
 
 #: templates/promapp/patient_questionnaire_management.html:41
 msgid "Assign questionnaires to this patient and control their visibility"
-msgstr "এই রোগীর জন্য প্রশ্নাবলী বরাদ্দ করুন এবং তাদের দৃশ্যমানতা নিয়ন্ত্রণ করুন"
+msgstr ""
+"এই রোগীর জন্য প্রশ্নাবলী বরাদ্দ করুন এবং তাদের দৃশ্যমানতা নিয়ন্ত্রণ করুন"
 
 #: templates/promapp/patient_questionnaire_management.html:65
 msgid "Schedule Questionnaires"
@@ -7659,11 +7720,11 @@ msgstr "প্রশ্নাবলী সময়সূচী করুন"
 
 #: templates/promapp/patient_questionnaire_management.html:89
 msgid ""
-"No questionnaires assigned to this patient yet. Please assign questionnaires "
-"first."
+"No questionnaires assigned to this patient yet. Please assign questionnaires"
+" first."
 msgstr ""
-"এই রোগীর জন্য এখনও কোনো প্রশ্নাবলী বরাদ্দ করা হয়নি। অনুগ্রহ করে প্রথমে প্রশ্নাবলী "
-"বরাদ্দ করুন।"
+"এই রোগীর জন্য এখনও কোনো প্রশ্নাবলী বরাদ্দ করা হয়নি। অনুগ্রহ করে প্রথমে "
+"প্রশ্নাবলী বরাদ্দ করুন।"
 
 #: templates/promapp/patient_questionnaire_management.html:97
 msgid "Select Dates for Scheduling"
@@ -7678,7 +7739,8 @@ msgid ""
 "You can select multiple dates. The system will validate intervals "
 "automatically."
 msgstr ""
-"আপনি একাধিক তারিখ নির্বাচন করতে পারেন। সিস্টেম স্বয়ংক্রিয়ভাবে ব্যবধান যাচাই করবে।"
+"আপনি একাধিক তারিখ নির্বাচন করতে পারেন। সিস্টেম স্বয়ংক্রিয়ভাবে ব্যবধান "
+"যাচাই করবে।"
 
 #: templates/promapp/patient_questionnaire_management.html:113
 msgid "Selected Dates:"
@@ -7734,10 +7796,11 @@ msgstr "সব রোগী রপ্তানি করুন"
 #| "Select a patient to export their responses to this questionnaire. Each "
 #| "patient may have multiple submissions."
 msgid ""
-"Select a project to export questionnaire responses for its assigned patients."
+"Select a project to export questionnaire responses for its assigned "
+"patients."
 msgstr ""
-"এই প্রশ্নাবলীর প্রতিক্রিয়া রপ্তানি করতে একজন রোগী নির্বাচন করুন। প্রতিটি রোগীর "
-"একাধিক জমা থাকতে পারে।"
+"এই প্রশ্নাবলীর প্রতিক্রিয়া রপ্তানি করতে একজন রোগী নির্বাচন করুন। প্রতিটি "
+"রোগীর একাধিক জমা থাকতে পারে।"
 
 #: templates/promapp/project_export_list.html:20
 #, fuzzy
@@ -7773,7 +7836,8 @@ msgstr "প্রতিক্রিয়াসহ কোন প্রশ্ন�
 
 #: templates/promapp/project_export_list.html:116
 #, fuzzy
-#| msgid "Create and manage electronic patient-reported outcome questionnaires"
+#| msgid ""
+#| "Create and manage electronic patient-reported outcome questionnaires"
 msgid ""
 "Projects will appear here once patients assigned to them complete "
 "questionnaires."
@@ -7843,18 +7907,17 @@ msgid "PRO Review"
 msgstr "PRO পর্যালোচনা"
 
 #: templates/promapp/prom_review.html:36
-#, fuzzy
 #| msgid "Loading plot..."
 msgid "Loading Plots"
 msgstr "প্লট লোড হচ্ছে..."
 
 #: templates/promapp/prom_review.html:54
 msgid "Initializing..."
-msgstr ""
+msgstr "প্রস্তুত হচ্ছে..."
 
 #: templates/promapp/prom_review.html:57
 msgid "Phase 1/3"
-msgstr ""
+msgstr "ধাপ 1/3"
 
 #: templates/promapp/prom_review.html:89
 #: templates/promapp/prom_review_print.html:160
@@ -7862,90 +7925,80 @@ msgid "Print Report"
 msgstr "রিপোর্ট মুদ্রণ করুন"
 
 #: templates/promapp/prom_review.html:190
-#, fuzzy
 #| msgid "Composite Construct Scores"
 msgid "Topline Construct Scores"
-msgstr "যৌগিক গঠন স্কোর"
+msgstr "প্রধান গঠন স্কোর"
 
 #: templates/promapp/prom_review.html:192
-#, fuzzy
 #| msgid "Create Response Scales"
 msgid "Item Response Plots"
-msgstr "প্রতিক্রিয়া স্কেল তৈরি করুন"
+msgstr "প্রশ্নভিত্তিক উত্তর প্লটসমূহ"
 
 #: templates/promapp/prom_review.html:370
 msgid "Dispatching parallel tasks..."
-msgstr ""
+msgstr "সমান্তরাল কাজ পাঠানো হচ্ছে..."
 
 #: templates/promapp/prom_review.html:370
 #: templates/promapp/prom_review.html:624
-#, fuzzy
 #| msgid "Saving..."
 msgid "Starting..."
-msgstr "সংরক্ষণ করা হচ্ছে..."
+msgstr "শুরু হচ্ছে..."
 
 #: templates/promapp/prom_review.html:409
 msgid "Processing plots in parallel..."
-msgstr ""
+msgstr "প্লটগুলো একসাথে প্রক্রিয়া হচ্ছে..."
 
 #: templates/promapp/prom_review.html:409
-#, fuzzy
 #| msgid "Loading more results..."
 msgid "Waiting for results..."
-msgstr "আরও ফলাফল লোড হচ্ছে..."
+msgstr "ফলাফলের জন্য অপেক্ষা করা হচ্ছে..."
 
 #: templates/promapp/prom_review.html:530
 msgid "All plots loaded!"
-msgstr ""
+msgstr "সব চার্ট লোড হয়েছে!"
 
 #: templates/promapp/prom_review.html:530
-#, fuzzy
 #| msgid "Completed"
 msgid "Complete"
 msgstr "সম্পন্ন"
 
 #: templates/promapp/prom_review.html:549
 msgid "Done in"
-msgstr ""
+msgstr "সম্পন্ন হয়েছে"
 
 #: templates/promapp/prom_review.html:607
 msgid "Phase"
-msgstr ""
+msgstr "পর্ব"
 
 #: templates/promapp/prom_review.html:624
-#, fuzzy
 #| msgid "Loading item plot..."
 msgid "Loading construct score plots..."
-msgstr "আইটেম প্লট লোড হচ্ছে..."
+msgstr "কনস্ট্রাক্ট স্কোর প্লট লোড হচ্ছে..."
 
 #: templates/promapp/prom_review.html:629
-#, fuzzy
 #| msgid "Loading more results..."
 msgid "Loading remaining construct plots..."
-msgstr "আরও ফলাফল লোড হচ্ছে..."
+msgstr "বাকি কনস্ট্রাক্ট প্লট লোড হচ্ছে..."
 
 #: templates/promapp/prom_review.html:629
 #: templates/promapp/prom_review.html:634
-#, fuzzy
 #| msgid "Searching..."
 msgid "Processing..."
-msgstr "অনুসন্ধান করা হচ্ছে..."
+msgstr "প্রক্রিয়াধীন..."
 
 #: templates/promapp/prom_review.html:634
-#, fuzzy
 #| msgid "Loading item plot..."
 msgid "Loading item response plots..."
-msgstr "আইটেম প্লট লোড হচ্ছে..."
+msgstr "আইটেম রেসপন্স প্লট লোড হচ্ছে..."
 
 #: templates/promapp/prom_review.html:676
 msgid "Plot"
-msgstr ""
+msgstr "প্লট"
 
 #: templates/promapp/prom_review.html:756
-#, fuzzy
 #| msgid "Error loading results"
 msgid "Error loading plot"
-msgstr "ফলাফল লোড করতে ত্রুটি"
+msgstr "প্লট লোড করতে ত্রুটি"
 
 #: templates/promapp/prom_review.html:929
 msgid "Show less"
@@ -8077,8 +8130,8 @@ msgid ""
 "Each item is shown once. Items belonging to multiple construct scales show "
 "all their constructs."
 msgstr ""
-"প্রতিটি আইটেম একবার দেখানো হয়। একাধিক কনস্ট্রাক্ট স্কেলের অন্তর্ভুক্ত আইটেমগুলি তাদের "
-"সমস্ত কনস্ট্রাক্ট দেখায়।"
+"প্রতিটি আইটেম একবার দেখানো হয়। একাধিক কনস্ট্রাক্ট স্কেলের অন্তর্ভুক্ত "
+"আইটেমগুলি তাদের সমস্ত কনস্ট্রাক্ট দেখায়।"
 
 #: templates/promapp/questionnaire_create.html:145
 #: templates/promapp/questionnaire_detail.html:109
@@ -8105,14 +8158,16 @@ msgstr "নির্বাচিত আইটেম (প্রশ্ন)"
 #: templates/promapp/questionnaire_update.html:199
 msgid "Drag items to reorder. Question numbers will update automatically."
 msgstr ""
-"পুনর্বিন্যাসের জন্য আইটেমগুলি টেনে আনুন। প্রশ্নের নম্বরগুলি স্বয়ংক্রিয়ভাবে আপডেট হবে।"
+"পুনর্বিন্যাসের জন্য আইটেমগুলি টেনে আনুন। প্রশ্নের নম্বরগুলি স্বয়ংক্রিয়ভাবে"
+" আপডেট হবে।"
 
 #: templates/promapp/questionnaire_create.html:195
 #: templates/promapp/questionnaire_update.html:204
 msgid ""
 "No items selected yet. Check items from the left panel to add them here."
 msgstr ""
-"এখনও কোন আইটেম নির্বাচিত হয়নি। এখানে যোগ করতে বাম প্যানেল থেকে আইটেম চেক করুন।"
+"এখনও কোন আইটেম নির্বাচিত হয়নি। এখানে যোগ করতে বাম প্যানেল থেকে আইটেম চেক "
+"করুন।"
 
 #: templates/promapp/questionnaire_detail.html:16
 #: templates/promapp/questionnaire_detail.html:179
@@ -8155,8 +8210,8 @@ msgid ""
 "Select a questionnaire to export responses. You will then be able to select "
 "which patients' responses to export."
 msgstr ""
-"প্রতিক্রিয়া রপ্তানি করতে একটি প্রশ্নাবলী নির্বাচন করুন। এরপর আপনি কোন রোগীর "
-"প্রতিক্রিয়া রপ্তানি করতে চান তা নির্বাচন করতে পারবেন।"
+"প্রতিক্রিয়া রপ্তানি করতে একটি প্রশ্নাবলী নির্বাচন করুন। এরপর আপনি কোন রোগীর"
+" প্রতিক্রিয়া রপ্তানি করতে চান তা নির্বাচন করতে পারবেন।"
 
 #: templates/promapp/questionnaire_export_list.html:34
 #: templates/promapp/questionnaire_export_patient_list.html:31
@@ -8208,8 +8263,8 @@ msgid ""
 "Select a patient to export their responses to this questionnaire. Each "
 "patient may have multiple submissions."
 msgstr ""
-"এই প্রশ্নাবলীর প্রতিক্রিয়া রপ্তানি করতে একজন রোগী নির্বাচন করুন। প্রতিটি রোগীর "
-"একাধিক জমা থাকতে পারে।"
+"এই প্রশ্নাবলীর প্রতিক্রিয়া রপ্তানি করতে একজন রোগী নির্বাচন করুন। প্রতিটি "
+"রোগীর একাধিক জমা থাকতে পারে।"
 
 #: templates/promapp/questionnaire_export_patient_list.html:115
 msgid "Export"
@@ -8254,8 +8309,8 @@ msgid ""
 "Define a construct that measures a latent trait. This is the foundation of "
 "your questionnaire."
 msgstr ""
-"একটি সুপ্ত বৈশিষ্ট্য পরিমাপ করে এমন একটি গঠন নির্ধারণ করুন। এটি আপনার প্রশ্নাবলীর "
-"ভিত্তি।"
+"একটি সুপ্ত বৈশিষ্ট্য পরিমাপ করে এমন একটি গঠন নির্ধারণ করুন। এটি আপনার "
+"প্রশ্নাবলীর ভিত্তি।"
 
 #: templates/promapp/questionnaire_guidance.html:47
 msgid "Create Response Scales"
@@ -8266,8 +8321,8 @@ msgid ""
 "If using Likert or Range response types, create these scales before adding "
 "items."
 msgstr ""
-"লিকার্ট বা রেঞ্জ প্রতিক্রিয়ার ধরন ব্যবহার করলে, আইটেম যোগ করার আগে এই স্কেলগুলি "
-"তৈরি করুন।"
+"লিকার্ট বা রেঞ্জ প্রতিক্রিয়ার ধরন ব্যবহার করলে, আইটেম যোগ করার আগে এই "
+"স্কেলগুলি তৈরি করুন।"
 
 #: templates/promapp/questionnaire_guidance.html:57
 #: templates/promapp/questionnaire_guidance.html:342
@@ -8285,8 +8340,8 @@ msgid ""
 "Create individual questions or items for your construct using the "
 "appropriate response types."
 msgstr ""
-"উপযুক্ত প্রতিক্রিয়ার ধরন ব্যবহার করে আপনার গঠনের জন্য প্রতিটি প্রশ্ন বা আইটেম তৈরি "
-"করুন।"
+"উপযুক্ত প্রতিক্রিয়ার ধরন ব্যবহার করে আপনার গঠনের জন্য প্রতিটি প্রশ্ন বা "
+"আইটেম তৈরি করুন।"
 
 #: templates/promapp/questionnaire_guidance.html:80
 msgid "Add to Questionnaire"
@@ -8296,7 +8351,8 @@ msgstr "প্রশ্নাবলীতে যোগ করুন"
 msgid ""
 "Combine your items into a questionnaire and arrange them in the desired "
 "order."
-msgstr "আপনার আইটেমগুলি একটি প্রশ্নাবলীতে একত্রিত করুন এবং কাঙ্ক্ষিত ক্রমে সাজান।"
+msgstr ""
+"আপনার আইটেমগুলি একটি প্রশ্নাবলীতে একত্রিত করুন এবং কাঙ্ক্ষিত ক্রমে সাজান।"
 
 #: templates/promapp/questionnaire_guidance.html:119
 msgid "Detailed Guide"
@@ -8337,34 +8393,36 @@ msgstr "অপরিমাপযোগ্য বৈশিষ্ট্য বো�
 
 #: templates/promapp/questionnaire_guidance.html:187
 msgid ""
-"Latent traits are traits that cannot be measured directly and hence need the "
-"use of patient reported outcome measures. These are subjective in nature and "
-"purpose of patient reported outcome measures is to obtain a 'quantitative' "
-"value for these latent traits such that they can be 'measured' like another "
-"objective outcome. This measures can then be compared and used for response "
-"assessment."
+"Latent traits are traits that cannot be measured directly and hence need the"
+" use of patient reported outcome measures. These are subjective in nature "
+"and purpose of patient reported outcome measures is to obtain a "
+"'quantitative' value for these latent traits such that they can be "
+"'measured' like another objective outcome. This measures can then be "
+"compared and used for response assessment."
 msgstr ""
 "সুপ্ত বৈশিষ্ট্য হলো এমন বৈশিষ্ট্য যা সরাসরি পরিমাপ করা যায় না এবং তাই রোগী "
-"রিপোর্টকৃত ফলাফল পরিমাপ ব্যবহার করতে হয়। এগুলি প্রকৃতিগতভাবে ব্যক্তিগত এবং রোগী "
-"রিপোর্টকৃত ফলাফল পরিমাপের উদ্দেশ্য হলো এই সুপ্ত বৈশিষ্ট্যগুলির জন্য 'পরিমাণগত' মান "
-"পাওয়া যাতে সেগুলি অন্য বস্তুনিষ্ঠ ফলাফলের মতো 'পরিমাপ' করা যায়। এই পরিমাপগুলি "
-"তারপর তুলনা এবং প্রতিক্রিয়া মূল্যায়নে ব্যবহার করা যেতে পারে।"
+"রিপোর্টকৃত ফলাফল পরিমাপ ব্যবহার করতে হয়। এগুলি প্রকৃতিগতভাবে ব্যক্তিগত এবং "
+"রোগী রিপোর্টকৃত ফলাফল পরিমাপের উদ্দেশ্য হলো এই সুপ্ত বৈশিষ্ট্যগুলির জন্য "
+"'পরিমাণগত' মান পাওয়া যাতে সেগুলি অন্য বস্তুনিষ্ঠ ফলাফলের মতো 'পরিমাপ' করা "
+"যায়। এই পরিমাপগুলি তারপর তুলনা এবং প্রতিক্রিয়া মূল্যায়নে ব্যবহার করা যেতে"
+" পারে।"
 
 #: templates/promapp/questionnaire_guidance.html:190
 msgid ""
 "Patient reported outcome measures are designed to measure these latent "
 "traits using constructs. In the current system, we have to start by "
 "defininig the Constructs. You can get information about the latent traits "
-"and constructs being measured by a given patient reported outcome measure in "
-"the initial development and validation paper. It is important to note that a "
-"questionnaire that does not have a construct cannot be theoretically be used "
-"to measure a latent trait."
+"and constructs being measured by a given patient reported outcome measure in"
+" the initial development and validation paper. It is important to note that "
+"a questionnaire that does not have a construct cannot be theoretically be "
+"used to measure a latent trait."
 msgstr ""
-"রোগী রিপোর্টকৃত ফলাফল পরিমাপ গঠন ব্যবহার করে এই সুপ্ত বৈশিষ্ট্যগুলি পরিমাপ করার জন্য "
-"তৈরি। বর্তমান সিস্টেমে, আমাদের গঠন নির্ধারণ দিয়ে শুরু করতে হবে। একটি নির্দিষ্ট রোগী "
-"রিপোর্টকৃত ফলাফল পরিমাপ দ্বারা পরিমাপিত সুপ্ত বৈশিষ্ট্য এবং গঠন সম্পর্কে তথ্য প্রাথমিক "
-"উন্নয়ন এবং বৈধতা পত্রে পাওয়া যায়। এটা লক্ষণীয় যে একটি প্রশ্নাবলী যার কোনো গঠন নেই "
-"তা তাত্ত্বিকভাবে সুপ্ত বৈশিষ্ট্য পরিমাপ করতে ব্যবহার করা যায় না।"
+"রোগী রিপোর্টকৃত ফলাফল পরিমাপ গঠন ব্যবহার করে এই সুপ্ত বৈশিষ্ট্যগুলি পরিমাপ "
+"করার জন্য তৈরি। বর্তমান সিস্টেমে, আমাদের গঠন নির্ধারণ দিয়ে শুরু করতে হবে। "
+"একটি নির্দিষ্ট রোগী রিপোর্টকৃত ফলাফল পরিমাপ দ্বারা পরিমাপিত সুপ্ত বৈশিষ্ট্য "
+"এবং গঠন সম্পর্কে তথ্য প্রাথমিক উন্নয়ন এবং বৈধতা পত্রে পাওয়া যায়। এটা "
+"লক্ষণীয় যে একটি প্রশ্নাবলী যার কোনো গঠন নেই তা তাত্ত্বিকভাবে সুপ্ত "
+"বৈশিষ্ট্য পরিমাপ করতে ব্যবহার করা যায় না।"
 
 #: templates/promapp/questionnaire_guidance.html:193
 msgid "Key Characteristics:"
@@ -8483,13 +8541,14 @@ msgid ""
 "Clinical Important Difference (The minimum difference between two scores "
 "that would be considered clinically important)."
 msgstr ""
-"একটি গঠন স্কেল হলো এমন একটি স্কেল যা একগুচ্ছ প্রশ্ন (যাকে আইটেমও বলা হয়) ব্যবহার "
-"করে একটি 'সুপ্ত বৈশিষ্ট্য' পরিমাপ করার জন্য তৈরি। প্রতিটি গঠনের সংশ্লিষ্ট প্রশ্নের "
-"একটি সেট থাকে। এছাড়াও, প্রতিটি গঠনের জন্য সাহিত্য থেকে বেশ কিছু মেট্রিক্স পাওয়া "
-"যেতে পারে যা রোগী মূল্যায়নে ব্যবহার করা যায়। এই মেট্রিক্সের উদাহরণ: আদর্শ স্কোর "
-"(সুস্থ জনসংখ্যায় গঠনের স্কোর), থ্রেশহোল্ড স্কোর (রোগতাত্ত্বিক অবস্থা নির্ধারণে ব্যবহৃত "
-"স্কোর), সর্বনিম্ন ক্লিনিক্যাল গুরুত্বপূর্ণ পার্থক্য (দুটি স্কোরের মধ্যে সর্বনিম্ন পার্থক্য যা "
-"ক্লিনিক্যালি গুরুত্বপূর্ণ বলে বিবেচিত)।"
+"একটি গঠন স্কেল হলো এমন একটি স্কেল যা একগুচ্ছ প্রশ্ন (যাকে আইটেমও বলা হয়) "
+"ব্যবহার করে একটি 'সুপ্ত বৈশিষ্ট্য' পরিমাপ করার জন্য তৈরি। প্রতিটি গঠনের "
+"সংশ্লিষ্ট প্রশ্নের একটি সেট থাকে। এছাড়াও, প্রতিটি গঠনের জন্য সাহিত্য থেকে "
+"বেশ কিছু মেট্রিক্স পাওয়া যেতে পারে যা রোগী মূল্যায়নে ব্যবহার করা যায়। এই "
+"মেট্রিক্সের উদাহরণ: আদর্শ স্কোর (সুস্থ জনসংখ্যায় গঠনের স্কোর), থ্রেশহোল্ড "
+"স্কোর (রোগতাত্ত্বিক অবস্থা নির্ধারণে ব্যবহৃত স্কোর), সর্বনিম্ন ক্লিনিক্যাল "
+"গুরুত্বপূর্ণ পার্থক্য (দুটি স্কোরের মধ্যে সর্বনিম্ন পার্থক্য যা ক্লিনিক্যালি"
+" গুরুত্বপূর্ণ বলে বিবেচিত)।"
 
 #: templates/promapp/questionnaire_guidance.html:239
 msgid "Construct Scale Elements:"
@@ -8608,12 +8667,12 @@ msgstr "গঠনমূলক প্রতিক্রিয়ার জন্�
 #: templates/promapp/questionnaire_guidance.html:290
 msgid ""
 "This is the most common type of response element used in Patient Reported "
-"Outcome measure and comprises of a set of ordered responses. Typically these "
-"responses will have numerical value with an associated text description"
+"Outcome measure and comprises of a set of ordered responses. Typically these"
+" responses will have numerical value with an associated text description"
 msgstr ""
-"এটি রোগী রিপোর্টকৃত ফলাফল পরিমাপে ব্যবহৃত সবচেয়ে সাধারণ ধরনের প্রতিক্রিয়া উপাদান "
-"এবং এটি ক্রমানুসারে সাজানো প্রতিক্রিয়ার একটি সেট নিয়ে গঠিত। সাধারণত এই "
-"প্রতিক্রিয়াগুলির একটি সংশ্লিষ্ট পাঠ্য বিবরণসহ সংখ্যাগত মান থাকে"
+"এটি রোগী রিপোর্টকৃত ফলাফল পরিমাপে ব্যবহৃত সবচেয়ে সাধারণ ধরনের প্রতিক্রিয়া "
+"উপাদান এবং এটি ক্রমানুসারে সাজানো প্রতিক্রিয়ার একটি সেট নিয়ে গঠিত। সাধারণত"
+" এই প্রতিক্রিয়াগুলির একটি সংশ্লিষ্ট পাঠ্য বিবরণসহ সংখ্যাগত মান থাকে"
 
 #: templates/promapp/questionnaire_guidance.html:293
 msgid ""
@@ -8622,14 +8681,16 @@ msgid ""
 "data entry. Moreover you can also reuse a response scale for other items "
 "from other instruments if they share the same scale."
 msgstr ""
-"একটি লিকার্ট প্রতিক্রিয়া স্কেল সাধারণত একটি প্রশ্নাবলীর আইটেমগুলির মধ্যে শেয়ার করা "
-"হয়। আগে থেকে স্কেল নির্দিষ্ট করার সুযোগ দিয়ে সিস্টেম পুনরাবৃত্তিমূলক ডেটা এন্ট্রি "
-"প্রতিরোধ করে। এছাড়াও আপনি অন্য যন্ত্রের আইটেমের জন্যও একটি প্রতিক্রিয়া স্কেল পুনরায় "
-"ব্যবহার করতে পারেন যদি তারা একই স্কেল শেয়ার করে।"
+"একটি লিকার্ট প্রতিক্রিয়া স্কেল সাধারণত একটি প্রশ্নাবলীর আইটেমগুলির মধ্যে "
+"শেয়ার করা হয়। আগে থেকে স্কেল নির্দিষ্ট করার সুযোগ দিয়ে সিস্টেম "
+"পুনরাবৃত্তিমূলক ডেটা এন্ট্রি প্রতিরোধ করে। এছাড়াও আপনি অন্য যন্ত্রের "
+"আইটেমের জন্যও একটি প্রতিক্রিয়া স্কেল পুনরায় ব্যবহার করতে পারেন যদি তারা "
+"একই স্কেল শেয়ার করে।"
 
 #: templates/promapp/questionnaire_guidance.html:296
 msgid "When creating a likert scale you can specify the following:"
-msgstr "একটি লিকার্ট স্কেল তৈরি করার সময় আপনি নিম্নলিখিতগুলি নির্দিষ্ট করতে পারেন:"
+msgstr ""
+"একটি লিকার্ট স্কেল তৈরি করার সময় আপনি নিম্নলিখিতগুলি নির্দিষ্ট করতে পারেন:"
 
 #: templates/promapp/questionnaire_guidance.html:299
 #: templates/promapp/questionnaire_guidance.html:329
@@ -8656,7 +8717,8 @@ msgid ""
 "This allows you to specify the numerical value associated with the "
 "particular response"
 msgstr ""
-"এটি আপনাকে নির্দিষ্ট প্রতিক্রিয়ার সাথে সংশ্লিষ্ট সংখ্যাগত মান নির্দিষ্ট করতে দেয়"
+"এটি আপনাকে নির্দিষ্ট প্রতিক্রিয়ার সাথে সংশ্লিষ্ট সংখ্যাগত মান নির্দিষ্ট "
+"করতে দেয়"
 
 #: templates/promapp/questionnaire_guidance.html:302
 msgid "This allows you to specify the text corresponding to the option."
@@ -8672,9 +8734,9 @@ msgid ""
 "option. Please be careful when using this as the meaning of the emoji may "
 "not be same as the text to all patients"
 msgstr ""
-"এটি আপনাকে বিকল্পের সাথে প্রদর্শিত হবে এমন একটি ঐচ্ছিক ইমোজি সেট করতে দেয়। এটি "
-"ব্যবহার করার সময় সতর্ক থাকুন কারণ ইমোজির অর্থ সব রোগীর কাছে পাঠ্যের সমান নাও হতে "
-"পারে"
+"এটি আপনাকে বিকল্পের সাথে প্রদর্শিত হবে এমন একটি ঐচ্ছিক ইমোজি সেট করতে দেয়। "
+"এটি ব্যবহার করার সময় সতর্ক থাকুন কারণ ইমোজির অর্থ সব রোগীর কাছে পাঠ্যের "
+"সমান নাও হতে পারে"
 
 #: templates/promapp/questionnaire_guidance.html:304
 msgid ""
@@ -8682,17 +8744,17 @@ msgid ""
 "with the option. This can be used to provide a picture / image or a audio / "
 "video file which describes the option itself."
 msgstr ""
-"এটি আপনাকে বিকল্পের সাথে প্রদর্শিত হবে এমন একটি ঐচ্ছিক মিডিয়া ফাইল নির্দিষ্ট করতে "
-"দেয়। এটি বিকল্পটি বর্ণনা করে এমন একটি ছবি / চিত্র বা অডিও / ভিডিও ফাইল প্রদান "
-"করতে ব্যবহার করা যেতে পারে।"
+"এটি আপনাকে বিকল্পের সাথে প্রদর্শিত হবে এমন একটি ঐচ্ছিক মিডিয়া ফাইল "
+"নির্দিষ্ট করতে দেয়। এটি বিকল্পটি বর্ণনা করে এমন একটি ছবি / চিত্র বা অডিও / "
+"ভিডিও ফাইল প্রদান করতে ব্যবহার করা যেতে পারে।"
 
 #: templates/promapp/questionnaire_guidance.html:307
 msgid ""
-"If you have created a option by mistake and wish to delete it then click the "
-"checkbox under delete and save the form. The option will be deleted."
+"If you have created a option by mistake and wish to delete it then click the"
+" checkbox under delete and save the form. The option will be deleted."
 msgstr ""
-"আপনি ভুলবশত একটি বিকল্প তৈরি করে থাকলে এবং মুছতে চাইলে মুছুনের নীচে চেকবক্সে ক্লিক "
-"করুন এবং ফর্ম সংরক্ষণ করুন। বিকল্পটি মুছে যাবে।"
+"আপনি ভুলবশত একটি বিকল্প তৈরি করে থাকলে এবং মুছতে চাইলে মুছুনের নীচে চেকবক্সে"
+" ক্লিক করুন এবং ফর্ম সংরক্ষণ করুন। বিকল্পটি মুছে যাবে।"
 
 #: templates/promapp/questionnaire_guidance.html:309
 #: templates/promapp/questionnaire_guidance.html:336
@@ -8710,18 +8772,19 @@ msgstr "বারংবারতা: কখনো না, কদাচিৎ, �
 #: templates/promapp/questionnaire_guidance.html:323
 msgid ""
 "Unlike a Likert scale, a numeric scale is designed to present a series of "
-"numbers on a ruler. This is typically used in visual analog scales like Pain "
-"scales. Unlike a likert scale, the range scale has a fixed increment between "
-"each number."
+"numbers on a ruler. This is typically used in visual analog scales like Pain"
+" scales. Unlike a likert scale, the range scale has a fixed increment "
+"between each number."
 msgstr ""
 "লিকার্ট স্কেলের বিপরীতে, একটি সংখ্যাগত স্কেল একটি রুলারে সংখ্যার একটি সিরিজ "
-"উপস্থাপন করার জন্য তৈরি। এটি সাধারণত ব্যথা স্কেলের মতো ভিজ্যুয়াল অ্যানালগ স্কেলে "
-"ব্যবহৃত হয়। লিকার্ট স্কেলের বিপরীতে, রেঞ্জ স্কেলে প্রতিটি সংখ্যার মধ্যে একটি নির্দিষ্ট "
-"বৃদ্ধি থাকে।"
+"উপস্থাপন করার জন্য তৈরি। এটি সাধারণত ব্যথা স্কেলের মতো ভিজ্যুয়াল অ্যানালগ "
+"স্কেলে ব্যবহৃত হয়। লিকার্ট স্কেলের বিপরীতে, রেঞ্জ স্কেলে প্রতিটি সংখ্যার "
+"মধ্যে একটি নির্দিষ্ট বৃদ্ধি থাকে।"
 
 #: templates/promapp/questionnaire_guidance.html:326
 msgid "When creating a range scale you can specify the following:"
-msgstr "একটি রেঞ্জ স্কেল তৈরি করার সময় আপনি নিম্নলিখিতগুলি নির্দিষ্ট করতে পারেন:"
+msgstr ""
+"একটি রেঞ্জ স্কেল তৈরি করার সময় আপনি নিম্নলিখিতগুলি নির্দিষ্ট করতে পারেন:"
 
 #: templates/promapp/questionnaire_guidance.html:330
 #: templates/promapp/range_scale_form.html:64
@@ -8733,8 +8796,8 @@ msgid ""
 "Please enter the minimum value of the numeric range which is specified in "
 "the questionnaire. For example with a pain scale the minimum value is 0."
 msgstr ""
-"অনুগ্রহ করে প্রশ্নাবলীতে নির্দিষ্ট সংখ্যাগত পরিসরের সর্বনিম্ন মান লিখুন। উদাহরণস্বরূপ, "
-"ব্যথা স্কেলে সর্বনিম্ন মান হলো ০।"
+"অনুগ্রহ করে প্রশ্নাবলীতে নির্দিষ্ট সংখ্যাগত পরিসরের সর্বনিম্ন মান লিখুন। "
+"উদাহরণস্বরূপ, ব্যথা স্কেলে সর্বনিম্ন মান হলো ০।"
 
 #: templates/promapp/questionnaire_guidance.html:331
 #: templates/promapp/range_scale_form.html:72
@@ -8746,8 +8809,8 @@ msgid ""
 "Please enter the maximum value of the numeric range which is specified in "
 "the questionnaire. For example with a pain scale the maximum value is 10."
 msgstr ""
-"অনুগ্রহ করে প্রশ্নাবলীতে নির্দিষ্ট সংখ্যাগত পরিসরের সর্বোচ্চ মান লিখুন। উদাহরণস্বরূপ, "
-"ব্যথা স্কেলে সর্বোচ্চ মান হলো ১০।"
+"অনুগ্রহ করে প্রশ্নাবলীতে নির্দিষ্ট সংখ্যাগত পরিসরের সর্বোচ্চ মান লিখুন। "
+"উদাহরণস্বরূপ, ব্যথা স্কেলে সর্বোচ্চ মান হলো ১০।"
 
 #: templates/promapp/questionnaire_guidance.html:332
 #: templates/promapp/range_scale_form.html:80
@@ -8759,8 +8822,8 @@ msgid ""
 "Please enter the increment between each number in the numeric range. For "
 "example with a pain scale the increment is 1."
 msgstr ""
-"অনুগ্রহ করে সংখ্যাগত পরিসরে প্রতিটি সংখ্যার মধ্যে বৃদ্ধি লিখুন। উদাহরণস্বরূপ, ব্যথা "
-"স্কেলে বৃদ্ধি হলো ১।"
+"অনুগ্রহ করে সংখ্যাগত পরিসরে প্রতিটি সংখ্যার মধ্যে বৃদ্ধি লিখুন। "
+"উদাহরণস্বরূপ, ব্যথা স্কেলে বৃদ্ধি হলো ১।"
 
 #: templates/promapp/questionnaire_guidance.html:333
 #: templates/promapp/range_scale_form.html:90
@@ -8769,11 +8832,11 @@ msgstr "সর্বনিম্ন মান টেক্সট"
 
 #: templates/promapp/questionnaire_guidance.html:333
 msgid ""
-"Please enter the text corresponding to the minimum value. For example with a "
-"pain scale the minimum value text is 'No Pain'."
+"Please enter the text corresponding to the minimum value. For example with a"
+" pain scale the minimum value text is 'No Pain'."
 msgstr ""
-"অনুগ্রহ করে সর্বনিম্ন মানের সাথে সম্পর্কিত পাঠ্য লিখুন। উদাহরণস্বরূপ, ব্যথা স্কেলে "
-"সর্বনিম্ন মানের পাঠ্য হলো 'কোন ব্যথা নেই'।"
+"অনুগ্রহ করে সর্বনিম্ন মানের সাথে সম্পর্কিত পাঠ্য লিখুন। উদাহরণস্বরূপ, ব্যথা "
+"স্কেলে সর্বনিম্ন মানের পাঠ্য হলো 'কোন ব্যথা নেই'।"
 
 #: templates/promapp/questionnaire_guidance.html:334
 #: templates/promapp/range_scale_form.html:98
@@ -8782,11 +8845,11 @@ msgstr "সর্বোচ্চ মান টেক্সট"
 
 #: templates/promapp/questionnaire_guidance.html:334
 msgid ""
-"Please enter the text corresponding to the maximum value. For example with a "
-"pain scale the maximum value text is 'Worst Pain'."
+"Please enter the text corresponding to the maximum value. For example with a"
+" pain scale the maximum value text is 'Worst Pain'."
 msgstr ""
-"অনুগ্রহ করে সর্বোচ্চ মানের সাথে সম্পর্কিত পাঠ্য লিখুন। উদাহরণস্বরূপ, ব্যথা স্কেলে সর্বোচ্চ "
-"মানের পাঠ্য হলো 'সবচেয়ে খারাপ ব্যথা'।"
+"অনুগ্রহ করে সর্বোচ্চ মানের সাথে সম্পর্কিত পাঠ্য লিখুন। উদাহরণস্বরূপ, ব্যথা "
+"স্কেলে সর্বোচ্চ মানের পাঠ্য হলো 'সবচেয়ে খারাপ ব্যথা'।"
 
 #: templates/promapp/questionnaire_guidance.html:338
 msgid "Pain Scales: 0 (No Pain) to 10 (Worst Pain)"
@@ -8815,10 +8878,10 @@ msgid ""
 "The responses to the questions can be used to calculate the score of the "
 "construct based on the equation specified for the construct scale."
 msgstr ""
-"প্রতিটি গঠন স্কেলে এক বা একাধিক আইটেম থাকে যা প্রকৃত মান পরিমাপ করতে ব্যবহৃত হয়। "
-"এই আইটেমগুলিকে আলাদা প্রশ্ন হিসেবেও বিবেচনা করা যেতে পারে। প্রশ্নের উত্তরগুলি গঠন "
-"স্কেলের জন্য নির্দিষ্ট সমীকরণের উপর ভিত্তি করে গঠনের স্কোর গণনা করতে ব্যবহার করা "
-"যেতে পারে।"
+"প্রতিটি গঠন স্কেলে এক বা একাধিক আইটেম থাকে যা প্রকৃত মান পরিমাপ করতে ব্যবহৃত"
+" হয়। এই আইটেমগুলিকে আলাদা প্রশ্ন হিসেবেও বিবেচনা করা যেতে পারে। প্রশ্নের "
+"উত্তরগুলি গঠন স্কেলের জন্য নির্দিষ্ট সমীকরণের উপর ভিত্তি করে গঠনের স্কোর "
+"গণনা করতে ব্যবহার করা যেতে পারে।"
 
 #: templates/promapp/questionnaire_guidance.html:373
 msgid "When creating an item you can specify the following:"
@@ -8835,9 +8898,10 @@ msgid ""
 "is recommended that if an official scoring manual is available, then the "
 "abbreviation used in the manual are provided here."
 msgstr ""
-"এটি আপনাকে প্রশ্নের জন্য একটি সংক্ষিপ্ত রূপ লিখতে দেয়। PROM ডেটা আরও বিশ্লেষণের জন্য "
-"রপ্তানি করার সময় এটি বিশেষভাবে উপযোগী। একটি অফিসিয়াল স্কোরিং ম্যানুয়াল উপলব্ধ "
-"থাকলে, ম্যানুয়ালে ব্যবহৃত সংক্ষিপ্ত রূপ এখানে দেওয়ার পরামর্শ দেওয়া হয়।"
+"এটি আপনাকে প্রশ্নের জন্য একটি সংক্ষিপ্ত রূপ লিখতে দেয়। PROM ডেটা আরও "
+"বিশ্লেষণের জন্য রপ্তানি করার সময় এটি বিশেষভাবে উপযোগী। একটি অফিসিয়াল "
+"স্কোরিং ম্যানুয়াল উপলব্ধ থাকলে, ম্যানুয়ালে ব্যবহৃত সংক্ষিপ্ত রূপ এখানে "
+"দেওয়ার পরামর্শ দেওয়া হয়।"
 
 #: templates/promapp/questionnaire_guidance.html:378
 msgid ""
@@ -8847,20 +8911,21 @@ msgid ""
 "the root - In the past 7 days. If such a root is present it is important to "
 "include this root in the question text for accuracy."
 msgstr ""
-"এই বক্সে আপনি সম্পূর্ণ প্রশ্নের পাঠ্য লিখবেন। অনুগ্রহ করে লক্ষ্য করুন যে কিছু কাগজের "
-"প্রশ্নাবলীতে, প্রশ্নের মূল আলাদাভাবে নির্দিষ্ট করা থাকে - উদাহরণস্বরূপ, EORTC "
-"প্রশ্নাবলীতে, বেশিরভাগ প্রশ্নের মূল - গত ৭ দিনে। এই ধরনের মূল থাকলে সঠিকতার জন্য "
-"প্রশ্নের পাঠ্যে এটি অন্তর্ভুক্ত করা গুরুত্বপূর্ণ।"
+"এই বক্সে আপনি সম্পূর্ণ প্রশ্নের পাঠ্য লিখবেন। অনুগ্রহ করে লক্ষ্য করুন যে "
+"কিছু কাগজের প্রশ্নাবলীতে, প্রশ্নের মূল আলাদাভাবে নির্দিষ্ট করা থাকে - "
+"উদাহরণস্বরূপ, EORTC প্রশ্নাবলীতে, বেশিরভাগ প্রশ্নের মূল - গত ৭ দিনে। এই "
+"ধরনের মূল থাকলে সঠিকতার জন্য প্রশ্নের পাঠ্যে এটি অন্তর্ভুক্ত করা "
+"গুরুত্বপূর্ণ।"
 
 #: templates/promapp/questionnaire_guidance.html:379
 msgid ""
 "This allows you to upload a media file like a image / audio / video which "
-"will be displayed below the question. This can be used to provide a detailed "
-"help as well as to guide users with limited literacy."
+"will be displayed below the question. This can be used to provide a detailed"
+" help as well as to guide users with limited literacy."
 msgstr ""
-"এটি আপনাকে একটি মিডিয়া ফাইল যেমন ছবি / অডিও / ভিডিও আপলোড করতে দেয় যা প্রশ্নের "
-"নীচে প্রদর্শিত হবে। এটি বিস্তারিত সাহায্য প্রদান করতে এবং সীমিত সাক্ষরতার "
-"ব্যবহারকারীদের গাইড করতে ব্যবহার করা যেতে পারে।"
+"এটি আপনাকে একটি মিডিয়া ফাইল যেমন ছবি / অডিও / ভিডিও আপলোড করতে দেয় যা "
+"প্রশ্নের নীচে প্রদর্শিত হবে। এটি বিস্তারিত সাহায্য প্রদান করতে এবং সীমিত "
+"সাক্ষরতার ব্যবহারকারীদের গাইড করতে ব্যবহার করা যেতে পারে।"
 
 #: templates/promapp/questionnaire_guidance.html:380
 msgid ""
@@ -8875,46 +8940,47 @@ msgid ""
 "slider is displayed while for the media field a audio/video recording "
 "element is displayed."
 msgstr ""
-"প্রতিটি প্রশ্ন বা আইটেমের একটি প্রতিক্রিয়ার ধরন থাকে। প্রতিক্রিয়ার ধরন নির্ধারণ করে "
-"ব্যবহারকারী কি ধরনের উত্তর দেবেন। সিস্টেম নিম্নলিখিত প্রতিক্রিয়ার ধরন সমর্থন করে: "
-"টেক্সট, সংখ্যাগত, লিকার্ট, রেঞ্জ স্কেল এবং মিডিয়া। নির্বাচিত প্রতিক্রিয়ার ধরন রোগী "
-"প্রশ্নের উত্তর দেওয়ার সময় কী দেখবেন তাও নির্ধারণ করে। উদাহরণস্বরূপ, টেক্সট বা "
-"সংখ্যাগত প্রতিক্রিয়া নির্বাচিত হলে রোগীকে উত্তর টাইপ করার জন্য একটি টেক্সট বক্স "
-"দেওয়া হয়। অন্যদিকে লিকার্ট প্রতিক্রিয়ার ধরনের জন্য একগুচ্ছ বাটন দেওয়া হয় যা ক্লিক "
-"করে প্রতিক্রিয়া দেওয়া যায়। রেঞ্জ স্কেলের জন্য একটি স্লাইডার এবং মিডিয়া ফিল্ডের জন্য "
-"একটি অডিও/ভিডিও রেকর্ডিং উপাদান প্রদর্শিত হয়।"
+"প্রতিটি প্রশ্ন বা আইটেমের একটি প্রতিক্রিয়ার ধরন থাকে। প্রতিক্রিয়ার ধরন "
+"নির্ধারণ করে ব্যবহারকারী কি ধরনের উত্তর দেবেন। সিস্টেম নিম্নলিখিত "
+"প্রতিক্রিয়ার ধরন সমর্থন করে: টেক্সট, সংখ্যাগত, লিকার্ট, রেঞ্জ স্কেল এবং "
+"মিডিয়া। নির্বাচিত প্রতিক্রিয়ার ধরন রোগী প্রশ্নের উত্তর দেওয়ার সময় কী "
+"দেখবেন তাও নির্ধারণ করে। উদাহরণস্বরূপ, টেক্সট বা সংখ্যাগত প্রতিক্রিয়া "
+"নির্বাচিত হলে রোগীকে উত্তর টাইপ করার জন্য একটি টেক্সট বক্স দেওয়া হয়। "
+"অন্যদিকে লিকার্ট প্রতিক্রিয়ার ধরনের জন্য একগুচ্ছ বাটন দেওয়া হয় যা ক্লিক "
+"করে প্রতিক্রিয়া দেওয়া যায়। রেঞ্জ স্কেলের জন্য একটি স্লাইডার এবং মিডিয়া "
+"ফিল্ডের জন্য একটি অডিও/ভিডিও রেকর্ডিং উপাদান প্রদর্শিত হয়।"
 
 #: templates/promapp/questionnaire_guidance.html:384
 msgid ""
 "In addition to the above, you can also choose to specify several advanced "
 "clinical scoring parameters if they are available."
 msgstr ""
-"উপরের বিষয়গুলি ছাড়াও, আপনি উপলব্ধ থাকলে বেশ কিছু উন্নত ক্লিনিক্যাল স্কোরিং "
-"প্যারামিটার নির্দিষ্ট করতে পারেন।"
+"উপরের বিষয়গুলি ছাড়াও, আপনি উপলব্ধ থাকলে বেশ কিছু উন্নত ক্লিনিক্যাল স্কোরিং"
+" প্যারামিটার নির্দিষ্ট করতে পারেন।"
 
 #: templates/promapp/questionnaire_guidance.html:389
 msgid ""
 "This is used to define if a higher score is better or vice versa. This is "
 "applicable for numeric, range and likert scales only."
 msgstr ""
-"এটি নির্ধারণ করতে ব্যবহৃত হয় যে উচ্চ স্কোর ভাল না উল্টো। এটি শুধুমাত্র সংখ্যাগত, রেঞ্জ "
-"এবং লিকার্ট স্কেলের জন্য প্রযোজ্য।"
+"এটি নির্ধারণ করতে ব্যবহৃত হয় যে উচ্চ স্কোর ভাল না উল্টো। এটি শুধুমাত্র "
+"সংখ্যাগত, রেঞ্জ এবং লিকার্ট স্কেলের জন্য প্রযোজ্য।"
 
 #: templates/promapp/questionnaire_guidance.html:390
 msgid ""
 "Just like the Construct score a threshold score for an item or question "
 "defines a number which indicates the presence of a pathology."
 msgstr ""
-"গঠন স্কোরের মতোই, একটি আইটেম বা প্রশ্নের জন্য থ্রেশহোল্ড স্কোর একটি সংখ্যা নির্ধারণ "
-"করে যা একটি রোগের উপস্থিতি নির্দেশ করে।"
+"গঠন স্কোরের মতোই, একটি আইটেম বা প্রশ্নের জন্য থ্রেশহোল্ড স্কোর একটি সংখ্যা "
+"নির্ধারণ করে যা একটি রোগের উপস্থিতি নির্দেশ করে।"
 
 #: templates/promapp/questionnaire_guidance.html:391
 msgid ""
 "This is used to define the minimum difference between two successive scores "
 "that would be considered clinically important."
 msgstr ""
-"এটি দুটি পরপর স্কোরের মধ্যে সর্বনিম্ন পার্থক্য নির্ধারণ করতে ব্যবহৃত হয় যা ক্লিনিক্যালি "
-"গুরুত্বপূর্ণ বলে বিবেচিত হবে।"
+"এটি দুটি পরপর স্কোরের মধ্যে সর্বনিম্ন পার্থক্য নির্ধারণ করতে ব্যবহৃত হয় যা "
+"ক্লিনিক্যালি গুরুত্বপূর্ণ বলে বিবেচিত হবে।"
 
 #: templates/promapp/questionnaire_guidance.html:392
 msgid ""
@@ -8922,19 +8988,19 @@ msgid ""
 "provided for few quesionnaires only but if available is used to define the "
 "normal value expected for the question or item."
 msgstr ""
-"আইটেমের আদর্শ স্কোরের গড়। অনুগ্রহ করে লক্ষ্য করুন যে এটি শুধুমাত্র কিছু প্রশ্নাবলীর জন্য "
-"দেওয়া হয় তবে উপলব্ধ থাকলে প্রশ্ন বা আইটেমের জন্য প্রত্যাশিত স্বাভাবিক মান নির্ধারণ "
-"করতে ব্যবহৃত হয়।"
+"আইটেমের আদর্শ স্কোরের গড়। অনুগ্রহ করে লক্ষ্য করুন যে এটি শুধুমাত্র কিছু "
+"প্রশ্নাবলীর জন্য দেওয়া হয় তবে উপলব্ধ থাকলে প্রশ্ন বা আইটেমের জন্য "
+"প্রত্যাশিত স্বাভাবিক মান নির্ধারণ করতে ব্যবহৃত হয়।"
 
 #: templates/promapp/questionnaire_guidance.html:393
 msgid ""
-"The standard deviation of the normative score for the item. Please note that "
-"this is provided for few quesionnaires only but if available is used to "
+"The standard deviation of the normative score for the item. Please note that"
+" this is provided for few quesionnaires only but if available is used to "
 "define the normal value expected for the question or item."
 msgstr ""
-"আইটেমের আদর্শ স্কোরের স্ট্যান্ডার্ড ডেভিয়েশন। অনুগ্রহ করে লক্ষ্য করুন যে এটি শুধুমাত্র কিছু "
-"প্রশ্নাবলীর জন্য দেওয়া হয় তবে উপলব্ধ থাকলে প্রশ্ন বা আইটেমের জন্য প্রত্যাশিত স্বাভাবিক "
-"মান নির্ধারণ করতে ব্যবহৃত হয়।"
+"আইটেমের আদর্শ স্কোরের স্ট্যান্ডার্ড ডেভিয়েশন। অনুগ্রহ করে লক্ষ্য করুন যে "
+"এটি শুধুমাত্র কিছু প্রশ্নাবলীর জন্য দেওয়া হয় তবে উপলব্ধ থাকলে প্রশ্ন বা "
+"আইটেমের জন্য প্রত্যাশিত স্বাভাবিক মান নির্ধারণ করতে ব্যবহৃত হয়।"
 
 #: templates/promapp/questionnaire_guidance.html:396
 msgid "Response Types:"
@@ -8989,8 +9055,8 @@ msgid ""
 "The questions once defined can be used in multiple different types of "
 "questionnaires. This allows us to develop a question bank of questions."
 msgstr ""
-"একবার নির্ধারিত হলে প্রশ্নগুলি বিভিন্ন ধরনের প্রশ্নাবলীতে ব্যবহার করা যেতে পারে। এটি "
-"আমাদের একটি প্রশ্ন ব্যাংক তৈরি করতে দেয়।"
+"একবার নির্ধারিত হলে প্রশ্নগুলি বিভিন্ন ধরনের প্রশ্নাবলীতে ব্যবহার করা যেতে "
+"পারে। এটি আমাদের একটি প্রশ্ন ব্যাংক তৈরি করতে দেয়।"
 
 #: templates/promapp/questionnaire_guidance.html:413
 msgid ""
@@ -8998,8 +9064,9 @@ msgid ""
 "Similarly it is possible to choose a subset of questions which are used to "
 "define a construct for a given questionnaire."
 msgstr ""
-"আলাদা প্রশ্নাবলীর জন্য প্রশ্নের ক্রম পরিবর্তন করা যেতে পারে। একইভাবে একটি নির্দিষ্ট "
-"প্রশ্নাবলীর জন্য গঠন নির্ধারণ করতে ব্যবহৃত প্রশ্নের একটি উপসেট বেছে নেওয়া সম্ভব।"
+"আলাদা প্রশ্নাবলীর জন্য প্রশ্নের ক্রম পরিবর্তন করা যেতে পারে। একইভাবে একটি "
+"নির্দিষ্ট প্রশ্নাবলীর জন্য গঠন নির্ধারণ করতে ব্যবহৃত প্রশ্নের একটি উপসেট "
+"বেছে নেওয়া সম্ভব।"
 
 #: templates/promapp/questionnaire_guidance.html:419
 msgid "Manage Items"
@@ -9011,8 +9078,8 @@ msgstr "প্রশ্ন (আইটেম) একটি যন্ত্রে 
 
 #: templates/promapp/questionnaire_guidance.html:439
 msgid ""
-"A questionnaire is collection of questions (Items) which is displayed to the "
-"patient and can be answered by them. Technically a collection of questions "
+"A questionnaire is collection of questions (Items) which is displayed to the"
+" patient and can be answered by them. Technically a collection of questions "
 "in a questionnaire is also known as a Instrument. Each questionnaire can "
 "comprise of a single or multiple questions. These questions can be related "
 "to one or multiple constructs measuring the respective latent trait.  Each "
@@ -9020,12 +9087,13 @@ msgid ""
 "this matches that used in official patient reported outcome measure "
 "instrument. "
 msgstr ""
-"একটি প্রশ্নাবলী হলো প্রশ্নের (আইটেম) একটি সংকলন যা রোগীকে দেখানো হয় এবং তারা "
-"উত্তর দিতে পারেন। প্রাযুক্তিগতভাবে একটি প্রশ্নাবলীতে প্রশ্নের সংকলনকে যন্ত্রও বলা হয়। "
-"প্রতিটি প্রশ্নাবলীতে একটি বা একাধিক প্রশ্ন থাকতে পারে। এই প্রশ্নগুলি এক বা একাধিক "
-"গঠনের সাথে সম্পর্কিত হতে পারে যা সংশ্লিষ্ট সুপ্ত বৈশিষ্ট্য পরিমাপ করে। প্রতিটি "
-"প্রশ্নাবলীতে প্রশ্নের একটি নির্দিষ্ট ক্রম থাকতে পারে এবং আমরা সুপারিশ করি যে এটি "
-"অফিসিয়াল রোগী রিপোর্টকৃত ফলাফল পরিমাপ যন্ত্রে ব্যবহৃত ক্রমের সাথে মিলে যায়। "
+"একটি প্রশ্নাবলী হলো প্রশ্নের (আইটেম) একটি সংকলন যা রোগীকে দেখানো হয় এবং "
+"তারা উত্তর দিতে পারেন। প্রাযুক্তিগতভাবে একটি প্রশ্নাবলীতে প্রশ্নের সংকলনকে "
+"যন্ত্রও বলা হয়। প্রতিটি প্রশ্নাবলীতে একটি বা একাধিক প্রশ্ন থাকতে পারে। এই "
+"প্রশ্নগুলি এক বা একাধিক গঠনের সাথে সম্পর্কিত হতে পারে যা সংশ্লিষ্ট সুপ্ত "
+"বৈশিষ্ট্য পরিমাপ করে। প্রতিটি প্রশ্নাবলীতে প্রশ্নের একটি নির্দিষ্ট ক্রম "
+"থাকতে পারে এবং আমরা সুপারিশ করি যে এটি অফিসিয়াল রোগী রিপোর্টকৃত ফলাফল "
+"পরিমাপ যন্ত্রে ব্যবহৃত ক্রমের সাথে মিলে যায়। "
 
 #: templates/promapp/questionnaire_guidance.html:442
 msgid "Creating a New Questionnaire:"
@@ -9036,8 +9104,8 @@ msgid ""
 "Name: Please enter the name of the questionnaire. This can be the name of "
 "the PROM instrument or something more creative if you desire."
 msgstr ""
-"নাম: অনুগ্রহ করে প্রশ্নাবলীর নাম লিখুন। এটি PROM যন্ত্রের নাম হতে পারে বা আপনি "
-"চাইলে আরও সৃজনশীল কিছু হতে পারে।"
+"নাম: অনুগ্রহ করে প্রশ্নাবলীর নাম লিখুন। এটি PROM যন্ত্রের নাম হতে পারে বা "
+"আপনি চাইলে আরও সৃজনশীল কিছু হতে পারে।"
 
 #: templates/promapp/questionnaire_guidance.html:445
 msgid ""
@@ -9047,10 +9115,10 @@ msgid ""
 "is this questionnaire being used. This description will be visible to the "
 "patients so it is useful to use langage that is easy to understand."
 msgstr ""
-"বিবরণ: অনুগ্রহ করে প্রশ্নাবলীর একটি বিবরণ লিখুন। এই বিবরণে প্রশ্নাবলীতে কতগুলি প্রশ্ন "
-"থাকবে, উত্তর দিতে প্রত্যাশিত সময় এবং এই প্রশ্নাবলী কেন ব্যবহার করা হচ্ছে তার তথ্য "
-"অন্তর্ভুক্ত থাকতে পারে। এই বিবরণ রোগীরা দেখতে পাবেন তাই সহজবোধ্য ভাষা ব্যবহার করা "
-"উপযোগী।"
+"বিবরণ: অনুগ্রহ করে প্রশ্নাবলীর একটি বিবরণ লিখুন। এই বিবরণে প্রশ্নাবলীতে "
+"কতগুলি প্রশ্ন থাকবে, উত্তর দিতে প্রত্যাশিত সময় এবং এই প্রশ্নাবলী কেন "
+"ব্যবহার করা হচ্ছে তার তথ্য অন্তর্ভুক্ত থাকতে পারে। এই বিবরণ রোগীরা দেখতে "
+"পাবেন তাই সহজবোধ্য ভাষা ব্যবহার করা উপযোগী।"
 
 #: templates/promapp/questionnaire_guidance.html:446
 msgid ""
@@ -9058,18 +9126,19 @@ msgid ""
 "answers for the questionnaire. This is useful to prevent patients from "
 "answering the questionnaire too often."
 msgstr ""
-"প্রশ্নাবলীর উত্তরের ব্যবধান: অনুগ্রহ করে প্রশ্নাবলীর উত্তরের মধ্যে সর্বনিম্ন ব্যবধান "
-"লিখুন। রোগীদের খুব বেশি বার প্রশ্নাবলীর উত্তর দেওয়া থেকে বিরত রাখতে এটি উপযোগী।"
+"প্রশ্নাবলীর উত্তরের ব্যবধান: অনুগ্রহ করে প্রশ্নাবলীর উত্তরের মধ্যে সর্বনিম্ন"
+" ব্যবধান লিখুন। রোগীদের খুব বেশি বার প্রশ্নাবলীর উত্তর দেওয়া থেকে বিরত "
+"রাখতে এটি উপযোগী।"
 
 #: templates/promapp/questionnaire_guidance.html:447
 msgid ""
 "Questionnaire Order: Enter a number to define the order in which the "
-"questionnaire will be displayed to the patients. This is useful for ensuring "
-"that patients answer the questionnaire in turn."
+"questionnaire will be displayed to the patients. This is useful for ensuring"
+" that patients answer the questionnaire in turn."
 msgstr ""
-"প্রশ্নাবলীর ক্রম: রোগীদের কাছে প্রশ্নাবলী যে ক্রমে প্রদর্শিত হবে তা নির্ধারণ করতে "
-"একটি সংখ্যা লিখুন। রোগীরা পালাক্রমে প্রশ্নাবলীর উত্তর দেন তা নিশ্চিত করতে এটি "
-"উপযোগী।"
+"প্রশ্নাবলীর ক্রম: রোগীদের কাছে প্রশ্নাবলী যে ক্রমে প্রদর্শিত হবে তা নির্ধারণ"
+" করতে একটি সংখ্যা লিখুন। রোগীরা পালাক্রমে প্রশ্নাবলীর উত্তর দেন তা নিশ্চিত "
+"করতে এটি উপযোগী।"
 
 #: templates/promapp/questionnaire_guidance.html:448
 msgid ""
@@ -9078,9 +9147,10 @@ msgid ""
 "completed answering this questionnaire. This reduces the need to manually "
 "navigate to the next questionnaire."
 msgstr ""
-"প্রশ্নাবলী পুনর্নির্দেশ: এটি অন্য একটি প্রশ্নাবলী নির্বাচন করতে ব্যবহার করা যেতে পারে "
-"যেখানে রোগী এই প্রশ্নাবলীর উত্তর দেওয়া শেষ করলে স্বয়ংক্রিয়ভাবে পুনর্নির্দেশিত হবেন। "
-"এটি ম্যানুয়ালি পরবর্তী প্রশ্নাবলীতে নেভিগেট করার প্রয়োজন কমায়।"
+"প্রশ্নাবলী পুনর্নির্দেশ: এটি অন্য একটি প্রশ্নাবলী নির্বাচন করতে ব্যবহার করা "
+"যেতে পারে যেখানে রোগী এই প্রশ্নাবলীর উত্তর দেওয়া শেষ করলে স্বয়ংক্রিয়ভাবে "
+"পুনর্নির্দেশিত হবেন। এটি ম্যানুয়ালি পরবর্তী প্রশ্নাবলীতে নেভিগেট করার "
+"প্রয়োজন কমায়।"
 
 #: templates/promapp/questionnaire_guidance.html:451
 msgid "Adding Items to the Questionnaire"
@@ -9093,23 +9163,25 @@ msgid ""
 "on the right. You can filter the list of items by the construct scale and "
 "also search for text in the item."
 msgstr ""
-"প্রশ্নাবলীতে আইটেম বা প্রশ্ন যোগ করতে, আইটেমের পাশে চেকবক্সে ক্লিক করুন। এটি "
-"স্বয়ংক্রিয়ভাবে যোগ হবে এবং ডানদিকের সাইড প্যানেলে দৃশ্যমান হবে। আপনি গঠন স্কেল "
-"অনুযায়ী আইটেমের তালিকা ফিল্টার করতে পারেন এবং আইটেমে পাঠ্য অনুসন্ধান করতে পারেন।"
+"প্রশ্নাবলীতে আইটেম বা প্রশ্ন যোগ করতে, আইটেমের পাশে চেকবক্সে ক্লিক করুন। এটি"
+" স্বয়ংক্রিয়ভাবে যোগ হবে এবং ডানদিকের সাইড প্যানেলে দৃশ্যমান হবে। আপনি গঠন "
+"স্কেল অনুযায়ী আইটেমের তালিকা ফিল্টার করতে পারেন এবং আইটেমে পাঠ্য অনুসন্ধান "
+"করতে পারেন।"
 
 #: templates/promapp/questionnaire_guidance.html:457
 msgid ""
 "Once the items are added to the questionnaire, you can drag and drop the "
 "items to change their order."
 msgstr ""
-"প্রশ্নাবলীতে আইটেম যোগ করার পরে, আপনি আইটেমগুলি ড্র্যাগ এবং ড্রপ করে তাদের ক্রম "
-"পরিবর্তন করতে পারেন।"
+"প্রশ্নাবলীতে আইটেম যোগ করার পরে, আপনি আইটেমগুলি ড্র্যাগ এবং ড্রপ করে তাদের "
+"ক্রম পরিবর্তন করতে পারেন।"
 
 #: templates/promapp/questionnaire_guidance.html:460
 msgid ""
-"To remove the question, you can click on the cross sign to deselect the item "
-"(question)"
-msgstr "প্রশ্ন সরাতে, আইটেম (প্রশ্ন) অনির্বাচন করতে ক্রস চিহ্নে ক্লিক করতে পারেন"
+"To remove the question, you can click on the cross sign to deselect the item"
+" (question)"
+msgstr ""
+"প্রশ্ন সরাতে, আইটেম (প্রশ্ন) অনির্বাচন করতে ক্রস চিহ্নে ক্লিক করতে পারেন"
 
 #: templates/promapp/questionnaire_guidance.html:483
 msgid "Enhanced Functionality for Complex Questionnaires"
@@ -9126,9 +9198,9 @@ msgid ""
 "data integrity and scoring consistency. The set of languages that be used "
 "for translations can be configured in the settings by the administrator."
 msgstr ""
-"সিস্টেম ব্যাপক বহুভাষিক কার্যকারিতা সমর্থন করে, ডেটা অখণ্ডতা এবং স্কোরিং সামঞ্জস্য "
-"বজায় রেখে বিভিন্ন ভাষায় প্রশ্নাবলী পরিচালনা করতে দেয়। অনুবাদের জন্য ব্যবহৃত ভাষার "
-"সেট প্রশাসক দ্বারা সেটিংসে কনফিগার করা যেতে পারে।"
+"সিস্টেম ব্যাপক বহুভাষিক কার্যকারিতা সমর্থন করে, ডেটা অখণ্ডতা এবং স্কোরিং "
+"সামঞ্জস্য বজায় রেখে বিভিন্ন ভাষায় প্রশ্নাবলী পরিচালনা করতে দেয়। অনুবাদের "
+"জন্য ব্যবহৃত ভাষার সেট প্রশাসক দ্বারা সেটিংসে কনফিগার করা যেতে পারে।"
 
 #: templates/promapp/questionnaire_guidance.html:494
 msgid "Key Translatable Fields:"
@@ -9160,8 +9232,9 @@ msgid ""
 "construct scores from item responses. The equation editor supports complex "
 "mathematical operations and validation."
 msgstr ""
-"আইটেমের প্রতিক্রিয়া থেকে গঠন স্কোর গণনা করতে গাণিতিক সমীকরণ ব্যবহার করে উন্নত "
-"স্কোরিং সক্ষমতা। সমীকরণ সম্পাদক জটিল গাণিতিক অপারেশন এবং যাচাইকরণ সমর্থন করে।"
+"আইটেমের প্রতিক্রিয়া থেকে গঠন স্কোর গণনা করতে গাণিতিক সমীকরণ ব্যবহার করে "
+"উন্নত স্কোরিং সক্ষমতা। সমীকরণ সম্পাদক জটিল গাণিতিক অপারেশন এবং যাচাইকরণ "
+"সমর্থন করে।"
 
 #: templates/promapp/questionnaire_guidance.html:512
 msgid "Equation Features:"
@@ -9214,10 +9287,10 @@ msgid ""
 "This can be used to hide or display a specific question based on the "
 "response to a previous question."
 msgstr ""
-"একটি প্রশ্নাবলী তৈরি হওয়ার পরে, রোগীর প্রতিক্রিয়ার উপর ভিত্তি করে প্রশ্নের প্রদর্শন "
-"নিয়ন্ত্রণ করতে নিয়মসেট সহ নিয়ম নির্ধারণ করা যেতে পারে। এটি পূর্ববর্তী প্রশ্নের "
-"প্রতিক্রিয়ার উপর ভিত্তি করে একটি নির্দিষ্ট প্রশ্ন লুকাতে বা প্রদর্শন করতে ব্যবহার করা "
-"যেতে পারে।"
+"একটি প্রশ্নাবলী তৈরি হওয়ার পরে, রোগীর প্রতিক্রিয়ার উপর ভিত্তি করে প্রশ্নের"
+" প্রদর্শন নিয়ন্ত্রণ করতে নিয়মসেট সহ নিয়ম নির্ধারণ করা যেতে পারে। এটি "
+"পূর্ববর্তী প্রশ্নের প্রতিক্রিয়ার উপর ভিত্তি করে একটি নির্দিষ্ট প্রশ্ন "
+"লুকাতে বা প্রদর্শন করতে ব্যবহার করা যেতে পারে।"
 
 #: templates/promapp/questionnaire_guidance.html:546
 msgid "Composite Scoring"
@@ -9233,18 +9306,19 @@ msgid ""
 "construct scores. This allows you to create higher-level measurements that "
 "combine multiple related constructs into a single meaningful score."
 msgstr ""
-"একটি যৌগিক গঠন স্কোর এক বা একাধিক আলাদা গঠন স্কোর থেকে গণনা করা হয়। এটি আপনাকে "
-"একাধিক সম্পর্কিত গঠনকে একটি অর্থবহ স্কোরে একত্রিত করে উচ্চ-স্তরের পরিমাপ তৈরি করতে "
-"দেয়।"
+"একটি যৌগিক গঠন স্কোর এক বা একাধিক আলাদা গঠন স্কোর থেকে গণনা করা হয়। এটি "
+"আপনাকে একাধিক সম্পর্কিত গঠনকে একটি অর্থবহ স্কোরে একত্রিত করে উচ্চ-স্তরের "
+"পরিমাপ তৈরি করতে দেয়।"
 
 #: templates/promapp/questionnaire_guidance.html:569
 msgid ""
 "The FACT TOI (Trial Outcome Index) score is calculated as the sum of three "
-"individual construct scores: FACT-G (General) + FACT-B (Breast Cancer) + BCS "
-"(Breast Cancer Subscale)."
+"individual construct scores: FACT-G (General) + FACT-B (Breast Cancer) + BCS"
+" (Breast Cancer Subscale)."
 msgstr ""
-"FACT TOI (Trial Outcome Index) স্কোর তিনটি আলাদা গঠন স্কোরের যোগফল হিসেবে গণনা "
-"করা হয়: FACT-G (সাধারণ) + FACT-B (স্তন ক্যান্সার) + BCS (স্তন ক্যান্সার সাবস্কেল)।"
+"FACT TOI (Trial Outcome Index) স্কোর তিনটি আলাদা গঠন স্কোরের যোগফল হিসেবে "
+"গণনা করা হয়: FACT-G (সাধারণ) + FACT-B (স্তন ক্যান্সার) + BCS (স্তন "
+"ক্যান্সার সাবস্কেল)।"
 
 #: templates/promapp/questionnaire_guidance.html:573
 msgid "Creating a Composite Construct Score:"
@@ -9252,9 +9326,11 @@ msgstr "একটি যৌগিক গঠন স্কোর তৈরি ক�
 
 #: templates/promapp/questionnaire_guidance.html:575
 msgid ""
-"When creating a composite construct score, you need to specify the following:"
+"When creating a composite construct score, you need to specify the "
+"following:"
 msgstr ""
-"একটি যৌগিক গঠন স্কোর তৈরি করার সময়, আপনাকে নিম্নলিখিতগুলি নির্দিষ্ট করতে হবে:"
+"একটি যৌগিক গঠন স্কোর তৈরি করার সময়, আপনাকে নিম্নলিখিতগুলি নির্দিষ্ট করতে "
+"হবে:"
 
 #: templates/promapp/questionnaire_guidance.html:579
 msgid "Scoring Type"
@@ -9340,12 +9416,12 @@ msgstr "জটিল প্রশ্নাবলী থেকে সরলীক
 #: templates/promapp/questionnaire_guidance.html:607
 msgid ""
 "Composite construct scores should only be created when there is theoretical "
-"and statistical justification for combining the individual constructs. Refer "
-"to the original questionnaire validation papers for guidance."
+"and statistical justification for combining the individual constructs. Refer"
+" to the original questionnaire validation papers for guidance."
 msgstr ""
 "যৌগিক গঠন স্কোর শুধুমাত্র তখনই তৈরি করা উচিত যখন আলাদা গঠনগুলি একত্রিত করার "
-"তাত্ত্বিক এবং পরিসংখ্যানগত যৌক্তিকতা থাকে। নির্দেশনার জন্য মূল প্রশ্নাবলী যাচাইকরণ "
-"পত্রগুলি দেখুন।"
+"তাত্ত্বিক এবং পরিসংখ্যানগত যৌক্তিকতা থাকে। নির্দেশনার জন্য মূল প্রশ্নাবলী "
+"যাচাইকরণ পত্রগুলি দেখুন।"
 
 #: templates/promapp/questionnaire_guidance.html:612
 msgid "Create Composite Construct Score"
@@ -9394,13 +9470,13 @@ msgstr "নিয়ম তৈরি করার অনুমতি নেই"
 
 #: templates/promapp/questionnaire_item_rule_form.html:66
 msgid ""
-"This question is marked as required for scoring. Rules cannot be created for "
-"required items as they might prevent the item from being displayed, which "
+"This question is marked as required for scoring. Rules cannot be created for"
+" required items as they might prevent the item from being displayed, which "
 "would make score calculation impossible."
 msgstr ""
-"এই প্রশ্নটি স্কোরিংয়ের জন্য প্রয়োজনীয় হিসেবে চিহ্নিত। প্রয়োজনীয় আইটেমগুলির জন্য নিয়ম "
-"তৈরি করা যায় না কারণ তারা আইটেমটি প্রদর্শিত হতে বাধা দিতে পারে, যা স্কোর গণনা "
-"অসম্ভব করে তুলবে।"
+"এই প্রশ্নটি স্কোরিংয়ের জন্য প্রয়োজনীয় হিসেবে চিহ্নিত। প্রয়োজনীয় "
+"আইটেমগুলির জন্য নিয়ম তৈরি করা যায় না কারণ তারা আইটেমটি প্রদর্শিত হতে বাধা "
+"দিতে পারে, যা স্কোর গণনা অসম্ভব করে তুলবে।"
 
 #: templates/promapp/questionnaire_item_rule_form.html:69
 msgid "To create rules for this question, you must first:"
@@ -9463,9 +9539,9 @@ msgid ""
 "created for required items as they might prevent the item from being "
 "displayed, which would make score calculation impossible."
 msgstr ""
-"এই প্রশ্নটি স্কোরিংয়ের জন্য প্রয়োজনীয় হিসেবে চিহ্নিত। প্রয়োজনীয় আইটেমগুলির জন্য নিয়ম "
-"গ্রুপ তৈরি করা যায় না কারণ তারা আইটেমটি প্রদর্শিত হতে বাধা দিতে পারে, যা স্কোর "
-"গণনা অসম্ভব করে তুলবে।"
+"এই প্রশ্নটি স্কোরিংয়ের জন্য প্রয়োজনীয় হিসেবে চিহ্নিত। প্রয়োজনীয় "
+"আইটেমগুলির জন্য নিয়ম গ্রুপ তৈরি করা যায় না কারণ তারা আইটেমটি প্রদর্শিত হতে"
+" বাধা দিতে পারে, যা স্কোর গণনা অসম্ভব করে তুলবে।"
 
 #: templates/promapp/questionnaire_item_rule_group_form.html:69
 msgid "To create rule groups for this question, you must first:"
@@ -9519,9 +9595,9 @@ msgid ""
 "created for required items because they might prevent the item from being "
 "displayed, making score calculation impossible."
 msgstr ""
-"এই প্রশ্নটি স্কোরিংয়ের জন্য প্রয়োজনীয় হিসেবে চিহ্নিত। প্রয়োজনীয় আইটেমগুলির জন্য নিয়ম "
-"গ্রুপ তৈরি করা যায় না কারণ তারা আইটেমটি প্রদর্শিত হতে বাধা দিতে পারে, যা স্কোর "
-"গণনা অসম্ভব করে তোলে।"
+"এই প্রশ্নটি স্কোরিংয়ের জন্য প্রয়োজনীয় হিসেবে চিহ্নিত। প্রয়োজনীয় "
+"আইটেমগুলির জন্য নিয়ম গ্রুপ তৈরি করা যায় না কারণ তারা আইটেমটি প্রদর্শিত হতে"
+" বাধা দিতে পারে, যা স্কোর গণনা অসম্ভব করে তোলে।"
 
 #: templates/promapp/questionnaire_item_rule_groups_list.html:83
 msgid "To enable rule group creation:"
@@ -9579,13 +9655,13 @@ msgstr "প্রয়োজনীয় আইটেমের জন্য ন
 
 #: templates/promapp/questionnaire_item_rules_list.html:87
 msgid ""
-"This question is marked as required for scoring. Rules cannot be created for "
-"required items because they might prevent the item from being displayed, "
+"This question is marked as required for scoring. Rules cannot be created for"
+" required items because they might prevent the item from being displayed, "
 "making score calculation impossible."
 msgstr ""
-"এই প্রশ্নটি স্কোরিংয়ের জন্য প্রয়োজনীয় হিসেবে চিহ্নিত। প্রয়োজনীয় আইটেমগুলির জন্য নিয়ম "
-"তৈরি করা যায় না কারণ তারা আইটেমটি প্রদর্শিত হতে বাধা দিতে পারে, যা স্কোর গণনা "
-"অসম্ভব করে তোলে।"
+"এই প্রশ্নটি স্কোরিংয়ের জন্য প্রয়োজনীয় হিসেবে চিহ্নিত। প্রয়োজনীয় "
+"আইটেমগুলির জন্য নিয়ম তৈরি করা যায় না কারণ তারা আইটেমটি প্রদর্শিত হতে বাধা "
+"দিতে পারে, যা স্কোর গণনা অসম্ভব করে তোলে।"
 
 #: templates/promapp/questionnaire_item_rules_list.html:90
 msgid "To enable rule creation:"
@@ -9647,73 +9723,66 @@ msgstr ""
 
 #: templates/promapp/questionnaire_response.html:54
 msgid "Your answers are saved automatically as you go"
-msgstr ""
+msgstr "আপনার উত্তরগুলো স্বয়ংক্রিয়ভাবে সংরক্ষিত হচ্ছে"
 
 #: templates/promapp/questionnaire_response.html:58
-#, fuzzy
 #| msgid "Started"
 msgid "Start over"
-msgstr "শুরু হয়েছে"
+msgstr "আবার শুরু করুন"
 
 #: templates/promapp/questionnaire_response.html:589
-#, fuzzy
 #| msgid "Days"
 msgid "Day"
 msgstr "দিন"
 
 #: templates/promapp/questionnaire_response.html:595
-#, fuzzy
 #| msgid "Months"
 msgid "Month"
 msgstr "মাস"
 
 #: templates/promapp/questionnaire_response.html:602
-#, fuzzy
 #| msgid "Years"
 msgid "Year"
 msgstr "বছর"
 
 #: templates/promapp/questionnaire_response.html:610
-#, fuzzy
 #| msgid "Registered"
 msgid "Yesterday"
-msgstr "নিবন্ধিত"
+msgstr "গতকাল"
 
 #: templates/promapp/questionnaire_response.html:611
 msgid "One week ago"
-msgstr ""
+msgstr "এক সপ্তাহ আগে"
 
 #: templates/promapp/questionnaire_response.html:621
 msgid "Hour"
-msgstr ""
+msgstr "ঘণ্টা"
 
 #: templates/promapp/questionnaire_response.html:628
 msgid "Minute"
-msgstr ""
+msgstr "মিনিট"
 
 #: templates/promapp/questionnaire_response.html:635
 msgid "Second"
-msgstr ""
+msgstr "সেকেন্ড"
 
 #: templates/promapp/questionnaire_response.html:643
-#, fuzzy
 #| msgid "None"
 msgid "Now"
-msgstr "কোনোটি নয়"
+msgstr "এখন"
 
 #: templates/promapp/questionnaire_response.html:648
 msgid "Seconds are optional - if left blank, :00 is used."
-msgstr ""
+msgstr "সেকেন্ড ঐচ্ছিক - খালি রাখলে :00 ব্যবহার হবে।"
 
 #: templates/promapp/questionnaire_response.html:662
-#, fuzzy
 #| msgid "No rules defined for this question yet."
 msgid "You have a saved recording for this question."
-msgstr "এই প্রশ্নের জন্য এখনও কোন নিয়ম নির্ধারিত নেই।"
+msgstr "এই প্রশ্নের জন্য একটি সংরক্ষিত রেকর্ডিং আছে।"
 
 #: templates/promapp/questionnaire_response.html:668
 msgid "Keep this recording, or record a new one to replace it."
-msgstr ""
+msgstr "এই রেকর্ডিংটি রাখুন, অথবা এটির বদলে নতুন করে রেকর্ড করুন।"
 
 #: templates/promapp/questionnaire_response.html:682
 msgid "Previous Question"
@@ -9721,7 +9790,7 @@ msgstr "পূর্ববর্তী প্রশ্ন"
 
 #: templates/promapp/questionnaire_response.html:686
 msgid "Save & Continue"
-msgstr ""
+msgstr "সংরক্ষণ ও চালিয়ে যান"
 
 #: templates/promapp/questionnaire_response.html:692
 msgid "Next Question"
@@ -9744,13 +9813,14 @@ msgstr ""
 
 #: templates/promapp/questionnaire_response.html:728
 msgid ""
-"You may now submit your answers by clicking on the red submit button. If you "
-"wish to review your answers please click on the back to questionnaire button "
-"which will allow you to review all your responses."
+"You may now submit your answers by clicking on the red submit button. If you"
+" wish to review your answers please click on the back to questionnaire "
+"button which will allow you to review all your responses."
 msgstr ""
-"আপনি এখন লাল জমা দেওয়ার বোতামে ক্লিক করে আপনার উত্তরগুলি জমা দিতে পারেন। আপনি "
-"যদি আপনার উত্তরগুলি পর্যালোচনা করতে চান তাহলে অনুগ্রহ করে প্রশ্নাবলীতে ফিরে যান "
-"বোতামে ক্লিক করুন যা আপনাকে আপনার সমস্ত প্রতিক্রিয়া পর্যালোচনা করতে দেবে।"
+"আপনি এখন লাল জমা দেওয়ার বোতামে ক্লিক করে আপনার উত্তরগুলি জমা দিতে পারেন। "
+"আপনি যদি আপনার উত্তরগুলি পর্যালোচনা করতে চান তাহলে অনুগ্রহ করে প্রশ্নাবলীতে "
+"ফিরে যান বোতামে ক্লিক করুন যা আপনাকে আপনার সমস্ত প্রতিক্রিয়া পর্যালোচনা "
+"করতে দেবে।"
 
 #: templates/promapp/questionnaire_response.html:738
 #: templates/promapp/questionnaire_rules.html:35
@@ -9758,10 +9828,9 @@ msgid "Back to Questionnaire"
 msgstr "প্রশ্নাবলীতে ফিরে যান"
 
 #: templates/promapp/questionnaire_response.html:745
-#, fuzzy
 #| msgid "Score improved from previous submission"
 msgid "Preview before submission"
-msgstr "পূর্ববর্তী জমা থেকে স্কোর উন্নতি হয়েছে"
+msgstr "জমা দেওয়ার আগে প্রিভিউ"
 
 #: templates/promapp/questionnaire_response.html:748
 #: templates/promapp/questionnaire_response.html:775
@@ -9771,140 +9840,136 @@ msgstr "প্রতিক্রিয়া জমা দিন"
 
 #: templates/promapp/questionnaire_response.html:763
 msgid "Preview of your answers"
-msgstr ""
+msgstr "আপনার উত্তরগুলোর প্রিভিউ"
 
 #: templates/promapp/questionnaire_response.html:914
 msgid "Welcome back — your saved answers were restored."
-msgstr ""
+msgstr "আবার স্বাগতম — আপনার সংরক্ষিত উত্তরগুলো পুনরুদ্ধার করা হয়েছে।"
 
 #: templates/promapp/questionnaire_response.html:962
-#, fuzzy
 #| msgid "Loading..."
 msgid "Saving…"
-msgstr "লোড হচ্ছে..."
+msgstr "সংরক্ষণ হচ্ছে…"
 
 #: templates/promapp/questionnaire_response.html:972
 msgid "Your progress is no longer available. Please reload the page."
-msgstr ""
+msgstr "আপনার অগ্রগতি আর উপলব্ধ নেই। অনুগ্রহ করে পাতাটি আবার লোড করুন।"
 
 #: templates/promapp/questionnaire_response.html:976
-#, fuzzy
 #| msgid ""
 #| "The uploaded file is too large. Please record a shorter video or contact "
 #| "your administrator."
 msgid "The recorded file is too large to save. Please record a shorter file."
 msgstr ""
-"আপলোড করা ফাইলটি অত্যন্ত বড়। অনুগ্রহ করে একটি ছোট ভিডিও রেকর্ড করুন অথবা আপনার "
-"প্রশাসকের সাথে যোগাযোগ করুন।"
+"রেকর্ড করা ফাইলটি সংরক্ষণের জন্য অতিরিক্ত বড়। অনুগ্রহ করে একটি ছোট ফাইল "
+"রেকর্ড করুন।"
 
 #: templates/promapp/questionnaire_response.html:979
 msgid "Could not save your progress."
-msgstr ""
+msgstr "আপনার অগ্রগতি সংরক্ষণ করা যায়নি।"
 
 #: templates/promapp/questionnaire_response.html:993
 msgid "Auto-saved"
-msgstr ""
+msgstr "অটো-সেভ হয়েছে"
 
 #: templates/promapp/questionnaire_response.html:996
 msgid "Could not save your progress — check your connection."
-msgstr ""
+msgstr "আপনার অগ্রগতি সংরক্ষণ করা যায়নি — আপনার সংযোগ পরীক্ষা করুন।"
 
 #: templates/promapp/questionnaire_response.html:1073
-#, fuzzy, python-brace-format
+#, python-brace-format
 #| msgid "No patients with responses for this questionnaire."
 msgid "You have answered all {COUNT} questions in this questionnaire."
-msgstr "এই প্রশ্নাবলীর জন্য প্রতিক্রিয়াসহ কোন রোগী নেই।"
+msgstr "আপনি এই প্রশ্নাবলীর {COUNT}টি প্রশ্নের সব উত্তর দিয়েছেন।"
 
 #: templates/promapp/questionnaire_response.html:1074
 #, python-brace-format
 msgid ""
 "You have answered {ANSWERED} of {TOTAL} questions in this questionnaire."
 msgstr ""
+"এই প্রশ্নাবলীতে {ANSWERED}টি প্রশ্নের উত্তর দিয়েছেন (মোট {TOTAL}টির মধ্যে)।"
 
 #: templates/promapp/questionnaire_response.html:1162
-#, fuzzy
 #| msgid "Last answered:"
 msgid "Not answered"
-msgstr "শেষ উত্তর দেওয়া:"
+msgstr "উত্তর দেওয়া হয়নি"
 
 #: templates/promapp/questionnaire_response.html:1449
 msgid ""
 "The uploaded file is too large. Please record a shorter video or contact "
 "your administrator."
 msgstr ""
-"আপলোড করা ফাইলটি অত্যন্ত বড়। অনুগ্রহ করে একটি ছোট ভিডিও রেকর্ড করুন অথবা আপনার "
-"প্রশাসকের সাথে যোগাযোগ করুন।"
+"আপলোড করা ফাইলটি অত্যন্ত বড়। অনুগ্রহ করে একটি ছোট ভিডিও রেকর্ড করুন অথবা "
+"আপনার প্রশাসকের সাথে যোগাযোগ করুন।"
 
 #: templates/promapp/questionnaire_response.html:1452
 #: templates/promapp/questionnaire_response.html:1456
 msgid "There was an error submitting your responses. Please try again."
-msgstr "আপনার প্রতিক্রিয়া জমা দেওয়ায় ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+msgstr ""
+"আপনার প্রতিক্রিয়া জমা দেওয়ায় ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
 
 #: templates/promapp/questionnaire_response.html:1481
 msgid "Discard your saved answers and start over?"
-msgstr ""
+msgstr "আপনার সংরক্ষিত উত্তরগুলো মুছে ফেলে আবার শুরু করবেন?"
 
 #: templates/promapp/questionnaire_response.html:1512
 msgid "Could not discard the saved answers. Please reload."
-msgstr ""
+msgstr "সংরক্ষিত উত্তরগুলো মুছে ফেলা যায়নি। অনুগ্রহ করে পুনরায় লোড করুন।"
 
 #: templates/promapp/questionnaire_response.html:1515
 msgid "Could not discard the saved answers."
-msgstr ""
+msgstr "সংরক্ষিত উত্তরগুলো মুছে ফেলা যায়নি।"
 
 #: templates/promapp/questionnaire_response.html:1551
 msgid "January"
-msgstr ""
+msgstr "জানুয়ারি"
 
 #: templates/promapp/questionnaire_response.html:1551
 msgid "February"
-msgstr ""
+msgstr "ফেব্রুয়ারি"
 
 #: templates/promapp/questionnaire_response.html:1551
-#, fuzzy
 #| msgid "Search"
 msgid "March"
-msgstr "খুঁজুন"
+msgstr "মার্চ"
 
 #: templates/promapp/questionnaire_response.html:1552
 msgid "April"
-msgstr ""
+msgstr "এপ্রিল"
 
 #: templates/promapp/questionnaire_response.html:1552
 msgid "May"
-msgstr ""
+msgstr "মে"
 
 #: templates/promapp/questionnaire_response.html:1552
 msgid "June"
-msgstr ""
+msgstr "জুন"
 
 #: templates/promapp/questionnaire_response.html:1553
 msgid "July"
-msgstr ""
+msgstr "জুলাই"
 
 #: templates/promapp/questionnaire_response.html:1553
 msgid "August"
-msgstr ""
+msgstr "আগস্ট"
 
 #: templates/promapp/questionnaire_response.html:1553
-#, fuzzy
 #| msgid "Remember me"
 msgid "September"
-msgstr "আমাকে মনে রাখুন"
+msgstr "সেপ্টেম্বর"
 
 #: templates/promapp/questionnaire_response.html:1554
 msgid "October"
-msgstr ""
+msgstr "অক্টোবর"
 
 #: templates/promapp/questionnaire_response.html:1554
 msgid "November"
-msgstr ""
+msgstr "নভেম্বর"
 
 #: templates/promapp/questionnaire_response.html:1554
-#, fuzzy
 #| msgid "Remember me"
 msgid "December"
-msgstr "আমাকে মনে রাখুন"
+msgstr "ডিসেম্বর"
 
 #: templates/promapp/questionnaire_rules.html:6
 #: templates/promapp/questionnaire_rules.html:33
@@ -9913,11 +9978,11 @@ msgstr "প্রশ্নাবলী নিয়ম পরিচালনা 
 
 #: templates/promapp/questionnaire_rules.html:56
 msgid ""
-"Questions marked as 'Required for Scoring' cannot have rules created as they "
-"must always be visible for score calculation."
+"Questions marked as 'Required for Scoring' cannot have rules created as they"
+" must always be visible for score calculation."
 msgstr ""
-"'স্কোরিংয়ের জন্য প্রয়োজনীয়' হিসেবে চিহ্নিত প্রশ্নগুলির জন্য নিয়ম তৈরি করা যায় না "
-"কারণ স্কোর গণনার জন্য তাদের সর্বদা দৃশ্যমান থাকতে হবে।"
+"'স্কোরিংয়ের জন্য প্রয়োজনীয়' হিসেবে চিহ্নিত প্রশ্নগুলির জন্য নিয়ম তৈরি "
+"করা যায় না কারণ স্কোর গণনার জন্য তাদের সর্বদা দৃশ্যমান থাকতে হবে।"
 
 #: templates/promapp/questionnaire_rules.html:106
 #: templates/promapp/questionnaire_rules.html:209
@@ -9984,7 +10049,8 @@ msgstr "মুছে ফেলা নিশ্চিত করুন"
 msgid ""
 "Are you sure you want to delete this rule? This action cannot be undone."
 msgstr ""
-"আপনি কি নিশ্চিত যে এই নিয়মটি মুছে ফেলতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।"
+"আপনি কি নিশ্চিত যে এই নিয়মটি মুছে ফেলতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো "
+"যাবে না।"
 
 #: templates/promapp/questionnaireitemrule_confirm_delete.html:11
 msgid "Rule:"
@@ -9999,8 +10065,8 @@ msgid ""
 "Are you sure you want to delete this rule group? This action cannot be "
 "undone."
 msgstr ""
-"আপনি কি নিশ্চিত যে এই নিয়ম গ্রুপটি মুছে ফেলতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো "
-"যাবে না।"
+"আপনি কি নিশ্চিত যে এই নিয়ম গ্রুপটি মুছে ফেলতে চান? এই কাজটি পূর্বাবস্থায় "
+"ফেরানো যাবে না।"
 
 #: templates/promapp/questionnaireitemrulegroup_confirm_delete.html:11
 msgid "Rule Group Order:"
@@ -10066,7 +10132,8 @@ msgstr "বৃদ্ধি অবশ্যই ০ এর চেয়ে বে�
 
 #: templates/promapp/range_scale_form.html:166
 msgid "Maximum value minus minimum value must be divisible by increment"
-msgstr "সর্বোচ্চ মান বিয়োগ সর্বনিম্ন মান অবশ্যই বৃদ্ধি দ্বারা বিভাজ্য হতে হবে"
+msgstr ""
+"সর্বোচ্চ মান বিয়োগ সর্বনিম্ন মান অবশ্যই বৃদ্ধি দ্বারা বিভাজ্য হতে হবে"
 
 #: templates/promapp/range_scale_translation_form.html:9
 msgid "Translate Range Scale"
@@ -10335,8 +10402,8 @@ msgstr "রোগ নির্ণয় ফিল্টার"
 #: templates/promapp/schedule_statistics.html:284
 msgid ""
 "Schedule delay = submission time - scheduled time (negative = early). Data-"
-"entry lag = record-created time - claimed submission time (mainly meaningful "
-"for staff-entered retrospective submissions)."
+"entry lag = record-created time - claimed submission time (mainly meaningful"
+" for staff-entered retrospective submissions)."
 msgstr ""
 
 #: templates/promapp/schedule_statistics.html:291
@@ -10431,8 +10498,8 @@ msgid ""
 "These are the devices and locations where you are currently signed in. You "
 "can sign out of other sessions for security."
 msgstr ""
-"এগুলি হলো সেই ডিভাইস এবং অবস্থান যেখানে আপনি বর্তমানে সাইন ইন আছেন। নিরাপত্তার "
-"জন্য আপনি অন্য সেশন থেকে সাইন আউট করতে পারেন।"
+"এগুলি হলো সেই ডিভাইস এবং অবস্থান যেখানে আপনি বর্তমানে সাইন ইন আছেন। "
+"নিরাপত্তার জন্য আপনি অন্য সেশন থেকে সাইন আউট করতে পারেন।"
 
 #: templates/usersessions/usersession_list.html:33
 msgid "Started At"
@@ -10483,7 +10550,8 @@ msgstr[1] ""
 
 #: templates/usersessions/usersession_list.html:144
 msgid ""
-"For your security, sign out of sessions you don't recognize or no longer use."
+"For your security, sign out of sessions you don't recognize or no longer "
+"use."
 msgstr ""
 "আপনার নিরাপত্তার জন্য, আপনি চিনতে পারছেন না বা আর ব্যবহার করছেন না এমন সেশন "
 "থেকে সাইন আউট করুন।"
@@ -10561,171 +10629,138 @@ msgstr ""
 #~ msgstr "গঠন স্কেল:"
 
 #, fuzzy
-#~| msgid "Enter maximum value"
 #~ msgid "Enter a valid value."
 #~ msgstr "সর্বোচ্চ মান লিখুন"
 
 #, fuzzy
-#~| msgid "Enter item name"
 #~ msgid "Enter a valid domain name."
 #~ msgstr "আইটেমের নাম লিখুন"
 
 #, fuzzy
-#~| msgid "Please enter a valid number."
 #~ msgid "Enter a valid URL."
 #~ msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
 
 #, fuzzy
-#~| msgid "Please enter a valid number."
 #~ msgid "Enter a valid integer."
 #~ msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
 
 #, fuzzy
-#~| msgid "Enter a number..."
 #~ msgid "Enter a number."
 #~ msgstr "একটি সংখ্যা লিখুন..."
 
 #, fuzzy, python-format
-#~| msgid "A user with that email already exists."
 #~ msgid "%(model_name)s with this %(field_labels)s already exists."
 #~ msgstr "এই ইমেইল দিয়ে ইতিমধ্যে একজন ব্যবহারকারী রয়েছে।"
 
 #, fuzzy, python-format
-#~| msgid "A user with that email already exists."
 #~ msgid "%(model_name)s with this %(field_label)s already exists."
 #~ msgstr "এই ইমেইল দিয়ে ইতিমধ্যে একজন ব্যবহারকারী রয়েছে।"
 
 #, fuzzy
-#~| msgid "Intervals"
 #~ msgid "Integer"
 #~ msgstr "বিরতি"
 
 #, fuzzy
-#~| msgid "Value must be between {} and {}."
 #~ msgid "Value must be valid JSON."
 #~ msgstr "মান {} এবং {} এর মধ্যে হতে হবে।"
 
 #, fuzzy
-#~| msgid "Enter a number..."
 #~ msgid "Enter a whole number."
 #~ msgstr "একটি সংখ্যা লিখুন..."
 
 #, fuzzy
-#~| msgid "Please enter a valid number."
 #~ msgid "Enter a valid date."
 #~ msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
 
 #, fuzzy
-#~| msgid "Please enter a valid number."
 #~ msgid "Enter a valid time."
 #~ msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
 
 #, fuzzy
-#~| msgid "Please enter a valid number."
 #~ msgid "Enter a valid date/time."
 #~ msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
 
 #, fuzzy
-#~| msgid "Please enter a valid number."
 #~ msgid "Enter a valid duration."
 #~ msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
 
 #, fuzzy, python-brace-format
-#~| msgid "Value must be between {} and {}."
 #~ msgid "The number of days must be between {min_days} and {max_days}."
 #~ msgstr "মান {} এবং {} এর মধ্যে হতে হবে।"
 
 #, fuzzy
-#~| msgid "Enter maximum value"
 #~ msgid "Enter a list of values."
 #~ msgstr "সর্বোচ্চ মান লিখুন"
 
 #, fuzzy
-#~| msgid "Enter maximum value"
 #~ msgid "Enter a complete value."
 #~ msgstr "সর্বোচ্চ মান লিখুন"
 
 #, fuzzy
-#~| msgid "Enter exact ID..."
 #~ msgid "Enter a valid UUID."
 #~ msgstr "সঠিক আইডি লিখুন..."
 
 #, fuzzy, python-format
-#~| msgid "Please select at least one rule."
 #~ msgid "Please submit at least %(num)d form."
 #~ msgid_plural "Please submit at least %(num)d forms."
 #~ msgstr[0] "অনুগ্রহ করে অন্তত একটি নিয়ম নির্বাচন করুন।"
 #~ msgstr[1] "অনুগ্রহ করে অন্তত একটি নিয়ম নির্বাচন করুন।"
 
 #, fuzzy, python-format
-#~| msgid "Please correct the errors below."
 #~ msgid "Please correct the duplicate data for %(field)s."
 #~ msgstr "অনুগ্রহ করে নিচের ত্রুটিগুলি সংশোধন করুন।"
 
 #, fuzzy
-#~| msgid "Please correct the errors below."
 #~ msgid "Please correct the duplicate values below."
 #~ msgstr "অনুগ্রহ করে নিচের ত্রুটিগুলি সংশোধন করুন।"
 
 #, fuzzy
-#~| msgid "Clear All"
 #~ msgid "Clear"
 #~ msgstr "সব পরিষ্কার করুন"
 
 #, fuzzy
-#~| msgid "Current file:"
 #~ msgid "Currently"
 #~ msgstr "বর্তমান ফাইল:"
 
 #, fuzzy
-#~| msgid "Range"
 #~ msgid "Change"
 #~ msgstr "পরিসীমা"
 
 #, fuzzy
-#~| msgid "Months"
 #~ msgid "Mon"
 #~ msgstr "মাস"
 
 #, fuzzy
-#~| msgid "Status"
 #~ msgid "Sat"
 #~ msgstr "রোগী আপডেট করুন"
 
 #, fuzzy
-#~| msgid "ago"
 #~ msgid "aug"
 #~ msgstr "আগে"
 
 #, fuzzy
-#~| msgid "Search"
 #~ msgctxt "abbrev. month"
 #~ msgid "March"
 #~ msgstr "খুঁজুন"
 
 #, fuzzy
-#~| msgid "Search"
 #~ msgctxt "alt. month"
 #~ msgid "March"
 #~ msgstr "খুঁজুন"
 
 #, fuzzy
-#~| msgid "Hidden"
 #~ msgid "Forbidden"
 #~ msgstr "লুকানো"
 
 #, fuzzy, python-format
-#~| msgid "No questionnaires available"
 #~ msgid "No %(verbose_name_plural)s available"
 #~ msgstr "কোন প্রশ্নাবলী উপলব্ধ নেই"
 
 #, fuzzy, python-format
-#~| msgid "No items found matching"
 #~ msgid "No %(verbose_name)s found matching the query"
 #~ msgstr "এখনও কোন আইটেম উপলব্ধ নেই।"
 
 #, fuzzy, python-format
-#~| msgid "weeks"
 #~ msgid "%(weekday)s"
 #~ msgstr "সপ্তাহ"
 
@@ -10734,24 +10769,24 @@ msgstr ""
 
 #~ msgid ""
 #~ "Welcome to the Patient Reported Outcome Monitoring Application for CHAVI. "
-#~ "This open source application has been designed to allow patients to "
-#~ "report their problems and concerns using standardized questionnaires. "
-#~ "Questionnaires can be translated into multiple languages. Additionally, "
-#~ "the application also provides users with an easy way to view responses to "
-#~ "the questions."
+#~ "This open source application has been designed to allow patients to report "
+#~ "their problems and concerns using standardized questionnaires. "
+#~ "Questionnaires can be translated into multiple languages. Additionally, the "
+#~ "application also provides users with an easy way to view responses to the "
+#~ "questions."
 #~ msgstr ""
-#~ "CHAVI রোগী কর্তৃক রিপোর্টকৃত ফলাফল পর্যবেক্ষণ অ্যাপ্লিকেশনে স্বাগতম। এই ওপেন সোর্স "
-#~ "অ্যাপ্লিকেশনটি রোগীদের মানসম্মত প্রশ্নাবলী ব্যবহার করে তাদের সমস্যা ও উদ্বেগ "
-#~ "রিপোর্ট করার জন্য ডিজাইন করা হয়েছে। প্রশ্নাবলী একাধিক ভাষায় অনুবাদ করা যায়। "
-#~ "উপরন্তু, অ্যাপ্লিকেশনটি ব্যবহারকারীদের প্রশ্নের উত্তর দেখার একটি সহজ উপায়ও প্রদান "
-#~ "করে।"
+#~ "CHAVI রোগী কর্তৃক রিপোর্টকৃত ফলাফল পর্যবেক্ষণ অ্যাপ্লিকেশনে স্বাগতম। এই ওপেন"
+#~ " সোর্স অ্যাপ্লিকেশনটি রোগীদের মানসম্মত প্রশ্নাবলী ব্যবহার করে তাদের সমস্যা ও"
+#~ " উদ্বেগ রিপোর্ট করার জন্য ডিজাইন করা হয়েছে। প্রশ্নাবলী একাধিক ভাষায় অনুবাদ"
+#~ " করা যায়। উপরন্তু, অ্যাপ্লিকেশনটি ব্যবহারকারীদের প্রশ্নের উত্তর দেখার একটি "
+#~ "সহজ উপায়ও প্রদান করে।"
 
 #~ msgid ""
 #~ "Review patient-reported outcomes and gain insights into patient health "
 #~ "status and treatment effectiveness."
 #~ msgstr ""
-#~ "রোগীর রিপোর্ট করা ফলাফল পর্যালোচনা করুন এবং রোগীর স্বাস্থ্য অবস্থা এবং চিকিৎসার "
-#~ "কার্যকারিতা সম্পর্কে অন্তর্দৃষ্টি অর্জন করুন।"
+#~ "রোগীর রিপোর্ট করা ফলাফল পর্যালোচনা করুন এবং রোগীর স্বাস্থ্য অবস্থা এবং "
+#~ "চিকিৎসার কার্যকারিতা সম্পর্কে অন্তর্দৃষ্টি অর্জন করুন।"
 
 #~ msgid ""
 #~ "Access comprehensive guidance and tools for creating, managing, and "
@@ -10761,7 +10796,6 @@ msgstr ""
 #~ "নির্দেশিকা এবং সরঞ্জামগুলি অ্যাক্সেস করুন।"
 
 #, fuzzy
-#~| msgid "All Questionnaires"
 #~ msgid "Add Questionnaires"
 #~ msgstr "প্রশ্নাবলী যোগ করুন"
 
@@ -10869,8 +10903,8 @@ msgstr ""
 #~ msgstr ""
 #~ "একটি কনস্ট্রাক্টস্কেল রোগী রিপোর্ট করা ফলাফল পরিমাপ (PROMs) এর মধ্যে একটি "
 #~ "পরিমাপযোগ্য মানসিক, শারীরিক বা আচরণগত ধারণার প্রতিনিধিত্ব করে। এটি আপনি কী "
-#~ "পরিমাপ করতে চান এবং কীভাবে ব্যক্তিগত আইটেমের উত্তর সামগ্রিক কনস্ট্রাক্ট স্কোরে "
-#~ "অবদান রাখে তা নির্ধারণ করে।"
+#~ "পরিমাপ করতে চান এবং কীভাবে ব্যক্তিগত আইটেমের উত্তর সামগ্রিক কনস্ট্রাক্ট "
+#~ "স্কোরে অবদান রাখে তা নির্ধারণ করে।"
 
 #~ msgid "Defines the conceptual framework for measurement"
 #~ msgstr "পরিমাপের জন্য ধারণাগত কাঠামো নির্ধারণ করে"
@@ -10891,13 +10925,13 @@ msgstr ""
 #~ msgstr "জীবনযাত্রার মান (EQ-5D থেকে)"
 
 #~ msgid ""
-#~ "A CompositeConstructScore combines multiple individual construct scales "
-#~ "into a higher-level composite measure. This allows for creating summary "
-#~ "scores that represent broader domains of health or well-being."
+#~ "A CompositeConstructScore combines multiple individual construct scales into"
+#~ " a higher-level composite measure. This allows for creating summary scores "
+#~ "that represent broader domains of health or well-being."
 #~ msgstr ""
-#~ "একটি কম্পোজিট কনস্ট্রাক্ট স্কোর একাধিক ব্যক্তিগত গঠন স্কেলকে একটি উচ্চ-স্তরের যৌগিক "
-#~ "পরিমাপে একত্রিত করে। এটি স্বাস্থ্য বা কল্যাণের বিস্তৃত ডোমেইন প্রতিনিধিত্বকারী "
-#~ "সারাংশ স্কোর তৈরি করার অনুমতি দেয়।"
+#~ "একটি কম্পোজিট কনস্ট্রাক্ট স্কোর একাধিক ব্যক্তিগত গঠন স্কেলকে একটি "
+#~ "উচ্চ-স্তরের যৌগিক পরিমাপে একত্রিত করে। এটি স্বাস্থ্য বা কল্যাণের বিস্তৃত "
+#~ "ডোমেইন প্রতিনিধিত্বকারী সারাংশ স্কোর তৈরি করার অনুমতি দেয়।"
 
 #~ msgid "Supports different aggregation methods (average, weighted sum)"
 #~ msgstr "বিভিন্ন একত্রিতকরণ পদ্ধতি সমর্থন করে (গড়, ওজনযুক্ত যোগফল)"
@@ -10912,7 +10946,8 @@ msgstr ""
 #~ msgstr "উপাদান গঠনের সাথে ট্রেসেবিলিটি বজায় রাখে"
 
 #~ msgid "Overall Physical Health (combining Physical Function, Pain, Fatigue)"
-#~ msgstr "সামগ্রিক শারীরিক স্বাস্থ্য (শারীরিক কার্যকারিতা, ব্যথা, ক্লান্তি সমন্বিত)"
+#~ msgstr ""
+#~ "সামগ্রিক শারীরিক স্বাস্থ্য (শারীরিক কার্যকারিতা, ব্যথা, ক্লান্তি সমন্বিত)"
 
 #~ msgid "Mental Health Summary (combining Depression, Anxiety, Stress)"
 #~ msgstr "মানসিক স্বাস্থ্য সারাংশ (বিষণ্নতা, উদ্বেগ, চাপ সমন্বিত)"
@@ -10925,12 +10960,12 @@ msgstr ""
 
 #~ msgid ""
 #~ "An Item represents a single question or statement within a questionnaire. "
-#~ "Items are the building blocks of questionnaires and are linked to "
-#~ "construct scales to enable meaningful scoring and interpretation."
+#~ "Items are the building blocks of questionnaires and are linked to construct "
+#~ "scales to enable meaningful scoring and interpretation."
 #~ msgstr ""
-#~ "একটি আইটেম একটি প্রশ্নাবলীর মধ্যে একটি একক প্রশ্n বা বিবৃতি প্রতিনিধিত্ব করে। "
-#~ "আইটেমগুলি প্রশ্নাবলীর ভিত্তি এবং অর্থপূর্ণ স্কোরিং এবং ব্যাখ্যা সক্ষম করতে গঠন "
-#~ "স্কেলের সাথে সংযুক্ত।"
+#~ "একটি আইটেম একটি প্রশ্নাবলীর মধ্যে একটি একক প্রশ্n বা বিবৃতি প্রতিনিধিত্ব "
+#~ "করে। আইটেমগুলি প্রশ্নাবলীর ভিত্তি এবং অর্থপূর্ণ স্কোরিং এবং ব্যাখ্যা সক্ষম "
+#~ "করতে গঠন স্কেলের সাথে সংযুক্ত।"
 
 #~ msgid "Contains the question text and response options"
 #~ msgstr "প্রশ্নের পাঠ্য এবং প্রতিক্রিয়ার বিকল্প রয়েছে"
@@ -10939,7 +10974,8 @@ msgstr ""
 #~ msgstr "স্কোরিংয়ের জন্য একটি নির্দিষ্ট গঠন স্কেলের সাথে লিঙ্ক করে"
 
 #~ msgid "Supports different response types (Likert, Range, Text and Numeric)"
-#~ msgstr "বিভিন্ন প্রতিক্রিয়ার ধরন সমর্থন করে (লিকার্ট, রেঞ্জ, টেক্সট এবং সংখ্যাসূচক)"
+#~ msgstr ""
+#~ "বিভিন্ন প্রতিক্রিয়ার ধরন সমর্থন করে (লিকার্ট, রেঞ্জ, টেক্সট এবং সংখ্যাসূচক)"
 
 #~ msgid "Includes scoring weights and reverse coding options"
 #~ msgstr "স্কোরিং ওজন এবং বিপরীত কোডিং বিকল্প অন্তর্ভুক্ত করে"
@@ -10955,14 +10991,14 @@ msgstr ""
 
 #~ msgid ""
 #~ "A LikertScale defines a set of structured response options for items that "
-#~ "use ordinal scaling. These scales provide consistent, standardized "
-#~ "response formats that enable reliable measurement and comparison across "
-#~ "different items and studies."
+#~ "use ordinal scaling. These scales provide consistent, standardized response "
+#~ "formats that enable reliable measurement and comparison across different "
+#~ "items and studies."
 #~ msgstr ""
-#~ "একটি লিকার্টস্কেল ক্রমিক স্কেলিং ব্যবহার করে এমন আইটেমগুলির জন্য কাঠামোগত উত্তর "
-#~ "বিকল্পগুলির একটি সেট নির্ধারণ করে। এই স্কেলগুলি সামঞ্জস্যপূর্ণ, মানসম্পন্ন উত্তর "
-#~ "বিন্যাস প্রদান করে যা বিভিন্ন আইটেম এবং গবেষণায় নির্ভরযোগ্য পরিমাপ এবং তুলনা "
-#~ "সক্ষম করে।"
+#~ "একটি লিকার্টস্কেল ক্রমিক স্কেলিং ব্যবহার করে এমন আইটেমগুলির জন্য কাঠামোগত "
+#~ "উত্তর বিকল্পগুলির একটি সেট নির্ধারণ করে। এই স্কেলগুলি সামঞ্জস্যপূর্ণ, "
+#~ "মানসম্পন্ন উত্তর বিন্যাস প্রদান করে যা বিভিন্ন আইটেম এবং গবেষণায় "
+#~ "নির্ভরযোগ্য পরিমাপ এবং তুলনা সক্ষম করে।"
 
 #~ msgid "Defines response labels and their corresponding numeric values"
 #~ msgstr "উত্তরের লেবেল এবং তাদের সংশ্লিষ্ট সংখ্যাগত মান নির্ধারণ করে"
@@ -11021,9 +11057,10 @@ msgstr ""
 #~ "where responses can vary along a continuum, such as pain intensity or "
 #~ "functional capacity."
 #~ msgstr ""
-#~ "একটি রেঞ্জ স্কেল ক্রমাগত বা আধা-ক্রমাগত পরিমাপের জন্য সংখ্যাসূচক পরিসীমা নির্ধারণ "
-#~ "করে। এই স্কেলগুলি সুনির্দিষ্ট পরিমাপ ক্যাপচার করার জন্য আদর্শ যেখানে প্রতিক্রিয়াগুলি "
-#~ "একটি ধারাবাহিকতায় পরিবর্তিত হতে পারে, যেমন ব্যথার তীব্রতা বা কার্যকরী ক্ষমতা।"
+#~ "একটি রেঞ্জ স্কেল ক্রমাগত বা আধা-ক্রমাগত পরিমাপের জন্য সংখ্যাসূচক পরিসীমা "
+#~ "নির্ধারণ করে। এই স্কেলগুলি সুনির্দিষ্ট পরিমাপ ক্যাপচার করার জন্য আদর্শ "
+#~ "যেখানে প্রতিক্রিয়াগুলি একটি ধারাবাহিকতায় পরিবর্তিত হতে পারে, যেমন ব্যথার "
+#~ "তীব্রতা বা কার্যকরী ক্ষমতা।"
 
 #~ msgid "Supports integer or decimal responses"
 #~ msgstr "পূর্ণসংখ্যা বা দশমিক প্রতিক্রিয়া সমর্থন করে"
@@ -11071,14 +11108,14 @@ msgstr ""
 #~ msgstr "উন্নত পরিসংখ্যানগত বিশ্লেষণ সক্ষম করে"
 
 #~ msgid ""
-#~ "A Questionnaire is a complete assessment instrument that combines "
-#~ "multiple items into a structured measurement tool. Questionnaires are the "
-#~ "primary vehicles for collecting Patient Reported Outcome data and can "
-#~ "measure single or multiple constructs."
+#~ "A Questionnaire is a complete assessment instrument that combines multiple "
+#~ "items into a structured measurement tool. Questionnaires are the primary "
+#~ "vehicles for collecting Patient Reported Outcome data and can measure single"
+#~ " or multiple constructs."
 #~ msgstr ""
-#~ "একটি প্রশ্নাবলী হল একটি সম্পূর্ণ মূল্যায়ন যন্ত্র যা একাধিক আইটেমকে একটি কাঠামোগত "
-#~ "পরিমাপ টুলে একত্রিত করে। প্রশ্নাবলীগুলি রোগীর রিপোর্ট করা ফলাফলের তথ্য সংগ্রহের "
-#~ "প্রাথমিক বাহন এবং একক বা একাধিক গঠন পরিমাপ করতে পারে।"
+#~ "একটি প্রশ্নাবলী হল একটি সম্পূর্ণ মূল্যায়ন যন্ত্র যা একাধিক আইটেমকে একটি "
+#~ "কাঠামোগত পরিমাপ টুলে একত্রিত করে। প্রশ্নাবলীগুলি রোগীর রিপোর্ট করা ফলাফলের "
+#~ "তথ্য সংগ্রহের প্রাথমিক বাহন এবং একক বা একাধিক গঠন পরিমাপ করতে পারে।"
 
 #~ msgid "Organizes items in a logical sequence and structure"
 #~ msgstr "আইটেমগুলিকে একটি যৌক্তিক ক্রম এবং কাঠামোতে সংগঠিত করে"
@@ -11144,8 +11181,8 @@ msgstr ""
 #~ msgstr "শুরু করার জন্য প্রস্তুত?"
 
 #~ msgid ""
-#~ "Begin creating your questionnaire by setting up construct scales and "
-#~ "items, or explore existing questionnaires for reference."
+#~ "Begin creating your questionnaire by setting up construct scales and items, "
+#~ "or explore existing questionnaires for reference."
 #~ msgstr ""
 #~ "গঠন স্কেল এবং আইটেম সেট আপ করে আপনার প্রশ্নাবলী তৈরি করা শুরু করুন, অথবা "
 #~ "রেফারেন্সের জন্য বিদ্যমান প্রশ্নাবলী অন্বেষণ করুন।"
