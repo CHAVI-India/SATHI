@@ -57,7 +57,7 @@
 - Consumes: nothing new.
 - Produces: `SubmissionStateChoices` (module-level, `IN_PROGRESS='in_progress'`, `FINAL='final'`); `QuestionnaireSubmission.submission_state` (default `in_progress`), `.current_question` (nullable FK → `QuestionnaireItem`, `related_name='+'`), nullable `submission_date`; `QuestionnaireSubmission.final_submissions()` classmethod returning finals-only queryset; partial unique constraint on `(patient_questionnaire)` where `state='in_progress'`; check constraint `final ⇒ submission_date NOT NULL`. Later tasks rely on ALL of these names.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Create `promapp/tests/test_questionnaire_drafts.py` starting with these shared helpers (every later task imports from here):
 
@@ -256,12 +256,12 @@ class ScoringStateGuardTests(TestCase):
 
 (If the `ConstructScale` creation signature differs in this codebase, mirror an existing test's usage — the assertion, not the fixture, is the point. If the score needs a construct equation to compute, add the minimum required fields; otherwise assert the signal path was taken via the logger or a row.)
 
-- [ ] **Step 2: Run the tests to verify they fail**
+- [x] **Step 2: Run the tests to verify they fail**
 
 Run: `cd /mnt/share/chavi-prom && venv/bin/python manage.py test promapp.tests.test_questionnaire_drafts -v 2`
 Expected: FAIL — `ImportError: cannot import name 'SubmissionStateChoices'`.
 
-- [ ] **Step 3: Model changes**
+- [x] **Step 3: Model changes**
 
 In `promapp/models.py`, near `ResponseTypeChoices` (~line 524) add:
 
@@ -328,7 +328,7 @@ In the signal `trigger_score_calculation_on_response` (~line 1217), insert right
         return
 ```
 
-- [ ] **Step 4: Staff view creates final submissions explicitly**
+- [x] **Step 4: Staff view creates final submissions explicitly**
 
 In `StaffQuestionnaireResponseView.post` (~line 5228):
 
@@ -344,7 +344,7 @@ In `StaffQuestionnaireResponseView.post` (~line 5228):
 
 (Staff flow is untouched otherwise: it never reads or writes in-progress rows.)
 
-- [ ] **Step 5: Migration**
+- [x] **Step 5: Migration**
 
 ```bash
 venv/bin/python manage.py makemigrations promapp
@@ -372,11 +372,11 @@ class Migration(migrations.Migration):
 
 Then `venv/bin/python manage.py migrate`.
 
-- [ ] **Step 6: Admin visibility + state lock**
+- [x] **Step 6: Admin visibility + state lock**
 
 In `promapp/admin.py` on the existing `QuestionnaireSubmission` admin: add `'submission_state'` to `list_display` and to `list_filter`, and to `readonly_fields` (if `fields`/`readonly_fields` are declared) so the admin CANNOT change a submission's state — finalization is triggered only by the patient/staff submit buttons (Global Constraint). Drafts remain first-class visible rows (agreed design) — no delete actions added.
 
-- [ ] **Step 7: Run tests, commit**
+- [x] **Step 7: Run tests, commit**
 
 Run: `venv/bin/python manage.py test promapp.tests.test_questionnaire_drafts -v 2` → all PASS.
 Then a quick regression: `venv/bin/python manage.py test promapp.tests.test_temporal_responses promapp.tests.test_legacy_time_responses` (existing final-submit behaviour must not change).
@@ -452,7 +452,7 @@ Line numbers are pre-edit; re-verify by grepping each file before editing. Rule:
 - `providerapp`, `chaviprom`, `scripts/`: no references (verified by grep).
 - **Templates:** all submission-consuming templates (`prom_review.html`, `prom_review_print.html`, `statistics`/`schedule_statistics.html`, `patient_portal.html`, `redcap_*.html`, `my_questionnaire_list.html`, `questionnaire_response.html`, `staff_questionnaire_response.html`) are context-driven — no template-level queries exist; fixing the views above fixes the preview/print system. The only template edit is the Answer→Resume label in `my_questionnaire_list.html` (Task 6).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Append:
 
@@ -506,9 +506,9 @@ class FinalsOnlyReadSiteTests(TestCase):
 
 (If `export_questionnaire_responses` requires a `patient_id` kwarg or permission the test user lacks, mirror an existing export test's setup; the essential assertion is "draft value 999 never appears". If the CSV view's permission set differs, grant matching permissions in `make_patient` or create a dedicated user with those perms.)
 
-- [ ] **Step 2: Run to verify failures** (interval/list/export each leak the in-progress row somewhere).
+- [x] **Step 2: Run to verify failures** (interval/list/export each leak the in-progress row somewhere).
 
-- [ ] **Step 3: Extract the interval check (finals-only)**
+- [x] **Step 3: Extract the interval check (finals-only)**
 
 In `promapp/views.py`, above `QuestionnaireResponseView`:
 
@@ -539,7 +539,7 @@ def check_questionnaire_interval(patient_questionnaire):
 
 And replace the body of `QuestionnaireResponseView.check_interval` with `return check_questionnaire_interval(patient_questionnaire)`.
 
-- [ ] **Step 4: Replace every audited read-site**
+- [x] **Step 4: Replace every audited read-site**
 
 For each site in the audit list: `QuestionnaireSubmission.objects.filter(...)` → `QuestionnaireSubmission.final_submissions().filter(...)`. In `patientapp/views.py` and `patientapp/tasks.py` import the model (already imported in most places) and use the classmethod. After editing, run the audit greps to confirm no production read-site remains:
 
@@ -558,12 +558,12 @@ grep -rn "submission_state" promapp/views.py patientapp/ | grep -v migrations
 
 The only WRITES of `FINAL` must be the two submit-button paths: `QuestionnaireResponseView.post` (finalize-or-create) and `StaffQuestionnaireResponseView.post` (create final). No signal, task, admin, or the autosave endpoint may write it.
 
-- [ ] **Step 5: Run tests + full regression**
+- [x] **Step 5: Run tests + full regression**
 
 `venv/bin/python manage.py test promapp.tests.test_questionnaire_drafts -v 2` → all PASS.
 `venv/bin/python manage.py test promapp patientapp` → all PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add promapp/views.py patientapp/views.py patientapp/tasks.py promapp/tests/test_questionnaire_drafts.py
@@ -589,7 +589,7 @@ Request contract (implementer must preserve exactly):
 - **Guards, in order:** no patient profile → 404; ownership + `display_questionnaire=True` → 404; perms `promapp.view_patientquestionnaire` + `promapp.add_questionnaireitemresponse` → 403 JSON; non-multipart → 400; interval (finals-only) → 409 `not_available`; stale attempt → 409 `stale`.
 - Success: `200 {'ok': True, 'modified': iso, 'attempt_id': str(uuid)}`. Invalid values: `400 {'ok': False, 'field_errors': ...}`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Append:
 
@@ -802,12 +802,12 @@ class DraftEndpointTests(TestCase):
         self.assertTrue(QuestionnaireSubmission.objects.filter(pk=final.pk).exists())
 ```
 
-- [ ] **Step 2: Run the tests to verify they fail**
+- [x] **Step 2: Run the tests to verify they fail**
 
 Run: `venv/bin/python manage.py test promapp.tests.test_questionnaire_drafts.DraftEndpointTests -v 2`
 Expected: FAIL — `NoReverseMatch` for `save_questionnaire_draft`.
 
-- [ ] **Step 3: Add the URL**
+- [x] **Step 3: Add the URL**
 
 In `promapp/urls.py`, after the `questionnaire/<uuid:pk>/response/` line (15):
 
@@ -817,7 +817,7 @@ In `promapp/urls.py`, after the `questionnaire/<uuid:pk>/response/` line (15):
     path('questionnaire/<uuid:pk>/draft/discard/', views.discard_questionnaire_draft, name='discard_questionnaire_draft'),
 ```
 
-- [ ] **Step 4: Implement the view function**
+- [x] **Step 4: Implement the view function**
 
 Add to `promapp/views.py` near `evaluate_question_rules` (imports: `json`, `os` at module top if absent; `SubmissionStateChoices`, `QuestionnaireItemResponse` from `promapp.models`; `serialize_response_value` from `promapp.forms`; `IntegrityError` from `django.db`):
 
@@ -1010,11 +1010,11 @@ def discard_questionnaire_draft(request, pk):
     return JsonResponse({'ok': True, 'discarded': draft is not None})
 ```
 
-- [ ] **Step 5: Run the tests to verify they pass**
+- [x] **Step 5: Run the tests to verify they pass**
 
 Run: `venv/bin/python manage.py test promapp.tests.test_questionnaire_drafts -v 2` → all PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add promapp/urls.py promapp/views.py promapp/tests/test_questionnaire_drafts.py
@@ -1031,7 +1031,7 @@ git commit -m "feat(drafts): save_questionnaire_draft autosave endpoint (in-prog
 - Consumes: Task 1 (state, `final_submissions`), Task 2 (`check_questionnaire_interval`), Task 3 (in-progress rows may exist).
 - Produces: template context — `draft` (the in-progress `QuestionnaireSubmission` or None), `draft_data` dict `{'responses': {item_id_str: value_or_sentinel}, 'media': {item_id_str: {'url', 'type'}}, 'resume_index': int (index of the LAST ANSWERED draft item; 0 if none), 'saved_at': iso|None, 'attempt_id': str|None}`, and per-item `item_data['draft_value']`, `item_data['draft_media_url']`, `item_data['draft_media_type']`. POST contract: (a) an in-progress submission exists → finalize it (state flip + `submission_date` + `current_question=None`), (b) none → create a final one directly (today's path); then upsert ALL item rows (answered values, kept/fresh media, None for unanswered), then compute scores exactly once.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Append:
 
@@ -1168,12 +1168,12 @@ class DraftViewTests(TestCase):
 
 (If the final-submit form doesn't currently tolerate the extra `media_cleared_*` field it simply ignores unknown fields — the form is `forms.Form`-based and only knows `response_*`/`response_media_*` fields; `request.POST` extras are ignored. For the deleted-recording case, the final view must read `media_cleared_<id>` directly from `request.POST` — see Step 3.)
 
-- [ ] **Step 2: Run the tests to verify they fail**
+- [x] **Step 2: Run the tests to verify they fail**
 
 Run: `venv/bin/python manage.py test promapp.tests.test_questionnaire_drafts.DraftViewTests -v 2`
 Expected: FAIL — `KeyError: 'draft_data'` / new row created instead of finalize / adoption missing.
 
-- [ ] **Step 3: Modify `get_context_data`**
+- [x] **Step 3: Modify `get_context_data`**
 
 Replace the body of `QuestionnaireResponseView.get_context_data` (`promapp/views.py` ~line 1749) with:
 
@@ -1254,7 +1254,7 @@ Replace the body of `QuestionnaireResponseView.get_context_data` (`promapp/views
 
 (Add `VIDEO_EXTENSIONS = {'.mp4', '.mov', '.avi', '.mkv', '.webm', '.m4v', '.wmv', '.flv'}` at module level, and `import os` if absent. `QuestionnaireItemResponse` has no `related_name` back to the submission, so the response rows are queried directly as shown.)
 
-- [ ] **Step 4: Modify `post`**
+- [x] **Step 4: Modify `post`**
 
 Inside the existing `with transaction.atomic():` in `QuestionnaireResponseView.post` (~line 1800), replace the block from "# Create a new submission record" through the response-creation loop with:
 
@@ -1343,11 +1343,11 @@ Inside the existing `with transaction.atomic():` in `QuestionnaireResponseView.p
 
 (Keep everything after the loop in the existing `post` — logging, next-questionnaire redirect — as-is, now referencing the same `submission` variable.)
 
-- [ ] **Step 5: Run the tests to verify they pass**
+- [x] **Step 5: Run the tests to verify they pass**
 
 Run: `venv/bin/python manage.py test promapp.tests.test_questionnaire_drafts -v 2` → all PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add promapp/views.py promapp/tests/test_questionnaire_drafts.py
@@ -1371,7 +1371,7 @@ Client contract:
 - **Existing prev/next/back navigation is UNCHANGED** — resume only sets the initial index (`resume_index` = last answered question, Task 4); the patient can click Back and edit earlier prefilled answers exactly as in a normal session (values are just pre-populated `responses` entries; rule re-evaluation on navigation already works mid-session and works identically here).
 - **Autosave is visible (UX requirement):** a persistent indicator near the progress bar says "Your answers are saved automatically"; while a save is in flight it shows "Saving…", and after success "Auto-saved HH:MM"; on failure a red "Could not save". This complements — not replaces — the explicit "Save & Continue" button.
 
-- [ ] **Step 1: Draft data blob + status line**
+- [x] **Step 1: Draft data blob + status line**
 
 Inside `{% block content %}`, right after the `{% csrf_token %}` line in the form, add:
 
@@ -1388,7 +1388,7 @@ Inside `{% block content %}`, right after the `{% csrf_token %}` line in the for
       </div>
 ```
 
-- [ ] **Step 2: Prefill the answer fields (server-side, works without JS)**
+- [x] **Step 2: Prefill the answer fields (server-side, works without JS)**
 
 In the `{% for item_data in items_with_translations %}` loop:
 
@@ -1419,7 +1419,7 @@ In the `{% for item_data in items_with_translations %}` loop:
 
 (Keep it: the hidden `.media-file-input` stays empty and the final submit keeps the existing file server-side (Task 4). Re-record: the new `File` replaces it end-to-end. Delete: covered by the `media_cleared_` derivation in Step 4d — the same sentinel also travels in the final submit and is read server-side there.)
 
-- [ ] **Step 3: "Save & Continue" button**
+- [x] **Step 3: "Save & Continue" button**
 
 In the per-question Navigation Buttons block, inside the right-hand `<div class="flex space-x-3">`, before the Next button add:
 
@@ -1434,7 +1434,7 @@ In the per-question Navigation Buttons block, inside the right-hand `<div class=
 
 Behaviour: save the draft now (await), then do exactly what Next does (or show thank-you on the last question).
 
-- [ ] **Step 4: JS changes in the first `<script>` block**
+- [x] **Step 4: JS changes in the first `<script>` block**
 
 4a. Replace the initialization lines (currently `const questions = ...; ... let currentQuestionIndex = 0; const responses = {};`) with one block:
 
@@ -1702,7 +1702,7 @@ Wiring in the first script block:
 
 (After a failed request the draft is still on the server — the banner/indicator simply stays; no data loss. The server endpoint is the source of truth; the JS only mirrors it locally.)
 
-- [ ] **Step 5: Manual verification checklist (browser, two "devices")**
+- [x] **Step 5: Manual verification checklist (browser, two "devices")**
 
 1. Patient answers Q1 (text) + Q2 (Likert) on device A, waits 2 s → indicator shows "Auto-saved HH:MM".
 2. Reopen from device B → values pre-filled; **lands directly on the LAST ANSWERED question** (earlier answered questions skipped — not Q1); if that question is rule-hidden, the first visible later question shows (or thank-you if none); clicking **Back** walks through the prefilled earlier answers, all editable, exactly like a normal session (existing navigation unchanged).
@@ -1715,7 +1715,7 @@ Wiring in the first script block:
 9. Without JS: pre-filled text/Likert/Range/dt values submit correctly via the classic form POST.
 10. Two tabs, same browser: tab A final-submits; tab B's next autosave gets the 409 'stale' → gentle "no longer available" notice, no data corruption, no new in-progress row created.
 
-- [ ] **Step 6: Re-run server tests + commit**
+- [x] **Step 6: Re-run server tests + commit**
 
 Run: `venv/bin/python manage.py test promapp.tests.test_questionnaire_drafts -v 2` → all PASS.
 
@@ -1735,7 +1735,7 @@ git commit -m "feat(drafts): prefill + rule-checked resume + multipart autosave 
 - Consumes: Task 1 state field.
 - Produces: `pq.in_progress` (the in-progress `QuestionnaireSubmission` or `None`) on every `PatientQuestionnaire` in the list context; template renders the badge. The list's existing `last_submission`/`can_answer` logic already reads finals only after Task 2 — a draft never marks a schedule "completed" and never blocks answering. **User-visible guarantee:** when an incomplete draft exists, the list card says "In progress / last saved …" and the primary button reads **"Resume answering"** (not "Answer Questionnaire") — and clicking it can never start a new submission, because `QuestionnaireResponseView.post` finalizes the existing in-progress row (Task 4) instead of creating a second one (also enforced by the partial unique constraint).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Append:
 
@@ -1783,7 +1783,7 @@ class DraftListBadgeTests(TestCase):
         self.assertIsNone(pq.in_progress)
 ```
 
-- [ ] **Step 2: Run to verify failures, then implement.**
+- [x] **Step 2: Run to verify failures, then implement.**
 
 In `MyQuestionnaireListView.get_context_data`, after `context['patient'] = ...` (~line 2126), add:
 
@@ -1803,7 +1803,7 @@ In `MyQuestionnaireListView.get_context_data`, after `context['patient'] = ...` 
             pq.in_progress = in_progress.get(pq.id)
 ```
 
-- [ ] **Step 3: Template change** (`templates/promapp/my_questionnaire_list.html`)
+- [x] **Step 3: Template change** (`templates/promapp/my_questionnaire_list.html`)
 
 Next to the questionnaire title (card around line 64, after the `<h2>`), add:
 
@@ -1830,7 +1830,7 @@ And where the existing "Answer Questionnaire" action button is rendered for `pq.
 
 (If the card already has a single primary answer button when `pq.can_answer`, apply the same conditional label/style there instead of adding a second button. When `pq.can_answer` is False, show the badge without a link. Note for the implementer: the consolidated schedule rows' "Answer" links (~line 171) can use the same label logic if they point at the same PQ; otherwise leave them.)
 
-- [ ] **Step 4: Run tests, commit**
+- [x] **Step 4: Run tests, commit**
 
 ```bash
 venv/bin/python manage.py test promapp.tests.test_questionnaire_drafts -v 2
