@@ -193,3 +193,48 @@ class ScoringStateGuardTests(TestCase):
             QuestionnaireConstructScore.objects.filter(
                 questionnaire_submission=sub,
                 construct=self.construct).exists())
+
+
+@override_settings(FIELD_ENCRYPTION_KEY=TEST_ENCRYPTION_KEY)
+class IntervalFinalsOnlyTests(TestCase):
+    """check_questionnaire_interval counts finals only: an in-progress draft
+    never blocks answering, never starts the interval clock."""
+
+    def setUp(self):
+        from promapp.models import QuestionnaireSubmission
+        self.QS = QuestionnaireSubmission
+        self.institution = Institution.objects.create(name='Inst')
+        self.patient = make_patient(self.institution, 'interval')
+        # interval = 1 hour
+        self.q = make_questionnaire('Interval', answer_interval=3600)
+        self.pq = PatientQuestionnaire.objects.create(
+            patient=self.patient, questionnaire=self.q,
+            display_questionnaire=True,
+        )
+
+    def test_draft_does_not_lock_interval(self):
+        from promapp.views import check_questionnaire_interval
+        self.QS.objects.create(
+            patient=self.patient, patient_questionnaire=self.pq)
+        can_answer, next_available = check_questionnaire_interval(self.pq)
+        self.assertTrue(can_answer)
+        self.assertIsNone(next_available)
+
+    def test_final_locks_interval(self):
+        from promapp.views import check_questionnaire_interval
+        self.QS.objects.create(
+            patient=self.patient, patient_questionnaire=self.pq,
+            submission_state=SubmissionStateChoices.FINAL,
+            submission_date='2026-07-22 00:00:00')
+        can_answer, next_available = check_questionnaire_interval(self.pq)
+        # interval is 1h; if the final is 'now-ish' it may or may not have
+        # elapsed, so just assert the mechanics: a *recent* final blocks.
+        self.QS.objects.all().delete()
+        from django.utils import timezone
+        self.QS.objects.create(
+            patient=self.patient, patient_questionnaire=self.pq,
+            submission_state=SubmissionStateChoices.FINAL,
+            submission_date=timezone.now())
+        can_answer, next_available = check_questionnaire_interval(self.pq)
+        self.assertFalse(can_answer)
+        self.assertIsNotNone(next_available)

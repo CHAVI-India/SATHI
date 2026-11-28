@@ -1610,6 +1610,36 @@ class ConstructScaleListView(LoginRequiredMixin, PermissionRequiredMixin, ListVi
         # Otherwise, return the full page as usual
         return super().get(request, *args, **kwargs)
 
+def check_questionnaire_interval(patient_questionnaire):
+    """Finals-only interval check, shared by every patient-facing flow
+    (questionnaire response view, draft autosave endpoint, list views).
+
+    Returns (can_answer, next_available). Only FINAL submissions count —
+    in-progress (draft) rows never block answering and never start the
+    interval clock (their submission_date is NULL anyway).
+    """
+    last_submission = QuestionnaireSubmission.final_submissions().filter(
+        patient_questionnaire=patient_questionnaire
+    ).order_by('-submission_date').first()
+
+    if last_submission:
+        # Calculate time since last final submission
+        time_since_last = timezone.now() - last_submission.submission_date
+        interval = patient_questionnaire.questionnaire.questionnaire_answer_interval
+
+        # Handle special case: if interval is 0, allow immediate re-answering
+        if interval == 0:
+            return True, None
+        # Handle edge case: if interval is negative (shouldn't happen with validation), treat as 0
+        elif interval < 0:
+            return True, None
+
+        # Check if enough time has passed since the last final submission
+        if time_since_last.total_seconds() < interval:
+            return False, last_submission.submission_date + timezone.timedelta(seconds=interval)
+
+    return True, None
+
 class QuestionnaireResponseView(LoginRequiredMixin, PermissionRequiredMixin, UserPassesTestMixin, DetailView):
     """
     View for handling questionnaire responses.
@@ -1637,28 +1667,8 @@ class QuestionnaireResponseView(LoginRequiredMixin, PermissionRequiredMixin, Use
         return PatientQuestionnaire.objects.filter(patient=self.request.user.patient)
 
     def check_interval(self, patient_questionnaire):
-        # Get the last submission for this questionnaire by this patient
-        last_submission = QuestionnaireSubmission.objects.filter(
-            patient_questionnaire=patient_questionnaire
-        ).order_by('-submission_date').first()
-
-        if last_submission:
-            # Calculate time since last response
-            time_since_last = timezone.now() - last_submission.submission_date
-            interval = patient_questionnaire.questionnaire.questionnaire_answer_interval
-
-            # Handle special case: if interval is 0, allow immediate re-answering
-            if interval == 0:
-                return True, None
-            # Handle edge case: if interval is negative (shouldn't happen with validation), treat as 0
-            elif interval < 0:
-                return True, None
-            
-            # Check if enough time has passed since the last submission
-            if time_since_last.total_seconds() < interval:
-                return False, last_submission.submission_date + timezone.timedelta(seconds=interval)
-
-        return True, None
+        """Delegates to the module-level, finals-only interval check."""
+        return check_questionnaire_interval(patient_questionnaire)
 
     def dispatch(self, request, *args, **kwargs):
         # Check if the questionnaire can be answered before proceeding with any view logic
@@ -2135,7 +2145,7 @@ class MyQuestionnaireListView(LoginRequiredMixin, ListView):
         # Add information about when each questionnaire can be answered next
         for pq in context['patient_questionnaires']:
             # Get the last submission for this questionnaire
-            last_submission = QuestionnaireSubmission.objects.filter(
+            last_submission = QuestionnaireSubmission.final_submissions().filter(
                 patient_questionnaire=pq
             ).order_by('-submission_date').first()
             
@@ -2169,7 +2179,7 @@ class MyQuestionnaireListView(LoginRequiredMixin, ListView):
             ).order_by('date_assessment')
             
             # Get all submissions for this questionnaire
-            all_submissions = QuestionnaireSubmission.objects.filter(
+            all_submissions = QuestionnaireSubmission.final_submissions().filter(
                 patient_questionnaire=pq
             ).order_by('submission_date')
             
@@ -2250,7 +2260,7 @@ def global_schedule_calendar(request):
     ).order_by('date_assessment')
     
     # Get all submissions for accessible patients
-    all_submissions = QuestionnaireSubmission.objects.filter(
+    all_submissions = QuestionnaireSubmission.final_submissions().filter(
         patient_questionnaire__patient__in=patients
     ).select_related('patient_questionnaire')
     
@@ -2368,7 +2378,7 @@ class StatisticsView(LoginRequiredMixin, PermissionRequiredMixin, UserPassesTest
         # --- Submissions for matching (M2 query) and filled-by/answered-stats ---
         # The date range filter applies to submissions via submission_date__date,
         # so that filled-by counts and total_questions_answered respect the filter.
-        submissions = QuestionnaireSubmission.objects.filter(
+        submissions = QuestionnaireSubmission.final_submissions().filter(
             patient_questionnaire__in=pqs
         ).select_related('patient__user', 'user_submitting_questionnaire')
         if date_from:
@@ -2998,7 +3008,7 @@ class QuestionnaireExportListView(LoginRequiredMixin, PermissionRequiredMixin, L
         queryset = super().get_queryset()
         
         # Filter questionnaires that have at least one submission
-        questionnaires_with_submissions = QuestionnaireSubmission.objects.values_list(
+        questionnaires_with_submissions = QuestionnaireSubmission.final_submissions().values_list(
             'patient_questionnaire__questionnaire', flat=True
         ).distinct()
         
@@ -3065,7 +3075,7 @@ class ProjectExportListView(LoginRequiredMixin, PermissionRequiredMixin, ListVie
             
             # Get questionnaires that have submissions from patients in this project
             from promapp.models import QuestionnaireSubmission
-            questionnaires_with_submissions = QuestionnaireSubmission.objects.filter(
+            questionnaires_with_submissions = QuestionnaireSubmission.final_submissions().filter(
                 patient__patientproject__project=project
             ).values_list('patient_questionnaire__questionnaire', flat=True).distinct().count()
             
@@ -3094,7 +3104,7 @@ class ProjectQuestionnaireExportListView(LoginRequiredMixin, PermissionRequiredM
         self.project = get_object_or_404(Project, id=project_id)
         
         # Get questionnaires that have submissions from patients in this project
-        questionnaires_with_submissions = QuestionnaireSubmission.objects.filter(
+        questionnaires_with_submissions = QuestionnaireSubmission.final_submissions().filter(
             patient__patientproject__project=self.project
         ).values_list('patient_questionnaire__questionnaire', flat=True).distinct()
         
@@ -3116,7 +3126,7 @@ class ProjectQuestionnaireExportListView(LoginRequiredMixin, PermissionRequiredM
         # For each questionnaire, get submission count from patients in this project
         questionnaires_with_stats = []
         for questionnaire in context['questionnaires']:
-            submission_count = QuestionnaireSubmission.objects.filter(
+            submission_count = QuestionnaireSubmission.final_submissions().filter(
                 patient_questionnaire__questionnaire=questionnaire,
                 patient__patientproject__project=self.project
             ).count()
@@ -3145,7 +3155,7 @@ class QuestionnaireExportPatientListView(LoginRequiredMixin, PermissionRequiredM
         self.questionnaire = get_object_or_404(Questionnaire, id=questionnaire_id)
         
         # Get patients who have submitted this questionnaire
-        patient_ids = QuestionnaireSubmission.objects.filter(
+        patient_ids = QuestionnaireSubmission.final_submissions().filter(
             patient_questionnaire__questionnaire=self.questionnaire
         ).values_list('patient', flat=True).distinct()
         
@@ -3197,7 +3207,7 @@ class QuestionnaireExportPatientListView(LoginRequiredMixin, PermissionRequiredM
         # For each patient, get the number of submissions they have for this questionnaire and their projects
         patients_with_submission_count = []
         for patient in context['patients']:
-            submission_count = QuestionnaireSubmission.objects.filter(
+            submission_count = QuestionnaireSubmission.final_submissions().filter(
                 patient=patient,
                 patient_questionnaire__questionnaire=self.questionnaire
             ).count()
@@ -3267,7 +3277,7 @@ def export_questionnaire_responses(request, questionnaire_id, patient_id=None):
     writer.writerow(header)
     
     # Get submissions
-    submissions_query = QuestionnaireSubmission.objects.filter(
+    submissions_query = QuestionnaireSubmission.final_submissions().filter(
         patient_questionnaire__questionnaire=questionnaire
     ).select_related('patient', 'patient__institution')
     
@@ -5065,7 +5075,7 @@ def get_questionnaire_submission_count():
     Get the total count of questionnaire submissions (responses) in the system.
     Returns an integer count.
     """
-    return QuestionnaireSubmission.objects.count()
+    return QuestionnaireSubmission.final_submissions().count()
 
 
 class StaffQuestionnaireResponseView(LoginRequiredMixin, PermissionRequiredMixin, UserPassesTestMixin, DetailView):

@@ -146,7 +146,7 @@ def generate_construct_plot(patient_id, construct_id, filters):
     patient_start_date = get_patient_start_date(patient, start_date_reference)
     
     # Get submission count
-    submission_count_base_query = QuestionnaireSubmission.objects.filter(patient=patient)
+    submission_count_base_query = QuestionnaireSubmission.final_submissions().filter(patient=patient)
     
     if max_time_interval_value is not None and patient_start_date:
         filtered_submission_ids = []
@@ -344,7 +344,7 @@ def generate_composite_plot(patient_id, composite_id, filters):
     patient_start_date = get_patient_start_date(patient, start_date_reference)
     
     # Get submission count
-    submission_count_base_query = QuestionnaireSubmission.objects.filter(patient=patient)
+    submission_count_base_query = QuestionnaireSubmission.final_submissions().filter(patient=patient)
     
     if max_time_interval_value is not None and patient_start_date:
         filtered_submission_ids = []
@@ -473,7 +473,7 @@ def generate_item_plot(patient_id, item_id, filters):
     patient_start_date = get_patient_start_date(patient, start_date_reference)
     
     # Get submission count
-    submission_count_base_query = QuestionnaireSubmission.objects.filter(patient=patient)
+    submission_count_base_query = QuestionnaireSubmission.final_submissions().filter(patient=patient)
     
     if max_time_interval_value is not None and patient_start_date:
         filtered_submission_ids = []
@@ -508,7 +508,8 @@ def generate_item_plot(patient_id, item_id, filters):
     if not historical_responses:
         item_responses = QuestionnaireItemResponse.objects.filter(
             questionnaire_item__item=item,
-            questionnaire_submission__patient=patient
+            questionnaire_submission__patient=patient,
+            questionnaire_submission__submission_state='final',
         ).select_related(
             'questionnaire_submission',
             'questionnaire_item'

@@ -161,7 +161,7 @@ def prom_review(request, pk, print_mode=False):
     # This count needs to respect the max_time_interval filter if active.
     
     # Base query for counting submissions, respecting patient and potentially time interval filter
-    submission_count_base_query = QuestionnaireSubmission.objects.filter(patient=patient)
+    submission_count_base_query = QuestionnaireSubmission.final_submissions().filter(patient=patient)
     
     # Apply max time interval filter if specified
     if max_time_interval_value is not None and patient_start_date:
@@ -192,7 +192,7 @@ def prom_review(request, pk, print_mode=False):
     logger.info(f"Using submission count for plots: {submission_count}")
     
     # Get all questionnaire submissions for this patient
-    submissions = QuestionnaireSubmission.objects.filter(
+    submissions = QuestionnaireSubmission.final_submissions().filter(
         patient=patient
     ).select_related(
         'patient_questionnaire',
@@ -264,7 +264,8 @@ def prom_review(request, pk, print_mode=False):
     
     # Get item responses for the latest submissions
     item_responses = QuestionnaireItemResponse.objects.filter(
-        questionnaire_submission__in=latest_submissions.values()
+        questionnaire_submission__in=latest_submissions.values(),
+        questionnaire_submission__submission_state=SubmissionStateChoices.FINAL,
     ).select_related(
         'questionnaire_item',
         'questionnaire_item__item',
@@ -327,7 +328,8 @@ def prom_review(request, pk, print_mode=False):
         # Bulk fetch all previous responses for these items
         all_previous_responses = QuestionnaireItemResponse.objects.filter(
             questionnaire_item__id__in=questionnaire_item_ids,
-            questionnaire_submission__patient=patient
+            questionnaire_submission__patient=patient,
+            questionnaire_submission__submission_state=SubmissionStateChoices.FINAL,
         ).select_related(
             'questionnaire_submission',
             'questionnaire_item'
@@ -1074,7 +1076,7 @@ def prom_review_construct_plot(request, pk, construct_id):
     
     # Get submission count
     from promapp.models import QuestionnaireSubmission
-    submission_count_base_query = QuestionnaireSubmission.objects.filter(patient=patient)
+    submission_count_base_query = QuestionnaireSubmission.final_submissions().filter(patient=patient)
     
     if max_time_interval_value is not None and patient_start_date:
         filtered_submission_ids = []
@@ -1299,7 +1301,7 @@ def prom_review_composite_plot(request, pk, composite_id):
     
     # Get submission count
     from promapp.models import QuestionnaireSubmission
-    submission_count_base_query = QuestionnaireSubmission.objects.filter(patient=patient)
+    submission_count_base_query = QuestionnaireSubmission.final_submissions().filter(patient=patient)
     
     if max_time_interval_value is not None and patient_start_date:
         filtered_submission_ids = []
@@ -1441,7 +1443,7 @@ def prom_review_item_plot(request, pk, item_id):
     
     # Get submission count
     from promapp.models import QuestionnaireSubmission
-    submission_count_base_query = QuestionnaireSubmission.objects.filter(patient=patient)
+    submission_count_base_query = QuestionnaireSubmission.final_submissions().filter(patient=patient)
     
     if max_time_interval_value is not None and patient_start_date:
         filtered_submission_ids = []
@@ -1484,7 +1486,8 @@ def prom_review_item_plot(request, pk, item_id):
         
         item_responses = QuestionnaireItemResponse.objects.filter(
             questionnaire_item__item=item,
-            questionnaire_submission__patient=patient
+            questionnaire_submission__patient=patient,
+            questionnaire_submission__submission_state=SubmissionStateChoices.FINAL,
         ).select_related(
             'questionnaire_submission',
             'questionnaire_item'
@@ -1684,7 +1687,7 @@ def patient_portal(request):
             selected_indicators = []
     
     # Get all questionnaire submissions for this patient
-    submissions = QuestionnaireSubmission.objects.filter(
+    submissions = QuestionnaireSubmission.final_submissions().filter(
         patient=patient
     ).select_related(
         'patient_questionnaire',
@@ -1716,7 +1719,7 @@ def patient_portal(request):
     # Add submission information to each assigned questionnaire
     for pq in assigned_questionnaires:
         # Get the last submission for this questionnaire
-        last_submission = QuestionnaireSubmission.objects.filter(
+        last_submission = QuestionnaireSubmission.final_submissions().filter(
             patient_questionnaire=pq
         ).order_by('-submission_date').first()
         
@@ -1743,7 +1746,8 @@ def patient_portal(request):
     
     # Get item responses for plotting - all responses from all submissions
     item_responses = QuestionnaireItemResponse.objects.filter(
-        questionnaire_submission__patient=patient
+        questionnaire_submission__patient=patient,
+        questionnaire_submission__submission_state=SubmissionStateChoices.FINAL,
     ).select_related(
         'questionnaire_item',
         'questionnaire_item__item',
@@ -2191,7 +2195,7 @@ def patient_list(request):
             
             if questionnaire:
                 # Count submissions for this patient and questionnaire
-                submission_count = QuestionnaireSubmission.objects.filter(
+                submission_count = QuestionnaireSubmission.final_submissions().filter(
                     patient=patient,
                     patient_questionnaire__questionnaire=questionnaire
                 ).count()
@@ -3000,7 +3004,7 @@ def redcap_project_dashboard(request, pk):
         fms = RedcapFormToQuestionnaireMapping.objects.filter(project_redcap_mapping=m)
         fm_stats = []
         for fm in fms:
-            total = _QS.objects.filter(
+            total = _QS.final_submissions().filter(
                 patient_questionnaire__questionnaire=fm.questionnaire,
                 patient__in=patient_ids,
             ).count() if patient_ids else 0
@@ -3884,7 +3888,7 @@ def redcap_patient_ids(request, pk, mapping_pk):
         total_submissions = 0
         matched_submissions = 0
         for fm in form_mappings:
-            patient_subs = _QS.objects.filter(
+            patient_subs = _QS.final_submissions().filter(
                 patient_questionnaire__questionnaire=fm.questionnaire,
                 patient=patient,
             )
@@ -4101,7 +4105,7 @@ def redcap_match_submissions(request, pk, mapping_pk, patient_pk):
 
     for fm in form_mappings:
         submissions = list(
-            QuestionnaireSubmission.objects.filter(
+            QuestionnaireSubmission.final_submissions().filter(
                 patient=patient,
                 patient_questionnaire__questionnaire=fm.questionnaire,
             ).order_by('submission_date')
@@ -4999,7 +5003,7 @@ def _collect_export_rows_per_fm(mapping, selected_fms, id_map,
             'questionnaire_item', 'questionnaire_item__item'))
         if not field_maps:
             continue
-        submissions = QuestionnaireSubmission.objects.filter(
+        submissions = QuestionnaireSubmission.final_submissions().filter(
             patient_questionnaire__questionnaire=fm.questionnaire,
             patient__in=id_map.keys(),
         ).select_related('patient', 'patient_questionnaire').order_by('patient', 'submission_date')
@@ -5264,7 +5268,7 @@ def _build_csv_export(request, mapping, selected_fms, id_map,
         fm = result.fm
         # Only log for patients who actually have submissions for this fm
         patient_ids_with_subs = set(
-            _QS.objects.filter(
+            _QS.final_submissions().filter(
                 patient_questionnaire__questionnaire=fm.questionnaire,
                 patient__in=id_map.keys(),
             ).values_list('patient_id', flat=True)
@@ -5360,7 +5364,7 @@ def _run_api_export(request, pk, mapping_pk, mapping, selected_fms, id_map,
         fm = result.fm
         rows = result.rows
         patient_ids_with_subs = set(
-            _QS.objects.filter(
+            _QS.final_submissions().filter(
                 patient_questionnaire__questionnaire=fm.questionnaire,
                 patient__in=id_map.keys(),
             ).values_list('patient_id', flat=True)
