@@ -5,10 +5,14 @@ Date: 2026-07-22 (post draft/autosave feature, post list-page redesign)
 Goal:
 1. Regenerate the i18n catalog(s) so **all patient-facing templates** are fully
    extracted.
-2. **Check, correct, and add** the Bengali (`bn`), Hindi (`hi`), and Nepali
-   (`ne`) translations for the patient-facing string set.
-3. Update the **patient documentation** (`docs/source/patient/`) to match the
-   current UI (list/schedule redesign, autosave/draft/resume, preview/print).
+2. **Check, correct, and add** the Bengali (`bn`), Hindi (`hi`), Nepali
+   (`ne`), **and Dzongkha (`dz`)** translations for the patient-facing string
+   set. Every **new or modified** translation is produced by a 3-subagent
+   consensus (same model as the session); existing confirmed-correct
+   translations are verified in place.
+3. Update the **patient documentation** (`docs/source/patient/`) in
+   **English only** to match the current UI (list/schedule redesign,
+   autosave/draft/resume, preview/print).
 
 ---
 
@@ -68,12 +72,43 @@ reads `[i18n] ignore_patterns`), fallback: CLI `-e` exclusion.
   here** — text will be updated to match the UI and stale images flagged.
 
 ### Out of scope (deliberate)
-- **Dzongkha (`dz`)**: catalogs stay structurally in sync (extraction) but no
-  translation work (not requested).
 - **Questionnaire item/question text**: DB-driven django-parler translations
   (Translations dashboard workflow) — separate system, untouched.
 - **Staff-facing strings**: extracted, not reviewed/translated in this pass.
+- **Docs translation**: English-only (user decision; Sphinx i18n is a
+  separate pipeline).
 - Rebuilding `docs/build` HTML (untracked build output; optional follow-up).
+
+### Dzongkha caveat (user-approved)
+`dz` joins the translation set, but Dzongkha output from an LLM is lower
+confidence than bn/hi/ne. Mitigations: (a) the 3-subagent consensus still
+applies, (b) the existing ~250 `dz` translations (added by a human in earlier
+commits) are **verified, not replaced** — consensus translation is only used
+for dz strings that are empty/fuzzy/incorrect, (c) the final report flags `dz`
+for native-speaker review with higher priority than the other three.
+
+### Consensus translation workflow (applies to every new/modified string)
+- **Subagent model**: the session's own model
+  (`dgx-sglang2-qwen-38-237B/RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead`),
+  so all three candidates share the same capabilities/bias.
+- **Batching**: worklists are split into batches (~40–60 msgids each, grouped
+  by page area for context).
+- **Per batch × locale**: one parallel subagent workflow with exactly 3
+  tasks; each independently translates the batch (prompt: source msgid +
+  surrounding UI context + existing-catalog style examples from that locale +
+  "output strict JSON {msgid: translation}, no commentary") → 3 candidate
+  files.
+- **Merge (parent, scripted)**:
+  - All 3 equal (after whitespace normalization) → adopt automatically.
+  - 2 of 3 equal → adopt the majority.
+  - All 3 differ → parent adjudicates (or blends) and records the choice;
+    these divergent strings get an extra parent-side re-read in the target
+    script before adoption.
+- **Consensus scope**: new (empty/missing) and corrected (fuzzy/wrong)
+  strings only. Existing translations that verify as correct are **not**
+  re-generated — they stay byte-identical (no churn, respects the original
+  human translators' style).
+- Divergent/adjudicated counts are reported per locale.
 
 ---
 
@@ -118,9 +153,11 @@ reads `[i18n] ignore_patterns`), fallback: CLI `-e` exclusion.
 ## Task 3 — Bengali (`bn`) check / correct / add
 
 For every patient msgid in the `bn` worklist:
-- **Empty/missing** → write a correct `bn` translation.
-- **Fuzzy** → verify against context; fix or confirm, then **un-fuzzy**.
-- **Translated** → verify:
+- **Empty/missing** → translate via 3-subagent consensus (workflow above).
+- **Fuzzy** → verify against context; fix or confirm via consensus, then
+  **un-fuzzy**.
+- **Translated** → verify in place (rules below); only if wrong → re-translate
+  via consensus.
   - placeholders/variables intact (`%s`, `%(name)s`, `{{ ... }}` are *not*
     inside msgids, but `%(...)s` from `blocktrans with` must survive);
   - no machine-translation errors, wrong case/verbosity, broken words;
@@ -131,34 +168,40 @@ For every patient msgid in the `bn` worklist:
 - Re-run audit script → `bn` patient set must be **100 % non-empty, 0 fuzzy**.
 - **Commit 2**: `i18n(bn): correct and complete patient-facing translations`
 
-## Task 4 — Hindi (`hi`) — same procedure
+## Task 4 — Hindi (`hi`) — same procedure (consensus per string)
 
 - **Commit 3**: `i18n(hi): correct and complete patient-facing translations`
 
-## Task 5 — Nepali (`ne`) — same procedure
+## Task 5 — Nepali (`ne`) — same procedure (consensus per string)
 
 - **Commit 4**: `i18n(ne): correct and complete patient-facing translations`
 
-## Task 6 — Compile + verification
+## Task 6 — Dzongkha (`dz`) — verify-first procedure
+
+1. Verify existing `dz` translations in the patient set (most are human
+   translations from earlier commits) — confirm, un-fuzzy where correct.
+2. Empty/missing/incorrect strings → 3-subagent consensus, parent adjudication
+   with extra care (lowest-confidence locale).
+- **Commit 5**: `i18n(dz): verify existing + complete patient-facing translations`
+
+## Task 7 — Compile + verification
 
 - `venv/bin/python manage.py compilemessages` (msgfmt syntax-checks every
   catalog; a broken quote fails loudly).
-- Coverage check (audit script): all three locales report 100 % patient
+- Coverage check (audit script): all **four** locales report 100 % patient
   msgids translated, zero fuzzy.
-- Render smoke test (test client, `override_settings`/language override):
-  render in `bn`, `hi`, `ne` and assert key translated strings appear
-  (login page title, "Answer Questions"/navbar, list-page labels,
-  response-page autosave label, portal header, home hero).
-- Full regression: `manage.py test promapp.tests.test_questionnaire_drafts
-  promapp.tests.test_temporal_responses ...` (existing suite) — i18n must not
-  break page rendering.
+- Render smoke test (test client, language override):
+  render in `bn`, `hi`, `ne`, `dz` and assert key translated strings appear
+  (login page title, navbar labels, list-page labels, response-page autosave
+  label, portal header, home hero).
+- Full regression: existing suite — i18n must not break page rendering.
 - Optional hardening: new test
   `promapp/tests/test_patient_i18n.py` — for ~8 canonical patient strings
-  per locale, assert `gettext_noop`/`translation.gettext` returns the
-  expected non-English value (guards against future catalog regressions).
-  **Commit 5** (fold into Commit 6 decision): `test: patient i18n smoke coverage`
+  per locale, assert `translation.gettext` returns the expected value
+  (guards against future catalog regressions).
+- **Commit 6**: `test: patient i18n smoke coverage` (if added)
 
-## Task 7 — Patient documentation updates (English source)
+## Task 8 — Patient documentation updates (English source)
 
 1. `answering_questions.rst` (primary):
    - Replace the stale calendar description with the current
@@ -181,27 +224,27 @@ For every patient msgid in the `bn` worklist:
    "you caninstall"); verify registration/login/MFA sections still match.
 3. `patient_portal.rst`, `two-factor.rst`, `index.rst`: review pass; minor
    corrections only.
-- **Commit 5**: `docs(patient): update guides for schedule list, autosave,
+- **Commit 7**: `docs(patient): update guides for schedule list, autosave,
   resume, preview/print`
 
-## Task 8 — Final state
+## Task 9 — Final state
 
-- `git diff --stat` over the whole feature: 5–6 commits.
+- `git diff --stat` over the whole feature: 7–8 commits.
 - Working tree contains **only** the pre-existing user WIP (schedule-WIP
   hunks, `.gitignore`, `chaviprom/*`, staticfiles deletions, `docs/build`).
-- Report: per-locale counts (added / corrected / confirmed), stale-screenshot
-  list for the docs, and a note that native-speaker review of bn/hi/ne is
-  recommended before production rollout.
+- Report: per-locale counts (added / corrected / confirmed / adjudicated),
+  consensus statistics (auto-adopted vs adjudicated per locale),
+  stale-screenshot list for the docs, and a note that native-speaker review
+  is recommended before production rollout — **especially `dz`**.
 
 ---
 
-## Open questions (answer before Task 1)
+## Resolved decisions (2026-07-22, user)
 
-1. **Dzongkha** — agree with structural-only sync (no new translations)?
-2. **Docs** — English-only update (recommended; Sphinx i18n is a separate
-   pipeline), or do you want the .rst files themselves translated to
-   bn/hi/ne?
-3. **Account pages** — confirm scope includes allauth + MFA templates
-   (17 + 14 files); they are the patient's account surface.
-4. Commit cadence — one commit per locale (recommended, Task 3–5) or a single
-   combined i18n commit?
+1. **Dzongkha**: included in the translation set (see caveat above).
+2. **Docs**: English-only update.
+3. **Account pages**: in scope (allauth + MFA).
+4. **Commits**: one per locale (bn, hi, ne, dz) + tooling + docs.
+5. **Translation method**: 3 subagents on the session's own model per batch,
+   per-string consensus (unanimous/majority auto-adopt; divergence
+   adjudicated by the parent).
