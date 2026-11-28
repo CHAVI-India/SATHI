@@ -577,3 +577,36 @@ class DraftViewTests(TestCase):
         row = QuestionnaireItemResponse.objects.get(
             questionnaire_submission=sub, questionnaire_item=self.qi_media)
         self.assertFalse(row.response_media)  # row kept, media cleared
+
+
+@override_settings(FIELD_ENCRYPTION_KEY=TEST_ENCRYPTION_KEY)
+class DraftListViewTests(TestCase):
+    def setUp(self):
+        self.institution = Institution.objects.create(name='Inst')
+        self.patient = make_patient(self.institution, 'list', grant_perms=True)
+        self.q = make_questionnaire('List')
+        self.pq = PatientQuestionnaire.objects.create(
+            patient=self.patient, questionnaire=self.q,
+            display_questionnaire=True,
+        )
+        self.url = reverse('my_questionnaire_list')
+        self.client.force_login(self.patient.user)
+
+    def test_list_exposes_in_progress_draft(self):
+        from promapp.models import QuestionnaireSubmission
+        r = self.client.get(self.url)
+        self.assertEqual(r.status_code, 200)
+        pq = r.context['patient_questionnaires'][0]
+        self.assertIsNone(pq.in_progress)
+        self.assertTrue(pq.can_answer)
+        sub = QuestionnaireSubmission.objects.create(
+            patient=self.patient, patient_questionnaire=self.pq)
+        r = self.client.get(self.url)
+        self.assertEqual(r.status_code, 200)
+        pq = r.context['patient_questionnaires'][0]
+        self.assertEqual(pq.in_progress.id, sub.id)
+        html = r.content.decode()
+        self.assertIn('In progress', html)        # badge
+        self.assertIn('Resume answering', html)  # state-aware button label
+        # a draft never blocks answering
+        self.assertTrue(pq.can_answer)

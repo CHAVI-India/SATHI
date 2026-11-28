@@ -2263,6 +2263,14 @@ class MyQuestionnaireListView(LoginRequiredMixin, ListView):
             
             # Store the last submission for display
             pq.last_submission = last_submission
+
+            # In-progress (draft) attempt, if any: drives the list badge and
+            # the "Resume answering" label. Never affects can_answer (the
+            # interval counts finals only).
+            pq.in_progress = QuestionnaireSubmission.objects.filter(
+                patient_questionnaire=pq,
+                submission_state=SubmissionStateChoices.IN_PROGRESS,
+            ).first()
             
             if last_submission:
                 # Calculate when the questionnaire can be answered next

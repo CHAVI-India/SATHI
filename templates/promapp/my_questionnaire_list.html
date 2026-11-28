@@ -1,6 +1,5 @@
 {% extends 'base.html' %}
 {% load i18n %}
-{% load static %}
 
 {% block title %}{% translate "My Questionnaires" %}{% endblock %}
 
@@ -15,296 +14,228 @@
       #e5e7eb 20px
     );
   }
-  
-  /* FullCalendar custom styling */
-  .fc {
-    max-width: 100%;
-    margin: 0 auto;
-  }
-  
-  /* Event color classes */
-  .fc-event-available {
-    background-color: #3B82F6 !important;
-    border-color: #2563EB !important;
-    color: white !important;
-    cursor: pointer !important;
-  }
-  
-  .fc-event-not-available {
-    background-color: #9CA3AF !important;
-    border-color: #6B7280 !important;
-    color: white !important;
-    cursor: not-allowed !important;
-    opacity: 0.8;
-  }
-  
-  .calendar-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 0.75rem;
-    margin-bottom: 0.75rem;
-    font-size: 0.75rem;
-  }
-  
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  
-  .legend-box {
-    width: 1rem;
-    height: 1rem;
-    border-radius: 0.25rem;
-    border: 1px solid;
-  }
-  
-  /* Calendar container styling */
-  .calendar-container {
-    background: white;
-    border-radius: 0.5rem;
-    padding: 1rem;
-    border: 1px solid #E5E7EB;
-  }
-  
-  /* Event title display - prevent truncation */
-  .fc-event-title {
-    white-space: normal !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
-    line-height: 1.2 !important;
-    padding: 2px 4px !important;
-  }
-  
-  .fc-event {
-    white-space: normal !important;
-    overflow: visible !important;
-  }
-  
-  .fc-timegrid-event {
-    white-space: normal !important;
-    overflow: visible !important;
-  }
-  
-  .fc-daygrid-event {
-    white-space: normal !important;
-    overflow: visible !important;
-  }
 </style>
 {% endblock %}
 
 {% block content %}
 
 <div class="max-w-7xl mx-auto px-4 py-8">
-  <h1 class="text-2xl font-bold mb-6">{% translate "Available Questionnaires" %}</h1>
-  
-  <!-- Consolidated Calendar for All Questionnaires -->
+  <h1 class="text-2xl font-bold mb-6">{% translate "My Questionnaires" %}</h1>
+
   {% if all_schedules_consolidated %}
-  <div class="bg-white shadow rounded-lg p-6 mb-6">
-    <h2 class="text-xl font-semibold text-gray-900 mb-3">
-      <svg class="inline-block w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-      </svg>
-      {% translate "Assessment Schedule Calendar" %}
-    </h2>
-    
-    <!-- Calendar Legend -->
-    <div class="calendar-legend text-gray-600">
-      <div class="legend-item">
-        <div class="legend-box" style="background-color: #3B82F6; border-color: #2563EB;"></div>
-        <span>{% translate "Available (Click to Answer)" %}</span>
-      </div>
-      <div class="legend-item">
-        <div class="legend-box" style="background-color: #9CA3AF; border-color: #6B7280;"></div>
-        <span>{% translate "Not Available" %}</span>
-      </div>
+    <!-- Tab bar -->
+    <div class="flex items-center gap-2 border-b border-gray-300 mb-6">
+      <button type="button" role="tab" aria-selected="true" aria-controls="panel-questionnaires" data-target="panel-questionnaires"
+              class="mn-tab px-4 py-2 font-semibold border-b-2 -mb-px transition-colors border-blue-600 text-blue-700">
+        {% translate "My Questionnaires" %}
+      </button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="panel-schedule" data-target="panel-schedule"
+              class="mn-tab px-4 py-2 font-semibold border-b-2 -mb-px transition-colors border-transparent text-gray-500 hover:text-gray-700 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+        </svg>
+        {% translate "Assessment Schedule" %}
+        {% if available_schedule_count > 0 %}
+          <span class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-green-600 text-white text-xs font-bold">
+            {{ available_schedule_count }}
+          </span>
+        {% endif %}
+      </button>
     </div>
-    
-    <!-- FullCalendar Container -->
-    <div class="calendar-container">
-      <div id="consolidated-calendar"></div>
-    </div>
-    
-    <!-- Consolidated Schedule Data for JavaScript -->
-    <script type="application/json" id="consolidated-schedule-data">
-      [
-        {% for item in all_schedules_consolidated %}
-        {
-          "datetime": "{{ item.datetime|date:'c' }}",
-          "is_completed": {{ item.is_completed|yesno:"true,false" }},
-          "is_available": {{ item.is_available|yesno:"true,false" }},
-          "is_today": {{ item.is_today|yesno:"true,false" }},
-          "is_future": {{ item.is_future|yesno:"true,false" }},
-          "questionnaire_name": "{{ item.questionnaire_name|escapejs }}",
-          "questionnaire_id": "{{ item.questionnaire_id }}",
-          "questionnaire_url": "{% url 'questionnaire_response' item.questionnaire_id %}"
-        }{% if not forloop.last %},{% endif %}
-        {% endfor %}
-      ]
-    </script>
-  </div>
   {% endif %}
-  
-  {% if patient_questionnaires %}
-    <div class="space-y-6">
-      {% for pq in patient_questionnaires %}
-        <div class="bg-white shadow rounded-lg p-6 w-full relative {% if not pq.can_answer %}hatched-bg{% endif %}">
-          <!-- Timeline indicator -->
-          <div class="absolute left-0 top-0 bottom-0 w-1 {% if pq.can_answer %}bg-blue-200{% else %}bg-gray-300{% endif %} rounded-l-lg"></div>
-          
-          <!-- Order number circle -->
-          <div class="absolute -left-3 top-6 w-6 h-6 {% if pq.can_answer %}bg-blue-600{% else %}bg-gray-500{% endif %} text-white rounded-full flex items-center justify-center text-sm font-semibold">
-            {{ pq.questionnaire.questionnaire_order }}
-          </div>
-          
-          <!-- Content -->
-          <div class="ml-4">
-            <h2 class="text-xl font-semibold {% if pq.can_answer %}text-blue-800{% else %}text-gray-600{% endif %}">{{ pq.questionnaire.name }}</h2>
-            <p class="text-gray-700 mb-4">{{ pq.questionnaire.description }}</p>
-            
-            <div class="mb-4 space-y-2">
-              <p class="text-gray-600">
-                {% blocktrans %}Last answered:{% endblocktrans %}
-                {% if pq.last_submission %}
-                  <span class="font-semibold">{{ pq.last_submission.submission_date|date:"F j, Y, g:i a" }}</span>
-                {% else %}
-                  <span class="font-semibold">{% translate "Never" %}</span>
-                {% endif %}
-              </p>
+
+  <!-- ===================== Tab 1: My Questionnaires (active by default) ===================== -->
+  <div id="panel-questionnaires" role="tabpanel">
+    {% if patient_questionnaires %}
+      <div class="space-y-6">
+        {% for pq in patient_questionnaires %}
+          <div class="bg-white shadow rounded-lg p-6 w-full relative {% if not pq.can_answer %}hatched-bg{% endif %}">
+            <!-- Timeline indicator -->
+            <div class="absolute left-0 top-0 bottom-0 w-1 {% if pq.can_answer %}bg-green-500{% else %}bg-gray-300{% endif %} rounded-l-lg"></div>
+
+            <!-- Order number circle -->
+            <div class="absolute -left-3 top-6 w-6 h-6 {% if pq.can_answer %}bg-green-600{% else %}bg-gray-500{% endif %} text-white rounded-full flex items-center justify-center text-sm font-semibold">
+              {{ pq.questionnaire.questionnaire_order }}
             </div>
-            
-            {% if pq.can_answer %}
-              <a href="{% url 'questionnaire_response' pq.id %}" class="inline-block bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition-colors">
-                {% translate "Answer Questionnaire" %}
-              </a>
-            {% else %}
-              <div class="space-y-2">
+
+            <!-- Content -->
+            <div class="ml-4">
+              <div class="flex flex-wrap items-center gap-3 mb-1">
+                <h2 class="text-xl font-semibold {% if pq.can_answer %}text-gray-900{% else %}text-gray-600{% endif %}">{{ pq.questionnaire.name }}</h2>
+                {% if pq.can_answer %}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800 border border-green-300">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    {% translate "Available now" %}
+                  </span>
+                {% else %}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 border border-gray-300">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+                    {% blocktranslate %}Not available{% endblocktranslate %}
+                  </span>
+                {% endif %}
+                {% if pq.in_progress %}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm0-12a1 1 0 011 1v4a1 1 0 11-2 0V7a1 1 0 011-1zm0 8a1 1 0 100 2 1 1 0 000-2z" clip-rule="evenodd"/></svg>
+                    {% translate "In progress" %}
+                  </span>
+                {% endif %}
+              </div>
+              <p class="text-gray-700 mb-4">{{ pq.questionnaire.description }}</p>
+
+              <div class="mb-4 space-y-2">
                 <p class="text-gray-600">
-                  {% blocktrans %}You can answer this questionnaire again in:{% endblocktrans %}
-                  <span class="font-semibold">{{ pq.next_available|timeuntil }}</span>
+                  {% blocktrans %}Last answered:{% endblocktrans %}
+                  {% if pq.last_submission %}
+                    <span class="font-semibold">{{ pq.last_submission.submission_date|date:"F j, Y, g:i a" }}</span>
+                  {% else %}
+                    <span class="font-semibold">{% translate "Never" %}</span>
+                  {% endif %}
                 </p>
+                {% if pq.in_progress %}
+                  <p class="text-amber-700">
+                    {% blocktranslate with saved_ago=pq.in_progress.modified_date|timesince %}Draft in progress — last saved {{ saved_ago }} ago. Your button below resumes it, it does not start over.{% endblocktranslate %}
+                  </p>
+                {% endif %}
+                {% if not pq.can_answer and pq.next_available %}
+                  <p class="text-gray-600">
+                    {% blocktrans %}You can answer this questionnaire again in:{% endblocktrans %}
+                    <span class="font-semibold">{{ pq.next_available|timeuntil }}</span>
+                    {% blocktrans with available_date=pq.next_available|date:"F j, Y, g:i a" %}(after {{ available_date }}){% endblocktrans %}
+                  </p>
+                {% endif %}
+              </div>
+
+              {% if pq.can_answer %}
+                <a href="{% url 'questionnaire_response' pq.id %}" class="inline-block {% if pq.in_progress %}bg-amber-600 hover:bg-amber-700{% else %}bg-green-600 hover:bg-green-700{% endif %} text-white py-2 px-4 rounded transition-colors font-semibold">
+                  {% if pq.in_progress %}{% translate "Resume answering" %}{% else %}{% translate "Answer Questionnaire" %}{% endif %}
+                </a>
+              {% else %}
                 <button disabled class="inline-block bg-gray-400 text-white py-2 px-4 rounded cursor-not-allowed">
                   {% translate "Answer Questionnaire" %}
                 </button>
-              </div>
-            {% endif %}
+              {% endif %}
+            </div>
           </div>
-        </div>
-      {% endfor %}
-    </div>
-  {% else %}
-    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
-      <p class="text-yellow-800">{% translate "No questionnaires are currently available for you." %}</p>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+        <p class="text-yellow-800">{% translate "No questionnaires are currently available for you." %}</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- ===================== Tab 2: Assessment Schedule (questionnaires listed against scheduled dates) ===================== -->
+  {% if all_schedules_consolidated %}
+    <div id="panel-schedule" role="tabpanel" class="hidden">
+      <!-- Schedule Legend -->
+      <div class="flex flex-wrap gap-4 mb-4 text-sm text-gray-600">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-3 h-3 rounded-full bg-green-500"></span>
+          {% translate "Available now (click to answer)" %}
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-3 h-3 rounded-full bg-gray-400"></span>
+          {% translate "Completed" %}
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="inline-block w-3 h-3 rounded-full bg-amber-400"></span>
+          {% translate "Not yet available (future schedule)" %}
+        </span>
+      </div>
+
+      <!-- regroup groups consecutive items, so the list must be sorted by date (it is, via the view) -->
+      {% regroup all_schedules_consolidated by date as date_groups %}
+      {% if date_groups %}
+      <div class="space-y-4">
+          {% for group in date_groups %}
+            <div class="bg-white shadow rounded-lg p-6">
+              <div class="flex flex-wrap items-center gap-3 mb-3 pb-3 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-900">
+                  {% if group.grouper == today %}{% translate "Today" %}{% else %}{{ group.grouper|date:"l, F j, Y" }}{% endif %}
+                </h2>
+                {% if group.grouper == today %}
+                  <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-300">
+                    {% translate "Today" %}
+                  </span>
+                {% elif group.grouper > today %}
+                  <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                    {% translate "Upcoming" %}
+                  </span>
+                {% else %}
+                  <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 border border-gray-200">
+                    {% translate "Past" %}
+                  </span>
+                {% endif %}
+              </div>
+
+              <ul class="divide-y divide-gray-100">
+                {% for item in group.list %}
+                  <li class="py-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <span class="w-28 shrink-0 text-sm font-medium text-gray-500">{{ item.datetime|time:"g:i a" }}</span>
+                    <span class="font-medium text-gray-900 flex-1 min-w-[12rem]">{{ item.questionnaire_name }}</span>
+                    {% if item.status == 'available' %}
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 border border-green-300">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        {% translate "Available" %}
+                      </span>
+                      <a href="{{ item.questionnaire_url }}" class="inline-block bg-green-600 text-white text-sm font-semibold py-1.5 px-3 rounded hover:bg-green-700 transition-colors">
+                        {% translate "Answer" %}
+                      </a>
+                    {% elif item.status == 'completed' %}
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 border border-gray-300">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        {% translate "Completed" %}
+                      </span>
+                    {% else %}
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+                        {% translate "Not yet available" %}
+                      </span>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endfor %}
+      </div>
+      {% else %}
+      <div class="bg-white shadow rounded-lg p-6">
+        <p class="text-gray-600">{% translate "No scheduled assessments yet." %}</p>
+      </div>
+      {% endif %}
     </div>
   {% endif %}
 </div>
 {% endblock %}
 
 {% block extra_js %}
-<script src='{% static "js/fullcalendar.min.js" %}'></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize consolidated calendar
-    const calendarEl = document.getElementById('consolidated-calendar');
-    if (!calendarEl) return;
-    
-    // Get consolidated schedule data from JSON script tag
-    const scheduleDataElement = document.getElementById('consolidated-schedule-data');
-    if (!scheduleDataElement) return;
-    
-    const scheduleData = JSON.parse(scheduleDataElement.textContent);
-    
-    // Convert schedule data to FullCalendar events
-    const events = scheduleData.map(item => {
-        let title = '';
-        let className = '';
-        let interactive = false;
-        
-        // Simplified: Blue if available (can answer), Gray if not available
-        if (item.is_available || (item.is_today && !item.is_completed)) {
-            title = item.questionnaire_name;
-            className = 'fc-event-available';
-            interactive = true;
-        } else {
-            title = item.questionnaire_name;
-            className = 'fc-event-not-available';
-            interactive = false;
-        }
-        
-        return {
-            title: title,
-            start: item.datetime,
-            allDay: false,
-            className: className,
-            extendedProps: {
-                interactive: interactive,
-                is_completed: item.is_completed,
-                is_available: item.is_available,
-                is_today: item.is_today,
-                is_future: item.is_future,
-                questionnaire_id: item.questionnaire_id,
-                questionnaire_name: item.questionnaire_name,
-                questionnaire_url: item.questionnaire_url
-            }
-        };
-    });
-    
-    // Initialize FullCalendar
-    const calendar = new FullCalendar.Calendar(calendarEl, {
-        initialView: 'timeGridWeek',
-        headerToolbar: {
-            left: 'prev,next today',
-            center: 'title',
-            right: 'dayGridMonth,timeGridWeek,timeGridDay'
-        },
-        height: 650,
-        slotMinTime: '00:00:00',
-        slotMaxTime: '24:00:00',
-        allDaySlot: true,
-        expandRows: true,
-        events: events,
-        eventClick: function(info) {
-            const props = info.event.extendedProps;
-            
-            // Navigate directly for available assessments (no popup)
-            if (props.interactive) {
-                window.location.href = props.questionnaire_url;
-            } else {
-                // Not available - show appropriate message
-                if (props.is_completed) {
-                    alert(`{% translate "This assessment has already been completed." %}\n\n${props.questionnaire_name}`);
-                } else if (props.is_future) {
-                    alert(`{% translate "This assessment is not yet available." %}\n\n${props.questionnaire_name}`);
-                } else {
-                    alert(`{% translate "This assessment is not available." %}\n\n${props.questionnaire_name}`);
+    // Simple tab switching between "My Questionnaires" and "Assessment Schedule"
+    var tabs = document.querySelectorAll('.mn-tab');
+    if (tabs.length < 2) return;
+
+    tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            tabs.forEach(function(t) {
+                var active = (t === tab);
+                var target = t.getAttribute('data-target');
+                var panel = document.getElementById(target);
+
+                t.setAttribute('aria-selected', String(active));
+                t.classList.toggle('border-blue-600', active);
+                t.classList.toggle('text-blue-700', active);
+                t.classList.toggle('border-transparent', !active);
+                t.classList.toggle('text-gray-500', !active);
+                t.classList.toggle('hover:text-gray-700', !active);
+
+                if (panel) {
+                    panel.classList.toggle('hidden', !active);
                 }
-            }
-            
-            // Prevent default event behavior
-            info.jsEvent.preventDefault();
-        },
-        eventMouseEnter: function(info) {
-            const props = info.event.extendedProps;
-            if (props.interactive) {
-                info.el.style.cursor = 'pointer';
-                info.el.title = `{% translate "Click to answer" %}: ${props.questionnaire_name}`;
-            } else {
-                info.el.style.cursor = 'not-allowed';
-                if (props.is_completed) {
-                    info.el.title = `{% translate "Already completed" %}: ${props.questionnaire_name}`;
-                } else {
-                    info.el.title = `{% translate "Not available" %}: ${props.questionnaire_name}`;
-                }
-            }
-        },
-        displayEventTime: false,
-        eventDisplay: 'block',
-        eventTextColor: '#ffffff',
-        eventMaxStack: 3
+            });
+        });
     });
-    
-    calendar.render();
 });
 </script>
-{% endblock %} 
+{% endblock %}
