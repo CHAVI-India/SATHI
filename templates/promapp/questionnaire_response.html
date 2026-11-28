@@ -44,6 +44,20 @@
     {% endif %}
     <form method="post" id="questionnaire-form" class="space-y-8" enctype="multipart/form-data" {% if not can_answer %}disabled{% endif %}>
       {% csrf_token %}
+
+      <!-- In-progress draft (partially filled answers) for JS restore/autosave -->
+      {{ draft_data|json_script:"draft_data_json" }}
+      <!-- Persistent autosave indicator: the user must always be able to see
+           that answers are saved automatically, in addition to the explicit
+           "Save & Continue" button. -->
+      <div id="draft-autosave" class="flex items-center space-x-2 text-xs text-gray-500" aria-live="polite">
+        <span id="draft-autosave-label">{% translate "Your answers are saved automatically as you go" %}</span>
+        <span id="draft-status" class="font-medium"></span>
+        {% if draft %}<button type="button" id="start-over-draft"
+              class="text-xs text-gray-500 underline hover:text-gray-700 ml-2">
+          {% translate "Start over" %}
+        </button>{% endif %}
+      </div>
       
       {% for item_data in items_with_translations %}
         {% with qi=item_data.questionnaire_item %}
@@ -204,7 +218,7 @@
                 <textarea name="response_{{ qi.id }}" 
                           class="w-full px-4 py-3 text-lg border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                           rows="3"
-                          placeholder="{% translate 'Enter your response here...' %}"></textarea>
+                          placeholder="{% translate 'Enter your response here...' %}">{{ item_data.draft_value|default:'' }}</textarea>
               </div>
 
             {% elif qi.item.response_type == 'Number' %}
@@ -212,6 +226,7 @@
                 {{ form.response_qi.id }}
                 <input type="number" 
                        name="response_{{ qi.id }}"
+                       value="{{ item_data.draft_value|default:'' }}"
                        class="w-full px-4 py-3 text-lg border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                        placeholder="{% translate 'Enter a number...' %}">
               </div>
@@ -234,6 +249,7 @@
                             <input type="radio" 
                                    name="response_{{ qi.id }}" 
                                    value="{{ option.option_value }}"
+                                   {% if item_data.draft_value == option.option_value|stringformat:"s" %}checked{% endif %}
                                    class="peer sr-only">
                             <div class="option-content p-2 min-w-[120px] h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-blue-50 border-blue-200 text-blue-700 peer-checked:bg-green-600 peer-checked:border-green-600 peer-checked:text-white hover:bg-blue-100 peer-checked:hover:bg-green-700 transition-colors duration-200"
                                  data-value="{{ option.option_value }}">
@@ -378,6 +394,7 @@
                             <input type="radio" 
                                    name="response_{{ qi.id }}" 
                                    value="{{ option.option_value }}"
+                                   {% if item_data.draft_value == option.option_value|stringformat:"s" %}checked{% endif %}
                                    class="peer sr-only">
                             <div class="option-content p-2 min-w-[120px] h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-blue-50 border-blue-200 text-blue-700 peer-checked:bg-green-600 peer-checked:border-green-600 peer-checked:text-white hover:bg-blue-100 peer-checked:hover:bg-green-700 transition-colors duration-200"
                                  data-value="{{ option.option_value }}">
@@ -518,12 +535,13 @@
                 <div class="range-slider-container">
                   <input type="range"
                          name="response_{{ qi.id }}"
+                         value="{{ item_data.draft_value|default:qi.item.range_response.min_value }}"
                          min="{{ qi.item.range_response.min_value }}"
                          max="{{ qi.item.range_response.max_value }}"
                          step="{{ qi.item.range_response.increment }}"
                          class="w-full h-4 bg-gray-200 rounded-lg appearance-none cursor-pointer"
                          oninput="this.nextElementSibling.value = this.value">
-                  <output class="text-center block mt-4 text-2xl font-medium text-gray-700"></output>
+                  <output class="text-center block mt-4 text-2xl font-medium text-gray-700">{{ item_data.draft_value|default:qi.item.range_response.min_value }}</output>
                 </div>
                 <div class="flex justify-between text-lg font-medium text-gray-600 mt-2">
                   <span>
@@ -552,12 +570,12 @@
                    when JavaScript is unavailable. -->
               <div class="form-group">
                 <div class="dt-composite" data-dt-type="{{ qi.item.response_type }}" data-dt-base="response_{{ qi.id }}">
-                  <input type="hidden" name="response_{{ qi.id }}" class="dt-combined">
+                  <input type="hidden" name="response_{{ qi.id }}" class="dt-combined" value="{{ item_data.draft_value|default:'' }}">
 
                   {% if qi.item.response_type == 'Date' or qi.item.response_type == 'DateTime' %}
                   <fieldset class="dt-date-group border-0 p-0 m-0 mb-2">
                     <legend class="sr-only">{% translate "Date" %}</legend>
-                    <div class="flex flex-wrap items-start gap-3">
+                    <div class="flex flex-wrap items-start justify-center gap-3">
                       <div class="flex flex-col">
                         <label for="response_{{ qi.id }}_day" class="text-sm font-medium text-gray-700 mb-1">{% translate "Day" %}</label>
                         <input type="text" inputmode="numeric" autocomplete="off" data-dt-part="day"
@@ -578,7 +596,7 @@
                                class="w-28 px-3 py-3 text-lg text-center border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                       </div>
                     </div>
-                    <div class="dt-quick mt-3 flex flex-wrap gap-2">
+                    <div class="dt-quick mt-3 flex flex-wrap justify-center gap-2">
                       <button type="button" class="px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500" data-dt-preset="today">{% translate "Today" %}</button>
                       <button type="button" class="px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500" data-dt-preset="yesterday">{% translate "Yesterday" %}</button>
                       <button type="button" class="px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500" data-dt-preset="week-ago">{% translate "One week ago" %}</button>
@@ -589,7 +607,7 @@
                   {% if qi.item.response_type == 'Time' or qi.item.response_type == 'DateTime' %}
                   <fieldset class="dt-time-group border-0 p-0 m-0 {% if qi.item.response_type == 'DateTime' %}mt-3{% endif %}">
                     <legend class="sr-only">{% translate "Time" %}</legend>
-                    <div class="flex flex-wrap items-start gap-2">
+                    <div class="flex flex-wrap items-start justify-center gap-2">
                       <div class="flex flex-col">
                         <label for="response_{{ qi.id }}_hour" class="text-sm font-medium text-gray-700 mb-1">{% translate "Hour" %}</label>
                         <input type="text" inputmode="numeric" autocomplete="off" data-dt-part="hour"
@@ -610,24 +628,37 @@
                                id="response_{{ qi.id }}_second" name="response_{{ qi.id }}_second" maxlength="2" placeholder="SS"
                                class="w-20 px-3 py-3 text-lg text-center border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                       </div>
-                      {% if qi.item.response_type == 'Time' %}
-                      <button type="button" class="px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500 self-center" data-dt-preset="now">{% translate "Now" %}</button>
-                      {% endif %}
                     </div>
-                    <div class="flex flex-wrap items-center gap-x-3 mt-1">
+                    {% if qi.item.response_type == 'Time' %}
+                    <div class="flex flex-wrap justify-center mt-3">
+                      <button type="button" class="px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500" data-dt-preset="now">{% translate "Now" %}</button>
+                    </div>
+                    {% endif %}
+                    <div class="flex flex-wrap items-center justify-center gap-x-3 mt-1">
                       <span class="dt-meridiem-echo text-sm text-gray-500" aria-live="polite"></span>
                       <span class="text-sm text-gray-400">{% translate "Seconds are optional - if left blank, :00 is used." %}</span>
                     </div>
                   </fieldset>
                   {% endif %}
 
-                  <p class="dt-error text-red-600 text-sm mt-2 hidden" role="alert"></p>
+                  <p class="dt-error text-red-600 text-sm mt-2 text-center hidden" role="alert"></p>
                 </div>
               </div>
 
             {% elif qi.item.response_type == 'Media' %}
               <div class="form-group">
                 {{ form.response_qi.id }}
+                {% if item_data.draft_media_url %}
+                  <div class="saved-media-preview mb-4 p-4 bg-green-50 border border-green-200 rounded-md">
+                    <p class="text-sm font-medium text-green-800 mb-2">{% translate "You have a saved recording for this question." %}</p>
+                    {% if item_data.draft_media_type == 'video' %}
+                      <video controls class="w-full max-w-md h-auto rounded" src="{{ item_data.draft_media_url }}"></video>
+                    {% else %}
+                      <audio controls class="w-full max-w-md"><source src="{{ item_data.draft_media_url }}" type="audio/mpeg"></audio>
+                    {% endif %}
+                    <p class="text-xs text-gray-500 mt-2">{% translate "Keep this recording, or record a new one to replace it." %}</p>
+                  </div>
+                {% endif %}
                 {% include 'promapp/components/media_recorder.html' with question_id=qi.id %}
               </div>
             {% endif %}
@@ -642,6 +673,12 @@
               {% translate "Previous Question" %}
             </button>
             <div class="flex space-x-3">
+              <button type="button" class="save-draft-btn px-4 py-2 text-base font-medium text-white bg-gray-600 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 flex items-center">
+                {% translate "Save & Continue" %}
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+                </svg>
+              </button>
               <button type="button" class="next-btn px-4 py-2 text-base font-medium text-white bg-green-600 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 flex items-center">
                 {% translate "Next Question" %}
                 <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -677,6 +714,7 @@
                 Thank you for answering this {{ questionnaire_name }}.
               {% endblocktrans %}
             </h2>
+            <p id="answer-summary" class="text-lg font-semibold text-green-700"></p>
             <p class="text-lg text-gray-700 max-w-2xl mx-auto">
               {% translate "You may now submit your answers by clicking on the red submit button. If you wish to review your answers please click on the back to questionnaire button which will allow you to review all your responses." %}
             </p>
@@ -684,11 +722,48 @@
           
           <!-- Submission Controls -->
           <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4 mt-8">
+            <button type="button" id="back-to-questionnaire-btn" class="bg-blue-600 text-white px-8 py-3 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 text-lg font-medium flex items-center">
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+              </svg>
+              {% translate "Back to Questionnaire" %}
+            </button>
+            <button type="button" id="preview-btn" class="bg-white text-gray-700 border border-gray-300 px-8 py-3 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 text-lg font-medium flex items-center">
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+              </svg>
+              {% translate "Preview before submission" %}
+            </button>
             <button type="submit" id="submit-btn" class="bg-red-600 text-white px-8 py-3 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 text-lg font-medium">
               {% translate "Submit Responses" %}
             </button>
-            <button type="button" id="back-to-questionnaire-btn" class="bg-gray-300 text-gray-800 px-8 py-3 rounded-md hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 text-lg font-medium">
-              {% translate "Back to Questionnaire" %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview Section: compact, answers-only review before submission -->
+      <div id="preview-section" style="display: none;">
+        <div class="bg-white shadow rounded-lg p-6">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
+            <h2 class="text-xl font-bold text-gray-900 flex items-center">
+              <svg class="w-6 h-6 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+              </svg>
+              {% translate "Preview of your answers" %}
+            </h2>
+            <button type="button" id="preview-back-btn" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 font-medium flex items-center">
+              <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+              </svg>
+              {% translate "Back" %}
+            </button>
+          </div>
+          <ul id="preview-list" class="divide-y divide-gray-100"></ul>
+          <div class="flex justify-center mt-8">
+            <button type="submit" id="preview-submit-btn" class="bg-red-600 text-white px-8 py-3 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 text-lg font-medium">
+              {% translate "Submit Responses" %}
             </button>
           </div>
         </div>
@@ -782,18 +857,146 @@
 
   document.addEventListener('DOMContentLoaded', function() {
     applyLikertHues();
+    // In-progress draft (partially filled answers) restored by the server:
+    // {responses: {qid: value|'media_file_uploaded'}, media: {qid: {url,type}},
+    //  resume_index, saved_at, attempt_id}
+    const draftDataEl = document.getElementById('draft_data_json');
+    const draftData = draftDataEl ? JSON.parse(draftDataEl.textContent) : {responses: {}, media: {}};
     const questions = document.querySelectorAll('.question-item');
     const thankYouSection = document.getElementById('thank-you-section');
+    // (the detached fallback keeps the display toggles safe if the element is absent)
+    const previewSection = document.getElementById('preview-section') || document.createElement('div');
+    const previewBtn = document.getElementById('preview-btn');
+    const previewBackBtn = document.getElementById('preview-back-btn');
+    let previewObjectUrls = [];
     const backToQuestionnaireBtn = document.getElementById('back-to-questionnaire-btn');
     const progressBar = document.getElementById('progress-bar');
     const progressText = document.getElementById('current-question-number');
-    let currentQuestionIndex = 0;
+    const draftStatusEl = document.getElementById('draft-status');
+    const draftUrl = "{% url 'save_questionnaire_draft' patient_questionnaire.id %}";
+    // Resume on the LAST ANSWERED question (server-computed); the patient
+    // never has to click through old answers, and Back still edits them.
+    let currentQuestionIndex = Math.min(draftData.resume_index || 0, questions.length - 1);
+    let submissionFinalized = false;   // set after a successful final submit
     const responses = {};
+    // Seed in-memory answers from the in-progress submission (incl.
+    // 'media_file_uploaded' sentinels for saved recordings) so skip-logic
+    // rules evaluate the same as mid-session, even before edits.
+    Object.keys(draftData.responses || {}).forEach(function(id) {
+      responses[id] = draftData.responses[id];
+    });
+    const draftMediaIds = Object.keys(draftData.media || {});   // items with a saved recording
+    const savedMediaIds = [];                                   // items whose recording we uploaded this session
+    const mediaFileState = {};                                  // id -> identity of last-saved file
+    const mediaDeleted = {};                                    // id -> recording explicitly deleted
+    // Mark hidden file inputs whose question had a saved recording (draft or
+    // this session) so an explicit delete can be detected statelessly.
+    questions.forEach(function(qEl) {
+      if (draftMediaIds.indexOf(qEl.dataset.questionId) !== -1) {
+        const input = qEl.querySelector('.media-file-input');
+        if (input) input.dataset.mediaHadAnswer = '1';
+      }
+    });
+
+    // If a draft was restored, note it (the values themselves are
+    // pre-filled server-side, so this also works without JavaScript).
+    if (draftData.saved_at && Object.keys(draftData.responses || {}).length) {
+      if (draftStatusEl) {
+        draftStatusEl.textContent = '{% translate "Welcome back — your saved answers were restored." %}';
+      }
+    }
+
+    function fileIdentity(f) { return f.name + ':' + f.size + ':' + (f.lastModified || 0); }
+    function currentMediaFile(qid) {
+      const qEl = Array.prototype.find.call(questions, q => q.dataset.questionId === qid);
+      const input = qEl ? qEl.querySelector('.media-file-input') : null;
+      return (input && input.files && input.files[0]) ? input.files[0] : null;
+    }
+
+    // --- Draft autosave (multipart; only changed media files are sent) ---
+    let draftSaveTimer = null;
+    function setDraftStatus(text, ok) {
+      if (!draftStatusEl) return;
+      draftStatusEl.textContent = text;
+      draftStatusEl.className = 'font-medium ' + (ok === false ? 'text-red-600' : 'text-gray-500');
+    }
+    function buildDraftFormData() {
+      const fd = new FormData();
+      fd.append('csrfmiddlewaretoken', window.getCsrfToken());
+      // Full map of current non-media answers (absent = no answer).
+      questions.forEach(function(qEl) {
+        const qid = qEl.dataset.questionId;
+        const val = responses[qid];
+        if (val && val !== 'media_file_uploaded') fd.append('response_' + qid, val);
+      });
+      // Media: only files that changed since the last successful save.
+      questions.forEach(function(qEl) {
+        const qid = qEl.dataset.questionId;
+        if (responses[qid] !== 'media_file_uploaded') return;
+        const f = currentMediaFile(qid);
+        if (f && mediaFileState[qid] !== fileIdentity(f)) {
+          fd.append('response_media_' + qid, f);
+        }
+      });
+      // Explicit deletions: the patient deleted a recording that existed
+      // (in the draft or recorded this session).
+      Object.keys(mediaDeleted).forEach(function(qid) {
+        if (!currentMediaFile(qid)) fd.append('media_cleared_' + qid, '1');
+      });
+      fd.append('current_question',
+        questions[currentQuestionIndex] ? questions[currentQuestionIndex].dataset.questionId : '');
+      if (draftData.attempt_id) fd.append('attempt_id', draftData.attempt_id);
+      return fd;
+    }
+    function saveDraft() {
+      if (submissionFinalized) return Promise.resolve(null);
+      setDraftStatus('{% translate "Saving…" %}');  // visible feedback: autosave running
+      return fetch(draftUrl, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': window.getCsrfToken() },
+        body: buildDraftFormData()
+      }).then(function(r) {
+        if (r.status === 409) {
+          // 'stale' (attempt finalized — this or another tab submitted) or
+          // 'not_available' (interval). Stop autosaving, gentle notice.
+          submissionFinalized = true;
+          setDraftStatus('{% translate "Your progress is no longer available. Please reload the page." %}', false);
+          return null;
+        }
+        if (r.status === 413) {
+          setDraftStatus('{% translate "The recorded file is too large to save. Please record a shorter file." %}', false);
+          return null;
+        }
+        if (!r.ok) { setDraftStatus('{% translate "Could not save your progress." %}', false); return null; }
+        return r.json().catch(function(){ return {}; }).then(function(data) {
+          if (data && data.attempt_id) draftData.attempt_id = data.attempt_id;
+          // Bookkeep: every media file now on the server gets its identity.
+          questions.forEach(function(qEl) {
+            const qid = qEl.dataset.questionId;
+            if (responses[qid] === 'media_file_uploaded') {
+              const f = currentMediaFile(qid);
+              if (f && mediaFileState[qid] !== fileIdentity(f)) {
+                mediaFileState[qid] = fileIdentity(f);
+                if (savedMediaIds.indexOf(qid) === -1) savedMediaIds.push(qid);
+              }
+            }
+          });
+          setDraftStatus('{% translate "Auto-saved" %} ' + new Date().toLocaleTimeString());
+        });
+      }).catch(function() {
+        setDraftStatus('{% translate "Could not save your progress — check your connection." %}', false);
+      });
+    }
+    function scheduleDraftSave() {
+      clearTimeout(draftSaveTimer);
+      draftSaveTimer = setTimeout(function() { saveDraft(); }, 1500);
+    }
 
     // Function to show a specific question with fade effect
     async function showQuestion(index) {
-      // Hide thank you section if visible
+      // Hide thank you and preview sections if visible
       thankYouSection.style.display = 'none';
+      previewSection.style.display = 'none';
       
       // Fade out current question
       const currentQuestion = questions[currentQuestionIndex];
@@ -837,8 +1040,155 @@
       }
     }
 
+    // Count how many questions have been answered. Questions that are
+    // hidden by the skip logic (rule evaluation) do not count towards the
+    // total, so the patient only sees what applies to them.
+    async function updateAnswerSummary() {
+      const flags = await Promise.all(
+        Array.from(questions, q => evaluateRules(q.dataset.questionId))
+      );
+      let applicable = 0, answered = 0;
+      questions.forEach((q, i) => {
+        if (!flags[i]) { return; }
+        applicable += 1;
+        if (responses[q.dataset.questionId]) { answered += 1; }
+      });
+      const el = document.getElementById('answer-summary');
+      if (!el) { return; }
+      if (applicable === 0) {
+        el.textContent = "";
+        el.style.display = 'none';
+      } else {
+        el.style.display = '';
+        el.textContent = answered === applicable
+          ? "{% blocktranslate %}You have answered all {COUNT} questions in this questionnaire.{% endblocktranslate %}".replace('{COUNT}', String(applicable))
+          : "{% blocktranslate %}You have answered {ANSWERED} of {TOTAL} questions in this questionnaire.{% endblocktranslate %}"
+              .replace('{ANSWERED}', String(answered))
+              .replace('{TOTAL}', String(applicable));
+      }
+    }
+
+    // Build the compact, answers-only preview. Questions hidden by the
+    // skip logic are omitted, exactly like the answered-question summary.
+    async function buildPreview() {
+      previewObjectUrls.forEach(u => URL.revokeObjectURL(u));
+      previewObjectUrls = [];
+      const list = document.getElementById('preview-list');
+      list.innerHTML = '';
+      const flags = await Promise.all(
+        Array.from(questions, q => evaluateRules(q.dataset.questionId))
+      );
+      questions.forEach((q, i) => {
+        if (!flags[i]) { return; }
+        const li = document.createElement('li');
+        li.className = 'py-4 flex items-start gap-3';
+
+        // Question number badge (same styling as the question page)
+        const num = document.createElement('span');
+        num.className = 'w-8 h-8 rounded-full bg-blue-100 text-blue-800 font-bold flex-shrink-0 flex items-center justify-center';
+        num.textContent = q.dataset.questionNumber || String(i + 1);
+        li.appendChild(num);
+
+        // Answer area next to the number
+        const body = document.createElement('div');
+        body.className = 'flex-1 min-w-0';
+
+        // Question text (already server-side translated in the item markup)
+        const qHeading = q.querySelector('h3');
+        if (qHeading) {
+          const qLabel = document.createElement('p');
+          qLabel.className = 'text-sm font-semibold text-gray-600 mb-1';
+          qLabel.textContent = qHeading.textContent.trim();
+          body.appendChild(qLabel);
+        }
+
+        const answerEl = document.createElement('div');
+
+        // Collect the answer the same way the form submission does:
+        // date/time combined field > uploaded media > checked radio > plain value.
+        const combined = q.querySelector('.dt-combined');
+        const fileInput = q.querySelector('input[type="file"]');
+        const radio = q.querySelector('input[type="radio"]:checked');
+        const plain = q.querySelector('textarea[name^="response_"], input[name^="response_"]:not([type="radio"]):not([type="hidden"]):not([data-dt-part])');
+
+        if (fileInput && fileInput.files && fileInput.files.length > 0) {
+          // Media answer: show the actual audio/video player (or a link)
+          const file = fileInput.files[0];
+          const url = URL.createObjectURL(file);
+          previewObjectUrls.push(url);
+          let mediaEl;
+          if (file.type && file.type.indexOf('video/') === 0) {
+            mediaEl = document.createElement('video');
+            mediaEl.className = 'max-w-xs rounded mt-1';
+          } else if (file.type && file.type.indexOf('audio/') === 0) {
+            mediaEl = document.createElement('audio');
+            mediaEl.className = 'w-72 mt-1';
+          } else {
+            mediaEl = document.createElement('a');
+            mediaEl.href = url;
+            mediaEl.download = file.name || '';
+            mediaEl.className = 'text-blue-600 underline';
+            mediaEl.textContent = file.name || url;
+          }
+          if (mediaEl.tagName === 'AUDIO' || mediaEl.tagName === 'VIDEO') {
+            mediaEl.controls = true;
+            mediaEl.src = url;
+          }
+          answerEl.className = 'flex items-center';
+          answerEl.appendChild(mediaEl);
+        } else if (combined && combined.value) {
+          answerEl.className = 'text-gray-900 font-medium break-words';
+          answerEl.textContent = formatCombinedAnswer(combined.closest('.dt-composite'), combined.value);
+        } else if (radio) {
+          // Likert/radio: show the (translated) option text, not the value.
+          const label = radio.closest('label');
+          const optText = label ? label.querySelector('.option-content .text-2xl') : null;
+          answerEl.className = 'text-gray-900 font-medium break-words';
+          answerEl.textContent = (optText && optText.textContent.trim()) || radio.value;
+        } else if (plain && plain.value) {
+          answerEl.className = 'text-gray-900 font-medium break-words';
+          answerEl.textContent = plain.value;
+        } else {
+          answerEl.className = 'text-gray-400 italic';
+          answerEl.textContent = "{% translate "Not answered" %}";
+        }
+        body.appendChild(answerEl);
+        li.appendChild(body);
+        list.appendChild(li);
+      });
+    }
+
+    // Human-friendly rendering of the assembled date/time answer.
+    function formatCombinedAnswer(composite, value) {
+      const type = composite ? composite.dataset.dtType : null;
+      try {
+        if (type === 'Date') {
+          const p = value.split('-').map(Number);
+          return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString();
+        }
+        if (type === 'DateTime') {
+          const parts = value.split(' ');
+          const dp = parts[0].split('-').map(Number);
+          const tp = (parts[1] || '0:0:0').split(':').map(Number);
+          return new Date(dp[0], dp[1] - 1, dp[2], tp[0] || 0, tp[1] || 0, tp[2] || 0).toLocaleString();
+        }
+      } catch (e) { /* fall through to the raw value */ }
+      return value;
+    }
+
+    function showPreview() {
+      thankYouSection.style.display = 'none';
+      previewSection.style.display = 'block';
+    }
+
     // Function to show thank you section
     async function showThankYouSection() {
+      // Update the answered-question count before the section appears
+      await updateAnswerSummary();
+
+      // Hide the preview if it was open
+      previewSection.style.display = 'none';
+
       // Hide current question
       const currentQuestion = questions[currentQuestionIndex];
       if (currentQuestion) {
@@ -920,11 +1270,25 @@
           const questionId = question.dataset.questionId;
           
           // Handle file inputs differently
-          if (this.type === 'file' && this.files && this.files.length > 0) {
-            responses[questionId] = 'media_file_uploaded';
+          if (this.type === 'file') {
+            if (this.files && this.files.length > 0) {
+              responses[questionId] = 'media_file_uploaded';
+              this.dataset.mediaHadAnswer = '1';
+              delete mediaDeleted[questionId];
+            } else if (this.dataset.mediaHadAnswer === '1') {
+              // The patient deleted a recording that existed (from the draft,
+              // or recorded this session) - remember it for the cleared
+              // sentinel; the answer itself disappears.
+              responses[questionId] = '';
+              mediaDeleted[questionId] = true;
+            } else {
+              responses[questionId] = '';
+            }
           } else {
             responses[questionId] = this.value;
           }
+          
+          scheduleDraftSave();
           
           // Date/time composite fields only advance once the whole answer
           // (including the optional seconds box, or once the patient has
@@ -947,6 +1311,14 @@
       const prevBtn = question.querySelector('.prev-btn');
       const nextBtn = question.querySelector('.next-btn');
       const skipBtn = question.querySelector('.skip-to-submit-btn');
+      const saveBtn = question.querySelector('.save-draft-btn');
+
+      // "Save & Continue": save the draft now, then advance exactly like
+      // Next does (or show thank-you on the last question).
+      if (saveBtn) saveBtn.addEventListener('click', async function() {
+        await saveDraft();
+        await handleQuestionAnswer();
+      });
 
       prevBtn.addEventListener('click', () => {
         if (currentQuestionIndex > 0) {
@@ -967,6 +1339,20 @@
 
     // Handle Back to Questionnaire button
     backToQuestionnaireBtn.addEventListener('click', backToQuestionnaire);
+
+    // Handle Preview before submission / back-from-preview buttons
+    if (previewBtn) {
+      previewBtn.addEventListener('click', async function() {
+        await buildPreview();
+        showPreview();
+      });
+    }
+    if (previewBackBtn) {
+      previewBackBtn.addEventListener('click', function() {
+        previewSection.style.display = 'none';
+        thankYouSection.style.display = 'block';
+      });
+    }
 
     // Handle form submission
     document.getElementById('questionnaire-form').addEventListener('submit', function(e) {
@@ -1017,16 +1403,27 @@
         });
       });
       
+      // Explicit recording deletions (same derivation as the autosave):
+      // the server honours these by storing the item row with no media.
+      Object.keys(mediaDeleted).forEach(function(qid) {
+        if (!currentMediaFile(qid)) formData.append('media_cleared_' + qid, '1');
+      });
+      
       // Submit with fetch API to handle file uploads
       fetch(this.action || window.location.href, {
         method: 'POST',
         body: formData,
       }).then(response => {
         if (response.redirected) {
+          // Finalization committed: no further autosave can fire.
+          submissionFinalized = true;
+          clearTimeout(draftSaveTimer);
           // Handle redirects from Django (to next questionnaire or list page)
           window.location.href = response.url;
         } else if (response.ok) {
           // Handle successful submission without redirect (shouldn't normally happen)
+          submissionFinalized = true;
+          clearTimeout(draftSaveTimer);
           return response.text().then(html => {
             // If the response contains HTML, it might be a form with errors
             if (html.includes('class="alert') || html.includes('error')) {
@@ -1051,8 +1448,86 @@
       });
     });
 
-    // Show the first question
-    showQuestion(0);
+    // Best-effort save on tab close: browsers cannot reliably finish an
+    // async request in beforeunload; the debounced autosave is the reliable
+    // path. Synchronous XHR is deprecated but still functional; this is
+    // best-effort only, so swallow all failures.
+    window.addEventListener('beforeunload', function() {
+      if (submissionFinalized) return;
+      try {
+        const fd = buildDraftFormData();
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', draftUrl, false);
+        xhr.setRequestHeader('X-CSRFToken', window.getCsrfToken());
+        xhr.send(fd);
+      } catch (err) { /* best effort */ }
+    });
+
+    // "Start over": discard the in-progress draft (the server deletes the
+    // row + media files), then mirror that locally: clean form, fresh
+    // attempt on the next save.
+    const startOverBtn = document.getElementById('start-over-draft');
+    if (startOverBtn) {
+      startOverBtn.addEventListener('click', async function () {
+        if (!window.confirm('{% translate "Discard your saved answers and start over?" %}')) return;
+        try {
+          const res = await fetch("{% url 'discard_questionnaire_draft' patient_questionnaire.id %}", {
+            method: 'POST',
+            headers: { 'X-CSRFToken': window.getCsrfToken() },
+          });
+          if (res.ok) {
+            draftData.attempt_id = null;
+            for (const k in responses) delete responses[k];
+            for (const k in mediaDeleted) delete mediaDeleted[k];
+            questions.forEach(function(qEl) {
+              qEl.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => { el.checked = false; });
+              qEl.querySelectorAll('textarea, input[type="text"], input[type="number"]').forEach(el => { el.value = ''; });
+              const combined = qEl.querySelector('.dt-combined');
+              if (combined) combined.value = '';
+              qEl.querySelectorAll('[data-dt-part]').forEach(el => { el.value = ''; });
+              qEl.querySelectorAll('input[type="range"]').forEach(el => {
+                el.value = el.min || '0';
+                const out = el.nextElementSibling;
+                if (out && out.tagName === 'OUTPUT') out.value = el.value;
+              });
+              const media = qEl.querySelector('.media-file-input');
+              if (media) { media.value = ''; delete media.dataset.mediaHadAnswer; }
+            });
+            savedMediaIds.length = 0;
+            for (const k in mediaFileState) delete mediaFileState[k];
+            currentQuestionIndex = 0;
+            showQuestion(0);
+            startOverBtn.remove();
+            setDraftStatus('');
+          } else {
+            setDraftStatus('{% translate "Could not discard the saved answers. Please reload." %}', false);
+          }
+        } catch (err) {
+          setDraftStatus('{% translate "Could not discard the saved answers." %}', false);
+        }
+      });
+    }
+
+    // Show the resume question; but if the restored answers now hide it via
+    // skip-logic, advance to the first visible later question (or thank-you
+    // if none) — exactly the rule flow used mid-session.
+    (async function initialShow() {
+      const start = currentQuestionIndex;
+      if (start > 0) {
+        const shouldShow = await evaluateRules(questions[start].dataset.questionId);
+        if (!shouldShow) {
+          for (let i = start + 1; i < questions.length; i++) {
+            if (await evaluateRules(questions[i].dataset.questionId)) {
+              showQuestion(i);
+              return;
+            }
+          }
+          showThankYouSection();
+          return;
+        }
+      }
+      showQuestion(start);
+    })();
   });
 </script>
 <script>
@@ -1235,6 +1710,11 @@
             if (parts.day) parts.day.value = pad2(d.getDate());
             if (parts.month) parts.month.value = pad2(d.getMonth() + 1);
             if (parts.year) parts.year.value = String(d.getFullYear());
+            // Also fill the time part (DateTime questions) with the current
+            // time, so the answer is complete in one tap.
+            if (parts.hour) parts.hour.value = pad2(now.getHours());
+            if (parts.minute) parts.minute.value = pad2(now.getMinutes());
+            if (parts.second) parts.second.value = '00';
           }
           refresh(true);
         });
@@ -1242,6 +1722,25 @@
       // Initial pass: reflect any preset values but do not allow advancing
       // until the answer is fully entered.
       setAdvance(assemble(container).ready);
+      // Restore a saved draft value (canonical form) into the component boxes
+      if (hidden.value) {
+        const parts = {};
+        container.querySelectorAll('[data-dt-part]').forEach(el => { parts[el.dataset.dtPart] = el; });
+        const bits = hidden.value.split(' ');
+        if (bits[0]) {
+          const dp = bits[0].split('-');
+          if (parts.year) parts.year.value = dp[0];
+          if (parts.month) parts.month.value = String(parseInt(dp[1], 10));
+          if (parts.day) parts.day.value = String(parseInt(dp[2], 10));
+        }
+        if (bits[1]) {
+          const tp = bits[1].split(':');
+          if (parts.hour) parts.hour.value = String(parseInt(tp[0], 10));
+          if (parts.minute) parts.minute.value = String(parseInt(tp[1], 10));
+          if (parts.second) parts.second.value = String(parseInt(tp[2], 10));
+        }
+        refresh(false); // re-run validation/echoes with the restored parts
+      }
     });
   });
 </script>
