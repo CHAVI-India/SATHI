@@ -531,6 +531,10 @@ class ResponseTypeChoices(models.TextChoices):
     TIME = 'Time', 'Time Response'
     DATETIME = 'DateTime', 'DateTime Response'
 
+class SubmissionStateChoices(models.TextChoices):
+    IN_PROGRESS = 'in_progress', 'In progress (draft)'
+    FINAL = 'final', 'Final'
+
 class Item(TranslatableModel):
     '''
     Item model for storing questions in an instrument. Ensure full_clean() is called before saving in views and forms.
@@ -965,7 +969,19 @@ class QuestionnaireSubmission(models.Model):
     patient = models.ForeignKey(Patient, on_delete=models.CASCADE, help_text = "The patient to which the submission belongs")
     user_submitting_questionnaire = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL, help_text = "The user submitting the questionnaire")
     patient_questionnaire = models.ForeignKey(PatientQuestionnaire, on_delete=models.CASCADE, help_text = "The patient questionnaire to which the submission belongs")
-    submission_date = models.DateTimeField(help_text = "The date and time of the submission",default=timezone.now)
+    submission_state = models.CharField(
+        max_length=20, choices=SubmissionStateChoices.choices,
+        default=SubmissionStateChoices.IN_PROGRESS, db_index=True,
+        help_text="in_progress while the patient is still answering (draft); "
+                  "final once submitted. Production data flows read finals only "
+                  "via final_submissions().")
+    current_question = models.ForeignKey(
+        'QuestionnaireItem', null=True, blank=True, on_delete=models.SET_NULL,
+        related_name='+',
+        help_text="Resume position while in_progress (item the patient was on last); cleared on finalization")
+    submission_date = models.DateTimeField(
+        null=True, blank=True,
+        help_text="The date and time the submission was finalized. NULL while in_progress.")
     created_date = models.DateTimeField(auto_now_add=True)
     modified_date = models.DateTimeField(auto_now=True)
     
@@ -978,6 +994,25 @@ class QuestionnaireSubmission(models.Model):
             models.Index(fields=['patient_questionnaire', 'submission_date'], name='qsub_pq_date_idx'),
             models.Index(fields=['submission_date'], name='qsub_date_idx'),
         ]
+        constraints = [
+            models.CheckConstraint(
+                condition=(~models.Q(submission_state=SubmissionStateChoices.FINAL)
+                           | models.Q(submission_date__isnull=False)),
+                name='final_submission_requires_date'),
+            models.UniqueConstraint(
+                fields=['patient_questionnaire'],
+                condition=models.Q(submission_state=SubmissionStateChoices.IN_PROGRESS),
+                name='one_in_progress_per_patient_questionnaire'),
+        ]
+    
+    @classmethod
+    def final_submissions(cls):
+        """FINAL submissions only — the sole source for production data flows
+        (interval gating, lists, statistics, CSV/REDCap export, plots, scoring).
+        In-progress (draft) rows stay visible via the default manager for
+        auditing, admin and the patient's own draft flows."""
+        return cls.objects.filter(
+            submission_state=SubmissionStateChoices.FINAL)
     
     def __str__(self):
         return f"{self.patient.name} - {self.patient_questionnaire.questionnaire.name}"
@@ -1226,6 +1261,11 @@ def trigger_score_calculation_on_response(sender, instance, created, **kwargs):
         
     # Get the submission this response belongs to
     submission = instance.questionnaire_submission
+    
+    # Drafts (in_progress submissions) must never trigger scoring; only the
+    # transition to final does (see QuestionnaireResponseView.post).
+    if submission.submission_state != SubmissionStateChoices.FINAL:
+        return
     
     # We'll use a simple approach - check if this appears to be the last response
     # by comparing the current number of responses to the number of questions

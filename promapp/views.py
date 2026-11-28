@@ -1811,11 +1811,16 @@ class QuestionnaireResponseView(LoginRequiredMixin, PermissionRequiredMixin, Use
         if form.is_valid():
             try:
                 with transaction.atomic():
-                    # Create a new submission record
+                    # Create a new submission record (final — the patient's
+                    # final submit button is the only patient-side transition;
+                    # Task 4 of the drafts feature turns this into
+                    # finalize-or-create when an in-progress draft exists).
                     submission = QuestionnaireSubmission.objects.create(
                         patient=request.user.patient,
                         patient_questionnaire=patient_questionnaire,
-                        user_submitting_questionnaire=request.user
+                        user_submitting_questionnaire=request.user,
+                        submission_date=timezone.now(),
+                        submission_state=SubmissionStateChoices.FINAL,
                     )
                     
                     # Create responses for all items, including unanswered ones
@@ -5214,7 +5219,8 @@ class StaffQuestionnaireResponseView(LoginRequiredMixin, PermissionRequiredMixin
                         patient=patient,
                         patient_questionnaire=patient_questionnaire,
                         user_submitting_questionnaire=request.user,
-                        submission_date=submission_date
+                        submission_date=submission_date,
+                        submission_state=SubmissionStateChoices.FINAL,
                     )
                     
                     # Create responses for all items, including unanswered ones

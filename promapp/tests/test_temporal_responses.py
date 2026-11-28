@@ -42,6 +42,7 @@ from promapp.models import (
     QuestionnaireItemResponse,
     QuestionnaireSubmission,
     ResponseTypeChoices,
+    SubmissionStateChoices,
 )
 from promapp.resources import ResponseTypeWidget
 from patientapp.models import Institution, Patient
@@ -506,8 +507,9 @@ class ConstructScoreExclusionTests(TestCase):
 
     def test_date_answer_ignored_by_scoring(self):
         submission = QuestionnaireSubmission.objects.create(
-            patient=self.patient, patient_questionnaire=self.pq
-        )
+            patient=self.patient, patient_questionnaire=self.pq,
+            submission_state=SubmissionStateChoices.FINAL,
+            submission_date='2026-07-01 10:00:00')
         QuestionnaireItemResponse.objects.create(
             questionnaire_submission=submission,
             questionnaire_item=self.qi_num,
@@ -581,8 +583,9 @@ class CsvExportTemporalTests(TestCase):
             self.qis.append(qi)
 
         self.submission = QuestionnaireSubmission.objects.create(
-            patient=self.patient, patient_questionnaire=self.pq
-        )
+            patient=self.patient, patient_questionnaire=self.pq,
+            submission_state=SubmissionStateChoices.FINAL,
+            submission_date='2026-07-01 10:00:00')
         for qi, (_rtype, answer, _abbrev) in zip(self.qis, self.answers):
             QuestionnaireItemResponse.objects.create(
                 questionnaire_submission=self.submission,
