@@ -7,7 +7,7 @@ from django.http import HttpResponse, JsonResponse
 from django.template.loader import render_to_string
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin, PermissionRequiredMixin
 from django.contrib import messages
-from django.db import transaction
+from django.db import transaction, IntegrityError
 from django.utils.translation import gettext as _
 from django.utils import timezone
 from django.conf import settings
@@ -27,6 +27,8 @@ from .forms import (
     serialize_response_value, coerce_rule_operands, parse_rule_temporal_value, TEMPORAL_RESPONSE_TYPES
 )
 from .schedule_forms import QuestionnaireScheduleForm
+from django.views.decorators.http import require_POST
+import os
 from django.utils.translation import get_language
 from django.db import models
 from django.core.exceptions import ValidationError
@@ -2437,7 +2439,8 @@ class StatisticsView(LoginRequiredMixin, PermissionRequiredMixin, UserPassesTest
         answered_counts_by_sub = {
             r['questionnaire_submission_id']: r['cnt']
             for r in (QuestionnaireItemResponse.objects
-                      .filter(response_value__isnull=False)
+                      .filter(response_value__isnull=False,
+                              questionnaire_submission__submission_state=SubmissionStateChoices.FINAL)
                       .exclude(response_value='')
                       .values('questionnaire_submission_id')
                       .annotate(cnt=models.Count('id')))
@@ -2616,14 +2619,16 @@ class StatisticsView(LoginRequiredMixin, PermissionRequiredMixin, UserPassesTest
             total_per_item = {
                 r['questionnaire_item_id']: r['cnt']
                 for r in (QuestionnaireItemResponse.objects
-                          .filter(questionnaire_submission_id__in=submission_ids)
+                          .filter(questionnaire_submission_id__in=submission_ids,
+                                  questionnaire_submission__submission_state=SubmissionStateChoices.FINAL)
                           .values('questionnaire_item_id')
                           .annotate(cnt=models.Count('id')))
             }
             answered_per_item = {
                 r['questionnaire_item_id']: r['cnt']
                 for r in (QuestionnaireItemResponse.objects
-                          .filter(questionnaire_submission_id__in=submission_ids)
+                          .filter(questionnaire_submission_id__in=submission_ids,
+                                  questionnaire_submission__submission_state=SubmissionStateChoices.FINAL)
                           .filter(response_value__isnull=False)
                           .exclude(response_value='')
                           .values('questionnaire_item_id')
@@ -3307,7 +3312,8 @@ def export_questionnaire_responses(request, questionnaire_id, patient_id=None):
     for submission in submissions:
         # Get all responses for this submission
         item_responses = QuestionnaireItemResponse.objects.filter(
-            questionnaire_submission=submission
+            questionnaire_submission=submission,
+            questionnaire_submission__submission_state=SubmissionStateChoices.FINAL,
         ).select_related('questionnaire_item', 'questionnaire_item__item')
         
         # Create a mapping of questionnaire item IDs to responses
@@ -3821,6 +3827,194 @@ def evaluate_question_rules(request, questionnaire_item_id):
     except Exception as e:
         logger.error(f"Error in evaluate_question_rules: {e}")
         return JsonResponse({'error': 'Unable to evaluate question rules. Please check your form data and try again.'}, status=400)
+
+@login_required
+@require_POST
+def save_questionnaire_draft(request, pk):
+    """
+    AJAX endpoint: save (upsert) the logged-in patient's in-progress answers
+    for their own PatientQuestionnaire, including recorded audio/video.
+
+    Multipart fields: response_<item_id> (full map of answered non-media
+    items; absent = no answer -> row removed), response_media_<item_id>
+    (file, only when changed), media_cleared_<item_id> = '1', current_question
+    (item id, optional), attempt_id (in-progress submission id, optional),
+    csrfmiddlewaretoken.
+
+    Everything lands in the in-progress QuestionnaireSubmission; no state
+    ever flips to final here, so intervals, scoring and exports are
+    unaffected. An attempt that was already finalized -> 409 'stale', which
+    kills late in-flight autosaves.
+    """
+    logger = logging.getLogger("promapp.questionnaire_responses")
+
+    patient = getattr(request.user, 'patient', None)
+    if patient is None:
+        return JsonResponse({'ok': False, 'error': 'Not found.'}, status=404)
+
+    try:
+        patient_questionnaire = PatientQuestionnaire.objects.get(
+            pk=pk, patient=patient, display_questionnaire=True)
+    except PatientQuestionnaire.DoesNotExist:
+        return JsonResponse({'ok': False, 'error': 'Not found.'}, status=404)
+
+    for perm in ('promapp.view_patientquestionnaire',
+                 'promapp.add_questionnaireitemresponse'):
+        if not request.user.has_perm(perm):
+            return JsonResponse({'ok': False, 'error': 'Forbidden.'}, status=403)
+
+    # Accept normal form posts (multipart from the JS client with files;
+    # urlencoded from simple text-only saves). Anything else (e.g. JSON)
+    # is rejected.
+    content_type = (request.content_type or '').lower()
+    if not content_type.startswith(('multipart/form-data',
+                                    'application/x-www-form-urlencoded')):
+        return JsonResponse({'ok': False, 'error': 'Expected form data.'},
+                            status=400)
+
+    can_answer, _ = check_questionnaire_interval(patient_questionnaire)
+    if not can_answer:
+        return JsonResponse({'ok': False, 'error': 'not_available'}, status=409)
+
+    attempt_id = request.POST.get('attempt_id') or None
+    submission = None
+    if attempt_id:
+        submission = QuestionnaireSubmission.objects.filter(
+            id=attempt_id, patient_questionnaire=patient_questionnaire,
+            submission_state=SubmissionStateChoices.IN_PROGRESS,
+        ).first()
+        if submission is None:
+            logger.info(f"Late/stale autosave rejected (pq={patient_questionnaire.id}, "
+                        f"patient={patient.id}, attempt={attempt_id})")
+            return JsonResponse({'ok': False, 'error': 'stale'}, status=409)
+    else:
+        submission = QuestionnaireSubmission.objects.filter(
+            patient_questionnaire=patient_questionnaire,
+            submission_state=SubmissionStateChoices.IN_PROGRESS,
+        ).first()
+    if submission is None:
+        try:
+            submission = QuestionnaireSubmission.objects.create(
+                patient=patient,
+                patient_questionnaire=patient_questionnaire,
+                user_submitting_questionnaire=request.user,
+            )
+        except IntegrityError:
+            # Lost the create race with another tab (partial unique constraint)
+            submission = QuestionnaireSubmission.objects.get(
+                patient_questionnaire=patient_questionnaire,
+                submission_state=SubmissionStateChoices.IN_PROGRESS)
+
+    questionnaire_items = list(QuestionnaireItem.objects.filter(
+        questionnaire=patient_questionnaire.questionnaire
+    ).order_by('question_number'))
+    item_by_id = {str(qi.id): qi for qi in questionnaire_items}
+
+    form = QuestionnaireResponseForm(
+        request.POST, request.FILES, questionnaire_items=questionnaire_items)
+    if not form.is_valid():
+        return JsonResponse(
+            {'ok': False, 'error': 'Some answers could not be saved.',
+             'field_errors': form.errors},
+            status=400)
+    cleaned = form.cleaned_data
+
+    current_qid = request.POST.get('current_question') or None
+    cleared_items = {item_by_id[qid[len('media_cleared_'):]].id
+                     for qid, val in request.POST.items()
+                     if qid.startswith('media_cleared_') and val == '1'
+                     and qid[len('media_cleared_'):] in item_by_id}
+
+    with transaction.atomic():
+        for qi in questionnaire_items:
+            if qi.item.response_type == 'Media':
+                uploaded = cleaned.get(f'response_media_{qi.id}')
+                row = QuestionnaireItemResponse.objects.filter(
+                    questionnaire_submission=submission,
+                    questionnaire_item=qi).first()
+                if uploaded:
+                    if row is None:
+                        row = QuestionnaireItemResponse.objects.create(
+                            questionnaire_submission=submission,
+                            questionnaire_item=qi,
+                            response_media=uploaded)
+                    else:
+                        if row.response_media and row.response_media.name != uploaded.name:
+                            row.response_media.delete(save=False)  # replaced: Django won't
+                        row.response_media = uploaded
+                        row.save()
+                elif qi.id in cleared_items and row:
+                    if row.response_media:
+                        row.response_media.delete(save=False)
+                    row.delete()
+                # else: no file, not explicitly cleared -> keep as-is
+                continue
+
+            serialized = serialize_response_value(cleaned.get(f'response_{qi.id}'))
+            if serialized in (None, ''):
+                QuestionnaireItemResponse.objects.filter(
+                    questionnaire_submission=submission,
+                    questionnaire_item=qi).delete()
+            else:
+                QuestionnaireItemResponse.objects.update_or_create(
+                    questionnaire_submission=submission,
+                    questionnaire_item=qi,
+                    defaults={'response_value': serialized})
+
+        if current_qid in item_by_id:
+            submission.current_question = item_by_id[current_qid]
+        submission.save(update_fields=['current_question', 'modified_date'])
+
+    logger.info(f"Draft saved for questionnaire {patient_questionnaire.questionnaire.id} "
+                f"(submission {submission.id}) by patient {patient.id}")
+    return JsonResponse({
+        'ok': True,
+        'modified': submission.modified_date.isoformat(),
+        'attempt_id': str(submission.id),
+    })
+
+@login_required
+@require_POST
+def discard_questionnaire_draft(request, pk):
+    """
+    AJAX endpoint: delete the logged-in patient's in-progress (draft)
+    submission for their own PatientQuestionnaire so they can start over
+    with a clean form. Idempotent: no in-progress row -> 200 (nothing to
+    discard). NEVER touches final submissions.
+    """
+    logger = logging.getLogger("promapp.questionnaire_responses")
+
+    patient = getattr(request.user, 'patient', None)
+    if patient is None:
+        return JsonResponse({'ok': False, 'error': 'Not found.'}, status=404)
+
+    try:
+        patient_questionnaire = PatientQuestionnaire.objects.get(
+            pk=pk, patient=patient, display_questionnaire=True)
+    except PatientQuestionnaire.DoesNotExist:
+        return JsonResponse({'ok': False, 'error': 'Not found.'}, status=404)
+
+    for perm in ('promapp.view_patientquestionnaire',
+                 'promapp.add_questionnaireitemresponse'):
+        if not request.user.has_perm(perm):
+            return JsonResponse({'ok': False, 'error': 'Forbidden.'}, status=403)
+
+    draft = QuestionnaireSubmission.objects.filter(
+        patient_questionnaire=patient_questionnaire,
+        submission_state=SubmissionStateChoices.IN_PROGRESS,
+    ).first()
+    if draft is not None:
+        # Explicit media-file cleanup (Django does not delete files on row
+        # deletion) — same pattern as the autosave endpoint's replace/clear.
+        for row in draft.questionnaireitemresponse_set.filter(response_media__isnull=False):
+            if row.response_media:
+                row.response_media.delete(save=False)
+        draft_pk = draft.pk
+        draft.delete()  # CASCADE removes the item-response rows
+        logger.info(f"Draft discarded for questionnaire "
+                    f"{patient_questionnaire.questionnaire.id} "
+                    f"(submission {draft_pk}) by patient {patient.id}")
+    return JsonResponse({'ok': True, 'discarded': draft is not None})
 
 # Translation Views
 class ItemTranslationView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
