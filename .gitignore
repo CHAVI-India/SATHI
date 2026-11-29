@@ -149,3 +149,7 @@ package-lock.json
 static/src/output.css
 docs/PROM_REVIEW_SCORE_CALCULATION.md
 docs/AWS_RDS_IAM_SETUP.md
+
+# browser E2E artifacts
+scripts/browser-tests/fixture.json
+scripts/browser-tests/test-results/
