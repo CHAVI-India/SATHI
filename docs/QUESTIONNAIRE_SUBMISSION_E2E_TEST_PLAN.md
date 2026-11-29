@@ -981,22 +981,22 @@ class DraftToFinalTests(E2EBase):
         r = self._autosave(files={
             f'response_media_{self.qi11.id}': media_upload('a.mp4', b'one')})
         attempt_id = r.json()['attempt_id']
+        draft = QuestionnaireSubmission.objects.get(id=attempt_id)
+        old_name = QuestionnaireItemResponse.objects.get(
+            questionnaire_submission=draft,
+            questionnaire_item=self.qi11).response_media.name
+        self.assertTrue(default_storage.exists(old_name))
         r = self.client.post(self.url_response, {
             f'response_{self.qi1.id}': '2.00',
             f'response_media_{self.qi11.id}': media_upload('b.mp4', b'two'),
         })
         self.assertEqual(r.status_code, 302)
         row = QuestionnaireItemResponse.objects.get(
-            questionnaire_submission=QuestionnaireSubmission.objects.get(
-                id=attempt_id),
+            questionnaire_submission=draft,
             questionnaire_item=self.qi11)
         self.assertTrue(row.response_media.name.endswith('b.mp4'))
-        # the old draft file was explicitly deleted
-        old_name = 'a.mp4'
-        old_rows = QuestionnaireItemResponse.objects.filter(
-            questionnaire_item=self.qi11,
-            response_media__name__endswith=old_name)
-        self.assertEqual(old_rows.count(), 0)
+        # the old draft file was explicitly deleted from storage
+        self.assertFalse(default_storage.exists(old_name))
 
     def test_stale_autosave_after_finalization_is_rejected(self):
         r = self._autosave({f'response_{self.qi1.id}': '2.00'})
@@ -1211,3 +1211,6 @@ git commit -m "test(e2e): stabilize submission E2E suite (isolation/final fixes)
 - **Do not change production code to make a test pass** unless the test
   reveals a genuine bug; if it does, fix production code in a separate commit
   with a clear message describing the bug.
+- **FileField has no `name` lookup** (`response_media__name__endswith` is a
+  FieldError) — to assert file (non)existence, capture the stored name and
+  use `default_storage.exists(name)`.

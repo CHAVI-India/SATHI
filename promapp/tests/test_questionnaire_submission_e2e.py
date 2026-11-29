@@ -585,3 +585,102 @@ class ValidationFailureTests(E2EBase):
             f'response_{self.qi8.id}_year': '2026',
         }
         self._assert_rejected(self.client.post(self.url_response, payload))
+
+
+class DraftToFinalTests(E2EBase):
+    """Autosave (draft endpoint) + finalization (UI POST) on the SAME
+    in-progress row; scoring exactly once; media lifecycle."""
+
+    def _autosave(self, values=None, files=None, attempt_id=None):
+        data = {'current_question': str(self.qi1.id)}
+        data.update(values or {})
+        if files:
+            data.update(files)
+        if attempt_id:
+            data['attempt_id'] = attempt_id
+        return self.client.post(
+            reverse('save_questionnaire_draft', args=[self.pq.id]), data)
+
+    def test_draft_then_ui_finalization_scores_exactly_once(self):
+        r = self._autosave({f'response_{self.qi1.id}': '2.00',
+                            f'response_{self.qi2.id}': '3.00'})
+        payload = r.json()
+        self.assertTrue(payload['ok'])
+        attempt_id = payload['attempt_id']
+
+        # draft state: in_progress, no date, and NO score rows
+        draft = QuestionnaireSubmission.objects.get(id=attempt_id)
+        self.assertEqual(draft.submission_state, 'in_progress')
+        self.assertIsNone(draft.submission_date)
+        self.assertFalse(QuestionnaireConstructScore.objects.exists())
+
+        # the UI GET now shows the draft and resumes at the last answered q
+        page = self.client.get(self.url_response)
+        self.assertIsNotNone(page.context['draft'])
+        draft_data = page.context['draft_data']
+        self.assertEqual(draft_data['responses'].get(str(self.qi1.id)), '2.00')
+        self.assertEqual(draft_data['resume_index'], 1)  # last answered = q2
+
+        # finalize through the real UI form
+        r = self.client.post(self.url_response, {
+            f'response_{self.qi1.id}': '2.00',
+            f'response_{self.qi2.id}': '3.00',
+            f'response_{self.qi3.id}': '1',
+            f'response_{self.qi5.id}': '4',
+            f'response_{self.qi6.id}': '6',
+        })
+        self.assertEqual(r.status_code, 302)
+
+        # the SAME row flipped to final — no second submission row
+        self.assertEqual(QuestionnaireSubmission.objects.filter(
+            patient_questionnaire=self.pq).count(), 1)
+        draft.refresh_from_db()
+        self.assertEqual(draft.submission_state, 'final')
+        self.assertIsNotNone(draft.submission_date)
+
+        # exactly one score row per construct
+        self.assertEqual(float(self._score(self.construct_a).score), 2.00)
+        self.assertEqual(float(self._score(self.construct_b).score), 50.00)
+        self.assertEqual(QuestionnaireConstructScore.objects.filter(
+            questionnaire_submission=draft).count(), 2)
+
+    def test_media_kept_when_finalized_without_reupload(self):
+        r = self._autosave(files={
+            f'response_media_{self.qi11.id}': media_upload('a.mp4', b'one')})
+        attempt_id = r.json()['attempt_id']
+        self.client.post(self.url_response, {f'response_{self.qi1.id}': '2.00'})
+        row = QuestionnaireItemResponse.objects.get(
+            questionnaire_submission=QuestionnaireSubmission.objects.get(
+                id=attempt_id),
+            questionnaire_item=self.qi11)
+        self.assertTrue(row.response_media.name.endswith('a.mp4'))
+        self.assertTrue(default_storage.exists(row.response_media.name))
+
+    def test_media_replaced_on_finalization_deletes_old_file(self):
+        r = self._autosave(files={
+            f'response_media_{self.qi11.id}': media_upload('a.mp4', b'one')})
+        attempt_id = r.json()['attempt_id']
+        draft = QuestionnaireSubmission.objects.get(id=attempt_id)
+        old_name = QuestionnaireItemResponse.objects.get(
+            questionnaire_submission=draft,
+            questionnaire_item=self.qi11).response_media.name
+        self.assertTrue(default_storage.exists(old_name))
+        r = self.client.post(self.url_response, {
+            f'response_{self.qi1.id}': '2.00',
+            f'response_media_{self.qi11.id}': media_upload('b.mp4', b'two'),
+        })
+        self.assertEqual(r.status_code, 302)
+        row = QuestionnaireItemResponse.objects.get(
+            questionnaire_submission=draft,
+            questionnaire_item=self.qi11)
+        self.assertTrue(row.response_media.name.endswith('b.mp4'))
+        # the old draft file was explicitly deleted from storage
+        self.assertFalse(default_storage.exists(old_name))
+
+    def test_stale_autosave_after_finalization_is_rejected(self):
+        r = self._autosave({f'response_{self.qi1.id}': '2.00'})
+        attempt_id = r.json()['attempt_id']
+        self.client.post(self.url_response, {f'response_{self.qi1.id}': '2.00'})
+        r = self._autosave({f'response_{self.qi1.id}': '2.00'},
+                           attempt_id=attempt_id)
+        self.assertEqual(r.status_code, 409)  # stale attempt
