@@ -257,14 +257,14 @@ msgstr ""
 
 #: patientapp/forms.py:470
 msgid ""
-"Optional. Only relevant when the form is part of an event, a repeating form, "
-"or a repeating event. When set, the system uses this field's existing date "
+"Optional. Only relevant when the form is part of an event, a repeating form,"
+" or a repeating event. When set, the system uses this field's existing date "
 "value in REDCap to automatically suggest which questionnaire submission "
-"corresponds to which event or instance. For example, if a visit form records "
-"the visit date and your quality-of-life form is in the same event, assigning "
-"the visit date field here lets the system match submissions by date "
-"proximity. This field may belong to a different REDCap form — the system "
-"resolves the correct form from metadata."
+"corresponds to which event or instance. For example, if a visit form records"
+" the visit date and your quality-of-life form is in the same event, "
+"assigning the visit date field here lets the system match submissions by "
+"date proximity. This field may belong to a different REDCap form — the "
+"system resolves the correct form from metadata."
 msgstr ""
 
 #: patientapp/forms.py:483
@@ -375,23 +375,28 @@ msgstr "མཐར་ཚས་མའོངས་ལམ་འབབ་མི་ཅ
 msgid "End date is required when treatment is not ongoing."
 msgstr "བཅོས་ཐབས་འགྲོ་བཞིན་པ་མིན་པའི་སྐབས་ལ་མཐར་ཚས་དགོས"
 
-#: patientapp/views.py:880 templates/promapp/components/filters_section.html:81
+#: patientapp/views.py:880
+#: templates/promapp/components/filters_section.html:81
 msgid "3 submissions"
 msgstr "འགྲོ་བསྐུར ལང་པ ༣"
 
-#: patientapp/views.py:881 templates/promapp/components/filters_section.html:82
+#: patientapp/views.py:881
+#: templates/promapp/components/filters_section.html:82
 msgid "5 submissions"
 msgstr "འགྲོ་བསྐུར ལང་པ ༥"
 
-#: patientapp/views.py:882 templates/promapp/components/filters_section.html:83
+#: patientapp/views.py:882
+#: templates/promapp/components/filters_section.html:83
 msgid "10 submissions"
 msgstr "འགྲོ་བསྐུར ལང་པ ༡༠"
 
-#: patientapp/views.py:883 templates/promapp/components/filters_section.html:84
+#: patientapp/views.py:883
+#: templates/promapp/components/filters_section.html:84
 msgid "15 submissions"
 msgstr "འགྲོ་བསྐུར ལང་པ ༡༥"
 
-#: patientapp/views.py:884 templates/promapp/components/filters_section.html:85
+#: patientapp/views.py:884
+#: templates/promapp/components/filters_section.html:85
 msgid "All submissions"
 msgstr "འགྲོ་བསྐུར་ཚང་མ"
 
@@ -786,9 +791,9 @@ msgstr ""
 #: patientapp/views.py:5306
 #, python-format
 msgid ""
-"Exported %(rows)s row(s); %(skipped)s row(s) skipped and %(blanked)s cell(s) "
-"left blank because their stored answers do not fit the REDCap field format. "
-"See the warnings below and validation_errors.csv inside the archive. Your "
+"Exported %(rows)s row(s); %(skipped)s row(s) skipped and %(blanked)s cell(s)"
+" left blank because their stored answers do not fit the REDCap field format."
+" See the warnings below and validation_errors.csv inside the archive. Your "
 "export file is ready for download."
 msgstr ""
 
@@ -796,8 +801,8 @@ msgstr ""
 #, python-format
 msgid ""
 "Nothing could be exported: every row failed validation (%(skipped)s row(s) "
-"skipped). The archive contains the column headers and validation_errors.csv, "
-"so you can fix the answers or the field mappings and run the export again."
+"skipped). The archive contains the column headers and validation_errors.csv,"
+" so you can fix the answers or the field mappings and run the export again."
 msgstr ""
 
 #: patientapp/views.py:5346
@@ -850,16 +855,21 @@ msgid ""
 "Please complete all parts of the answer, or leave them all blank to skip "
 "this question."
 msgstr ""
+"ལན་གྱི་ཆ་དག་ཚང་མ་བཀང་གནང་། ཡང་ན་ཚང་མ་ཁ་བྲག་ཤོག་ཅིང་དྲི་བ་དེ་བརྒལ་མ་གནང་།"
 
 #: promapp/forms.py:594 templates/promapp/questionnaire_response.html:1558
 msgid ""
 "The date you entered is not valid. Please check the day, month and year."
 msgstr ""
+"ཁྱེད་ཀྱིས་བཙུགས་པའི་སྤྱན་ཅན་དེ་སྒུར་ཡིག་མིན། "
+"ཉིན་དང་ཟླ་དང་ལོ་ལ་གནས་གཏེར་གནང་།"
 
 #: promapp/forms.py:598 templates/promapp/questionnaire_response.html:1559
 msgid ""
 "The time you entered is not valid. Please check the hour, minute and second."
 msgstr ""
+"ཁྱེད་ཀྱིས་བཙུགས་པའི་དུས་ཚོད་དེ་སྒུར་ཡིག་མིན། "
+"ཆུ་ཚོད་དང་ཀོད་ཆུད་དང་སྐར་ཆ་ལ་གནས་གཏེར་གནང་།"
 
 #: promapp/forms.py:722 templates/promapp/questionnaire_response.html:222
 msgid "Enter your response here..."
@@ -966,7 +976,9 @@ msgstr "འདྲི་ཞུ་རང་ལུགས་པ་ལ་བསྐུ
 msgid ""
 "You cannot answer this questionnaire yet. You can answer it again in "
 "%(time)s."
-msgstr "ཁྱོད་ཀྱིས་འདྲི་ཞུ་འདིའི་ལན་འདི་སྤྲོད་མི་ཐོབ་ ཁྱོད་ཀྱིས་%(time)s ལ་བསྐྱར་ལན་འདི་སྤྲོད་ཐོབ"
+msgstr ""
+"ཁྱོད་ཀྱིས་འདྲི་ཞུ་འདིའི་ལན་འདི་སྤྲོད་མི་ཐོབ་ ཁྱོད་ཀྱིས་%(time)s "
+"ལ་བསྐྱར་ལན་འདི་སྤྲོད་ཐོབ"
 
 #: promapp/views.py:1866 promapp/views.py:5519
 msgid "You do not have permission to submit responses."
@@ -982,15 +994,17 @@ msgstr "ཁྱོད་ཀྱི་ལན་འདི་མེད་ལཇོག
 msgid ""
 "Your responses have been saved successfully. You have completed all "
 "available questionnaires."
-msgstr "ཁྱོད་ཀྱི་ལན་འདི་མེད་ལཇོགས་བཞག་ཞིག་ ཁྱོད་ཀྱིས་འདྲི་ཞུ་རང་ལུགས་པ་ཚང་མ་མཚར་ཕྱིན་ཞིག"
+msgstr ""
+"ཁྱོད་ཀྱི་ལན་འདི་མེད་ལཇོགས་བཞག་ཞིག་ "
+"ཁྱོད་ཀྱིས་འདྲི་ཞུ་རང་ལུགས་པ་ཚང་མ་མཚར་ཕྱིན་ཞིག"
 
 #: promapp/views.py:1987
 msgid ""
 "An error occurred while saving your responses. Please try again or contact "
 "support if the problem persists."
 msgstr ""
-"ཁྱོད་ཀྱི་ལན་འདི་བཞག་སྐབས་ངོར་འཁྲུལ་བྱུང་ བསྐྱར་འབད་གནང་བཞི་བར་གནད་དོན་མཐུད་པའིན་རོགས་རམ་ལ་འཐུལ་"
-"བ་གནང"
+"ཁྱོད་ཀྱི་ལན་འདི་བཞག་སྐབས་ངོར་འཁྲུལ་བྱུང་ "
+"བསྐྱར་འབད་གནང་བཞི་བར་གནད་དོན་མཐུད་པའིན་རོགས་རམ་ལ་འཐུལ་བ་གནང"
 
 #: promapp/views.py:1993
 msgid "There was an error saving your responses. Please try again."
@@ -1038,7 +1052,8 @@ msgstr "ང་གསོ་བའི་ཐོ་གྲངས"
 msgid "Institution"
 msgstr "སལོབ་སྡེ"
 
-#: promapp/views.py:3394 templates/promapp/components/results_container.html:13
+#: promapp/views.py:3394
+#: templates/promapp/components/results_container.html:13
 msgid "Submission Date"
 msgstr "འགྲོ་བསྐུར་ཚས་གྲངས"
 
@@ -1218,7 +1233,8 @@ msgstr "ཁྱོད་ལ་ང་གསོ་བ་འདིའི་དོན
 #: promapp/views.py:5583
 #, python-format
 msgid ""
-"Questionnaire responses have been saved successfully for patient: %(patient)s"
+"Questionnaire responses have been saved successfully for patient: "
+"%(patient)s"
 msgstr "ང་གསོ་བ: %(patient)s གི་དོན་ལ་འདྲི་ཞུའི་ལན་འདི་མེད་ལཇོགས་བཞག་ཞིག"
 
 #: promapp/views.py:5589
@@ -1226,7 +1242,8 @@ msgid ""
 "An error occurred while saving the responses. Please try again or contact "
 "support if the problem persists."
 msgstr ""
-"ལན་འདི་བཞག་སྐབས་ངོར་འཁྲུལ་བྱུང་ བསྐྱར་འབད་གནང་བཞི་གནད་དོན་མཐུད་པའིན་རོགས་རམ་ལ་འཐུལ་བ་གནང"
+"ལན་འདི་བཞག་སྐབས་ངོར་འཁྲུལ་བྱུང་ "
+"བསྐྱར་འབད་གནང་བཞི་གནད་དོན་མཐུད་པའིན་རོགས་རམ་ལ་འཐུལ་བ་གནང"
 
 #: promapp/views.py:5595
 msgid ""
@@ -1239,9 +1256,11 @@ msgstr "ལོག་གིན་ཀོཊ་བརིས་གནང"
 
 #: templates/account/confirm_login_code.html:18
 msgid ""
-"We've sent a login code to your email address. Please enter it below to sign "
-"in."
-msgstr "ངོས་ཀྱིས་ཁྱོད་ཀྱི་འི་མེལ་ལ་ལོག་གིན་ཀོཊ་བསྐུར་ཞིག་ སིས་ལོག་གིན་འབད་གི་དོན་ལ་འོག་ལ་བརིས་གནང"
+"We've sent a login code to your email address. Please enter it below to sign"
+" in."
+msgstr ""
+"ངོས་ཀྱིས་ཁྱོད་ཀྱི་འི་མེལ་ལ་ལོག་གིན་ཀོཊ་བསྐུར་ཞིག་ "
+"སིས་ལོག་གིན་འབད་གི་དོན་ལ་འོག་ལ་བརིས་གནང"
 
 #: templates/account/confirm_login_code.html:27
 msgid "Login code"
@@ -1288,7 +1307,7 @@ msgstr "བདག་བརྟག་མ་ཞིག"
 
 #: templates/account/email.html:47
 msgid "Primary"
-msgstr "གཏསོ་བོ"
+msgstr "གཙོ་བོ"
 
 #: templates/account/email.html:59
 msgid "Re-send Verification"
@@ -1316,13 +1335,14 @@ msgstr "འི་མེལ་གནས་སིང་གཏན་ཁ་གནང
 #: templates/account/email_confirm.html:26
 #, python-format
 msgid ""
-"Please confirm that <strong>%(email)s</strong> is an e-mail address for user "
-"%(confirmation.email_address.user)s."
+"Please confirm that <strong>%(email)s</strong> is an e-mail address for user"
+" %(confirmation.email_address.user)s."
 msgstr ""
-"<strong>%(email)s</strong> བལྟ་སྤྱོད་མི %(confirmation.email_address.user)s གི་འི་"
-"མེལ་གནས་སིང་ཡིན་པ་གཏན་ཁ་གནང"
+"<strong>%(email)s</strong> བལྟ་སྤྱོད་མི %(confirmation.email_address.user)s "
+"གི་འི་མེལ་གནས་སིང་ཡིན་པ་གཏན་ཁ་གནང"
 
-#: templates/account/email_confirm.html:34 templates/mfa/reauthenticate.html:75
+#: templates/account/email_confirm.html:34
+#: templates/mfa/reauthenticate.html:75
 msgid "Confirm"
 msgstr "གཏན་ཁ་གནང"
 
@@ -1334,7 +1354,9 @@ msgstr "གཏན་ཁའི་སྒྲོམ་འབྲེལ་མི་འ
 msgid ""
 "This e-mail confirmation link expired or is invalid. Please request a new "
 "confirmation email."
-msgstr "འི་མེལ་གཏན་ཁའི་སྒྲོམ་འབྲེལ་དུས་ཚད་འདས་ཞིག་བར་མི་འཐད་ གཏན་ཁའི་འི་མེལ་གསར་པ་ཞུ་གནང"
+msgstr ""
+"འི་མེལ་གཏན་ཁའི་སྒྲོམ་འབྲེལ་དུས་ཚད་འདས་ཞིག་བར་མི་འཐད་ "
+"གཏན་ཁའི་འི་མེལ་གསར་པ་ཞུ་གནང"
 
 #: templates/account/email_confirm.html:66
 msgid "Request New Confirmation"
@@ -1342,7 +1364,8 @@ msgstr "གཏན་ཁ་གསར་པ་ཞུ་གནང"
 
 #: templates/account/email_confirm.html:81
 msgid "Email confirmation helps secure your account and enables all features."
-msgstr "འི་མེལ་གཏན་ཁ་གིས་ཁྱོད་ཀྱི་འཀའུངས་བདག་པོ་བཞོ་དང་ཐམས་ཅད་ཚང་མ་འཐོན་ཐང་བཞོ"
+msgstr ""
+"འི་མེལ་གཏན་ཁ་གིས་ཁྱོད་ཀྱི་འཀའུངས་བདག་པོ་བཞོ་དང་ཐམས་ཅད་ཚང་མ་འཐོན་ཐང་བཞོ"
 
 #: templates/account/inactive.html:5 templates/account/inactive.html:17
 msgid "Account Inactive"
@@ -1352,7 +1375,9 @@ msgstr "འཀའུངས་འགོར་མེད"
 msgid ""
 "Your account is currently inactive. Please contact your administrator to "
 "activate your account."
-msgstr "ཁྱོད་ཀྱི་འཀའུངས་ད་ལྟ་འགོར་མེད་ ཁྱོད་ཀྱི་འཀའུངས་འགོར་བཞོ་གི་དོན་ལ་བདག་འཚིང་ལ་འཐུལ་བ་གནང"
+msgstr ""
+"ཁྱོད་ཀྱི་འཀའུངས་ད་ལྟ་འགོར་མེད་ "
+"ཁྱོད་ཀྱི་འཀའུངས་འགོར་བཞོ་གི་དོན་ལ་བདག་འཚིང་ལ་འཐུལ་བ་གནང"
 
 #: templates/account/inactive.html:38
 msgid "You cannot access the application until your account is activated."
@@ -1374,7 +1399,7 @@ msgstr "ང་དྲན་གནང"
 
 #: templates/account/login.html:73
 msgid "Forgot your password?"
-msgstr "གསང་བ་གསང་ཚིག་བརཇེད་སོང?"
+msgstr "གསང་ཚིག་བརྗེད་ཡོད་དམ?"
 
 #: templates/account/login.html:76 templates/mfa/authenticate.html:79
 msgid "or"
@@ -1391,7 +1416,8 @@ msgstr "འི་མེལ་བལྟ་ལོག་གིན་འབད"
 
 #: templates/account/login_by_code.html:13
 msgid "Enter your email address and we'll send you a secure login code."
-msgstr "ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང་ ངོས་ཀྱིས་བདག་པོའི་ལོག་གིན་ཀོཊ་བསྐུར་གནང"
+msgstr ""
+"ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང་ ངོས་ཀྱིས་བདག་པོའི་ལོག་གིན་ཀོཊ་བསྐུར་གནང"
 
 #: templates/account/login_by_code.html:22
 #: templates/account/login_by_code.html:29
@@ -1502,8 +1528,8 @@ msgid ""
 "Forgotten your password? Enter your email address below, and we'll email "
 "instructions for setting a new one."
 msgstr ""
-"གསང་བ་གསང་ཚིག་བརཇེད་སོང? འོག་ལ་ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང་ ངོས་ཀྱིས་གསར་པ་བཞག་གི་སྒོ་དོན་"
-"འི་མེལ་བསྐུར་གནང"
+"གསང་བ་གསང་ཚིག་བརཇེད་སོང? འོག་ལ་ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང་ "
+"ངོས་ཀྱིས་གསར་པ་བཞག་གི་སྒོ་དོན་འི་མེལ་བསྐུར་གནང"
 
 #: templates/account/password_reset.html:41
 msgid "Reset My Password"
@@ -1524,19 +1550,19 @@ msgstr "ཁྱོད་ཀྱི་འི་མེལ་བདག་གནང"
 
 #: templates/account/password_reset_done.html:23
 msgid ""
-"We've emailed you instructions for setting your password, if an account with "
-"that email address exists. You should receive them shortly."
+"We've emailed you instructions for setting your password, if an account with"
+" that email address exists. You should receive them shortly."
 msgstr ""
-"ངོས་ཀྱིས་ཁྱོད་ལ་གསང་བ་གསང་ཚིག་བཞག་གི་སྒོ་དོན་འི་མེལ་བསྐུར་ཞིག་ འི་མེལ་གནས་སིང་འདི་དང་བཅས་པའི་"
-"འཀའུངས་ཡོད་པའིན་ མ་གྱོགས་ཐོབ་གནང"
+"ངོས་ཀྱིས་ཁྱོད་ལ་གསང་བ་གསང་ཚིག་བཞག་གི་སྒོ་དོན་འི་མེལ་བསྐུར་ཞིག་ "
+"འི་མེལ་གནས་སིང་འདི་དང་བཅས་པའི་འཀའུངས་ཡོད་པའིན་ མ་གྱོགས་ཐོབ་གནང"
 
 #: templates/account/password_reset_done.html:29
 msgid ""
 "If you don't receive an email, please make sure you've entered the address "
 "you registered with, and check your spam folder."
 msgstr ""
-"འི་མེལ་མ་ཐོབ་པའིན་ ཁྱོད་ཀྱིས་ཐོ་སྐྱོན་བཞོས་པའི་གནས་སིང་བརིས་ཞིག་གཏན་ཁ་གནང་ དང་སྤམ་གི་གནས་ཞོག་བདག་"
-"གནང"
+"འི་མེལ་མ་ཐོབ་པའིན་ ཁྱོད་ཀྱིས་ཐོ་སྐྱོན་བཞོས་པའི་གནས་སིང་བརིས་ཞིག་གཏན་ཁ་གནང་ "
+"དང་སྤམ་གི་གནས་ཞོག་བདག་གནང"
 
 #: templates/account/password_reset_from_key.html:21
 msgid "Bad Token"
@@ -1547,8 +1573,8 @@ msgid ""
 "The password reset link was invalid, possibly because it has already been "
 "used. Please request a new password reset."
 msgstr ""
-"གསང་བ་གསང་ཚིག་བསྐྱར་གཞིའི་སྒྲོམ་འབྲེལ་མི་འཐད་ སྔོན་ལ་བལྟ་ཞིག་གནང་ གསང་བ་གསང་ཚིག་བསྐྱར་གཞི་གསར་པ་"
-"ཞུ་གནང"
+"གསང་བ་གསང་ཚིག་བསྐྱར་གཞིའི་སྒྲོམ་འབྲེལ་མི་འཐད་ སྔོན་ལ་བལྟ་ཞིག་གནང་ "
+"གསང་བ་གསང་ཚིག་བསྐྱར་གཞི་གསར་པ་ཞུ་གནང"
 
 #: templates/account/password_reset_from_key.html:30
 msgid "Request New Reset"
@@ -1559,8 +1585,8 @@ msgid ""
 "Please enter your new password twice so we can verify you typed it in "
 "correctly."
 msgstr ""
-"ཁྱོད་ཀྱི་གསང་བ་གསང་ཚིག་གསར་པ་ལན་གཉིས་བརིས་གནང་ ངོས་ཀྱིས་ཡང་དག་པ་བརིས་ཞིག་བདག་བརྟག་འབད་གི་"
-"དོན་ལ"
+"ཁྱོད་ཀྱི་གསང་བ་གསང་ཚིག་གསར་པ་ལན་གཉིས་བརིས་གནང་ "
+"ངོས་ཀྱིས་ཡང་དག་པ་བརིས་ཞིག་བདག་བརྟག་འབད་གི་དོན་ལ"
 
 #: templates/account/password_reset_from_key.html:46
 #: templates/account/password_reset_from_key.html:53
@@ -1591,7 +1617,8 @@ msgstr "གསང་བ་གསང་ཚིག་མེད་ལཇོགས་
 msgid "Your password has been set. You may go ahead and sign in now."
 msgstr "ཁྱོད་ཀྱི་གསང་བ་གསང་ཚིག་བཞག་ཞིག་ ད་ལྟ་ལོག་གིན་འབད་ཐོབ"
 
-#: templates/account/password_set.html:5 templates/account/password_set.html:12
+#: templates/account/password_set.html:5
+#: templates/account/password_set.html:12
 #: templates/account/password_set.html:76
 msgid "Set Password"
 msgstr "གསང་བ་གསང་ཚིག་བཞག་གནང"
@@ -1623,7 +1650,8 @@ msgid ""
 "For your security, please confirm your password before accessing sensitive "
 "account settings."
 msgstr ""
-"ཁྱོད་ཀྱི་བདག་པོའི་དོན་ལ་ བདག་པོའི་འཀའུངས་སྒྲིག་གཞི་འཐོན་ཐང་གནང་སྔོན་ལ་གསང་བ་གསང་ཚིག་གཏན་ཁ་གནང"
+"ཁྱོད་ཀྱི་བདག་པོའི་དོན་ལ་ "
+"བདག་པོའི་འཀའུངས་སྒྲིག་གཞི་འཐོན་ཐང་གནང་སྔོན་ལ་གསང་བ་གསང་ཚིག་གཏན་ཁ་གནང"
 
 #: templates/account/reauthenticate.html:50
 #: templates/mfa/activate_totp.html:113 templates/mfa/deactivate_totp.html:57
@@ -1635,12 +1663,14 @@ msgid "Enter your password"
 msgstr "གསང་བ་གསང་ཚིག་བརིས་གནང"
 
 #: templates/account/reauthenticate.html:96
-msgid "This verification helps protect your account from unauthorized changes."
+msgid ""
+"This verification helps protect your account from unauthorized changes."
 msgstr "བདག་བརྟག་འདི་གིས་ཁྱོད་ཀྱི་འཀའུངས་དབང་མེད་པའི་བརཇེ་བཅོས་བསྐྱབ་བཞོ"
 
 #: templates/account/request_login_code.html:15
 msgid "Enter your email address and we'll send you a secure login code"
-msgstr "ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང་ ངོས་ཀྱིས་བདག་པོའི་ལོག་གིན་ཀོཊ་བསྐུར་གནང"
+msgstr ""
+"ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང་ ངོས་ཀྱིས་བདག་པོའི་ལོག་གིན་ཀོཊ་བསྐུར་གནང"
 
 #: templates/account/request_login_code.html:56
 msgid "Enter your email address"
@@ -1664,13 +1694,15 @@ msgstr "ཐོ་སྐྱོན་བཀག་ཞིག"
 
 #: templates/account/signup.html:17
 msgid "Registration Not Available"
-msgstr "ཐོ་སྐྱོན་རང་ལུགས་མེད"
+msgstr "ཐོ་འགོད་མི་ཐུབ"
 
 #: templates/account/signup.html:25
 msgid ""
 "User registration is currently disabled. Please contact your administrator "
 "for access to this system."
-msgstr "བལྟ་སྤྱོད་མིའི་ཐོ་སྐྱོན་ད་ལྟ་བཀག་ཞིག་ རབ་གནས་འདིའི་འཐོན་ཐང་གི་དོན་ལ་བདག་འཚིང་ལ་འཐུལ་བ་གནང"
+msgstr ""
+"བལྟ་སྤྱོད་མིའི་ཐོ་སྐྱོན་ད་ལྟ་བཀག་ཞིག་ "
+"རབ་གནས་འདིའི་འཐོན་ཐང་གི་དོན་ལ་བདག་འཚིང་ལ་འཐུལ་བ་གནང"
 
 #: templates/account/signup.html:38
 msgid "If you already have an account, please use the login page instead."
@@ -1695,12 +1727,14 @@ msgid ""
 "finalize the signup process. Please contact us if you do not receive it "
 "within a few minutes."
 msgstr ""
-"ངོས་ཀྱིས་ཁྱོད་ལ་བདག་བརྟག་གི་དོན་ལ་འི་མེལ་བསྐུར་ཞིག་ ཐོ་སྐྱོན་གི་བྱའ་རིམ་མཇུག་འབད་གི་དོན་ལ་སྒྲོམ་འབྲེལ་"
-"འཁྲིད་གནང་ སྐར་མ་ཁ་ནང་ལ་མ་ཐོབ་པའིན་ངོས་ལ་འཐུལ་བ་གནང"
+"ངོས་ཀྱིས་ཁྱོད་ལ་བདག་བརྟག་གི་དོན་ལ་འི་མེལ་བསྐུར་ཞིག་ "
+"ཐོ་སྐྱོན་གི་བྱའ་རིམ་མཇུག་འབད་གི་དོན་ལ་སྒྲོམ་འབྲེལ་འཁྲིད་གནང་ "
+"སྐར་མ་ཁ་ནང་ལ་མ་ཐོབ་པའིན་ངོས་ལ་འཐུལ་བ་གནང"
 
 #: templates/account/verification_sent.html:38
 msgid "Check your email inbox and spam folder for the verification link."
-msgstr "བདག་བརྟག་སྒྲོམ་འབྲེལ་གི་དོན་ལ་འི་མེལ་བསྒམ་སྔིང་དང་སྤམ་གི་གནས་ཞོག་བདག་གནང"
+msgstr ""
+"བདག་བརྟག་སྒྲོམ་འབྲེལ་གི་དོན་ལ་འི་མེལ་བསྒམ་སྔིང་དང་སྤམ་གི་གནས་ཞོག་བདག་གནང"
 
 #: templates/account/verification_sent.html:46
 msgid "Manage Email Addresses"
@@ -1708,19 +1742,21 @@ msgstr "འི་མེལ་གནས་སིང་འཚིང་གནང"
 
 #: templates/account/verification_sent.html:60
 msgid "The verification link will expire after 24 hours for security reasons."
-msgstr "བདག་པོའི་རྒྱུ་མཚན་གྱིས་བདག་བརྟག་སྒྲོམ་འབྲེལ་ཅུ་ཚོད་ ༢༤ གི་རྗེས་ལ་དུས་ཚད་འདས"
+msgstr ""
+"བདག་པོའི་རྒྱུ་མཚན་གྱིས་བདག་བརྟག་སྒྲོམ་འབྲེལ་ཅུ་ཚོད་ ༢༤ གི་རྗེས་ལ་དུས་ཚད་འདས"
 
 #: templates/base.html:91
 msgid "Select Language"
 msgstr "སྐད་གཏོགས་གནང"
 
-#: templates/cotton/action_buttons.html:16 templates/cotton/view_button.html:14
-#: templates/mfa/index.html:88
+#: templates/cotton/action_buttons.html:16
+#: templates/cotton/view_button.html:14 templates/mfa/index.html:88
 #: templates/promapp/partials/questionnaire_list_table.html:15
 msgid "View"
 msgstr "བལྟ"
 
-#: templates/cotton/action_buttons.html:29 templates/cotton/edit_button.html:13
+#: templates/cotton/action_buttons.html:29
+#: templates/cotton/edit_button.html:13
 #: templates/patientapp/patient_detail.html:199
 #: templates/patientapp/patient_detail.html:277
 #: templates/patientapp/project_list.html:47
@@ -1763,7 +1799,8 @@ msgstr "བསུབ"
 msgid "Create Translations"
 msgstr "བསྒྱུར་མེད་གསར་གནང"
 
-#: templates/cotton/action_buttons.html:87 templates/cotton/save_button.html:26
+#: templates/cotton/action_buttons.html:87
+#: templates/cotton/save_button.html:26
 #: templates/patientapp/redcap/redcap_field_mappings.html:315
 #: templates/patientapp/redcap/redcap_patient_ids.html:195
 #: templates/patientapp/redcap/redcap_patient_ids.html:360
@@ -1905,8 +1942,9 @@ msgid ""
 "being. Healthcare workers can view these answers to gain a better "
 "understanding about their patients health."
 msgstr ""
-"SATHI གིས་ང་གསོ་བཚུགས་ལ་རང་གི་བདེ་ཐག་དང་བདེ་སྐྱིད་སྐོར་ལ་འདྲི་ཞུ་ལན་བརིས་ཐོབ་ བདེ་ཐག་གི་བྱའ་བཀོད་"
-"བཞོས་པས་ལན་འདི་བལྟ་བར་ང་གསོ་བའི་བདེ་ཐག་ལེགས་གོ་བརད་ཐོབ་ཐུབ"
+"SATHI "
+"གིས་ང་གསོ་བཚུགས་ལ་རང་གི་བདེ་ཐག་དང་བདེ་སྐྱིད་སྐོར་ལ་འདྲི་ཞུ་ལན་བརིས་ཐོབ་ "
+"བདེ་ཐག་གི་བྱའ་བཀོད་བཞོས་པས་ལན་འདི་བལྟ་བར་ང་གསོ་བའི་བདེ་ཐག་ལེགས་གོ་བརད་ཐོབ་ཐུབ"
 
 #: templates/index.html:51 templates/index.html:282 templates/navbar.html:17
 #: templates/navbar.html:218 templates/patientapp/patient_list.html:6
@@ -1925,7 +1963,8 @@ msgstr "ང་གསོ་བཚུགས"
 msgid ""
 "Answer questionnaires about your health and well-being using your phone or "
 "computer."
-msgstr "ཁྱོད་ཀྱི་ཁ་པར་བར་ཀམ་ཕིའུ་ཏར་བལྟ་བར་རང་གི་བདེ་ཐག་དང་བདེ་སྐྱིད་སྐོར་ལ་འདྲི་ཞུ་ལན་བརིས་གནང"
+msgstr ""
+"ཁྱོད་ཀྱི་ཁ་པར་བར་ཀམ་ཕིའུ་ཏར་བལྟ་བར་རང་གི་བདེ་ཐག་དང་བདེ་སྐྱིད་སྐོར་ལ་འདྲི་ཞུ་ལན་བརིས་གནང"
 
 #: templates/index.html:58 templates/index.html:79 templates/index.html:100
 msgid "Login to Start"
@@ -1962,8 +2001,8 @@ msgstr "རང་གི་བདེ་ཐག་དང་བདེ་སྐྱི
 msgid "My Questionnaires"
 msgstr "ངའི་འདྲི་ཞུ"
 
-#: templates/index.html:147 templates/navbar.html:113 templates/navbar.html:299
-#: templates/patientapp/patient_portal.html:5
+#: templates/index.html:147 templates/navbar.html:113
+#: templates/navbar.html:299 templates/patientapp/patient_portal.html:5
 msgid "My Portal"
 msgstr "ངའི་སྒོ་མོ"
 
@@ -2012,20 +2051,20 @@ msgid ""
 "SATHI aims to improve patient care by enabling integration of electronic "
 "patient-reported outcome and experience measures in routine clinical "
 "practice. The software is released under an open source Apache 2.0 liscence "
-"to accelerate developement and adoption. SATHI is also free software and can "
-"be installed and used by any organization. Our goal is to empower patients "
+"to accelerate developement and adoption. SATHI is also free software and can"
+" be installed and used by any organization. Our goal is to empower patients "
 "to actively participate in their healthcare journey while providing "
 "healthcare providers with insights into these issues to improve the patient-"
 "provider relationship."
 msgstr ""
-"SATHI གིས་ང་གསོ་བའི་སེམས་ཞུ་ལེགས་བཞོ་གི་དམིགས་ཡུལ་ཡིན་ གལོག་འབྲེལ་པར་ང་གསོ་བའི་འབྲས་བུ/ཉམས་མྱོང་"
-"འཚད་པ་གཏང་སརོལ་བྱའ་གཞི་ནང་བསདུ་ཐོབ་གི་ཐབས་བཞོ་བར་ སོཕཊ་ཻར་འདི་འགྲོ་བསྐུར་བར་ངོས་ཀྱི་དམིགས་ཡུལ་ནི་"
-"ང་གསོ་བཚུགས་ལ་བདེ་ཐག་གི་འགྲོ་ལ་འབད་སྒྲུབ་བྱེད་ཐོབ་བཞོ་བར་བདེ་ཐག་གི་བྱའ་བཀོད་བཞོས་པ་ལ་གནད་དོན་"
-"འདིའི་གོ་བརད་བཞོ་བར་ང་གསོ་བ་དང་བྱའ་བཀོད་བཞོས་པའི་འབྲེལ་བ་ལེགས་བཞོ"
+"SATHI གིས་ང་གསོ་བའི་སེམས་ཞུ་ལེགས་བཞོ་གི་དམིགས་ཡུལ་ཡིན་ "
+"གལོག་འབྲེལ་པར་ང་གསོ་བའི་འབྲས་བུ/ཉམས་མྱོང་འཚད་པ་གཏང་སརོལ་བྱའ་གཞི་ནང་བསདུ་ཐོབ་གི་ཐབས་བཞོ་བར་"
+" "
+"སོཕཊ་ཻར་འདི་འགྲོ་བསྐུར་བར་ངོས་ཀྱི་དམིགས་ཡུལ་ནི་ང་གསོ་བཚུགས་ལ་བདེ་ཐག་གི་འགྲོ་ལ་འབད་སྒྲུབ་བྱེད་ཐོབ་བཞོ་བར་བདེ་ཐག་གི་བྱའ་བཀོད་བཞོས་པ་ལ་གནད་དོན་འདིའི་གོ་བརད་བཞོ་བར་ང་གསོ་བ་དང་བྱའ་བཀོད་བཞོས་པའི་འབྲེལ་བ་ལེགས་བཞོ"
 
 #: templates/index.html:243
 msgid "Key Features"
-msgstr "གཏསོ་བོའི་ཐམས་ཅད"
+msgstr "བྱེད་ཆ་གཙོ་བོ"
 
 #: templates/index.html:247
 msgid ""
@@ -2041,13 +2080,16 @@ msgstr "འདྲི་ཞུ་རེ་རེའི་དོན་ལ་བས
 msgid ""
 "Native multi-lingual support and internationalization thanks to the awesome "
 "Django Project which currently supports "
-msgstr "Django འབྲེལ་ཕྲིས་གྱིས་སྐད་མང་པོ་དང་རྒྱལ་སྤྱིའི་རོགས་རམ་བཞོ་ ད་ལྟ་རོགས་རམ་བཞོ་དོན "
+msgstr ""
+"Django འབྲེལ་ཕྲིས་གྱིས་སྐད་མང་པོ་དང་རྒྱལ་སྤྱིའི་རོགས་རམ་བཞོ་ "
+"ད་ལྟ་རོགས་རམ་བཞོ་དོན "
 
 #: templates/index.html:250
 msgid ""
 "Integration of media elements like audio, video and images in the questions "
 "to enable design of modern questionnaires."
-msgstr "དྲི་བའི་ནང་ལ་སྒྲ་དང་བརྔན་དང་པར་བཅས་པའི་བར་གནས་བསདུ་བར་དེང་རབས་གྱི་འདྲི་ཞུ་བཞོ་ཐོབ་བཞོ"
+msgstr ""
+"དྲི་བའི་ནང་ལ་སྒྲ་དང་བརྔན་དང་པར་བཅས་པའི་བར་གནས་བསདུ་བར་དེང་རབས་གྱི་འདྲི་ཞུ་བཞོ་ཐོབ་བཞོ"
 
 #: templates/index.html:251
 msgid "Providers can review responses provided over a period of time."
@@ -2064,8 +2106,7 @@ msgid ""
 "same questionnaire during their healthcare journey and compare it with the "
 "current patient."
 msgstr ""
-"བདེ་ཐག་གི་འགྲོ་ལ་ང་གསོ་བ་གཞན་དང་འདྲི་ཞུ་གཅིག་ལ་བརིས་ཞིག་པའི་བསདུས་ལན་བལྟ་བར་ད་ལྟའི་ང་གསོ་བ་དང་"
-"བསདུར་འབད་ཐོབ"
+"བདེ་ཐག་གི་འགྲོ་ལ་ང་གསོ་བ་གཞན་དང་འདྲི་ཞུ་གཅིག་ལ་བརིས་ཞིག་པའི་བསདུས་ལན་བལྟ་བར་ད་ལྟའི་ང་གསོ་བ་དང་བསདུར་འབད་ཐོབ"
 
 #: templates/index.html:266
 msgid "System Statistics"
@@ -2140,7 +2181,8 @@ msgstr "ཀོཊ་འདི་ཁྱོད་ཀྱི་བདག་བརྟ
 msgid "Enter the Verification Code"
 msgstr "བདག་བརྟག་ཀོཊ་བརིས་གནང"
 
-#: templates/mfa/activate_totp.html:93 templates/mfa/totp/activate_form.html:91
+#: templates/mfa/activate_totp.html:93
+#: templates/mfa/totp/activate_form.html:91
 msgid "Enter the 6-digit code from your authenticator app:"
 msgstr "ཁྱོད་ཀྱི་བདག་བརྟག་འབྲེལ་ཕྲིས་ནས་འང་གྲངས ༦ གི་ཀོཊ་བརིས་གནང:"
 
@@ -2163,7 +2205,8 @@ msgstr "གཉིས་ཀྱི་བདག་བརྟག"
 msgid ""
 "Your account is protected by two-factor authentication. Please enter an "
 "authenticator code:"
-msgstr "ཁྱོད་ཀྱི་འཀའུངས་གཉིས་ཀྱི་བདག་བརྟག་གིས་བསྐྱབ་བཞིག་ བདག་བརྟག་ཀོཊ་བརིས་གནང:"
+msgstr ""
+"ཁྱོད་ཀྱི་འཀའུངས་གཉིས་ཀྱི་བདག་བརྟག་གིས་བསྐྱབ་བཞིག་ བདག་བརྟག་ཀོཊ་བརིས་གནང:"
 
 #: templates/mfa/authenticate.html:17
 msgid "Enter Authentication Code"
@@ -2186,8 +2229,8 @@ msgid ""
 "Open your authenticator app and enter the 6-digit code. If you don't have "
 "access to your authenticator, you can use a recovery code instead."
 msgstr ""
-"ཁྱོད་ཀྱི་བདག་བརྟག་འབྲེལ་ཕྲིས་ཕྱེ་བར་འང་གྲངས ༦ གི་ཀོཊ་བརིས་གནང་ བདག་བརྟག་འཐོན་ཐང་མེད་པའིན་ བསྐྱར་"
-"གསོ་ཀོཊ་བལྟ་ཐོབ"
+"ཁྱོད་ཀྱི་བདག་བརྟག་འབྲེལ་ཕྲིས་ཕྱེ་བར་འང་གྲངས ༦ གི་ཀོཊ་བརིས་གནང་ "
+"བདག་བརྟག་འཐོན་ཐང་མེད་པའིན་ བསྐྱར་གསོ་ཀོཊ་བལྟ་ཐོབ"
 
 #: templates/mfa/deactivate_totp.html:5 templates/mfa/deactivate_totp.html:10
 #: templates/mfa/totp/deactivate_form.html:5
@@ -2210,17 +2253,17 @@ msgid ""
 "Deactivating your authenticator app will reduce the security of your "
 "account. You will only need your password to log in."
 msgstr ""
-"བདག་བརྟག་འབྲེལ་ཕྲིས་འགོར་མེད་བཞོས་པས་ཁྱོད་ཀྱི་འཀའུངས་ཀྱི་བདག་པོ་བྷམས་འགྱུར་ ལོག་གིན་འབད་གི་དོན་ལ་"
-"གསང་བ་གསང་ཚིག་གཅིག་དགོས"
+"བདག་བརྟག་འབྲེལ་ཕྲིས་འགོར་མེད་བཞོས་པས་ཁྱོད་ཀྱི་འཀའུངས་ཀྱི་བདག་པོ་བྷམས་འགྱུར་ "
+"ལོག་གིན་འབད་གི་དོན་ལ་གསང་བ་གསང་ཚིག་གཅིག་དགོས"
 
 #: templates/mfa/deactivate_totp.html:39
 #: templates/mfa/totp/deactivate_form.html:49
 msgid ""
-"Are you sure you want to deactivate your authenticator app? This action will "
-"remove two-factor authentication from your account."
+"Are you sure you want to deactivate your authenticator app? This action will"
+" remove two-factor authentication from your account."
 msgstr ""
-"ཁྱོད་ཀྱི་བདག་བརྟག་འབྲེལ་ཕྲིས་འགོར་མེད་བཞོ་གཏན་ཁ་ཡིན་ན? བྱའ་འདི་གིས་ཁྱོད་ཀྱི་འཀའུངས་ནས་གཉིས་ཀྱི་བདག་"
-"བརྟག་བསུབ་གནང"
+"ཁྱོད་ཀྱི་བདག་བརྟག་འབྲེལ་ཕྲིས་འགོར་མེད་བཞོ་གཏན་ཁ་ཡིན་ན? "
+"བྱའ་འདི་གིས་ཁྱོད་ཀྱི་འཀའུངས་ནས་གཉིས་ཀྱི་བདག་བརྟག་བསུབ་གནང"
 
 #: templates/mfa/deactivate_totp.html:69
 msgid "Yes, Deactivate"
@@ -2250,7 +2293,8 @@ msgstr "བདག་པོའི་ལདེ་མིག"
 #, python-format
 msgid "You have added %(count)s security key."
 msgid_plural "You have added %(count)s security keys."
-msgstr[0] "ཁྱོད་ཀྱིས་བདག་པོའི་ལདེ་མིག %(count)s བཚུགས་ཞིག"
+msgstr[0] "ཁྱེད་ཀྱིས་བདེ་འཇགས་ལདེ་མིག %(count)s བཀོན་ཟིན་ཡོད།"
+msgstr[1] "ཁྱེད་ཀྱིས་བདེ་འཇགས་ལདེ་མིག %(count)s བཀོན་ཟིན་ཡོད།"
 
 #: templates/mfa/index.html:54
 msgid "Manage"
@@ -2280,7 +2324,10 @@ msgid ""
 "There is %(unused_count)s out of %(total_count)s recovery codes available."
 msgid_plural ""
 "There are %(unused_count)s out of %(total_count)s recovery codes available."
-msgstr[0] "བསྐྱར་གསོ་ཀོཊ %(total_count)s གི་ནང་ནས %(unused_count)s བལྟ་ཡོད"
+msgstr[0] ""
+"%(unused_count)s ནས་ བསྐྱར་གསོ་ཀོཊ %(total_count)s ནང་ བེད་ཐོགས་ཀྱི་ཡོད།"
+msgstr[1] ""
+"%(unused_count)s ནས་ བསྐྱར་གསོ་ཀོཊ %(total_count)s ནང་ བེད་ཐོགས་ཀྱི་ཡོད།"
 
 #: templates/mfa/index.html:78
 msgid "No recovery codes set up."
@@ -2320,11 +2367,13 @@ msgid ""
 "sensitive account settings. Enter the 6-digit code from your authenticator "
 "app."
 msgstr ""
-"བདག་པོའི་རྒྱུ་མཚན་གྱིས་ བདག་པོའི་འཀའུངས་སྒྲིག་གཞི་འཐོན་ཐང་གནང་སྔོན་ལ་ཁྱོད་ཀྱི་ངོ་བོ་བདག་བརྟག་དགོས་ "
+"བདག་པོའི་རྒྱུ་མཚན་གྱིས་ "
+"བདག་པོའི་འཀའུངས་སྒྲིག་གཞི་འཐོན་ཐང་གནང་སྔོན་ལ་ཁྱོད་ཀྱི་ངོ་བོ་བདག་བརྟག་དགོས་ "
 "བདག་བརྟག་འབྲེལ་ཕྲིས་ནས་འང་གྲངས ༦ གི་ཀོཊ་བརིས་གནང"
 
 #: templates/mfa/recovery_codes/generate.html:12
-msgid "You are about to generate a new set of recovery codes for your account."
+msgid ""
+"You are about to generate a new set of recovery codes for your account."
 msgstr "ཁྱོད་ཀྱི་འཀའུངས་གི་དོན་ལ་བསྐྱར་གསོ་ཀོཊ་གསར་པ་གསར་བསྐྲུན་གནང"
 
 #: templates/mfa/recovery_codes/generate.html:17
@@ -2346,11 +2395,11 @@ msgstr "གཏན་ཁ་ཡིན་ན?"
 
 #: templates/mfa/recovery_codes/generate.html:54
 msgid ""
-"Generating new recovery codes will replace all existing codes. Make sure you "
-"have saved your current codes if needed."
+"Generating new recovery codes will replace all existing codes. Make sure you"
+" have saved your current codes if needed."
 msgstr ""
-"བསྐྱར་གསོ་ཀོཊ་གསར་པ་གསར་བསྐྲུན་གིས་ཡོད་པའི་ཀོཊ་ཐམས་ཅད་བརཇེ་གནང་ དགོས་པའིན་ད་ལྟའི་ཀོཊ་བཞག་ཞིག་"
-"གཏན་ཁ་གནང"
+"བསྐྱར་གསོ་ཀོཊ་གསར་པ་གསར་བསྐྲུན་གིས་ཡོད་པའི་ཀོཊ་ཐམས་ཅད་བརཇེ་གནང་ "
+"དགོས་པའིན་ད་ལྟའི་ཀོཊ་བཞག་ཞིག་གཏན་ཁ་གནང"
 
 #: templates/mfa/recovery_codes/generate.html:95
 msgid "What happens next?"
@@ -2386,8 +2435,8 @@ msgid ""
 "Store these recovery codes in a safe place. Each code can only be used once "
 "to access your account if you lose your authenticator device."
 msgstr ""
-"བསྐྱར་གསོ་ཀོཊ་འདི་བདག་པོའི་ས་གནས་ལ་བཞག་གནང་ ཀོཊ་རེ་རེ་ལན་གཅིག་བལྟ་ཐོབ་ བདག་བརྟག་གི་འབྲེལ་ཁམས་"
-"ལག་པའིན་འཀའུངས་འཐོན་ཐང་གི་དོན་ལ་བལྟ་ཐོབ"
+"བསྐྱར་གསོ་ཀོཊ་འདི་བདག་པོའི་ས་གནས་ལ་བཞག་གནང་ ཀོཊ་རེ་རེ་ལན་གཅིག་བལྟ་ཐོབ་ "
+"བདག་བརྟག་གི་འབྲེལ་ཁམས་ལག་པའིན་འཀའུངས་འཐོན་ཐང་གི་དོན་ལ་བལྟ་ཐོབ"
 
 #: templates/mfa/recovery_codes/index.html:45
 msgid "Unused codes"
@@ -2427,7 +2476,8 @@ msgid ""
 "below with your authenticator app. Then, input the verification code "
 "generated by the app below."
 msgstr ""
-"གཉིས་ཀྱི་བདག་བརྟག་གིས་འཀའུངས་བསྐྱབ་གི་དོན་ལ་ བདག་བརྟག་འབྲེལ་ཕྲིས་བལྟ་བར་འོག་གི་ QR ཀོཊ་སྐན་གནང་ "
+"གཉིས་ཀྱི་བདག་བརྟག་གིས་འཀའུངས་བསྐྱབ་གི་དོན་ལ་ "
+"བདག་བརྟག་འབྲེལ་ཕྲིས་བལྟ་བར་འོག་གི་ QR ཀོཊ་སྐན་གནང་ "
 "དེ་ནས་འབྲེལ་ཕྲིས་ཀྱིས་གསར་བསྐྲུན་བཞོས་པའི་བདག་བརྟག་ཀོཊ་བརིས་གནང"
 
 #: templates/mfa/totp/activate_form.html:17
@@ -2459,7 +2509,8 @@ msgstr "ཀོཊ་སྐན་མི་ཐོབ?"
 msgid ""
 "You can store this secret and use it to reinstall your authenticator app at "
 "a later time."
-msgstr "གསང་བ་འདི་བཞག་བར་རྗེས་ལ་བདག་བརྟག་འབྲེལ་ཕྲིས་བསྐྱར་བཞག་གི་དོན་ལ་བལྟ་ཐོབ"
+msgstr ""
+"གསང་བ་འདི་བཞག་བར་རྗེས་ལ་བདག་བརྟག་འབྲེལ་ཕྲིས་བསྐྱར་བཞག་གི་དོན་ལ་བལྟ་ཐོབ"
 
 #: templates/mfa/totp/activate_form.html:74
 msgid "Authenticator secret"
@@ -2467,9 +2518,10 @@ msgstr "བདག་བརྟག་གསང་བ"
 
 #: templates/mfa/totp/activate_form.html:81
 msgid ""
-"Enter this code manually in your authenticator app if you cannot scan the QR "
-"code."
-msgstr "QR ཀོཊ་སྐན་མི་ཐོབ་པའིན་ བདག་བརྟག་འབྲེལ་ཕྲིས་ནང་ཀོཊ་འདི་ལག་ཐབས་བརིས་གནང"
+"Enter this code manually in your authenticator app if you cannot scan the QR"
+" code."
+msgstr ""
+"QR ཀོཊ་སྐན་མི་ཐོབ་པའིན་ བདག་བརྟག་འབྲེལ་ཕྲིས་ནང་ཀོཊ་འདི་ལག་ཐབས་བརིས་གནང"
 
 #: templates/mfa/totp/activate_form.html:89
 msgid "Enter Verification Code"
@@ -2481,11 +2533,11 @@ msgstr "བདག་པོའི་སལོབ"
 
 #: templates/mfa/totp/activate_form.html:138
 msgid ""
-"Keep your authenticator app secure and backed up. If you lose access to your "
-"device, you can use recovery codes to regain access to your account."
+"Keep your authenticator app secure and backed up. If you lose access to your"
+" device, you can use recovery codes to regain access to your account."
 msgstr ""
-"བདག་བརྟག་འབྲེལ་ཕྲིས་བདག་པོ་དང་བསྐྱར་བཞག་བར་བཞག་གནང་ འབྲེལ་ཁམས་འཐོན་ཐང་ལག་པའིན་ བསྐྱར་གསོ་ཀོཊ་"
-"བལྟ་བར་འཀའུངས་འཐོན་ཐང་བསྐྱར་ཐོབ"
+"བདག་བརྟག་འབྲེལ་ཕྲིས་བདག་པོ་དང་བསྐྱར་བཞག་བར་བཞག་གནང་ "
+"འབྲེལ་ཁམས་འཐོན་ཐང་ལག་པའིན་ བསྐྱར་གསོ་ཀོཊ་བལྟ་བར་འཀའུངས་འཐོན་ཐང་བསྐྱར་ཐོབ"
 
 #: templates/mfa/totp/deactivate_form.html:12
 msgid ""
@@ -2509,12 +2561,13 @@ msgstr "བྲའུསར་ཡིད་བྲལ་སྒྲིག་གཞི
 msgid ""
 "If you choose to trust this browser, you will not be asked for a "
 "verification code the next time you sign in."
-msgstr "བྲའུསར་འདི་ཡིད་བྲལ་གནང་པའིན་ འོག་ལོག་གིན་འབད་སྐབས་བདག་བརྟག་ཀོཊ་འདྲི་མི་ཞུ"
+msgstr ""
+"བྲའུསར་འདི་ཡིད་བྲལ་གནང་པའིན་ འོག་ལོག་གིན་འབད་སྐབས་བདག་བརྟག་ཀོཊ་འདྲི་མི་ཞུ"
 
 #: templates/mfa/trust.html:60
 #, python-format
 msgid "Trust for %(period)s"
-msgstr "%(period)s གི་དོན་ལ་ཡིད་བྲལ"
+msgstr "%(period)s གི་རིང་ལ་ཡིད་རྟེན་གནང"
 
 #: templates/mfa/trust.html:70
 msgid "Don't Trust"
@@ -2530,8 +2583,8 @@ msgid ""
 "authentication for future logins. Only trust devices you own and use "
 "regularly."
 msgstr ""
-"བྲའུསར་འདི་ཡིད་བྲལ་གིས་འབྲེལ་ཁམས་དྲན་གནང་བར་མ་འོངས་གི་ལོག་གིན་གཉིས་ཀྱི་བདག་བརྟག་བཀག་གནང་ ཁྱོད་ཀྱི་"
-"དང་གཏང་སརོལ་བལྟ་པའི་འབྲེལ་ཁམས་གཅིག་ཡིད་བྲལ་གནང"
+"བྲའུསར་འདི་ཡིད་བྲལ་གིས་འབྲེལ་ཁམས་དྲན་གནང་བར་མ་འོངས་གི་ལོག་གིན་གཉིས་ཀྱི་བདག་བརྟག་བཀག་གནང་"
+" ཁྱོད་ཀྱི་དང་གཏང་སརོལ་བལྟ་པའི་འབྲེལ་ཁམས་གཅིག་ཡིད་བྲལ་གནང"
 
 #: templates/navbar.html:15 templates/navbar.html:216
 msgid "Home"
@@ -2546,10 +2599,9 @@ msgstr "དུས་ཚོད་ཕྱག་ལེབ"
 #: templates/promapp/global_schedule_calendar.html:98
 #: templates/promapp/schedule_statistics.html:5
 #: templates/promapp/schedule_statistics.html:11
-#, fuzzy
 #| msgid "System Statistics"
 msgid "Statistics"
-msgstr "རབ་གནས་ཀྱི་གྲངས་ཀི་ཞིབ་འཇུགས"
+msgstr "གྲངས་འཛིན"
 
 #: templates/navbar.html:26 templates/navbar.html:226
 msgid "Instruments"
@@ -2617,7 +2669,7 @@ msgstr "འདྲི་ཞུའི་ལན་ཕྱིར་བཚོན"
 #: templates/patientapp/project_list.html:10
 #: templates/promapp/questionnaire_export_patient_list.html:71
 msgid "Projects"
-msgstr ""
+msgstr "ལས་གཞི"
 
 #: templates/navbar.html:103 templates/navbar.html:289
 msgid "Admin"
@@ -2630,7 +2682,7 @@ msgstr "ཡིག་ཚགས"
 #: templates/navbar.html:110 templates/navbar.html:296
 #: templates/patientapp/partials/patient_portal_plots.html:141
 msgid "Complete a Questionnaire"
-msgstr "འདྲི་ཞུ་མཐུད་གནང"
+msgstr "འདྲི་ཞུ་ཞིག་བསྒྲུབས"
 
 #: templates/navbar.html:137 templates/navbar.html:307
 msgid "Account Settings"
@@ -2673,12 +2725,14 @@ msgstr "ནད་བརྟག་བསུབ་གནང"
 
 #: templates/patientapp/diagnosis_confirm_delete.html:20
 msgid ""
-"Are you sure you want to delete this diagnosis? This action cannot be undone."
+"Are you sure you want to delete this diagnosis? This action cannot be "
+"undone."
 msgstr "ནད་བརྟག་འདི་བསུབ་གཏན་ཁ་ཡིན་ན? བྱའ་འདི་བསྐྱར་མི་ཐོབ"
 
 #: templates/patientapp/diagnosis_form.html:62
 msgid ""
-"Opens in a new tab. After adding, refresh this page to see the new diagnosis."
+"Opens in a new tab. After adding, refresh this page to see the new "
+"diagnosis."
 msgstr "ཏེབ་གསར་པ་ནང་ཕྱེ་གནང་ བཚུགས་རྗེས་ནད་གསར་པ་མཐོང་གི་དོན་ལ་ཕྱག་གསར་གནང"
 
 #: templates/patientapp/diagnosis_form.html:73
@@ -2699,11 +2753,11 @@ msgstr "ནད་བརྟག་རིགས་གསར་པ་བཚུགས
 
 #: templates/patientapp/diagnosislist_form.html:14
 msgid ""
-"Add a new diagnosis type to the system. This will be available for selection "
-"when adding patient diagnoses."
+"Add a new diagnosis type to the system. This will be available for selection"
+" when adding patient diagnoses."
 msgstr ""
-"རབ་གནས་ལ་ནད་བརྟག་རིགས་གསར་པ་བཚུགས་གནང་ ང་གསོ་བའི་ནད་བརྟག་བཚུགས་སྐབས་གཏོགས་གི་དོན་ལ་ཡོད་"
-"གནང"
+"རབ་གནས་ལ་ནད་བརྟག་རིགས་གསར་པ་བཚུགས་གནང་ "
+"ང་གསོ་བའི་ནད་བརྟག་བཚུགས་སྐབས་གཏོགས་གི་དོན་ལ་ཡོད་གནང"
 
 #: templates/patientapp/diagnosislist_form.html:32
 msgid "Add Diagnosis Type"
@@ -2800,7 +2854,7 @@ msgstr "ཁྱོད་ཀྱི་ལན"
 
 #: templates/patientapp/partials/patient_portal_plots.html:83
 msgid "Threshold line (if available)"
-msgstr "བར་ཁྱམས་ཀྱི་ཐིག (ཡོད་པའིན)"
+msgstr "བར་ཁྱམས་ཐིག (ཡོད་ན)"
 
 #: templates/patientapp/partials/patient_portal_plots.html:87
 msgid "Normal range (if available)"
@@ -2823,8 +2877,8 @@ msgid ""
 "You haven't responded to the selected items yet, or try selecting different "
 "items to view your response trends."
 msgstr ""
-"ཁྱོད་ཀྱིས་གཏོགས་ཞིག་པའི་དོན་ཚན་ལ་ད་ལྟ་ལན་བརིས་མ་ཞིག་ ལན་གི་འགྲོ་རིམ་བལྟ་གི་དོན་ལ་དོན་ཚན་གཞན་"
-"གཏོགས་གནང"
+"ཁྱོད་ཀྱིས་གཏོགས་ཞིག་པའི་དོན་ཚན་ལ་ད་ལྟ་ལན་བརིས་མ་ཞིག་ "
+"ལན་གི་འགྲོ་རིམ་བལྟ་གི་དོན་ལ་དོན་ཚན་གཞན་གཏོགས་གནང"
 
 #: templates/patientapp/partials/patient_portal_plots.html:132
 msgid "No response data yet"
@@ -2971,7 +3025,7 @@ msgstr "མཐུད་གི"
 #: templates/promapp/my_questionnaire_list.html:139
 #: templates/promapp/my_questionnaire_list.html:188
 msgid "Completed"
-msgstr "མཐུད་ཞིག"
+msgstr "བསྒྲུབས་ཟིན"
 
 #: templates/patientapp/patient_detail.html:207
 #: templates/promapp/components/patient_info_card.html:151
@@ -3130,7 +3184,7 @@ msgstr "འབྲས་བུ་གཞན་བཇུག་གི..."
 
 #: templates/patientapp/patient_portal.html:20
 msgid "Welcome"
-msgstr "བརོ་བསུ་ལེགསོ"
+msgstr "བསུ་ལེགས"
 
 #: templates/patientapp/patient_portal.html:22
 msgid "ID"
@@ -3143,7 +3197,7 @@ msgstr "ཐོ་སྐྱོན་ཞིག"
 
 #: templates/patientapp/patient_portal.html:37
 msgid "Complete Questionnaires"
-msgstr "འདྲི་ཞུ་མཐུད་གནང"
+msgstr "འདྲི་ཞུ་བསྒྲུབས"
 
 #: templates/patientapp/patient_portal.html:47
 msgid "Available Questionnaires"
@@ -3155,7 +3209,7 @@ msgstr "ཐམས་ཅད་བལྟ"
 
 #: templates/patientapp/patient_portal.html:77
 msgid "No questionnaires available"
-msgstr "འདྲི་ཞུ་ཡོད་མེད"
+msgstr "འདྲི་ཞུ་གང་ཡང་མེད"
 
 #: templates/patientapp/patient_portal.html:92
 msgid "Clinical Information"
@@ -3297,8 +3351,8 @@ msgstr "བདག་པོའི་གཞི་གཏམ"
 #: templates/patientapp/patient_project_confirm_delete.html:72
 #, fuzzy
 #| msgid ""
-#| "Are you sure you want to delete this treatment type? This action cannot "
-#| "be undone."
+#| "Are you sure you want to delete this treatment type? This action cannot be "
+#| "undone."
 msgid ""
 "This action will remove the patient from the project. This action cannot be "
 "undone."
@@ -3549,8 +3603,8 @@ msgstr "ང་གསོ་བའི་འདྲི་ཞུ་གི་དོན
 #: templates/patientapp/redcap/redcap_dashboard.html:171
 msgid ""
 "Map REDCap study IDs to SATHI patients and match questionnaire submissions "
-"to REDCap events/instances. This step requires form mappings to be completed "
-"first."
+"to REDCap events/instances. This step requires form mappings to be completed"
+" first."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_dashboard.html:177
@@ -3639,7 +3693,8 @@ msgstr "ཀོཊ་ཕབ་ལེན"
 
 #: templates/patientapp/redcap/redcap_export.html:55
 msgid ""
-"No form mappings configured yet. Please set up form and field mappings first."
+"No form mappings configured yet. Please set up form and field mappings "
+"first."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:63
@@ -3706,8 +3761,8 @@ msgstr "གཏོགས་ཞིག"
 
 #: templates/patientapp/redcap/redcap_export.html:112
 msgid ""
-"No patients with a REDCap study ID mapping found. Please assign study IDs on "
-"the Patient IDs page first."
+"No patients with a REDCap study ID mapping found. Please assign study IDs on"
+" the Patient IDs page first."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:116
@@ -3722,8 +3777,8 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:130
 msgid ""
-"Download a CSV file formatted for REDCap import. You will upload it manually "
-"in REDCap."
+"Download a CSV file formatted for REDCap import. You will upload it manually"
+" in REDCap."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:142
@@ -3793,10 +3848,9 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:186
 #: templates/promapp/questionnaire_response.html:586
-#, fuzzy
 #| msgid "End Date"
 msgid "Date"
-msgstr "མཐའ་ཚེས"
+msgstr "ཚེས་ཉིན"
 
 #: templates/patientapp/redcap/redcap_export.html:187
 #, fuzzy
@@ -3964,8 +4018,7 @@ msgstr "MFA སྒྲིག་གཞི་ལ་ལོག"
 #, python-format
 msgid ""
 "\n"
-"          You are about to delete the mapping between <strong>%(form_name)s</"
-"strong> and <strong>%(questionnaire_name)s</strong>.\n"
+"          You are about to delete the mapping between <strong>%(form_name)s</strong> and <strong>%(questionnaire_name)s</strong>.\n"
 "        "
 msgstr ""
 
@@ -4018,8 +4071,8 @@ msgstr ""
 #: templates/patientapp/redcap/redcap_form_mapping_form.html:48
 msgid ""
 "When a form is part of an event, repeating, or in a repeating event, the "
-"system cannot automatically determine which questionnaire submission maps to "
-"which REDCap instance. Setting this field allows the system to compare the "
+"system cannot automatically determine which questionnaire submission maps to"
+" which REDCap instance. Setting this field allows the system to compare the "
 "questionnaire submission date against an existing date already recorded in "
 "REDCap (e.g. a visit date in another form) and suggest the closest match "
 "automatically. This is optional — you can still assign matches manually."
@@ -4093,8 +4146,8 @@ msgstr "འདྲི་ཞུའི་ལན་ཕྱིར་བཚོན"
 
 #: templates/patientapp/redcap/redcap_form_mappings.html:36
 msgid ""
-"REDCap metadata has not been fetched yet. Go back and click 'Fetch Metadata' "
-"to load forms and fields from REDCap before adding mappings."
+"REDCap metadata has not been fetched yet. Go back and click 'Fetch Metadata'"
+" to load forms and fields from REDCap before adding mappings."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_form_mappings.html:52
@@ -4143,8 +4196,8 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_form_mappings.html:124
 msgid ""
-"No field mappings configured. Data export will not include any questionnaire "
-"responses."
+"No field mappings configured. Data export will not include any questionnaire"
+" responses."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_form_mappings.html:126
@@ -4213,8 +4266,7 @@ msgstr "དེས་བོརཊ་ལ་ལོག"
 #, python-format
 msgid ""
 "\n"
-"          You are about to delete the configuration for <strong>%(url)s</"
-"strong>.\n"
+"          You are about to delete the configuration for <strong>%(url)s</strong>.\n"
 "        "
 msgstr ""
 
@@ -4282,9 +4334,7 @@ msgstr "འགྲོ་བསྐུར་ཚས་གྲངས"
 #, python-format
 msgid ""
 "\n"
-"          You are about to clear <strong>%(count)s</strong> saved submission "
-"match(es) for patient <strong>%(patient_name)s</strong> (ID: "
-"%(patient_id)s).\n"
+"          You are about to clear <strong>%(count)s</strong> saved submission match(es) for patient <strong>%(patient_name)s</strong> (ID: %(patient_id)s).\n"
 "        "
 msgstr ""
 
@@ -4390,8 +4440,8 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_match_submissions.html:98
 msgid ""
-"Auto-suggestions unavailable. You may enter instance numbers manually or use "
-"sequential assignment."
+"Auto-suggestions unavailable. You may enter instance numbers manually or use"
+" sequential assignment."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_match_submissions.html:105
@@ -4509,8 +4559,7 @@ msgstr ""
 #, python-format
 msgid ""
 "\n"
-"          You are about to clear the REDCap study ID mapping for patient "
-"<strong>%(patient_name)s</strong> (ID: %(patient_id)s).\n"
+"          You are about to clear the REDCap study ID mapping for patient <strong>%(patient_name)s</strong> (ID: %(patient_id)s).\n"
 "        "
 msgstr ""
 
@@ -4590,9 +4639,9 @@ msgstr "འགྲོ་བསྐུར་ཚས་གྲངས"
 #: templates/patientapp/redcap/redcap_patient_ids.html:71
 msgid ""
 "Shows how many questionnaire submissions are linked to REDCap instances. 'X "
-"of Y matched' means X submissions are linked to specific REDCap events/"
-"instances out of Y total submissions. Click 'Match Submissions' to link "
-"remaining submissions."
+"of Y matched' means X submissions are linked to specific REDCap "
+"events/instances out of Y total submissions. Click 'Match Submissions' to "
+"link remaining submissions."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_patient_ids.html:79
@@ -4748,8 +4797,8 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_patient_ids.html:391
 msgid ""
-"The following auto-matched patient IDs will be saved to the database. Please "
-"review before confirming."
+"The following auto-matched patient IDs will be saved to the database. Please"
+" review before confirming."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_patient_ids.html:413
@@ -4941,14 +4990,15 @@ msgstr ""
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:162
 msgid ""
 "The system uses this existing REDCap date field to automatically suggest "
-"which questionnaire submission maps to which event or instance, by comparing "
-"dates. Optional — you can still assign matches manually."
+"which questionnaire submission maps to which event or instance, by comparing"
+" dates. Optional — you can still assign matches manually."
 msgstr ""
 
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:75
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:168
 msgid ""
-"May belong to a different form — resolved automatically from REDCap metadata."
+"May belong to a different form — resolved automatically from REDCap "
+"metadata."
 msgstr ""
 
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:90
@@ -4979,7 +5029,8 @@ msgstr "བཅོས་ཐབས་བསུབ་གནང"
 
 #: templates/patientapp/treatment_confirm_delete.html:26
 msgid ""
-"Are you sure you want to delete this treatment? This action cannot be undone."
+"Are you sure you want to delete this treatment? This action cannot be "
+"undone."
 msgstr "བཅོས་ཐབས་འདི་བསུབ་གཏན་ཁ་ཡིན་ན? བྱའ་འདི་བསྐྱར་མི་ཐོབ"
 
 #: templates/patientapp/treatment_form.html:64
@@ -5155,11 +5206,11 @@ msgstr "སལོབ"
 #: templates/promapp/components/aggregation_metadata_card.html:89
 msgid ""
 "Try selecting 'Date of Registration' as the start date reference, or adjust "
-"the population filters to include more patients with the selected start date "
-"type."
+"the population filters to include more patients with the selected start date"
+" type."
 msgstr ""
-"འགོ་བརཚམས་ཚེས་གི་ཚེས་རིགས་'ཐོ་སྐྱོན་གི་ཚེས' གཏོགས་བལྟ་གནང་ བར་མི་འབོར་སཞིང་བརཇེ་བར་ང་གསོ་བ་གཞན་"
-"བཚུགས་གནང"
+"འགོ་བརཚམས་ཚེས་གི་ཚེས་རིགས་'ཐོ་སྐྱོན་གི་ཚེས' གཏོགས་བལྟ་གནང་ "
+"བར་མི་འབོར་སཞིང་བརཇེ་བར་ང་གསོ་བ་གཞན་བཚུགས་གནང"
 
 #: templates/promapp/components/aggregation_metadata_card.html:116
 msgid "With Data"
@@ -5174,17 +5225,20 @@ msgid ""
 "Try extending the time range, adjusting the submission date filter, or "
 "selecting a different questionnaire to include more responses in the "
 "aggregation."
-msgstr "དུས་ཚོད་རེནཇ་བརཊང་གནང་ བར་བསདུས་ནང་ལན་གཞན་བཚུགས་གི་དོན་ལ་འདྲི་ཞུ་གཞན་གཏོགས་གནང"
+msgstr ""
+"དུས་ཚོད་རེནཇ་བརཊང་གནང་ "
+"བར་བསདུས་ནང་ལན་གཞན་བཚུགས་གི་དོན་ལ་འདྲི་ཞུ་གཞན་གཏོགས་གནང"
 
 #: templates/promapp/components/aggregation_metadata_card.html:139
 #, fuzzy
 #| msgid ""
-#| "Individual results are shown with aggregated data from similar patients "
-#| "for comparison"
+#| "Individual results are shown with aggregated data from similar patients for "
+#| "comparison"
 msgid ""
 "Individual results are shown with aggregated data from similar patients for "
 "comparison. Detailed statistics will appear as plots load."
-msgstr "བསདུར་གི་དོན་ལ་ང་གསོ་བ་འདྲ་མཐུན་གི་བསདུས་གཞི་རྟེན་དང་བཅས་པའི་འབྲས་བུ་བསྟན"
+msgstr ""
+"བསདུར་གི་དོན་ལ་ང་གསོ་བ་འདྲ་མཐུན་གི་བསདུས་གཞི་རྟེན་དང་བཅས་པའི་འབྲས་བུ་བསྟན"
 
 #: templates/promapp/components/aggregation_metadata_card.html:152
 #: templates/promapp/components/aggregation_metadata_card.html:157
@@ -5212,7 +5266,8 @@ msgstr " རི་མོ་སྟེང་ལ་ཐིག་ཐིག་དང�
 msgid ""
 "Individual results are shown with aggregated data from similar patients for "
 "comparison"
-msgstr "བསདུར་གི་དོན་ལ་ང་གསོ་བ་འདྲ་མཐུན་གི་བསདུས་གཞི་རྟེན་དང་བཅས་པའི་འབྲས་བུ་བསྟན"
+msgstr ""
+"བསདུར་གི་དོན་ལ་ང་གསོ་བ་འདྲ་མཐུན་གི་བསདུས་གཞི་རྟེན་དང་བཅས་པའི་འབྲས་བུ་བསྟན"
 
 #: templates/promapp/components/aggregation_metadata_card.html:200
 #: templates/promapp/questionnaire_response.html:618
@@ -5382,7 +5437,8 @@ msgstr "གཞི་བརཇོད་གཞན་གི་འགྲོ་འབ
 msgid ""
 "Other construct scores show all construct scores which are not part of the "
 "topline results."
-msgstr "གཞི་བརཇོད་གཞན་གི་འགྲོ་འབྲས་ཀྱིས་གཏསོ་བོའི་འབྲས་བུ་མིན་པའི་གཞི་བརཇོད་འགྲོ་འབྲས་ཐམས་ཅད་བསྟན"
+msgstr ""
+"གཞི་བརཇོད་གཞན་གི་འགྲོ་འབྲས་ཀྱིས་གཏསོ་བོའི་འབྲས་བུ་མིན་པའི་གཞི་བརཇོད་འགྲོ་འབྲས་ཐམས་ཅད་བསྟན"
 
 #: templates/promapp/components/construct_scores_section.html:130
 msgid "No construct scores available."
@@ -5553,7 +5609,8 @@ msgstr "འགྲོ་འབྲས་ཐིག:"
 msgid ""
 "Scores are represented as a line plot joining the scores at each time point "
 "for a given patient."
-msgstr "ང་གསོ་བ་གཅིག་གི་དུས་ཚོད་ཐིག་རེ་རེ་ལ་འགྲོ་འབྲས་མཐུད་པའི་ཐིག་རི་མོ་གིས་བསྟན"
+msgstr ""
+"ང་གསོ་བ་གཅིག་གི་དུས་ཚོད་ཐིག་རེ་རེ་ལ་འགྲོ་འབྲས་མཐུད་པའི་ཐིག་རི་མོ་གིས་བསྟན"
 
 #: templates/promapp/components/help_card.html:78
 msgid "Points:"
@@ -5562,11 +5619,11 @@ msgstr "ཐིག:"
 #: templates/promapp/components/help_card.html:78
 msgid ""
 "Black solid circles representing the actual scores for each time point. You "
-"can hover over the point to see the actual score value at that specific time "
-"point along with the date on which the response was provided."
+"can hover over the point to see the actual score value at that specific time"
+" point along with the date on which the response was provided."
 msgstr ""
-"དུས་ཚོད་ཐིག་རེ་རེ་གི་དངོས་འགྲོ་འབྲས་བསྟན་པའི་ནག་པོ་གོར་གོར་ ཐིག་སྟེང་ལ་འགྲོ་འབྲས་དང་ལན་བྲིས་པའི་ཚེས་"
-"བལྟ་ཐོབ"
+"དུས་ཚོད་ཐིག་རེ་རེ་གི་དངོས་འགྲོ་འབྲས་བསྟན་པའི་ནག་པོ་གོར་གོར་ "
+"ཐིག་སྟེང་ལ་འགྲོ་འབྲས་དང་ལན་བྲིས་པའི་ཚེས་བལྟ་ཐོབ"
 
 #: templates/promapp/components/help_card.html:84
 msgid "Threshold Score Line:"
@@ -5579,8 +5636,10 @@ msgid ""
 "others, scores below the threshold indicate improvement (e.g., symptom "
 "severity). This is represented as a straight line in the plot."
 msgstr ""
-"གསོ་བའི་དོན་དམ་བར་ཁྱམས་ཡིན་ གཞི་བརཇོད་འགའི་བར་ཁྱམས་སྟེང་གི་འགྲོ་འབྲས་ཀྱིས་ཡག་པོ་བསྟན་ གཞན་གི་བར་"
-"ཁྱམས་འོག་གི་འགྲོ་འབྲས་ཀྱིས་ཡག་པོ་བསྟན་ རི་མོ་ནང་ཐིག་དྲང་པོ་གིས་བསྟན"
+"གསོ་བའི་དོན་དམ་བར་ཁྱམས་ཡིན་ "
+"གཞི་བརཇོད་འགའི་བར་ཁྱམས་སྟེང་གི་འགྲོ་འབྲས་ཀྱིས་ཡག་པོ་བསྟན་ "
+"གཞན་གི་བར་ཁྱམས་འོག་གི་འགྲོ་འབྲས་ཀྱིས་ཡག་པོ་བསྟན་ "
+"རི་མོ་ནང་ཐིག་དྲང་པོ་གིས་བསྟན"
 
 #: templates/promapp/components/help_card.html:90
 msgid "Normative Score Line:"
@@ -5588,12 +5647,13 @@ msgstr "གཏང་སརོལ་འགྲོ་འབྲས་ཐིག:"
 
 #: templates/promapp/components/help_card.html:90
 msgid ""
-"This represents the population mean score for the construct. For example, in "
-"the EORTC QLQ C30, the normative score for Global Health Status is 61.3, and "
-"for the CX24 Symptom Experience, it is 22.1."
+"This represents the population mean score for the construct. For example, in"
+" the EORTC QLQ C30, the normative score for Global Health Status is 61.3, "
+"and for the CX24 Symptom Experience, it is 22.1."
 msgstr ""
-"གཞི་བརཇོད་གི་མི་འབོར་བར་མ་འགྲོ་འབྲས་བསྟན་ དཔེར་ན་ EORTC QLQ C30 ནང་Global Health "
-"Status གི་གཏང་སརོལ་འགྲོ་འབྲས་ 61.3 ཡིན་ དང་ CX24 Symptom Experience གི་དོན་ལ་ 22.1 ཡིན"
+"གཞི་བརཇོད་གི་མི་འབོར་བར་མ་འགྲོ་འབྲས་བསྟན་ དཔེར་ན་ EORTC QLQ C30 ནང་Global "
+"Health Status གི་གཏང་སརོལ་འགྲོ་འབྲས་ 61.3 ཡིན་ དང་ CX24 Symptom Experience "
+"གི་དོན་ལ་ 22.1 ཡིན"
 
 #: templates/promapp/components/help_card.html:96
 msgid "Normative score standard deviation bands:"
@@ -5613,8 +5673,8 @@ msgid ""
 "Dashed gray lines representing scores from other similar patients in the "
 "system used to generate the aggregated line plot. These are patient "
 "responses for the same construct and have been calculated to ensure that "
-"time intervals match. For example data of all patients who have responded at "
-"three months from their start of treamtent will be aggregated together "
+"time intervals match. For example data of all patients who have responded at"
+" three months from their start of treamtent will be aggregated together "
 "irrespective of the actual start dates. You can select the type of date to "
 "limit the aggregation further in the filters section above. Doing this will "
 "ensure that data of patients who have that particular date type available "
@@ -5623,9 +5683,10 @@ msgid ""
 "adjuvant radiotherapy and data of other patients will be excluded from "
 "calculation of the aggregated line plot."
 msgstr ""
-"རབ་གནས་ནང་ང་གསོ་བ་འདྲ་མཐུན་གི་འགྲོ་འབྲས་བསྟན་པའི་སྐྱ་ཐིག་ཐིག་ བསདུས་ཐིག་རི་མོ་གསར་བསྐྲུན་གི་དོན་ལ་"
-"བལྟ་ཞིག་ ང་གསོ་བ་གཅིག་གི་གཞི་བརཇོད་གི་དོན་ལ་ལན་ཡིན་དང་དུས་ཚོད་བར་ཐག་མཐུན་པའི་དོན་ལ་རཚིས་ཞིག་ "
-"སཞིང་བྱའ་རིམ་ནང་བསདུས་བར་ཁྱམས་གི་དོན་ལ་ཚེས་རིགས་གཏོགས་ཐོབ"
+"རབ་གནས་ནང་ང་གསོ་བ་འདྲ་མཐུན་གི་འགྲོ་འབྲས་བསྟན་པའི་སྐྱ་ཐིག་ཐིག་ "
+"བསདུས་ཐིག་རི་མོ་གསར་བསྐྲུན་གི་དོན་ལ་བལྟ་ཞིག་ "
+"ང་གསོ་བ་གཅིག་གི་གཞི་བརཇོད་གི་དོན་ལ་ལན་ཡིན་དང་དུས་ཚོད་བར་ཐག་མཐུན་པའི་དོན་ལ་རཚིས་ཞིག་"
+" སཞིང་བྱའ་རིམ་ནང་བསདུས་བར་ཁྱམས་གི་དོན་ལ་ཚེས་རིགས་གཏོགས་ཐོབ"
 
 #: templates/promapp/components/help_card.html:109
 msgid "Error bars:"
@@ -5640,8 +5701,9 @@ msgid ""
 "calculated after you select the corresponding option in the filter section "
 "above."
 msgstr ""
-"བསདུས་འགྲོ་འབྲས་མཐ་ལ་སྐྱ་བར་ཀྱིས་ནོར་བར་བསྟན་ ནོར་བར་འདི་གཏང་སརོལ་བར་ཐག་བར་ IQR བར་ 95%% "
-"ཡིད་བརལ་བར་ཐག་བསྟན་ཐོབ་ སཞིང་བྱའ་རིམ་ནང་གཏོགས་མཐུན་གི་བྱའ་གཏོགས་རྗེས་རཚིས་གནང"
+"བསདུས་འགྲོ་འབྲས་མཐ་ལ་སྐྱ་བར་ཀྱིས་ནོར་བར་བསྟན་ ནོར་བར་འདི་གཏང་སརོལ་བར་ཐག་བར་ "
+"IQR བར་ 95%% ཡིད་བརལ་བར་ཐག་བསྟན་ཐོབ་ "
+"སཞིང་བྱའ་རིམ་ནང་གཏོགས་མཐུན་གི་བྱའ་གཏོགས་རྗེས་རཚིས་གནང"
 
 #: templates/promapp/components/help_card.html:115
 msgid "Treatment and diagnosis date indicators:"
@@ -5652,8 +5714,7 @@ msgid ""
 "Dashed vertical lines indicating important medical events if selected by "
 "clicking the checkboxes in the patient information section below."
 msgstr ""
-"འོག་གི་ང་གསོ་བའི་གནས་ཚུལ་བྱའ་རིམ་ནང་བརྟག་གཏོགས་གིས་གཏོགས་ཞིག་པའིན་གསོ་བའི་ཁྱད་གནས་དོན་དམ་བསྟན་"
-"པའི་ཐིག་ཐིག"
+"འོག་གི་ང་གསོ་བའི་གནས་ཚུལ་བྱའ་རིམ་ནང་བརྟག་གཏོགས་གིས་གཏོགས་ཞིག་པའིན་གསོ་བའི་ཁྱད་གནས་དོན་དམ་བསྟན་པའི་ཐིག་ཐིག"
 
 #: templates/promapp/components/help_card.html:122
 msgid "Status Indicators:"
@@ -5697,8 +5758,8 @@ msgid ""
 "outcomes. The color of this line changes based on the type of date being "
 "selected."
 msgstr ""
-"ཡག་པོའི་ཕྱོགས: བར་མ་ལ་ཉེ་པོའི་འགྲོ་འབྲས་ཀྱིས་འབྲས་བུ་ཡག་པོ་བསྟན་ ཐིག་འདིའི་ཚོན་ནི་གཏོགས་ཞིག་པའི་ཚེས་"
-"རིགས་གིས་བརཇེ"
+"ཡག་པོའི་ཕྱོགས: བར་མ་ལ་ཉེ་པོའི་འགྲོ་འབྲས་ཀྱིས་འབྲས་བུ་ཡག་པོ་བསྟན་ "
+"ཐིག་འདིའི་ཚོན་ནི་གཏོགས་ཞིག་པའི་ཚེས་རིགས་གིས་བརཇེ"
 
 #: templates/promapp/components/help_card.html:154
 msgid "Format:"
@@ -6091,11 +6152,11 @@ msgstr "བཚོལ"
 #: templates/promapp/components/topline_vertical_tabs.html:10
 msgid ""
 "Topline results show all construct scores which require attention as they "
-"have significantly worsened than before or they are worse than the threshold "
-"or normative score values."
+"have significantly worsened than before or they are worse than the threshold"
+" or normative score values."
 msgstr ""
-"གཏསོ་བོའི་འབྲས་བུ་ཀྱིས་སེམས་དགོས་པའི་གཞི་བརཇོད་འགྲོ་འབྲས་ཐམས་ཅད་བསྟན་ འདི་ཀྱིས་སྔོན་ལས་དམན་སོང་བར་"
-"བར་ཁྱམས་བར་གཏང་སརོལ་འགྲོ་འབྲས་ལས་དམན་པོ་ཡིན"
+"གཏསོ་བོའི་འབྲས་བུ་ཀྱིས་སེམས་དགོས་པའི་གཞི་བརཇོད་འགྲོ་འབྲས་ཐམས་ཅད་བསྟན་ "
+"འདི་ཀྱིས་སྔོན་ལས་དམན་སོང་བར་བར་ཁྱམས་བར་གཏང་སརོལ་འགྲོ་འབྲས་ལས་དམན་པོ་ཡིན"
 
 #: templates/promapp/components/topline_results_section.html:54
 msgid "Clinical Significance:"
@@ -6166,11 +6227,11 @@ msgstr "ལན་དགོས་པའི་མཞད་བར་དོན་ཚ
 
 #: templates/promapp/construct_equation_form.html:46
 msgid ""
-"The minimum number of items that must be answered to calculate the score for "
-"this construct scale. Set to 0 if there is no minimum requirement."
+"The minimum number of items that must be answered to calculate the score for"
+" this construct scale. Set to 0 if there is no minimum requirement."
 msgstr ""
-"གཞི་བརཇོད་འཚད་པ་འདིའི་འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་ལན་དགོས་པའི་མཞད་བར་དོན་ཚན་གྲངས་ མཞད་བར་བར་"
-"ཁྱམས་མེད་པའིན་ 0 བཞག་གནང"
+"གཞི་བརཇོད་འཚད་པ་འདིའི་འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་ལན་དགོས་པའི་མཞད་བར་དོན་ཚན་གྲངས་"
+" མཞད་བར་བར་ཁྱམས་མེད་པའིན་ 0 བཞག་གནང"
 
 #: templates/promapp/construct_equation_form.html:53
 msgid "Scale Equation"
@@ -6187,8 +6248,8 @@ msgid ""
 "There are no items in this scale that can be used in equations. Please add "
 "items to the scale before creating an equation."
 msgstr ""
-"འཚད་པ་འདི་ནང་རཚིས་བརཇོད་ནང་བལྟ་ཐོབ་པའི་དོན་ཚན་མེད་ རཚིས་བརཇོད་གསར་གནང་སྔོན་ལ་འཚད་པ་ནང་དོན་"
-"ཚན་བཚུགས་གནང"
+"འཚད་པ་འདི་ནང་རཚིས་བརཇོད་ནང་བལྟ་ཐོབ་པའི་དོན་ཚན་མེད་ "
+"རཚིས་བརཇོད་གསར་གནང་སྔོན་ལ་འཚད་པ་ནང་དོན་ཚན་བཚུགས་གནང"
 
 #: templates/promapp/construct_equation_form.html:89
 msgid "Add items to the scale first"
@@ -6273,7 +6334,8 @@ msgid ""
 "Multiple conditions with elif: if condition1 then value1 elif condition2 "
 "then value2 else value3"
 msgstr ""
-"རྐྱེན་མང་པོ elif དང: if རྐྱེནཡ then གརིན་ཐགཡ elif རྐྱེནར then གརིན་ཐགར else གརིན་ཐགལ"
+"རྐྱེན་མང་པོ elif དང: if རྐྱེནཡ then གརིན་ཐགཡ elif རྐྱེནར then གརིན་ཐགར else "
+"གརིན་ཐགལ"
 
 #: templates/promapp/construct_equation_form.html:146
 msgid "Comparisons: >, <, >=, <=, ==, !="
@@ -6400,9 +6462,10 @@ msgstr "དོན་ཚན་བཚུགས་ཐབས:"
 
 #: templates/promapp/construct_equation_form.html:304
 msgid ""
-"Click on any item below to add it to your equation, or drag and drop it into "
-"the equation text area."
-msgstr "འོག་གི་དོན་ཚན་ལ་མཞེས་ནས་རཚིས་བརཇོད་ནང་བཚུགས་བར་རཚིས་བརཇོད་ཡིགེ་ས་ནང་འདྲེན་བཞག་གནང"
+"Click on any item below to add it to your equation, or drag and drop it into"
+" the equation text area."
+msgstr ""
+"འོག་གི་དོན་ཚན་ལ་མཞེས་ནས་རཚིས་བརཇོད་ནང་བཚུགས་བར་རཚིས་བརཇོད་ཡིགེ་ས་ནང་འདྲེན་བཞག་གནང"
 
 #: templates/promapp/construct_equation_form.html:314
 msgid "Click to add to equation or drag and drop"
@@ -6530,7 +6593,9 @@ msgstr "གཞི་བརཇོད་འཚད་པ་གཅིག་བར་
 msgid ""
 "Select one or more construct scales. Use the search box to find scales "
 "quickly."
-msgstr "གཞི་བརཇོད་འཚད་པ་གཅིག་བར་མང་པོ་གཏོགས་གནང་ བཚོལ་ས་བལྟ་ནས་མགྱོགས་པར་འཚད་པ་འཚོལ་ཐོབ"
+msgstr ""
+"གཞི་བརཇོད་འཚད་པ་གཅིག་བར་མང་པོ་གཏོགས་གནང་ "
+"བཚོལ་ས་བལྟ་ནས་མགྱོགས་པར་འཚད་པ་འཚོལ་ཐོབ"
 
 #: templates/promapp/item_create.html:147
 #: templates/promapp/item_update.html:149
@@ -6546,12 +6611,12 @@ msgstr "བསདུས་དོན་ཚན་ ID"
 #: templates/promapp/item_create.html:158
 #: templates/promapp/item_update.html:160
 msgid ""
-"This id is used to indicate the question when the answers are exported. Only "
-"lowercase letters, numbers, and underscores allowed. No spaces or special "
+"This id is used to indicate the question when the answers are exported. Only"
+" lowercase letters, numbers, and underscores allowed. No spaces or special "
 "characters."
 msgstr ""
-"ID འདི་ལན་ཕྱིར་བཚུགས་དུས་དྲི་བ་བརད་གི་དོན་ལ་བལྟ་ ཡིགེ་ཅུང་གྲངས་འོག་ཐིག་བཚུགས་ཐོབ་ བར་ཐག་བར་"
-"དམིགས་ཡིགེ་བལྟ་མི་ཐོབ"
+"ID འདི་ལན་ཕྱིར་བཚུགས་དུས་དྲི་བ་བརད་གི་དོན་ལ་བལྟ་ "
+"ཡིགེ་ཅུང་གྲངས་འོག་ཐིག་བཚུགས་ཐོབ་ བར་ཐག་བར་དམིགས་ཡིགེ་བལྟ་མི་ཐོབ"
 
 #: templates/promapp/item_create.html:162
 msgid "Item Name (Question Text)"
@@ -6566,7 +6631,8 @@ msgstr "དོན་ཚན་མིང་བརིས་གནང"
 msgid ""
 "Enter the text of the Question for example In the past week how often did "
 "you have nausea"
-msgstr "དྲི་བའི་ཡིགེ་བརིས་གནང་དཔེར་ན་ བདུན་ཕྲག་སྔོན་མ་ནང་འཁརུ་གི་ཚད་གྲངས་རེ་བྱུང"
+msgstr ""
+"དྲི་བའི་ཡིགེ་བརིས་གནང་དཔེར་ན་ བདུན་ཕྲག་སྔོན་མ་ནང་འཁརུ་གི་ཚད་གྲངས་རེ་བྱུང"
 
 #: templates/promapp/item_create.html:171
 msgid "Item Media (Media file attached to the question)"
@@ -6584,8 +6650,8 @@ msgstr "བར་དྲི་བའི་ཡིགེ་ལས་སྒྲ་ག
 
 #: templates/promapp/item_create.html:186
 msgid ""
-"Preview the generated audio below. You can upload it manually or generate it "
-"after creating the item."
+"Preview the generated audio below. You can upload it manually or generate it"
+" after creating the item."
 msgstr "འོག་ལ་གསར་པའི་སྒྲ་སྔོན་བལྟ་ ལག་ཕྱིར་བཇུག་བར་དོན་ཚན་གསར་རྗེས་གསར་ཐོབ"
 
 #: templates/promapp/item_create.html:190
@@ -6601,7 +6667,9 @@ msgstr "སྒྲ་སྔོན་བལྟ:"
 msgid ""
 "Tip: Create the item first, then use the translation form to generate and "
 "save audio for each language."
-msgstr "སལོབ: སྔོན་ལ་དོན་ཚན་གསར་གནང་དེ་ནས་བསྒྱུར་ཕོརམ་བལྟ་ནས་སྐད་རེ་རེའི་སྒྲ་གསར་བཞག་ཐོབ"
+msgstr ""
+"སལོབ: "
+"སྔོན་ལ་དོན་ཚན་གསར་གནང་དེ་ནས་བསྒྱུར་ཕོརམ་བལྟ་ནས་སྐད་རེ་རེའི་སྒྲ་གསར་བཞག་ཐོབ"
 
 #: templates/promapp/item_create.html:210
 #: templates/promapp/item_update.html:254
@@ -6610,7 +6678,8 @@ msgstr "འགྲོ་འབྲས་གི་དོན་ལ་དགོས"
 
 #: templates/promapp/item_create.html:216
 #: templates/promapp/item_update.html:260
-msgid "Check this if the item must be answered for construct score calculation"
+msgid ""
+"Check this if the item must be answered for construct score calculation"
 msgstr "གཞི་བརཇོད་འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་དོན་ཚན་ལན་དགོས་པའིན་བརྟག་གནང"
 
 #: templates/promapp/item_create.html:221
@@ -6663,8 +6732,9 @@ msgid ""
 "be a Null when missing. This is usually the correct practice so do not set "
 "the value unless the scoring document specifies this explicitly."
 msgstr ""
-"དོན་ཚན་ལན་མ་བྲིས་དུས་བཞག་གི་གརིན་ཐག་ གྲངས་ 2 བར་ཕིལྟ་བར་ཡིན་ སྟོང་བཞག་པའིན་ Null ཡིན་ འདི་"
-"གཏང་སརོལ་ཡག་པོ་ཡིན་འགྲོ་འབྲས་ཡིག་ཚ་ནང་གསལ་བཞག་མེད་པའིན་བཞག་མ་གནང"
+"དོན་ཚན་ལན་མ་བྲིས་དུས་བཞག་གི་གརིན་ཐག་ གྲངས་ 2 བར་ཕིལྟ་བར་ཡིན་ སྟོང་བཞག་པའིན་ "
+"Null ཡིན་ "
+"འདི་གཏང་སརོལ་ཡག་པོ་ཡིན་འགྲོ་འབྲས་ཡིག་ཚ་ནང་གསལ་བཞག་མེད་པའིན་བཞག་མ་གནང"
 
 #: templates/promapp/item_create.html:289
 #: templates/promapp/item_update.html:322
@@ -6761,7 +6831,8 @@ msgstr "གསར་གི..."
 msgid ""
 "Audio preview ready! Save the item to use this audio, or upload a different "
 "file."
-msgstr "སྒྲ་སྔོན་བལྟ་གརེད! སྒྲ་འདི་བལྟ་གི་དོན་ལ་དོན་ཚན་བཞག་གནང་བར་གཞི་གཞན་བཇུག་གནང"
+msgstr ""
+"སྒྲ་སྔོན་བལྟ་གརེད! སྒྲ་འདི་བལྟ་གི་དོན་ལ་དོན་ཚན་བཞག་གནང་བར་གཞི་གཞན་བཇུག་གནང"
 
 #: templates/promapp/item_create.html:430
 #: templates/promapp/item_translation_form.html:402
@@ -6948,8 +7019,8 @@ msgid ""
 "Check this box and click 'Save Translation' to permanently delete the "
 "current media file. The file will not be deleted until you save the form."
 msgstr ""
-"ས་འདི་བརྟག་གནང་དེ་ནས་ 'བསྒྱུར་བཞག' མཞེས་ནས་ད་ལྟའི་བརྔན་གཞི་རྟག་པར་བསལ་ ཕོརམ་བཞག་སྔོན་ལ་གཞི་"
-"བསལ་མི་གནང"
+"ས་འདི་བརྟག་གནང་དེ་ནས་ 'བསྒྱུར་བཞག' མཞེས་ནས་ད་ལྟའི་བརྔན་གཞི་རྟག་པར་བསལ་ "
+"ཕོརམ་བཞག་སྔོན་ལ་གཞི་བསལ་མི་གནང"
 
 #: templates/promapp/item_translation_form.html:197
 msgid "Generate Audio from Text"
@@ -7034,8 +7105,8 @@ msgstr "སྒྲ་གསར་སྔོན་ལ་མིང་ས་ནང་
 
 #: templates/promapp/item_translation_form.html:397
 msgid ""
-"Audio generated successfully! Listen to the preview and click Save to add it "
-"to the media field."
+"Audio generated successfully! Listen to the preview and click Save to add it"
+" to the media field."
 msgstr "སྒྲ་གསར་ཚང་ཞིག! སྔོན་བལྟ་མཉན་ནས་བརྔན་ས་ནང་བཚུགས་གི་དོན་ལ་བཞག་མཞེས་གནང"
 
 #: templates/promapp/item_translation_form.html:405
@@ -7119,7 +7190,9 @@ msgstr "ད་ལྟའི་བརྔན་གཞི་བསལ་གནང"
 msgid ""
 "Check this box to remove the current media file. This is useful if the "
 "current file has validation issues."
-msgstr "ད་ལྟའི་བརྔན་གཞི་བསལ་གི་དོན་ལ་ས་འདི་བརྟག་གནང་ གཞི་ལ་འོས་བརྟག་གནད་ཡོད་པའིན་ཕན་ཐོགས་ཡིན"
+msgstr ""
+"ད་ལྟའི་བརྔན་གཞི་བསལ་གི་དོན་ལ་ས་འདི་བརྟག་གནང་ "
+"གཞི་ལ་འོས་བརྟག་གནད་ཡོད་པའིན་ཕན་ཐོགས་ཡིན"
 
 #: templates/promapp/item_update.html:206
 msgid "Upload an image, video, or audio file to display with this item"
@@ -7275,16 +7348,14 @@ msgid "No media"
 msgstr "བརྔན་གཞི་མེད"
 
 #: templates/promapp/my_questionnaire_list.html:37
-#, fuzzy
 #| msgid "Assessment Schedule Calendar"
 msgid "Assessment Schedule"
-msgstr "བརྟག་བལྟ་དུས་ཐོ་ལོ་ཐོ"
+msgstr "བརྟག་བལྟའི་དུས་ཚོད"
 
 #: templates/promapp/my_questionnaire_list.html:68
-#, fuzzy
 #| msgid "Available"
 msgid "Available now"
-msgstr "ཡོད"
+msgstr "ད་ལྟ་ཡོད"
 
 #: templates/promapp/my_questionnaire_list.html:73
 msgid "Not available"
@@ -7292,7 +7363,7 @@ msgstr "ཡོད་མེད"
 
 #: templates/promapp/my_questionnaire_list.html:79
 msgid "In progress"
-msgstr ""
+msgstr "བྱེད་བཞིན་ཡོད"
 
 #: templates/promapp/my_questionnaire_list.html:87
 msgid "Last answered:"
@@ -7308,6 +7379,9 @@ msgid ""
 "Draft in progress — last saved %(saved_ago)s ago. Your button below resumes "
 "it, it does not start over."
 msgstr ""
+"བྱེད་བཞིན་ཡོད — མཐའ་མ་ %(saved_ago)s ནམ་གྱི་བཞག་ཟིན། "
+"མཐའ་མཐའ་གཞིག་གི་བརྒྱུད་སྤྱོད་ཐོག་མཐའ་འདི་བསྐྱར་མཇལ་བྱེད་པ་ཡིན། "
+"སླར་ཡང་འགོ་བཙུགས་མིན"
 
 #: templates/promapp/my_questionnaire_list.html:101
 msgid "You can answer this questionnaire again in:"
@@ -7316,11 +7390,11 @@ msgstr "འདྲི་ཞུ་ཡང་བསྐྱར་ལན་བྲིས
 #: templates/promapp/my_questionnaire_list.html:103
 #, python-format
 msgid "(after %(available_date)s)"
-msgstr ""
+msgstr "(%(available_date)s ཕྱིར་ལས)"
 
 #: templates/promapp/my_questionnaire_list.html:110
 msgid "Resume answering"
-msgstr ""
+msgstr "ལན་གནང་བ་མུ་མཐུད"
 
 #: templates/promapp/my_questionnaire_list.html:110
 #: templates/promapp/my_questionnaire_list.html:114
@@ -7329,49 +7403,45 @@ msgstr "འདྲི་ཞུ་ལན་བྲིས"
 
 #: templates/promapp/my_questionnaire_list.html:123
 msgid "No questionnaires are currently available for you."
-msgstr "ད་ལྟ་འདྲི་ཞུ་ཡོད་མེད"
+msgstr "ད་ལྟ་ཁྱེད་ལ་འདྲི་ཞུ་ཅིག་ཀྱང་མེད།"
 
 #: templates/promapp/my_questionnaire_list.html:135
-#, fuzzy
 #| msgid "Available (Click to Answer)"
 msgid "Available now (click to answer)"
-msgstr "ཡོད (ལན་བྲིས་གི་དོན་ལ་མཞེས)"
+msgstr "ད་ལྟ་ཡོད (ལན་བྲིས་གི་དོན་ལ་མཞེས)"
 
 #: templates/promapp/my_questionnaire_list.html:143
 msgid "Not yet available (future schedule)"
-msgstr ""
+msgstr "ད་དུང་མཉམ་མེད (མ་འོངས་ཀྱི་དུས་ཚོད)"
 
 #: templates/promapp/my_questionnaire_list.html:155
 #: templates/promapp/my_questionnaire_list.html:159
 #: templates/promapp/questionnaire_response.html:609
 msgid "Today"
-msgstr ""
+msgstr "ད་རེས"
 
 #: templates/promapp/my_questionnaire_list.html:163
 msgid "Upcoming"
-msgstr ""
+msgstr "ཕྱི་མ་འབྱོར་མའི"
 
 #: templates/promapp/my_questionnaire_list.html:167
 msgid "Past"
-msgstr ""
+msgstr "སྔོན་མ"
 
 #: templates/promapp/my_questionnaire_list.html:183
-#, fuzzy
 #| msgid "Last answered:"
 msgid "Answer"
-msgstr "མཐའ་ལན་བྲིས:"
+msgstr "ལན་འདེབས"
 
 #: templates/promapp/my_questionnaire_list.html:193
-#, fuzzy
 #| msgid "Not available"
 msgid "Not yet available"
-msgstr "ཡོད་མེད"
+msgstr "ད་དུང་མ་འབྱོར"
 
 #: templates/promapp/my_questionnaire_list.html:204
-#, fuzzy
 #| msgid "All Scheduled Assessments"
 msgid "No scheduled assessments yet."
-msgstr "དུས་ཐོ་བརྟག་བལྟ་ཐམས་ཅད"
+msgstr "དུས་མཇལ་བརྟག་དཔྱད་ད་དུང་ཅིག་ཀྱང་མེད།"
 
 #: templates/promapp/partials/composite_construct_scale_scoring_list_table.html:32
 msgid "Scoring Type:"
@@ -7567,8 +7637,8 @@ msgstr "འདྲི་ཞུ་དུས་ཐོ་བཞག"
 
 #: templates/promapp/patient_questionnaire_management.html:89
 msgid ""
-"No questionnaires assigned to this patient yet. Please assign questionnaires "
-"first."
+"No questionnaires assigned to this patient yet. Please assign questionnaires"
+" first."
 msgstr "ང་གསོ་བ་ལ་འདྲི་ཞུ་བཚུགས་མེད་ སྔོན་ལ་འདྲི་ཞུ་བཚུགས་གནང"
 
 #: templates/promapp/patient_questionnaire_management.html:97
@@ -7639,8 +7709,11 @@ msgstr "ང་གསོ་བ་ཐམས་ཅད་ཕྱིར"
 #| "Select a patient to export their responses to this questionnaire. Each "
 #| "patient may have multiple submissions."
 msgid ""
-"Select a project to export questionnaire responses for its assigned patients."
-msgstr "འདྲི་ཞུ་འདི་ལ་ལན་ཕྱིར་གི་དོན་ལ་ང་གསོ་བ་གཏོགས་གནང་ ང་གསོ་བ་རེ་རེ་ལ་ལན་མང་པོ་ཡོད་ཐོབ"
+"Select a project to export questionnaire responses for its assigned "
+"patients."
+msgstr ""
+"འདྲི་ཞུ་འདི་ལ་ལན་ཕྱིར་གི་དོན་ལ་ང་གསོ་བ་གཏོགས་གནང་ "
+"ང་གསོ་བ་རེ་རེ་ལ་ལན་མང་པོ་ཡོད་ཐོབ"
 
 #: templates/promapp/project_export_list.html:20
 #, fuzzy
@@ -7676,7 +7749,8 @@ msgstr "ལན་ཡོད་པའི་འདྲི་ཞུ་མེད"
 
 #: templates/promapp/project_export_list.html:116
 #, fuzzy
-#| msgid "Create and manage electronic patient-reported outcome questionnaires"
+#| msgid ""
+#| "Create and manage electronic patient-reported outcome questionnaires"
 msgid ""
 "Projects will appear here once patients assigned to them complete "
 "questionnaires."
@@ -7746,109 +7820,98 @@ msgid "PRO Review"
 msgstr "PRO བརྟག་བལྟ"
 
 #: templates/promapp/prom_review.html:36
-#, fuzzy
 #| msgid "Loading plot..."
 msgid "Loading Plots"
 msgstr "རི་མོ་བཇུག་གི..."
 
 #: templates/promapp/prom_review.html:54
 msgid "Initializing..."
-msgstr ""
+msgstr "འགོ་བཙུགས་གི..."
 
 #: templates/promapp/prom_review.html:57
 msgid "Phase 1/3"
-msgstr ""
+msgstr "རིམ་པ་ 1/3"
 
 #: templates/promapp/prom_review.html:89
 #: templates/promapp/prom_review_print.html:160
 msgid "Print Report"
-msgstr "སྔར་གི་དོན་ལ་པར་གནང"
+msgstr "བརྗོད་ཡིག་པར་གནང"
 
 #: templates/promapp/prom_review.html:190
-#, fuzzy
 #| msgid "Composite Construct Scores"
 msgid "Topline Construct Scores"
-msgstr "བསདུས་གཞི་བརཇོད་ཀྱི་འགྲོ་འབྲས"
+msgstr "གཏསོ་བོའི་གཞི་བརཇོད་འགྲོ་འབྲས"
 
 #: templates/promapp/prom_review.html:192
-#, fuzzy
 #| msgid "Create Response Scales"
 msgid "Item Response Plots"
-msgstr "ལན་འཚད་པ་གསར་གནང"
+msgstr "དྲི་བ་ལན་གྱི་རི་མོ"
 
 #: templates/promapp/prom_review.html:370
 msgid "Dispatching parallel tasks..."
-msgstr ""
+msgstr "ལས་གཞི་དུ་མ་དུས་གཅིག་ཏུ་གཏོང་གི..."
 
 #: templates/promapp/prom_review.html:370
 #: templates/promapp/prom_review.html:624
-#, fuzzy
 #| msgid "Saving..."
 msgid "Starting..."
-msgstr "བཞག་གི..."
+msgstr "འགོ་བརྩམས་གི..."
 
 #: templates/promapp/prom_review.html:409
 msgid "Processing plots in parallel..."
-msgstr ""
+msgstr "རི་མོ་ཚོགས་ལ་མཉམ་དུ་གཞི་བཞིན་བཞེད་ཀྱི་ཡོད..."
 
 #: templates/promapp/prom_review.html:409
-#, fuzzy
 #| msgid "Loading more results..."
 msgid "Waiting for results..."
-msgstr "འབྲས་བུ་གཞན་བཇུག་གི..."
+msgstr "འབྲས་བུ་སྒུག་གི..."
 
 #: templates/promapp/prom_review.html:530
 msgid "All plots loaded!"
-msgstr ""
+msgstr "ལྟ་བསྟན་ཚང་མ་བཇུག་ཟིན!"
 
 #: templates/promapp/prom_review.html:530
-#, fuzzy
 #| msgid "Completed"
 msgid "Complete"
-msgstr "མཐུད་ཞིག"
+msgstr "ལྷེབ་ཟིན"
 
 #: templates/promapp/prom_review.html:549
 msgid "Done in"
-msgstr ""
+msgstr "འགྲུབ་ཟིན་ནང"
 
 #: templates/promapp/prom_review.html:607
 msgid "Phase"
-msgstr ""
+msgstr "རིམ་པ།"
 
 #: templates/promapp/prom_review.html:624
-#, fuzzy
 #| msgid "Loading item plot..."
 msgid "Loading construct score plots..."
-msgstr "དོན་ཚན་རི་མོ་བཇུག་གི..."
+msgstr "གཞི་བརཇོད་འགྲོ་འབྲས་རི་མོ་བཇུག་གི..."
 
 #: templates/promapp/prom_review.html:629
-#, fuzzy
 #| msgid "Loading more results..."
 msgid "Loading remaining construct plots..."
-msgstr "འབྲས་བུ་གཞན་བཇུག་གི..."
+msgstr "གཞི་བརཇོད་རི་མོ་གཞན་མ་བཇུག་གི..."
 
 #: templates/promapp/prom_review.html:629
 #: templates/promapp/prom_review.html:634
-#, fuzzy
 #| msgid "Searching..."
 msgid "Processing..."
-msgstr "བཚོལ་གི..."
+msgstr "སྒྲུབ་གི..."
 
 #: templates/promapp/prom_review.html:634
-#, fuzzy
 #| msgid "Loading item plot..."
 msgid "Loading item response plots..."
-msgstr "དོན་ཚན་རི་མོ་བཇུག་གི..."
+msgstr "དྲི་བ་ལན་གྱི་རི་མོ་བཇུག་གི..."
 
 #: templates/promapp/prom_review.html:676
 msgid "Plot"
-msgstr ""
+msgstr "རི་མོ"
 
 #: templates/promapp/prom_review.html:756
-#, fuzzy
 #| msgid "Error loading results"
 msgid "Error loading plot"
-msgstr "འགྲོ་འབྲས་བརྟག་ནང་ནོར་བྱུང"
+msgstr "རི་མོ་བཙུགས་པར་ནོར་འཁྲུལ་བྱུང་།"
 
 #: templates/promapp/prom_review.html:929
 msgid "Show less"
@@ -7861,7 +7924,7 @@ msgstr "མང་བསྟན"
 #: templates/promapp/prom_review_print.html:6
 #: templates/promapp/prom_review_print.html:144
 msgid "PRO Review Report"
-msgstr "PRO བརྟག་བལྟ་སྔར་གི"
+msgstr "PRO བཀའ་བརྩིས་བརྗོད་ཡིག"
 
 #: templates/promapp/prom_review_print.html:145
 #: templates/promapp/prom_review_print.html:274
@@ -7882,7 +7945,7 @@ msgstr "འཚས་སྞེ:"
 
 #: templates/promapp/prom_review_print.html:179
 msgid "Report Date:"
-msgstr "སྔར་གིའི་ཞག:"
+msgstr "བརྗོད་ཡིག་གི་ཚེས:"
 
 #: templates/promapp/prom_review_print.html:182
 msgid "Latest Assessment:"
@@ -7890,7 +7953,7 @@ msgstr "མཐའ་བརྟག་བལྟ:"
 
 #: templates/promapp/prom_review_print.html:192
 msgid "Topline Results - Requires Attention"
-msgstr "སྟེང་འབྲས - དགོངས་གནས་དགོས"
+msgstr "གཏསོ་བོའི་འབྲས་བུ - དོ་སྣང་དགོས"
 
 #: templates/promapp/prom_review_print.html:234
 msgid "Composite Scores"
@@ -7979,7 +8042,9 @@ msgstr "ཡོད་པའི་དོན་ཚན (དྲི་བ)"
 msgid ""
 "Each item is shown once. Items belonging to multiple construct scales show "
 "all their constructs."
-msgstr "དོན་ཚན་རེ་རེ་སྐབས་གཅིག་བསྟན་ གཞི་བརཇོད་འཚད་པ་མང་པོ་ལ་ཡོད་པའིན་གཞི་བརཇོད་ཐམས་ཅད་བསྟན"
+msgstr ""
+"དོན་ཚན་རེ་རེ་སྐབས་གཅིག་བསྟན་ "
+"གཞི་བརཇོད་འཚད་པ་མང་པོ་ལ་ཡོད་པའིན་གཞི་བརཇོད་ཐམས་ཅད་བསྟན"
 
 #: templates/promapp/questionnaire_create.html:145
 #: templates/promapp/questionnaire_detail.html:109
@@ -8053,7 +8118,9 @@ msgstr "འདྲི་ཞུ་འདི་ནང་དོན་ཚན་བཚ
 msgid ""
 "Select a questionnaire to export responses. You will then be able to select "
 "which patients' responses to export."
-msgstr "ལན་ཕྱིར་གི་དོན་ལ་འདྲི་ཞུ་གཏོགས་གནང་ དེ་ནས་ང་གསོ་བའི་ལན་ཕྱིར་གི་དོན་ལ་གཏོགས་ཐོབ"
+msgstr ""
+"ལན་ཕྱིར་གི་དོན་ལ་འདྲི་ཞུ་གཏོགས་གནང་ "
+"དེ་ནས་ང་གསོ་བའི་ལན་ཕྱིར་གི་དོན་ལ་གཏོགས་ཐོབ"
 
 #: templates/promapp/questionnaire_export_list.html:34
 #: templates/promapp/questionnaire_export_patient_list.html:31
@@ -8104,7 +8171,9 @@ msgstr "འདྲི་ཞུ་ལ་ལོག"
 msgid ""
 "Select a patient to export their responses to this questionnaire. Each "
 "patient may have multiple submissions."
-msgstr "འདྲི་ཞུ་འདི་ལ་ལན་ཕྱིར་གི་དོན་ལ་ང་གསོ་བ་གཏོགས་གནང་ ང་གསོ་བ་རེ་རེ་ལ་ལན་མང་པོ་ཡོད་ཐོབ"
+msgstr ""
+"འདྲི་ཞུ་འདི་ལ་ལན་ཕྱིར་གི་དོན་ལ་ང་གསོ་བ་གཏོགས་གནང་ "
+"ང་གསོ་བ་རེ་རེ་ལ་ལན་མང་པོ་ཡོད་ཐོབ"
 
 #: templates/promapp/questionnaire_export_patient_list.html:115
 msgid "Export"
@@ -8137,8 +8206,8 @@ msgid ""
 "the correct order. Follow this workflow to ensure your questionnaire is "
 "properly configured."
 msgstr ""
-"འདྲི་ཞུ་གསར་གི་དོན་ལ་གྲེད་བཞི་གོ་རིམ་བཞིན་ཚང་དགོས་པའི་ཡིགེ་བྱའ་རིམ་བཞི་ཡོད་ འདྲི་ཞུ་ཡག་པོ་བཞག་གི་དོན་"
-"ལ་བྱའ་རིམ་འདི་རདེས་གནང"
+"འདྲི་ཞུ་གསར་གི་དོན་ལ་གྲེད་བཞི་གོ་རིམ་བཞིན་ཚང་དགོས་པའི་ཡིགེ་བྱའ་རིམ་བཞི་ཡོད་ "
+"འདྲི་ཞུ་ཡག་པོ་བཞག་གི་དོན་ལ་བྱའ་རིམ་འདི་རདེས་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:33
 msgid "Create Construct"
@@ -8226,30 +8295,33 @@ msgstr "འཚད་མི་ཐོབ་པའི་ཁྱད་ཅོས་ག
 
 #: templates/promapp/questionnaire_guidance.html:187
 msgid ""
-"Latent traits are traits that cannot be measured directly and hence need the "
-"use of patient reported outcome measures. These are subjective in nature and "
-"purpose of patient reported outcome measures is to obtain a 'quantitative' "
-"value for these latent traits such that they can be 'measured' like another "
-"objective outcome. This measures can then be compared and used for response "
-"assessment."
+"Latent traits are traits that cannot be measured directly and hence need the"
+" use of patient reported outcome measures. These are subjective in nature "
+"and purpose of patient reported outcome measures is to obtain a "
+"'quantitative' value for these latent traits such that they can be "
+"'measured' like another objective outcome. This measures can then be "
+"compared and used for response assessment."
 msgstr ""
-"སབེད་པའི་ཁྱད་ཅོས་ནི་ཐད་ཀར་འཚད་མི་ཐོབ་པའི་ཁྱད་ཅོས་ཡིན་ དེ་བྲིན་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པ་དགོས་ "
-"འདི་དག་རང་བཞིན་ཡིན་དེ་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པའི་དགོས་པ་ནི་སབེད་པའི་ཁྱད་ཅོས་འདི་ལ་ 'གྲངས་"
-"ཀྱི' གརིན་ཐག་ཐོབ་གི་དོན་ལ་ཡིན་ འཚད་པ་འདི་དེ་ནས་བསདུར་ནས་ལན་བརྟག་བལྟ་གི་དོན་ལ་བལྟ་ཐོབ"
+"སབེད་པའི་ཁྱད་ཅོས་ནི་ཐད་ཀར་འཚད་མི་ཐོབ་པའི་ཁྱད་ཅོས་ཡིན་ "
+"དེ་བྲིན་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པ་དགོས་ "
+"འདི་དག་རང་བཞིན་ཡིན་དེ་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པའི་དགོས་པ་ནི་སབེད་པའི་ཁྱད་ཅོས་འདི་ལ་"
+" 'གྲངས་ཀྱི' གརིན་ཐག་ཐོབ་གི་དོན་ལ་ཡིན་ "
+"འཚད་པ་འདི་དེ་ནས་བསདུར་ནས་ལན་བརྟག་བལྟ་གི་དོན་ལ་བལྟ་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:190
 msgid ""
 "Patient reported outcome measures are designed to measure these latent "
 "traits using constructs. In the current system, we have to start by "
 "defininig the Constructs. You can get information about the latent traits "
-"and constructs being measured by a given patient reported outcome measure in "
-"the initial development and validation paper. It is important to note that a "
-"questionnaire that does not have a construct cannot be theoretically be used "
-"to measure a latent trait."
+"and constructs being measured by a given patient reported outcome measure in"
+" the initial development and validation paper. It is important to note that "
+"a questionnaire that does not have a construct cannot be theoretically be "
+"used to measure a latent trait."
 msgstr ""
-"ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པ་ནི་གཞི་བརཇོད་བལྟ་ནས་སབེད་པའི་ཁྱད་ཅོས་འཚད་གི་དོན་ལ་བཞག་ཡིན་ ད་ལྟའི་"
-"རགྱུད་ནང་གཞི་བརཇོད་བཞག་ནས་འགོ་དགོས་ སབེད་པའི་ཁྱད་ཅོས་དང་གཞི་བརཇོད་གི་སྐོར་བརཇོད་འགོ་བརཇོད་ཡིགེ་"
-"ནང་ཐོབ་ གཞི་བརཇོད་མེད་པའི་འདྲི་ཞུ་གིས་སབེད་པའི་ཁྱད་ཅོས་འཚད་མི་ཐོབ་པ་དོན་གཅེས་ཡིན"
+"ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པ་ནི་གཞི་བརཇོད་བལྟ་ནས་སབེད་པའི་ཁྱད་ཅོས་འཚད་གི་དོན་ལ་བཞག་ཡིན་"
+" ད་ལྟའི་རགྱུད་ནང་གཞི་བརཇོད་བཞག་ནས་འགོ་དགོས་ "
+"སབེད་པའི་ཁྱད་ཅོས་དང་གཞི་བརཇོད་གི་སྐོར་བརཇོད་འགོ་བརཇོད་ཡིགེ་ནང་ཐོབ་ "
+"གཞི་བརཇོད་མེད་པའི་འདྲི་ཞུ་གིས་སབེད་པའི་ཁྱད་ཅོས་འཚད་མི་ཐོབ་པ་དོན་གཅེས་ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:193
 msgid "Key Characteristics:"
@@ -8368,11 +8440,13 @@ msgid ""
 "Clinical Important Difference (The minimum difference between two scores "
 "that would be considered clinically important)."
 msgstr ""
-"གཞི་བརཇོད་འཚད་པ་ནི་དྲི་བ་(དོན་ཚན)་གི་ཚོགས་བལྟ་ནས་'སབེད་པའི་ཁྱད་ཅོས' འཚད་གི་དོན་ལ་བཞག་པའི་འཚད་"
-"པ་ཡིན་ གཞི་བརཇོད་རེ་རེ་ལ་འབྲེལ་བའི་དྲི་བ་(དོན་ཚན)་ཚོགས་གཅིག་ཡོད་ ང་གསོ་བ་བརྟག་བལྟ་གི་དོན་ལ་བལྟ་"
-"ཐོབ་པའི་འཚད་པ་དཔེར་ན: གཏང་སྲོལ་འགྲོ་འབྲས (བདེ་ཐང་མི་བཞིན་ནང་གཞི་བརཇོད་འགྲོ་འབྲས), བར་ཐག་འགྲོ་"
-"འབྲས (ནད་གནས་ཚུལ་བཞག་གི་དོན་ལ་བལྟ་པའི་འགྲོ་འབྲས), མཞད་བར་སམན་འཁྲུལ་གྲེད་བར་ཐག (འགྲོ་འབྲས་གཉིས་"
-"བར་སམན་འཁྲུལ་གྲེད་བར་མཞད་བར་ཐག)"
+"གཞི་བརཇོད་འཚད་པ་ནི་དྲི་བ་(དོན་ཚན)་གི་ཚོགས་བལྟ་ནས་'སབེད་པའི་ཁྱད་ཅོས' "
+"འཚད་གི་དོན་ལ་བཞག་པའི་འཚད་པ་ཡིན་ "
+"གཞི་བརཇོད་རེ་རེ་ལ་འབྲེལ་བའི་དྲི་བ་(དོན་ཚན)་ཚོགས་གཅིག་ཡོད་ "
+"ང་གསོ་བ་བརྟག་བལྟ་གི་དོན་ལ་བལྟ་ཐོབ་པའི་འཚད་པ་དཔེར་ན: གཏང་སྲོལ་འགྲོ་འབྲས "
+"(བདེ་ཐང་མི་བཞིན་ནང་གཞི་བརཇོད་འགྲོ་འབྲས), བར་ཐག་འགྲོ་འབྲས "
+"(ནད་གནས་ཚུལ་བཞག་གི་དོན་ལ་བལྟ་པའི་འགྲོ་འབྲས), མཞད་བར་སམན་འཁྲུལ་གྲེད་བར་ཐག "
+"(འགྲོ་འབྲས་གཉིས་བར་སམན་འཁྲུལ་གྲེད་བར་མཞད་བར་ཐག)"
 
 #: templates/promapp/questionnaire_guidance.html:239
 msgid "Construct Scale Elements:"
@@ -8491,11 +8565,11 @@ msgstr "Likert དང་རེནཇ་འཚད་པ་བཞག་པའི�
 #: templates/promapp/questionnaire_guidance.html:290
 msgid ""
 "This is the most common type of response element used in Patient Reported "
-"Outcome measure and comprises of a set of ordered responses. Typically these "
-"responses will have numerical value with an associated text description"
+"Outcome measure and comprises of a set of ordered responses. Typically these"
+" responses will have numerical value with an associated text description"
 msgstr ""
-"འདི་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པ་ནང་བལྟ་ཐུན་མོང་པོ་ལན་རཀྱེན་རིགས་ཡིན་དེ་གོ་རིམ་བཞག་པའི་ལན་ཚོགས་"
-"གཅིག་གིས་བཞག་ ཐུན་མོང་ལན་འདི་ལ་གྲངས་ཀྱི་གརིན་ཐག་དང་འབྲེལ་བའི་ཡིགེ་བརཇོད་ཡོད"
+"འདི་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པ་ནང་བལྟ་ཐུན་མོང་པོ་ལན་རཀྱེན་རིགས་ཡིན་དེ་གོ་རིམ་བཞག་པའི་ལན་ཚོགས་གཅིག་གིས་བཞག་"
+" ཐུན་མོང་ལན་འདི་ལ་གྲངས་ཀྱི་གརིན་ཐག་དང་འབྲེལ་བའི་ཡིགེ་བརཇོད་ཡོད"
 
 #: templates/promapp/questionnaire_guidance.html:293
 msgid ""
@@ -8504,8 +8578,9 @@ msgid ""
 "data entry. Moreover you can also reuse a response scale for other items "
 "from other instruments if they share the same scale."
 msgstr ""
-"Likert ལན་འཚད་པ་ཐུན་མོང་འདྲི་ཞུའི་དོན་ཚན་བར་བགོད་ སྔོན་ལ་འཚད་པ་བཞག་བཇུག་ནས་རགྱུད་གིས་བསྐྱར་"
-"གཏང་བྲིས་འཞུག་བཀག་ དབྱིགས་ཚ་གཞན་ལས་འཚད་པ་གཅིག་པའིན་ལན་འཚད་པ་བསྐྱར་བལྟ་ཐོབ"
+"Likert ལན་འཚད་པ་ཐུན་མོང་འདྲི་ཞུའི་དོན་ཚན་བར་བགོད་ "
+"སྔོན་ལ་འཚད་པ་བཞག་བཇུག་ནས་རགྱུད་གིས་བསྐྱར་གཏང་བྲིས་འཞུག་བཀག་ "
+"དབྱིགས་ཚ་གཞན་ལས་འཚད་པ་གཅིག་པའིན་ལན་འཚད་པ་བསྐྱར་བལྟ་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:296
 msgid "When creating a likert scale you can specify the following:"
@@ -8551,7 +8626,8 @@ msgid ""
 "option. Please be careful when using this as the meaning of the emoji may "
 "not be same as the text to all patients"
 msgstr ""
-"གཏོགས་དང་བསྟན་གི་བརྔན་རིས་བཞག་བཇུག་གནང་ བརྔན་རིས་གི་དོན་དང་ཡིགེ་གཅིག་མིན་ཐོབ་པ་ཞུགས་གནང"
+"གཏོགས་དང་བསྟན་གི་བརྔན་རིས་བཞག་བཇུག་གནང་ "
+"བརྔན་རིས་གི་དོན་དང་ཡིགེ་གཅིག་མིན་ཐོབ་པ་ཞུགས་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:304
 msgid ""
@@ -8559,14 +8635,15 @@ msgid ""
 "with the option. This can be used to provide a picture / image or a audio / "
 "video file which describes the option itself."
 msgstr ""
-"གཏོགས་དང་བསྟན་གི་བརྔན་གཞི་བཞག་བཇུག་གནང་ གཏོགས་བརཇོད་གི་དོན་ལ་པར / བརྔན་བར་སྒྲ / བརྔན་གཞི་བལྟ་"
-"ཐོབ"
+"གཏོགས་དང་བསྟན་གི་བརྔན་གཞི་བཞག་བཇུག་གནང་ གཏོགས་བརཇོད་གི་དོན་ལ་པར / "
+"བརྔན་བར་སྒྲ / བརྔན་གཞི་བལྟ་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:307
 msgid ""
-"If you have created a option by mistake and wish to delete it then click the "
-"checkbox under delete and save the form. The option will be deleted."
-msgstr "ནོར་གིས་གཏོགས་གསར་པའིན་བསལ་འོག་ལ་བསལ་འོག་ས་བརྟག་ནས་ཕོརམ་བཞག་གནང་གཏོགས་བསལ་གནང"
+"If you have created a option by mistake and wish to delete it then click the"
+" checkbox under delete and save the form. The option will be deleted."
+msgstr ""
+"ནོར་གིས་གཏོགས་གསར་པའིན་བསལ་འོག་ལ་བསལ་འོག་ས་བརྟག་ནས་ཕོརམ་བཞག་གནང་གཏོགས་བསལ་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:309
 #: templates/promapp/questionnaire_guidance.html:336
@@ -8584,13 +8661,14 @@ msgstr "འབྱུང་ཐག: ནམ་ཡང་མེད་ ཀད་ཚམ
 #: templates/promapp/questionnaire_guidance.html:323
 msgid ""
 "Unlike a Likert scale, a numeric scale is designed to present a series of "
-"numbers on a ruler. This is typically used in visual analog scales like Pain "
-"scales. Unlike a likert scale, the range scale has a fixed increment between "
-"each number."
+"numbers on a ruler. This is typically used in visual analog scales like Pain"
+" scales. Unlike a likert scale, the range scale has a fixed increment "
+"between each number."
 msgstr ""
-"Likert འཚད་པ་དང་མི་འདྲ་གྲངས་ཀྱི་འཚད་པ་ནི་ཐིག་འབར་ལ་གྲངས་ཚིགས་བསྟན་གི་དོན་ལ་བཞག་ཡིན་ འདི་ཐུན་"
-"མོང་བལྟ་སྔལ་འཚད་པ་བཞིན་ཞུགས་བསྔལ་འཚད་པ་བཞིན་བལྟ་ Likert འཚད་པ་དང་མི་འདྲ་རེནཇ་འཚད་པ་ལ་"
-"གྲངས་རེ་རེ་བར་བརྟན་པོ་འཕེལ་ཐག་ཡོད"
+"Likert "
+"འཚད་པ་དང་མི་འདྲ་གྲངས་ཀྱི་འཚད་པ་ནི་ཐིག་འབར་ལ་གྲངས་ཚིགས་བསྟན་གི་དོན་ལ་བཞག་ཡིན་"
+" འདི་ཐུན་མོང་བལྟ་སྔལ་འཚད་པ་བཞིན་ཞུགས་བསྔལ་འཚད་པ་བཞིན་བལྟ་ Likert "
+"འཚད་པ་དང་མི་འདྲ་རེནཇ་འཚད་པ་ལ་གྲངས་རེ་རེ་བར་བརྟན་པོ་འཕེལ་ཐག་ཡོད"
 
 #: templates/promapp/questionnaire_guidance.html:326
 msgid "When creating a range scale you can specify the following:"
@@ -8606,8 +8684,8 @@ msgid ""
 "Please enter the minimum value of the numeric range which is specified in "
 "the questionnaire. For example with a pain scale the minimum value is 0."
 msgstr ""
-"འདྲི་ཞུ་ནང་བཞག་པའི་གྲངས་ཀྱི་རེནཇ་གི་མཞད་བར་གརིན་ཐག་བརིས་གནང་ དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཞད་"
-"བར་གརིན་ཐག་ 0 ཡིན"
+"འདྲི་ཞུ་ནང་བཞག་པའི་གྲངས་ཀྱི་རེནཇ་གི་མཞད་བར་གརིན་ཐག་བརིས་གནང་ "
+"དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཞད་བར་གརིན་ཐག་ 0 ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:331
 #: templates/promapp/range_scale_form.html:72
@@ -8619,8 +8697,8 @@ msgid ""
 "Please enter the maximum value of the numeric range which is specified in "
 "the questionnaire. For example with a pain scale the maximum value is 10."
 msgstr ""
-"འདྲི་ཞུ་ནང་བཞག་པའི་གྲངས་ཀྱི་རེནཇ་གི་མཐོ་བར་གརིན་ཐག་བརིས་གནང་ དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཐོ་བར་"
-"གརིན་ཐག་ 10 ཡིན"
+"འདྲི་ཞུ་ནང་བཞག་པའི་གྲངས་ཀྱི་རེནཇ་གི་མཐོ་བར་གརིན་ཐག་བརིས་གནང་ "
+"དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཐོ་བར་གརིན་ཐག་ 10 ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:332
 #: templates/promapp/range_scale_form.html:80
@@ -8632,7 +8710,8 @@ msgid ""
 "Please enter the increment between each number in the numeric range. For "
 "example with a pain scale the increment is 1."
 msgstr ""
-"གྲངས་ཀྱི་རེནཇ་ནང་གྲངས་རེ་རེ་བར་འཕེལ་ཐག་བརིས་གནང་ དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་འཕེལ་ཐག་ 1 ཡིན"
+"གྲངས་ཀྱི་རེནཇ་ནང་གྲངས་རེ་རེ་བར་འཕེལ་ཐག་བརིས་གནང་ "
+"དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་འཕེལ་ཐག་ 1 ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:333
 #: templates/promapp/range_scale_form.html:90
@@ -8641,11 +8720,11 @@ msgstr "མཞད་བར་གརིན་ཐག་ཡིགེ"
 
 #: templates/promapp/questionnaire_guidance.html:333
 msgid ""
-"Please enter the text corresponding to the minimum value. For example with a "
-"pain scale the minimum value text is 'No Pain'."
+"Please enter the text corresponding to the minimum value. For example with a"
+" pain scale the minimum value text is 'No Pain'."
 msgstr ""
-"མཞད་བར་གརིན་ཐག་དང་མཐུན་པའི་ཡིགེ་བརིས་གནང་ དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཞད་བར་གརིན་ཐག་ཡིགེ་ "
-"'ཞུགས་བསྔལ་མེད' ཡིན"
+"མཞད་བར་གརིན་ཐག་དང་མཐུན་པའི་ཡིགེ་བརིས་གནང་ "
+"དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཞད་བར་གརིན་ཐག་ཡིགེ་ 'ཞུགས་བསྔལ་མེད' ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:334
 #: templates/promapp/range_scale_form.html:98
@@ -8654,11 +8733,11 @@ msgstr "མཐོ་བར་གརིན་ཐག་ཡིགེ"
 
 #: templates/promapp/questionnaire_guidance.html:334
 msgid ""
-"Please enter the text corresponding to the maximum value. For example with a "
-"pain scale the maximum value text is 'Worst Pain'."
+"Please enter the text corresponding to the maximum value. For example with a"
+" pain scale the maximum value text is 'Worst Pain'."
 msgstr ""
-"མཐོ་བར་གརིན་ཐག་དང་མཐུན་པའི་ཡིགེ་བརིས་གནང་ དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཐོ་བར་གརིན་ཐག་ཡིགེ་ "
-"'ཞུགས་བསྔལ་ཞེན་པོ' ཡིན"
+"མཐོ་བར་གརིན་ཐག་དང་མཐུན་པའི་ཡིགེ་བརིས་གནང་ "
+"དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཐོ་བར་གརིན་ཐག་ཡིགེ་ 'ཞུགས་བསྔལ་ཞེན་པོ' ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:338
 msgid "Pain Scales: 0 (No Pain) to 10 (Worst Pain)"
@@ -8687,9 +8766,9 @@ msgid ""
 "The responses to the questions can be used to calculate the score of the "
 "construct based on the equation specified for the construct scale."
 msgstr ""
-"གཞི་བརཇོད་འཚད་པ་རེ་རེ་ལ་དོན་ཐག་གརིན་ཐག་འཚད་གི་དོན་ལ་བལྟ་པའི་དོན་ཚན་གཅིག་བར་མང་པོ་ཡོད་ དོན་"
-"ཚན་འདི་དྲི་བ་རེ་རེ་བཞིན་བལྟ་ཐོབ་ དྲི་བའི་ལན་གིས་གཞི་བརཇོད་འཚད་པའི་རཚིས་བརཇོད་བལྟ་ནས་གཞི་བརཇོད་འགྲོ་"
-"འབྲས་རཚིས་ཐོབ"
+"གཞི་བརཇོད་འཚད་པ་རེ་རེ་ལ་དོན་ཐག་གརིན་ཐག་འཚད་གི་དོན་ལ་བལྟ་པའི་དོན་ཚན་གཅིག་བར་མང་པོ་ཡོད་"
+" དོན་ཚན་འདི་དྲི་བ་རེ་རེ་བཞིན་བལྟ་ཐོབ་ "
+"དྲི་བའི་ལན་གིས་གཞི་བརཇོད་འཚད་པའི་རཚིས་བརཇོད་བལྟ་ནས་གཞི་བརཇོད་འགྲོ་འབྲས་རཚིས་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:373
 msgid "When creating an item you can specify the following:"
@@ -8706,8 +8785,9 @@ msgid ""
 "is recommended that if an official scoring manual is available, then the "
 "abbreviation used in the manual are provided here."
 msgstr ""
-"དྲི་བའི་བསདུས་མིང་བརིས་བཇུག་གནང་ འདི་ PROM གཞི་རྐྱེན་ཕྱིར་དུས་བརྟག་གི་དོན་ལ་པན་ཐགས་ཡིན་ གཏང་སྲོལ་"
-"འགྲོ་འབྲས་ལམ་སྟོན་ཡོད་པའིན་ལམ་སྟོན་ནང་བལྟ་པའི་བསདུས་མིང་འདི་ནང་བརིས་གནང"
+"དྲི་བའི་བསདུས་མིང་བརིས་བཇུག་གནང་ འདི་ PROM "
+"གཞི་རྐྱེན་ཕྱིར་དུས་བརྟག་གི་དོན་ལ་པན་ཐགས་ཡིན་ "
+"གཏང་སྲོལ་འགྲོ་འབྲས་ལམ་སྟོན་ཡོད་པའིན་ལམ་སྟོན་ནང་བལྟ་པའི་བསདུས་མིང་འདི་ནང་བརིས་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:378
 msgid ""
@@ -8717,18 +8797,19 @@ msgid ""
 "the root - In the past 7 days. If such a root is present it is important to "
 "include this root in the question text for accuracy."
 msgstr ""
-"འདི་དྲི་བའི་ཡིགེ་ཚང་མ་བརིས་པའི་ས་གམ་ཡིན་ ལོག་གཞི་གི་འདྲི་ཞུ་ལ་དྲི་བའི་རཚ་བ་སོ་སོ་བཞག་ - དཔེར་ན "
-"EORTC འདྲི་ཞུ་ནང་དྲི་བ་མང་བར་ལ་རཚ་བ - ཉིན་ 7 ངོ་མ་ནང་ཡོད་ རཚ་བ་འདི་ཡོད་པའིན་ཡང་དག་པོ་གི་"
-"དོན་ལ་དྲི་བའི་ཡིགེ་ནང་རཚ་བ་འདི་བཚུགས་གནང"
+"འདི་དྲི་བའི་ཡིགེ་ཚང་མ་བརིས་པའི་ས་གམ་ཡིན་ "
+"ལོག་གཞི་གི་འདྲི་ཞུ་ལ་དྲི་བའི་རཚ་བ་སོ་སོ་བཞག་ - དཔེར་ན EORTC "
+"འདྲི་ཞུ་ནང་དྲི་བ་མང་བར་ལ་རཚ་བ - ཉིན་ 7 ངོ་མ་ནང་ཡོད་ "
+"རཚ་བ་འདི་ཡོད་པའིན་ཡང་དག་པོ་གི་དོན་ལ་དྲི་བའི་ཡིགེ་ནང་རཚ་བ་འདི་བཚུགས་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:379
 msgid ""
 "This allows you to upload a media file like a image / audio / video which "
-"will be displayed below the question. This can be used to provide a detailed "
-"help as well as to guide users with limited literacy."
+"will be displayed below the question. This can be used to provide a detailed"
+" help as well as to guide users with limited literacy."
 msgstr ""
-"དྲི་བའི་འོག་ལ་པར / སྒྲ / བརྔན་གཞི་བརྔན་གཞི་བཚུགས་བཇུག་གནང་ འདི་གིས་ཞིབ་ཐུང་རོགས་བར་ཡིགེ་ཀལོག་ཐུང་"
-"པའི་བལྟ་པ་ལ་ལམ་སྟོན་གི་དོན་ལ་བལྟ་ཐོབ"
+"དྲི་བའི་འོག་ལ་པར / སྒྲ / བརྔན་གཞི་བརྔན་གཞི་བཚུགས་བཇུག་གནང་ "
+"འདི་གིས་ཞིབ་ཐུང་རོགས་བར་ཡིགེ་ཀལོག་ཐུང་པའི་བལྟ་པ་ལ་ལམ་སྟོན་གི་དོན་ལ་བལྟ་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:380
 msgid ""
@@ -8743,11 +8824,12 @@ msgid ""
 "slider is displayed while for the media field a audio/video recording "
 "element is displayed."
 msgstr ""
-"དྲི་བ་བར་དོན་ཚན་རེ་རེ་ལ་ལན་རིགས་ཡོད་ ལན་རིགས་གིས་བལྟ་པ་གིས་ལན་གང་རིགས་བཞག་ རགྱུད་གིས་འོག་གི་"
-"ལན་རིགས: ཡིགེ་ གྲངས་ཀྱི་ Likert་ རེནཇ་འཚད་པ་དང་བརྔན་གཞི་ ལན་རིགས་གཏོགས་པའིན་ང་གསོ་བ་ལ་གང་"
-"བསྟན་གི་བཞག་ དཔེར་ན་ཡིགེ་བར་གྲངས་ཀྱི་ལན་རིགས་གཏོགས་པའིན་ང་གསོ་བ་ལ་ཡིགེ་ས་གམ་བསྟན་ Likert ལན་"
-"རིགས་ལ་མཞེས་པའི་མཞེས་གཏོགས་བསྟན་ རེནཇ་འཚད་པ་ལ་བརྒྱུད་འདྲེན་བསྟན་དེ་བརྔན་གཞི་ལ་སྒྲ/བརྔན་བཞུང་རཀྱེན་"
-"བསྟན"
+"དྲི་བ་བར་དོན་ཚན་རེ་རེ་ལ་ལན་རིགས་ཡོད་ ལན་རིགས་གིས་བལྟ་པ་གིས་ལན་གང་རིགས་བཞག་ "
+"རགྱུད་གིས་འོག་གི་ལན་རིགས: ཡིགེ་ གྲངས་ཀྱི་ Likert་ རེནཇ་འཚད་པ་དང་བརྔན་གཞི་ "
+"ལན་རིགས་གཏོགས་པའིན་ང་གསོ་བ་ལ་གང་བསྟན་གི་བཞག་ "
+"དཔེར་ན་ཡིགེ་བར་གྲངས་ཀྱི་ལན་རིགས་གཏོགས་པའིན་ང་གསོ་བ་ལ་ཡིགེ་ས་གམ་བསྟན་ Likert "
+"ལན་རིགས་ལ་མཞེས་པའི་མཞེས་གཏོགས་བསྟན་ "
+"རེནཇ་འཚད་པ་ལ་བརྒྱུད་འདྲེན་བསྟན་དེ་བརྔན་གཞི་ལ་སྒྲ/བརྔན་བཞུང་རཀྱེན་བསྟན"
 
 #: templates/promapp/questionnaire_guidance.html:384
 msgid ""
@@ -8760,8 +8842,8 @@ msgid ""
 "This is used to define if a higher score is better or vice versa. This is "
 "applicable for numeric, range and likert scales only."
 msgstr ""
-"འགྲོ་འབྲས་མཐོ་བར་ཡག་པོ་མཞད་བར་ཡག་པོ་བཞག་གི་དོན་ལ་བལྟ་ འདི་གྲངས་ཀྱི་རེནཇ་དང་ Likert འཚད་པ་ལ་"
-"གཅིག་བལྟ"
+"འགྲོ་འབྲས་མཐོ་བར་ཡག་པོ་མཞད་བར་ཡག་པོ་བཞག་གི་དོན་ལ་བལྟ་ འདི་གྲངས་ཀྱི་རེནཇ་དང་ "
+"Likert འཚད་པ་ལ་གཅིག་བལྟ"
 
 #: templates/promapp/questionnaire_guidance.html:390
 msgid ""
@@ -8782,17 +8864,17 @@ msgid ""
 "provided for few quesionnaires only but if available is used to define the "
 "normal value expected for the question or item."
 msgstr ""
-"དོན་ཚན་གི་གཏང་སྲོལ་འགྲོ་འབྲས་བར་མ་ འདི་འདྲི་ཞུ་ཉུང་ལ་གཅིག་བསྟན་པའིན་ཡོད་པའིན་དྲི་བ་བར་དོན་ཚན་གི་"
-"གཏང་སྲོལ་གརིན་ཐག་བཞག་གི་དོན་ལ་བལྟ"
+"དོན་ཚན་གི་གཏང་སྲོལ་འགྲོ་འབྲས་བར་མ་ "
+"འདི་འདྲི་ཞུ་ཉུང་ལ་གཅིག་བསྟན་པའིན་ཡོད་པའིན་དྲི་བ་བར་དོན་ཚན་གི་གཏང་སྲོལ་གརིན་ཐག་བཞག་གི་དོན་ལ་བལྟ"
 
 #: templates/promapp/questionnaire_guidance.html:393
 msgid ""
-"The standard deviation of the normative score for the item. Please note that "
-"this is provided for few quesionnaires only but if available is used to "
+"The standard deviation of the normative score for the item. Please note that"
+" this is provided for few quesionnaires only but if available is used to "
 "define the normal value expected for the question or item."
 msgstr ""
-"དོན་ཚན་གི་གཏང་སྲོལ་འགྲོ་འབྲས་གི་གཏང་སྲོལ་བར་ཐག་ འདི་འདྲི་ཞུ་ཉུང་ལ་གཅིག་བསྟན་པའིན་ཡོད་པའིན་དྲི་བ་བར་"
-"དོན་ཚན་གི་གཏང་སྲོལ་གརིན་ཐག་བཞག་གི་དོན་ལ་བལྟ"
+"དོན་ཚན་གི་གཏང་སྲོལ་འགྲོ་འབྲས་གི་གཏང་སྲོལ་བར་ཐག་ "
+"འདི་འདྲི་ཞུ་ཉུང་ལ་གཅིག་བསྟན་པའིན་ཡོད་པའིན་དྲི་བ་བར་དོན་ཚན་གི་གཏང་སྲོལ་གརིན་ཐག་བཞག་གི་དོན་ལ་བལྟ"
 
 #: templates/promapp/questionnaire_guidance.html:396
 msgid "Response Types:"
@@ -8846,7 +8928,8 @@ msgstr "དྲི་བ་བར་དོན་ཚན་རེ་རེ་སྐ
 msgid ""
 "The questions once defined can be used in multiple different types of "
 "questionnaires. This allows us to develop a question bank of questions."
-msgstr "དྲི་བ་བཞག་ཚར་འདྲི་ཞུ་རིགས་གཞན་ནང་བལྟ་ཐོབ་ འདི་གིས་དྲི་བའི་བང་མཛོད་གསར་བཇུག"
+msgstr ""
+"དྲི་བ་བཞག་ཚར་འདྲི་ཞུ་རིགས་གཞན་ནང་བལྟ་ཐོབ་ འདི་གིས་དྲི་བའི་བང་མཛོད་གསར་བཇུག"
 
 #: templates/promapp/questionnaire_guidance.html:413
 msgid ""
@@ -8854,8 +8937,8 @@ msgid ""
 "Similarly it is possible to choose a subset of questions which are used to "
 "define a construct for a given questionnaire."
 msgstr ""
-"འདྲི་ཞུ་རེ་རེ་ལ་དྲི་བའི་གོ་རིམ་བརྗེ་ཐོབ་ གཅིག་པར་འདྲི་ཞུ་གཅིག་གི་གཞི་བརཇོད་བཞག་གི་དོན་ལ་དྲི་བའི་ཚོགས་"
-"གཅིག་གཏོགས་ཐོབ"
+"འདྲི་ཞུ་རེ་རེ་ལ་དྲི་བའི་གོ་རིམ་བརྗེ་ཐོབ་ "
+"གཅིག་པར་འདྲི་ཞུ་གཅིག་གི་གཞི་བརཇོད་བཞག་གི་དོན་ལ་དྲི་བའི་ཚོགས་གཅིག་གཏོགས་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:419
 msgid "Manage Items"
@@ -8867,8 +8950,8 @@ msgstr "དྲི་བ (དོན་ཚན) དབྱིགས་ཚ་ནང�
 
 #: templates/promapp/questionnaire_guidance.html:439
 msgid ""
-"A questionnaire is collection of questions (Items) which is displayed to the "
-"patient and can be answered by them. Technically a collection of questions "
+"A questionnaire is collection of questions (Items) which is displayed to the"
+" patient and can be answered by them. Technically a collection of questions "
 "in a questionnaire is also known as a Instrument. Each questionnaire can "
 "comprise of a single or multiple questions. These questions can be related "
 "to one or multiple constructs measuring the respective latent trait.  Each "
@@ -8876,10 +8959,11 @@ msgid ""
 "this matches that used in official patient reported outcome measure "
 "instrument. "
 msgstr ""
-"འདྲི་ཞུ་ནི་ང་གསོ་བ་ལ་བསྟན་ནས་ལན་བརིས་ཐོབ་པའི་དྲི་བ (དོན་ཚན) ཚོགས་གཅིག་ཡིན་ ཐད་གྲོས་གིས་འདྲི་ཞུ་ནང་"
-"དྲི་བའི་ཚོགས་གཅིག་ལ་དབྱིགས་ཚ་བརཇོད་ འདྲི་ཞུ་རེ་རེ་ལ་དྲི་བ་གཅིག་བར་མང་པོ་ཡོད་ཐོབ་ དྲི་བ་འདི་གཞི་བརཇོད་"
-"གཅིག་བར་མང་པོ་ལ་འབྲེལ་ཐོབ་ འདྲི་ཞུ་རེ་རེ་ལ་དྲི་བའི་གོ་རིམ་དམིགས་པའི་ཡོད་ཐོབ་དེ་གཏང་སྲོལ་ང་གསོ་བ་སྔར་"
-"གི་འབྲས་བུ་འཚད་པའི་དབྱིགས་ཚ་དང་མཐུན་པའིན་ཡག་པོ་ཡིན"
+"འདྲི་ཞུ་ནི་ང་གསོ་བ་ལ་བསྟན་ནས་ལན་བརིས་ཐོབ་པའི་དྲི་བ (དོན་ཚན) ཚོགས་གཅིག་ཡིན་ "
+"ཐད་གྲོས་གིས་འདྲི་ཞུ་ནང་དྲི་བའི་ཚོགས་གཅིག་ལ་དབྱིགས་ཚ་བརཇོད་ "
+"འདྲི་ཞུ་རེ་རེ་ལ་དྲི་བ་གཅིག་བར་མང་པོ་ཡོད་ཐོབ་ "
+"དྲི་བ་འདི་གཞི་བརཇོད་གཅིག་བར་མང་པོ་ལ་འབྲེལ་ཐོབ་ "
+"འདྲི་ཞུ་རེ་རེ་ལ་དྲི་བའི་གོ་རིམ་དམིགས་པའི་ཡོད་ཐོབ་དེ་གཏང་སྲོལ་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པའི་དབྱིགས་ཚ་དང་མཐུན་པའིན་ཡག་པོ་ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:442
 msgid "Creating a New Questionnaire:"
@@ -8889,7 +8973,8 @@ msgstr "འདྲི་ཞུ་གསར་པ:"
 msgid ""
 "Name: Please enter the name of the questionnaire. This can be the name of "
 "the PROM instrument or something more creative if you desire."
-msgstr "མིང: འདྲི་ཞུའི་མིང་བརིས་གནང་ འདི་ PROM དབྱིགས་ཚའི་མིང་བར་གཞན་གཏོགས་ཐོབ"
+msgstr ""
+"མིང: འདྲི་ཞུའི་མིང་བརིས་གནང་ འདི་ PROM དབྱིགས་ཚའི་མིང་བར་གཞན་གཏོགས་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:445
 msgid ""
@@ -8899,8 +8984,9 @@ msgid ""
 "is this questionnaire being used. This description will be visible to the "
 "patients so it is useful to use langage that is easy to understand."
 msgstr ""
-"བརཇོད་དོན: འདྲི་ཞུའི་བརཇོད་དོན་བརིས་གནང་ བརཇོད་དོན་ནང་དྲི་བའི་གྲངས་ལན་བརིས་གི་དུས་ཚོད་དང་འདྲི་ཞུ་"
-"གང་ལ་བལྟ་བརིས་ཐོབ་ བརཇོད་དོན་འདི་ང་གསོ་བ་ལ་བསྟན་པའིན་གོ་བདེ་པའི་སྐད་བལྟ་གནང"
+"བརཇོད་དོན: འདྲི་ཞུའི་བརཇོད་དོན་བརིས་གནང་ "
+"བརཇོད་དོན་ནང་དྲི་བའི་གྲངས་ལན་བརིས་གི་དུས་ཚོད་དང་འདྲི་ཞུ་གང་ལ་བལྟ་བརིས་ཐོབ་ "
+"བརཇོད་དོན་འདི་ང་གསོ་བ་ལ་བསྟན་པའིན་གོ་བདེ་པའི་སྐད་བལྟ་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:446
 msgid ""
@@ -8908,17 +8994,17 @@ msgid ""
 "answers for the questionnaire. This is useful to prevent patients from "
 "answering the questionnaire too often."
 msgstr ""
-"འདྲི་ཞུ་ལན་བར་ཐག: འདྲི་ཞུའི་ལན་བར་མཞད་བར་བརིས་གནང་ འདི་ང་གསོ་བ་འདྲི་ཞུ་ཡང་བསྐྱར་ལན་བརིས་བཀག་"
-"གི་པན་ཐགས་ཡིན"
+"འདྲི་ཞུ་ལན་བར་ཐག: འདྲི་ཞུའི་ལན་བར་མཞད་བར་བརིས་གནང་ "
+"འདི་ང་གསོ་བ་འདྲི་ཞུ་ཡང་བསྐྱར་ལན་བརིས་བཀག་གི་པན་ཐགས་ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:447
 msgid ""
 "Questionnaire Order: Enter a number to define the order in which the "
-"questionnaire will be displayed to the patients. This is useful for ensuring "
-"that patients answer the questionnaire in turn."
+"questionnaire will be displayed to the patients. This is useful for ensuring"
+" that patients answer the questionnaire in turn."
 msgstr ""
-"འདྲི་ཞུ་གོ་རིམ: ང་གསོ་བ་ལ་འདྲི་ཞུ་བསྟན་གི་གོ་རིམ་བཞག་གི་གྲངས་བརིས་གནང་འདི་ང་གསོ་བ་གོ་རིམ་བཞིན་འདྲི་"
-"ཞུ་ལན་བརིས་གི་པན་ཐགས་ཡིན"
+"འདྲི་ཞུ་གོ་རིམ: "
+"ང་གསོ་བ་ལ་འདྲི་ཞུ་བསྟན་གི་གོ་རིམ་བཞག་གི་གྲངས་བརིས་གནང་འདི་ང་གསོ་བ་གོ་རིམ་བཞིན་འདྲི་ཞུ་ལན་བརིས་གི་པན་ཐགས་ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:448
 msgid ""
@@ -8927,8 +9013,9 @@ msgid ""
 "completed answering this questionnaire. This reduces the need to manually "
 "navigate to the next questionnaire."
 msgstr ""
-"འདྲི་ཞུ་བསྐྱུར་འདྲེན: འདྲི་ཞུ་འདི་ལན་བརིས་ཚར་ང་གསོ་བ་རང་བསྐྱུར་གི་འདྲི་ཞུ་གཞན་གཏོགས་ཐོབ་ འདི་གིས་ལག་"
-"པར་འདྲི་ཞུ་གཞན་ལ་བསྐྱུར་གི་དགོས་པ་ཉུང་གནང"
+"འདྲི་ཞུ་བསྐྱུར་འདྲེན: "
+"འདྲི་ཞུ་འདི་ལན་བརིས་ཚར་ང་གསོ་བ་རང་བསྐྱུར་གི་འདྲི་ཞུ་གཞན་གཏོགས་ཐོབ་ "
+"འདི་གིས་ལག་པར་འདྲི་ཞུ་གཞན་ལ་བསྐྱུར་གི་དགོས་པ་ཉུང་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:451
 msgid "Adding Items to the Questionnaire"
@@ -8941,8 +9028,9 @@ msgid ""
 "on the right. You can filter the list of items by the construct scale and "
 "also search for text in the item."
 msgstr ""
-"འདྲི་ཞུ་ནང་དོན་ཚན་བར་དྲི་བ་བཚུགས་གི་དོན་ལ་དོན་ཚན་གི་ཁྲི་བརྟག་ས་གམ་བརྟག་གནང་ རང་བཞིན་བཚུགས་ནས་"
-"གྱས་ཕྱོགས་གི་གཞུ་བསྟན་ལ་མཐོང་ གཞི་བརཇོད་འཚད་པ་གིས་དོན་ཚན་བརྟག་ཐོབ་དང་དོན་ཚན་ནང་ཡིགེ་འཚོལ་ཐོབ"
+"འདྲི་ཞུ་ནང་དོན་ཚན་བར་དྲི་བ་བཚུགས་གི་དོན་ལ་དོན་ཚན་གི་ཁྲི་བརྟག་ས་གམ་བརྟག་གནང་ "
+"རང་བཞིན་བཚུགས་ནས་གྱས་ཕྱོགས་གི་གཞུ་བསྟན་ལ་མཐོང་ "
+"གཞི་བརཇོད་འཚད་པ་གིས་དོན་ཚན་བརྟག་ཐོབ་དང་དོན་ཚན་ནང་ཡིགེ་འཚོལ་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:457
 msgid ""
@@ -8952,9 +9040,10 @@ msgstr "འདྲི་ཞུ་ནང་དོན་ཚན་བཚུགས་
 
 #: templates/promapp/questionnaire_guidance.html:460
 msgid ""
-"To remove the question, you can click on the cross sign to deselect the item "
-"(question)"
-msgstr "དྲི་བ་བསལ་གི་དོན་ལ་དོན་ཚན (དྲི་བ) གཏོགས་བསལ་གི་དོན་ལ་རྒྱའ་རྟགས་བརྟག་གནང"
+"To remove the question, you can click on the cross sign to deselect the item"
+" (question)"
+msgstr ""
+"དྲི་བ་བསལ་གི་དོན་ལ་དོན་ཚན (དྲི་བ) གཏོགས་བསལ་གི་དོན་ལ་རྒྱའ་རྟགས་བརྟག་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:483
 msgid "Enhanced Functionality for Complex Questionnaires"
@@ -8971,8 +9060,9 @@ msgid ""
 "data integrity and scoring consistency. The set of languages that be used "
 "for translations can be configured in the settings by the administrator."
 msgstr ""
-"རགྱུད་གིས་སྐད་མང་པོ་བྱའ་གཞི་འོག་ གཞི་རྐྱེན་གི་ཡང་དག་དང་འགྲོ་འབྲས་གཏང་སྲོལ་བཞག་ནས་འདྲི་ཞུ་སྐད་གཞན་"
-"ནང་བལྟ་བཇུག་ བསྒྱུར་གི་དོན་ལ་བལྟ་པའི་སྐད་ཚོགས་དབུས་པ་གིས་བཞག་བརྗེ་ནང་བཞག་ཐོབ"
+"རགྱུད་གིས་སྐད་མང་པོ་བྱའ་གཞི་འོག་ "
+"གཞི་རྐྱེན་གི་ཡང་དག་དང་འགྲོ་འབྲས་གཏང་སྲོལ་བཞག་ནས་འདྲི་ཞུ་སྐད་གཞན་ནང་བལྟ་བཇུག་"
+" བསྒྱུར་གི་དོན་ལ་བལྟ་པའི་སྐད་ཚོགས་དབུས་པ་གིས་བཞག་བརྗེ་ནང་བཞག་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:494
 msgid "Key Translatable Fields:"
@@ -9004,8 +9094,8 @@ msgid ""
 "construct scores from item responses. The equation editor supports complex "
 "mathematical operations and validation."
 msgstr ""
-"དོན་ཚན་གི་ལན་ལས་གཞི་བརཇོད་འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་རཚིས་བརཇོད་བལྟ་པའི་མཐོ་བར་འགྲོ་འབྲས་ནུས་ རཚིས་"
-"བརཇོད་བརྗེ་བྱེད་གིས་རགྱས་པའི་རཚིས་བྱའ་གཞི་དང་བརྟག་གི་འོག"
+"དོན་ཚན་གི་ལན་ལས་གཞི་བརཇོད་འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་རཚིས་བརཇོད་བལྟ་པའི་མཐོ་བར་འགྲོ་འབྲས་ནུས་"
+" རཚིས་བརཇོད་བརྗེ་བྱེད་གིས་རགྱས་པའི་རཚིས་བྱའ་གཞི་དང་བརྟག་གི་འོག"
 
 #: templates/promapp/questionnaire_guidance.html:512
 msgid "Equation Features:"
@@ -9058,8 +9148,8 @@ msgid ""
 "This can be used to hide or display a specific question based on the "
 "response to a previous question."
 msgstr ""
-"འདྲི་ཞུ་གསར་ཚར་ང་གསོ་བའི་ལན་བཞིན་དྲི་བ་བསྟན་གི་དོན་ལ་བཀག་གི་རིམ་གཞི་དང་རིམ་ཚོགས་བཞག་ཐོབ་ འདི་"
-"སྔོན་གི་དྲི་བའི་ལན་བཞིན་དྲི་བ་དམིགས་པ་བསྟན་བར་བསབ་གི་དོན་ལ་བལྟ་ཐོབ"
+"འདྲི་ཞུ་གསར་ཚར་ང་གསོ་བའི་ལན་བཞིན་དྲི་བ་བསྟན་གི་དོན་ལ་བཀག་གི་རིམ་གཞི་དང་རིམ་ཚོགས་བཞག་ཐོབ་"
+" འདི་སྔོན་གི་དྲི་བའི་ལན་བཞིན་དྲི་བ་དམིགས་པ་བསྟན་བར་བསབ་གི་དོན་ལ་བལྟ་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:546
 msgid "Composite Scoring"
@@ -9075,17 +9165,18 @@ msgid ""
 "construct scores. This allows you to create higher-level measurements that "
 "combine multiple related constructs into a single meaningful score."
 msgstr ""
-"བསདུས་མ་གཞི་བརཇོད་འགྲོ་འབྲས་ནི་གཞི་བརཇོད་འགྲོ་འབྲས་གཅིག་བར་མང་པོ་ལས་རཚིས་ འདི་གིས་གཞི་བརཇོད་འབྲེལ་"
-"བ་མང་པོ་གཅིག་གི་འགྲོ་འབྲས་དོན་དང་བསདུས་ནས་མཐོ་བར་འཚད་གསར་ཐོབ"
+"བསདུས་མ་གཞི་བརཇོད་འགྲོ་འབྲས་ནི་གཞི་བརཇོད་འགྲོ་འབྲས་གཅིག་བར་མང་པོ་ལས་རཚིས་ "
+"འདི་གིས་གཞི་བརཇོད་འབྲེལ་བ་མང་པོ་གཅིག་གི་འགྲོ་འབྲས་དོན་དང་བསདུས་ནས་མཐོ་བར་འཚད་གསར་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:569
 msgid ""
 "The FACT TOI (Trial Outcome Index) score is calculated as the sum of three "
-"individual construct scores: FACT-G (General) + FACT-B (Breast Cancer) + BCS "
-"(Breast Cancer Subscale)."
+"individual construct scores: FACT-G (General) + FACT-B (Breast Cancer) + BCS"
+" (Breast Cancer Subscale)."
 msgstr ""
-"FACT TOI (བརྟག་གི་འབྲས་བུ་འགྲོ་འབྲས) གི་འགྲོ་འབྲས་ནི་གཞི་བརཇོད་འགྲོ་འབྲས་གསུམ་གི་བསདོམས་ལས་རཚིས: "
-"FACT-G (སྔི་བར) + FACT-B (ནུ་བའི་ང་ནད) + BCS (ནུ་བའི་ང་ནད་འཚད་པ་ཉུང)"
+"FACT TOI (བརྟག་གི་འབྲས་བུ་འགྲོ་འབྲས) "
+"གི་འགྲོ་འབྲས་ནི་གཞི་བརཇོད་འགྲོ་འབྲས་གསུམ་གི་བསདོམས་ལས་རཚིས: FACT-G (སྔི་བར) "
+"+ FACT-B (ནུ་བའི་ང་ནད) + BCS (ནུ་བའི་ང་ནད་འཚད་པ་ཉུང)"
 
 #: templates/promapp/questionnaire_guidance.html:573
 msgid "Creating a Composite Construct Score:"
@@ -9093,7 +9184,8 @@ msgstr "བསདུས་མ་གཞི་བརཇོད་འགྲོ་འ
 
 #: templates/promapp/questionnaire_guidance.html:575
 msgid ""
-"When creating a composite construct score, you need to specify the following:"
+"When creating a composite construct score, you need to specify the "
+"following:"
 msgstr "བསདུས་མ་གཞི་བརཇོད་འགྲོ་འབྲས་གསར་དུས་འོག་གི་བཞག་གནང:"
 
 #: templates/promapp/questionnaire_guidance.html:579
@@ -9180,11 +9272,11 @@ msgstr "རགྱས་པའི་འདྲི་ཞུ་ལས་བསདུ
 #: templates/promapp/questionnaire_guidance.html:607
 msgid ""
 "Composite construct scores should only be created when there is theoretical "
-"and statistical justification for combining the individual constructs. Refer "
-"to the original questionnaire validation papers for guidance."
+"and statistical justification for combining the individual constructs. Refer"
+" to the original questionnaire validation papers for guidance."
 msgstr ""
-"བསདུས་མ་གཞི་བརཇོད་འགྲོ་འབྲས་ནི་གཞི་བརཇོད་རེ་རེ་བསདུས་གི་ཐད་གྲོས་དང་རིམ་པའི་ཡང་དག་ཡོད་པའིན་གཅིག་"
-"གསར་གནང་ ལམ་སྟོན་གི་དོན་ལ་རཚ་བའི་འདྲི་ཞུ་བརྟག་ལོག་ཡིགེ་བལྟ་གནང"
+"བསདུས་མ་གཞི་བརཇོད་འགྲོ་འབྲས་ནི་གཞི་བརཇོད་རེ་རེ་བསདུས་གི་ཐད་གྲོས་དང་རིམ་པའི་ཡང་དག་ཡོད་པའིན་གཅིག་གསར་གནང་"
+" ལམ་སྟོན་གི་དོན་ལ་རཚ་བའི་འདྲི་ཞུ་བརྟག་ལོག་ཡིགེ་བལྟ་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:612
 msgid "Create Composite Construct Score"
@@ -9233,12 +9325,12 @@ msgstr "རིམ་གཞི་གསར་མི་ཐོབ"
 
 #: templates/promapp/questionnaire_item_rule_form.html:66
 msgid ""
-"This question is marked as required for scoring. Rules cannot be created for "
-"required items as they might prevent the item from being displayed, which "
+"This question is marked as required for scoring. Rules cannot be created for"
+" required items as they might prevent the item from being displayed, which "
 "would make score calculation impossible."
 msgstr ""
-"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ དགོས་པའི་དོན་ཚན་ལ་རིམ་གཞི་གསར་མི་ཐོབ་དོན་ཚན་"
-"བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
+"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ "
+"དགོས་པའི་དོན་ཚན་ལ་རིམ་གཞི་གསར་མི་ཐོབ་དོན་ཚན་བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
 
 #: templates/promapp/questionnaire_item_rule_form.html:69
 msgid "To create rules for this question, you must first:"
@@ -9301,8 +9393,8 @@ msgid ""
 "created for required items as they might prevent the item from being "
 "displayed, which would make score calculation impossible."
 msgstr ""
-"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ དགོས་པའི་དོན་ཚན་ལ་རིམ་ཚོགས་གསར་མི་ཐོབ་དོན་ཚན་"
-"བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
+"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ "
+"དགོས་པའི་དོན་ཚན་ལ་རིམ་ཚོགས་གསར་མི་ཐོབ་དོན་ཚན་བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
 
 #: templates/promapp/questionnaire_item_rule_group_form.html:69
 msgid "To create rule groups for this question, you must first:"
@@ -9356,8 +9448,8 @@ msgid ""
 "created for required items because they might prevent the item from being "
 "displayed, making score calculation impossible."
 msgstr ""
-"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ དགོས་པའི་དོན་ཚན་ལ་རིམ་ཚོགས་གསར་མི་ཐོབ་དོན་ཚན་"
-"བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
+"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ "
+"དགོས་པའི་དོན་ཚན་ལ་རིམ་ཚོགས་གསར་མི་ཐོབ་དོན་ཚན་བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
 
 #: templates/promapp/questionnaire_item_rule_groups_list.html:83
 msgid "To enable rule group creation:"
@@ -9415,12 +9507,12 @@ msgstr "དགོས་པའི་དོན་ཚན་ལ་རིམ་གཞ
 
 #: templates/promapp/questionnaire_item_rules_list.html:87
 msgid ""
-"This question is marked as required for scoring. Rules cannot be created for "
-"required items because they might prevent the item from being displayed, "
+"This question is marked as required for scoring. Rules cannot be created for"
+" required items because they might prevent the item from being displayed, "
 "making score calculation impossible."
 msgstr ""
-"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ དགོས་པའི་དོན་ཚན་ལ་རིམ་གཞི་གསར་མི་ཐོབ་དོན་ཚན་"
-"བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
+"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ "
+"དགོས་པའི་དོན་ཚན་ལ་རིམ་གཞི་གསར་མི་ཐོབ་དོན་ཚན་བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
 
 #: templates/promapp/questionnaire_item_rules_list.html:90
 msgid "To enable rule creation:"
@@ -9477,76 +9569,70 @@ msgid ""
 "You cannot answer this questionnaire yet. You can answer it again in "
 "%(next_available|timeuntil)s."
 msgstr ""
-"འདྲི་ཞུ་འདི་ད་ལྟ་ལན་བརིས་མི་ཐོབ་ ཡང་བསྐྱར་ལན་བརིས་གི་དུས་ཚོད་%(next_available|timeuntil)s "
-"ཡིན"
+"འདྲི་ཞུ་འདི་ད་ལྟ་ལན་བརིས་མི་ཐོབ་ "
+"ཡང་བསྐྱར་ལན་བརིས་གི་དུས་ཚོད་%(next_available|timeuntil)s ཡིན"
 
 #: templates/promapp/questionnaire_response.html:54
 msgid "Your answers are saved automatically as you go"
-msgstr ""
+msgstr "ཁྱེད་ཀྱི་ལན་རེ་རེ་རང་འགུལ་གྱིས་བཞག་པ་ཡིན"
 
 #: templates/promapp/questionnaire_response.html:58
-#, fuzzy
 #| msgid "Started"
 msgid "Start over"
-msgstr "འགོ་བརཚམས་ཞིག"
+msgstr "ཡང་བསྐྱར་འགོ་བརྩམས"
 
 #: templates/promapp/questionnaire_response.html:589
-#, fuzzy
 #| msgid "Days"
 msgid "Day"
 msgstr "ཉིན"
 
 #: templates/promapp/questionnaire_response.html:595
-#, fuzzy
 #| msgid "Months"
 msgid "Month"
 msgstr "ཟླ་བ"
 
 #: templates/promapp/questionnaire_response.html:602
-#, fuzzy
 #| msgid "Years"
 msgid "Year"
 msgstr "ལོ"
 
 #: templates/promapp/questionnaire_response.html:610
-#, fuzzy
 #| msgid "Registered"
 msgid "Yesterday"
-msgstr "ཐོ་སྐྱོན་ཞིག"
+msgstr "ཁ་སང"
 
 #: templates/promapp/questionnaire_response.html:611
 msgid "One week ago"
-msgstr ""
+msgstr "གཡས་ཅིག་སྔོན་ལ"
 
 #: templates/promapp/questionnaire_response.html:621
 msgid "Hour"
-msgstr ""
+msgstr "ཆུ་ཚོད"
 
 #: templates/promapp/questionnaire_response.html:628
 msgid "Minute"
-msgstr ""
+msgstr "སྐར་མ"
 
 #: templates/promapp/questionnaire_response.html:635
 msgid "Second"
-msgstr ""
+msgstr "སྐར་ཆ"
 
 #: templates/promapp/questionnaire_response.html:643
 msgid "Now"
-msgstr ""
+msgstr "ད་ལྟ"
 
 #: templates/promapp/questionnaire_response.html:648
 msgid "Seconds are optional - if left blank, :00 is used."
-msgstr ""
+msgstr "སྐར་ཆ་མ་བཀོད་ཀྱང་ཆོག - བཀོད་ས་བྲལ་ན་ :00 སྤེལ།"
 
 #: templates/promapp/questionnaire_response.html:662
-#, fuzzy
 #| msgid "No rules defined for this question yet."
 msgid "You have a saved recording for this question."
-msgstr "དྲི་བ་འདི་ལ་རིམ་གཞི་བཞག་མེད"
+msgstr "དྲི་བ་འདིའི་བརྙན་ལེན་སྐྱུར་བཞག་ཡོད།"
 
 #: templates/promapp/questionnaire_response.html:668
 msgid "Keep this recording, or record a new one to replace it."
-msgstr ""
+msgstr "འདི་གི་འཁུར་ཆས་བཞག་ཆོག ཡང་ན་གསར་པ་ལ་ཁུར་ཞིང་བརྒྱབ་ཆོག"
 
 #: templates/promapp/questionnaire_response.html:682
 msgid "Previous Question"
@@ -9554,7 +9640,7 @@ msgstr "སྔོན་གི་དྲི་བ"
 
 #: templates/promapp/questionnaire_response.html:686
 msgid "Save & Continue"
-msgstr ""
+msgstr "བཞག་དང་མུ་མཐུད"
 
 #: templates/promapp/questionnaire_response.html:692
 msgid "Next Question"
@@ -9577,12 +9663,12 @@ msgstr ""
 
 #: templates/promapp/questionnaire_response.html:728
 msgid ""
-"You may now submit your answers by clicking on the red submit button. If you "
-"wish to review your answers please click on the back to questionnaire button "
-"which will allow you to review all your responses."
+"You may now submit your answers by clicking on the red submit button. If you"
+" wish to review your answers please click on the back to questionnaire "
+"button which will allow you to review all your responses."
 msgstr ""
-"དམར་པོའི་བསྐུར་གི་བརྟག་བརྟག་ནས་ལན་བསྐུར་གནང་ ལན་བལྟ་དགོས་ན་འདྲི་ཞུ་ལ་ལོག་གི་བརྟག་བརྟག་གནང་ འདི་"
-"གིས་ལན་ཚང་མ་བལྟ་ཐོབ"
+"དམར་པོའི་བསྐུར་གི་བརྟག་བརྟག་ནས་ལན་བསྐུར་གནང་ "
+"ལན་བལྟ་དགོས་ན་འདྲི་ཞུ་ལ་ལོག་གི་བརྟག་བརྟག་གནང་ འདི་གིས་ལན་ཚང་མ་བལྟ་ཐོབ"
 
 #: templates/promapp/questionnaire_response.html:738
 #: templates/promapp/questionnaire_rules.html:35
@@ -9590,10 +9676,9 @@ msgid "Back to Questionnaire"
 msgstr "འདྲི་ཞུ་ལ་ལོག"
 
 #: templates/promapp/questionnaire_response.html:745
-#, fuzzy
 #| msgid "3 submissions"
 msgid "Preview before submission"
-msgstr "འགྲོ་བསྐུར ལང་པ ༣"
+msgstr "བཏང་སྔོན་བརྟག་བལྟ"
 
 #: templates/promapp/questionnaire_response.html:748
 #: templates/promapp/questionnaire_response.html:775
@@ -9603,59 +9688,58 @@ msgstr "ལན་བསྐུར"
 
 #: templates/promapp/questionnaire_response.html:763
 msgid "Preview of your answers"
-msgstr ""
+msgstr "ཁྱེད་ཀྱི་ལན་གྱི་སྔ་ལྟ"
 
 #: templates/promapp/questionnaire_response.html:914
 msgid "Welcome back — your saved answers were restored."
-msgstr ""
+msgstr "ཕྱིར་ལོག་ལ་དགའ་བསུ — ཁྱེད་ཀྱི་བཞག་པའི་ལན་ཚགས་བསྐྱར་འབྱོར་ཐུབ་ཟིན་ཡོད།"
 
 #: templates/promapp/questionnaire_response.html:962
-#, fuzzy
 #| msgid "Loading..."
 msgid "Saving…"
-msgstr "བཇུག་གི..."
+msgstr "སྐྱུར་བཞག་གི…"
 
 #: templates/promapp/questionnaire_response.html:972
 msgid "Your progress is no longer available. Please reload the page."
-msgstr ""
+msgstr "ཁྱེད་ཀྱི་མུ་མཐུད་ད་ལྟ་མི་ཡོད། ཡང་བསྐྱར་ངོས་ལྷུག་གནང་རུག།"
 
 #: templates/promapp/questionnaire_response.html:976
-#, fuzzy
 #| msgid ""
 #| "The uploaded file is too large. Please record a shorter video or contact "
 #| "your administrator."
 msgid "The recorded file is too large to save. Please record a shorter file."
-msgstr "བབས་པའི་ཡིག་ཞགས་ཅེ་བར་ཡིན་ བརྔན་ཐུང་བར་བསབ་བར་དབུས་པ་ལ་འབྲེལ་གནང"
+msgstr ""
+"བརྙན་ལེན་བཟོས་པའི་ཡིག་ཆ་ཡང་དུ་ཆེ་བས་སྐྱུར་བཞག་མི་ཐུབ། "
+"ཐུང་མོ་ཞིག་བརྙན་ལེན་གནང་རོགས།"
 
 #: templates/promapp/questionnaire_response.html:979
 msgid "Could not save your progress."
-msgstr ""
+msgstr "ཁྱེད་ཀྱི་རིམ་པ་བཞག་མི་ཐུབ།"
 
 #: templates/promapp/questionnaire_response.html:993
 msgid "Auto-saved"
-msgstr ""
+msgstr "རང་བཞིན་དུ་བཞག་ཟིན།"
 
 #: templates/promapp/questionnaire_response.html:996
 msgid "Could not save your progress — check your connection."
-msgstr ""
+msgstr "ཁྱེད་ཀྱི་རིམ་པ་བཞག་མི་ཐུབ། — འབྲེལ་མཐུད་བདག་བརྟག་གཏོང་རོགས།"
 
 #: templates/promapp/questionnaire_response.html:1073
-#, fuzzy, python-brace-format
+#, python-brace-format
 #| msgid "No patients with responses for this questionnaire."
 msgid "You have answered all {COUNT} questions in this questionnaire."
-msgstr "འདྲི་ཞུ་འདི་ལ་ལན་ཡོད་པའི་ང་གསོ་བ་མེད"
+msgstr "འདྲི་ཞུ་འདིའི་དྲི་བ་ {COUNT} ཚང་མ་ལ་ལན་བཤད་ཟིན།"
 
 #: templates/promapp/questionnaire_response.html:1074
 #, python-brace-format
 msgid ""
 "You have answered {ANSWERED} of {TOTAL} questions in this questionnaire."
-msgstr ""
+msgstr "འདྲི་ཞུ་འདིའི་ནང་དུ་ དྲི་བ་ {TOTAL} ལས་ {ANSWERED} ལ་ལན་བྲིས་ཟིན་ཡོད།"
 
 #: templates/promapp/questionnaire_response.html:1162
-#, fuzzy
 #| msgid "Last answered:"
 msgid "Not answered"
-msgstr "མཐའ་ལན་བྲིས:"
+msgstr "ལན་མེད"
 
 #: templates/promapp/questionnaire_response.html:1449
 msgid ""
@@ -9670,69 +9754,66 @@ msgstr "ལན་བསྐུར་ནང་ནོར་བྱུང་བཞག
 
 #: templates/promapp/questionnaire_response.html:1481
 msgid "Discard your saved answers and start over?"
-msgstr ""
+msgstr "བཞག་པའི་ལན་བསུབ་ནས་སླར་ཡང་འགོ་བཙུགས་འགྲོ་མིན་?"
 
 #: templates/promapp/questionnaire_response.html:1512
 msgid "Could not discard the saved answers. Please reload."
-msgstr ""
+msgstr "བཞག་པའི་ལན་བསུབ་མི་ཐུབ། བསྐྱར་ཞིབ་གཏོང་རོགས།"
 
 #: templates/promapp/questionnaire_response.html:1515
 msgid "Could not discard the saved answers."
-msgstr ""
+msgstr "བཞག་པའི་ལན་བསུབ་མི་ཐུབ།"
 
 #: templates/promapp/questionnaire_response.html:1551
 msgid "January"
-msgstr ""
+msgstr "ཟླ་བ་དང་པོ།"
 
 #: templates/promapp/questionnaire_response.html:1551
 msgid "February"
-msgstr ""
+msgstr "ཟླ་བ་གཉིས་པ།"
 
 #: templates/promapp/questionnaire_response.html:1551
-#, fuzzy
 #| msgid "Search"
 msgid "March"
-msgstr "བཚོལ"
+msgstr "ཟླ་བ་གསུམ་པ།"
 
 #: templates/promapp/questionnaire_response.html:1552
 msgid "April"
-msgstr ""
+msgstr "ཟླ་བ་བཞི་པ།"
 
 #: templates/promapp/questionnaire_response.html:1552
 msgid "May"
-msgstr ""
+msgstr "མེ"
 
 #: templates/promapp/questionnaire_response.html:1552
 msgid "June"
-msgstr ""
+msgstr "ཟླ་བ་དྲུག་པ།"
 
 #: templates/promapp/questionnaire_response.html:1553
 msgid "July"
-msgstr ""
+msgstr "ཟླ་བ་བདུན་པ།"
 
 #: templates/promapp/questionnaire_response.html:1553
 msgid "August"
-msgstr ""
+msgstr "ཟླ་བ་བརྒྱད་པ།"
 
 #: templates/promapp/questionnaire_response.html:1553
-#, fuzzy
 #| msgid "Remember me"
 msgid "September"
-msgstr "ང་དྲན་གནང"
+msgstr "ཟླ་བ་དགུ་པ།"
 
 #: templates/promapp/questionnaire_response.html:1554
 msgid "October"
-msgstr ""
+msgstr "ཟླ་བ་བཅུ་པ།"
 
 #: templates/promapp/questionnaire_response.html:1554
 msgid "November"
-msgstr ""
+msgstr "ཟླ་བ་བཅུ་གཅིག་པ།"
 
 #: templates/promapp/questionnaire_response.html:1554
-#, fuzzy
 #| msgid "Remember me"
 msgid "December"
-msgstr "ང་དྲན་གནང"
+msgstr "ཟླ་བ་བཅུ་གཉིས་པ།"
 
 #: templates/promapp/questionnaire_rules.html:6
 #: templates/promapp/questionnaire_rules.html:33
@@ -9741,11 +9822,11 @@ msgstr "འདྲི་ཞུ་རིམ་གཞི་གི་དོན་ལ
 
 #: templates/promapp/questionnaire_rules.html:56
 msgid ""
-"Questions marked as 'Required for Scoring' cannot have rules created as they "
-"must always be visible for score calculation."
+"Questions marked as 'Required for Scoring' cannot have rules created as they"
+" must always be visible for score calculation."
 msgstr ""
-"'འགྲོ་འབྲས་གི་དོན་ལ་དགོས' བར་རྟགས་བཞག་པའི་དྲི་བ་ལ་རིམ་གཞི་གསར་མི་ཐོབ་ འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་རྟག་"
-"པར་བསྟན་དགོས"
+"'འགྲོ་འབྲས་གི་དོན་ལ་དགོས' བར་རྟགས་བཞག་པའི་དྲི་བ་ལ་རིམ་གཞི་གསར་མི་ཐོབ་ "
+"འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་རྟག་པར་བསྟན་དགོས"
 
 #: templates/promapp/questionnaire_rules.html:106
 #: templates/promapp/questionnaire_rules.html:209
@@ -10160,8 +10241,8 @@ msgstr "ནད་བརྟག་སཞིང"
 #: templates/promapp/schedule_statistics.html:284
 msgid ""
 "Schedule delay = submission time - scheduled time (negative = early). Data-"
-"entry lag = record-created time - claimed submission time (mainly meaningful "
-"for staff-entered retrospective submissions)."
+"entry lag = record-created time - claimed submission time (mainly meaningful"
+" for staff-entered retrospective submissions)."
 msgstr ""
 
 #: templates/promapp/schedule_statistics.html:291
@@ -10256,7 +10337,8 @@ msgid ""
 "These are the devices and locations where you are currently signed in. You "
 "can sign out of other sessions for security."
 msgstr ""
-"འདི་ང་ད་ལྟ་བརྟགས་བཞག་པའི་བྱའ་ཁུནས་དང་ས་གནས་ཡིན་ བདེ་འཇགས་གི་དོན་ལ་ཞུགས་གཞན་ལས་ཕྱི་ལོག་ཐོབ"
+"འདི་ང་ད་ལྟ་བརྟགས་བཞག་པའི་བྱའ་ཁུནས་དང་ས་གནས་ཡིན་ "
+"བདེ་འཇགས་གི་དོན་ལ་ཞུགས་གཞན་ལས་ཕྱི་ལོག་ཐོབ"
 
 #: templates/usersessions/usersession_list.html:33
 msgid "Started At"
@@ -10303,7 +10385,8 @@ msgstr[0] ""
 
 #: templates/usersessions/usersession_list.html:144
 msgid ""
-"For your security, sign out of sessions you don't recognize or no longer use."
+"For your security, sign out of sessions you don't recognize or no longer "
+"use."
 msgstr "བདེ་འཇགས་གི་དོན་ལ་ངོས་མི་འཛིན་པ་བར་བལྟ་མི་གནང་པའི་ཞུགས་ལས་ཕྱི་ལོག་གནང"
 
 #~ msgid "Not Available"
