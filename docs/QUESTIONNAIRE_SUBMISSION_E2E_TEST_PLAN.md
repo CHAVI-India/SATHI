@@ -42,7 +42,9 @@
   - Construct A "Pain construct", equation `({q1} + {q2} + {q3}) / 3`, min 3 items.
     Happy path answers q1=2, q2=3, q3=1 → **A = 2.00** (items: 4 total, q4 skipped →
     `items_answered=3`, `items_not_answered=1`).
-  - Construct B "Mood construct", equation `(({q5} + {q6}) / 20) * 100`, min 2 items.
+  - Construct B "Mood construct", equation `(({q1} + {q2}) / 20) * 100`, min 2 items.
+    **`{qN}` references an item's `item_number` WITHIN the construct, not the
+    questionnaire question number** — construct B's items are item_numbers 1-2.
     q5=4, q6=6 → **B = 50.00** (`items_answered=2`, `items_not_answered=0`).
   - Composite "E2E composite" (Average of A and B) → **26.00**.
   - Stored values for the happy path (exact strings, Task 4 asserts these):
@@ -68,7 +70,7 @@ Built by `E2EBase.setUp` (full code in Task 1). All later tasks consume these at
 | `self.i1` … `self.i11` | `Item` objects (see table below) |
 | `self.qi1` … `self.qi11` | `QuestionnaireItem` objects, `question_number` 1..11 |
 | `self.construct_a` | ConstructScale "Pain construct", equation `({q1} + {q2} + {q3}) / 3`, `minimum_number_of_items=3` |
-| `self.construct_b` | ConstructScale "Mood construct", equation `(({q5} + {q6}) / 20) * 100`, `minimum_number_of_items=2` |
+| `self.construct_b` | ConstructScale "Mood construct", equation `(({q1} + {q2}) / 20) * 100` (item_numbers 1-2 within the construct), `minimum_number_of_items=2` |
 | `self.composite` | `CompositeConstructScaleScoring` "E2E composite", scales A+B, `scoring_type='Average'` |
 | `self.questionnaire` | Questionnaire "E2E instrument", `questionnaire_order=1`, `questionnaire_answer_interval=0` |
 | `self.rule_q4` | `QuestionnaireItemRule`: q4 visible when q2 `EQUALS` `'4'` |
@@ -239,7 +241,7 @@ class E2EBase(TestCase):
         self.construct_a.scale_equation = '({q1} + {q2} + {q3}) / 3'
         self.construct_a.minimum_number_of_items = 3
         self.construct_a.save()
-        self.construct_b.scale_equation = '(({q5} + {q6}) / 20) * 100'
+        self.construct_b.scale_equation = '(({q1} + {q2}) / 20) * 100'
         self.construct_b.minimum_number_of_items = 2
         self.construct_b.save()
 

@@ -1,0 +1,241 @@
+"""
+End-to-end tests for the patient questionnaire submission UI.
+
+Builds a full instrument (construct scales, items of every response type,
+skip-logic rules, scoring formulae, a composite score) and drives the real
+patient-facing pages through the Django test client: the GET answer page,
+the POST finalization, the evaluate-rules endpoint the UI's JS calls, and
+the draft autosave endpoint.
+
+JS is not executed; every assertion is against what the UI's form submits
+and what the server stores/computes. See
+docs/QUESTIONNAIRE_SUBMISSION_E2E_TEST_PLAN.md for the shared fixture and
+expected values.
+"""
+import tempfile
+
+from django.core.files.storage import default_storage
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
+from django.urls import reverse
+from django.utils import timezone
+from decimal import Decimal
+from uuid import uuid4
+
+from promapp.models import (
+    CompositeConstructScaleScoring,
+    ConstructScale,
+    Item,
+    LikertScale,
+    LikertScaleResponseOption,
+    PatientQuestionnaire,
+    Questionnaire,
+    QuestionnaireConstructScore,
+    QuestionnaireConstructScoreComposite,
+    QuestionnaireItem,
+    QuestionnaireItemResponse,
+    QuestionnaireItemRule,
+    QuestionnaireSubmission,
+    RangeScale,
+    SubmissionStateChoices,
+)
+from promapp.tests.test_questionnaire_drafts import (
+    TEST_ENCRYPTION_KEY,
+    make_patient,
+)
+from patientapp.models import Institution
+
+# Media written by these tests goes to a throwaway dir, never the repo.
+E2E_MEDIA_ROOT = tempfile.mkdtemp(prefix='chavi_e2e_media_')
+E2E_OVERRIDE = {
+    'FIELD_ENCRYPTION_KEY': TEST_ENCRYPTION_KEY,
+    'MEDIA_ROOT': E2E_MEDIA_ROOT,
+}
+
+
+def make_likert(name, pairs):
+    """pairs: iterable of (option_value, option_text, option_order)."""
+    scale = LikertScale.objects.create(likert_scale_name=name)
+    for value, text, order in pairs:
+        LikertScaleResponseOption.objects.create(
+            likert_scale=scale, option_text=text,
+            option_value=value, option_order=order,
+        )
+    return scale
+
+
+def make_item(name, response_type, item_number=None, construct=None, **kwargs):
+    item = Item.objects.create(
+        name=name,
+        response_type=response_type,
+        item_number=item_number,
+        **kwargs,
+    )
+    if construct is not None:
+        item.construct_scale.add(construct)
+    return item
+
+
+def media_upload(name='note.mp4', content=b'fake-video-bytes'):
+    return SimpleUploadedFile(name, content, content_type='video/mp4')
+
+
+@override_settings(**E2E_OVERRIDE)
+class E2EBase(TestCase):
+    """Shared fixture: a full instrument + patient (see plan doc table)."""
+
+    def _build_instrument(self):
+        # --- scales -------------------------------------------------------
+        self.likert_0_4 = make_likert('0-4', [
+            (0, 'Never', 1), (1, 'Rarely', 2), (2, 'Sometimes', 3),
+            (3, 'Often', 4), (4, 'Always', 5),
+        ])
+        self.likert_yn = make_likert('Yes/No', [
+            (1, 'No', 1), (2, 'Yes', 2),
+        ])
+        self.range_0_10 = RangeScale.objects.create(
+            range_scale_name='0-10 NRS',
+            min_value=0, max_value=10, increment=1,
+        )
+
+        # --- constructs (equation set AFTER items are linked, because
+        #     ConstructScale.save() validates {qN} refs against linked items)
+        self.construct_a = ConstructScale.objects.create(
+            name='Pain construct', instrument_name='E2E instrument')
+        self.construct_b = ConstructScale.objects.create(
+            name='Mood construct', instrument_name='E2E instrument')
+
+        # --- items ---------------------------------------------------------
+        self.i1 = make_item('Pain severity right now', 'Likert',
+                            item_number=1, construct=self.construct_a,
+                            likert_response=self.likert_0_4, is_required=True)
+        self.i2 = make_item('How often do you have pain?', 'Likert',
+                            item_number=2, construct=self.construct_a,
+                            likert_response=self.likert_0_4)
+        self.i3 = make_item('Hours per day affected by pain', 'Number',
+                            item_number=3, construct=self.construct_a)
+        self.i4 = make_item('Would you recommend this treatment to others?',
+                            'Likert', item_number=4, construct=self.construct_a,
+                            likert_response=self.likert_yn)
+        self.i5 = make_item('Mood today (0-10)', 'Range',
+                            item_number=1, construct=self.construct_b,
+                            range_response=self.range_0_10)
+        self.i6 = make_item('Mood this week (0-10)', 'Range',
+                            item_number=2, construct=self.construct_b,
+                            range_response=self.range_0_10)
+        self.i7 = make_item('Describe your pain', 'Text')
+        self.i8 = make_item('Date of your last flare-up', 'Date')
+        self.i9 = make_item('Time you took your medication', 'Time')
+        self.i10 = make_item('Date and time of your last visit', 'DateTime')
+        self.i11 = make_item('Voice note about your mood', 'Media')
+
+        # --- scoring formulae (now that items are linked) ------------------
+        self.construct_a.scale_equation = '({q1} + {q2} + {q3}) / 3'
+        self.construct_a.minimum_number_of_items = 3
+        self.construct_a.save()
+        self.construct_b.scale_equation = '(({q1} + {q2}) / 20) * 100'
+        self.construct_b.minimum_number_of_items = 2
+        self.construct_b.save()
+
+        self.composite = CompositeConstructScaleScoring.objects.create(
+            composite_construct_scale_name='E2E composite',
+            scoring_type='Average',
+        )
+        self.composite.construct_scales.add(self.construct_a, self.construct_b)
+
+        # --- questionnaire -------------------------------------------------
+        self.questionnaire = Questionnaire.objects.create(
+            name='E2E instrument',
+            questionnaire_answer_interval=0,
+            questionnaire_order=1,
+        )
+        self.qi1 = QuestionnaireItem.objects.create(
+            questionnaire=self.questionnaire, question_number=1, item=self.i1)
+        self.qi2 = QuestionnaireItem.objects.create(
+            questionnaire=self.questionnaire, question_number=2, item=self.i2)
+        self.qi3 = QuestionnaireItem.objects.create(
+            questionnaire=self.questionnaire, question_number=3, item=self.i3)
+        self.qi4 = QuestionnaireItem.objects.create(
+            questionnaire=self.questionnaire, question_number=4, item=self.i4)
+        self.qi5 = QuestionnaireItem.objects.create(
+            questionnaire=self.questionnaire, question_number=5, item=self.i5)
+        self.qi6 = QuestionnaireItem.objects.create(
+            questionnaire=self.questionnaire, question_number=6, item=self.i6)
+        self.qi7 = QuestionnaireItem.objects.create(
+            questionnaire=self.questionnaire, question_number=7, item=self.i7)
+        self.qi8 = QuestionnaireItem.objects.create(
+            questionnaire=self.questionnaire, question_number=8, item=self.i8)
+        self.qi9 = QuestionnaireItem.objects.create(
+            questionnaire=self.questionnaire, question_number=9, item=self.i9)
+        self.qi10 = QuestionnaireItem.objects.create(
+            questionnaire=self.questionnaire, question_number=10,
+            item=self.i10)
+        self.qi11 = QuestionnaireItem.objects.create(
+            questionnaire=self.questionnaire, question_number=11,
+            item=self.i11)
+
+        # --- skip-logic rule: q4 is only shown when q2 == '4' (Always) -----
+        self.rule_q4 = QuestionnaireItemRule.objects.create(
+            questionnaire_item=self.qi4,
+            dependent_item=self.qi2,
+            operator='EQUALS',
+            comparison_value='4',
+            rule_order=1,
+        )
+
+        # --- patient --------------------------------------------------------
+        self.patient = make_patient(self.institution, 'e2e', grant_perms=True)
+        self.pq = PatientQuestionnaire.objects.create(
+            patient=self.patient, questionnaire=self.questionnaire,
+            display_questionnaire=True,
+        )
+        self.url_response = reverse('questionnaire_response', args=[self.pq.id])
+
+    def setUp(self):
+        self.institution = Institution.objects.create(name='E2E Inst')
+        self._build_instrument()
+        self.client.force_login(self.patient.user)
+
+    # convenience ---------------------------------------------------------
+    def _responses(self, submission):
+        """{str(qi.id): response_value} for one submission."""
+        return {
+            str(r.questionnaire_item_id): r.response_value
+            for r in QuestionnaireItemResponse.objects.filter(
+                questionnaire_submission=submission)
+        }
+
+    def _final_submission(self):
+        return QuestionnaireSubmission.objects.get(
+            patient_questionnaire=self.pq,
+            submission_state=SubmissionStateChoices.FINAL,
+        )
+
+    def _score(self, construct):
+        return QuestionnaireConstructScore.objects.get(
+            questionnaire_submission=self._final_submission(),
+            construct=construct,
+        )
+
+
+class FixtureSanityTests(E2EBase):
+    """The fixture itself is valid: equations validate, rules validate,
+    the page renders."""
+
+    def test_construct_equations_validate_on_save(self):
+        # Re-saving runs ConstructScale.validate_scale_equation(); an invalid
+        # {qN} reference or Lark syntax would raise here.
+        self.construct_a.save()
+        self.construct_b.save()
+
+    def test_answer_page_renders_all_eleven_questions(self):
+        r = self.client.get(self.url_response)
+        self.assertEqual(r.status_code, 200)
+        for item in (self.i1, self.i2, self.i3, self.i4, self.i5, self.i6,
+                     self.i7, self.i8, self.i9, self.i10, self.i11):
+            self.assertContains(r, item.name)
+
+    def test_no_submission_exists_before_answering(self):
+        self.assertFalse(
+            QuestionnaireSubmission.objects.filter(
+                patient_questionnaire=self.pq).exists())
