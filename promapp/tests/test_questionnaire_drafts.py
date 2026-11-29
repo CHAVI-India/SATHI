@@ -427,14 +427,16 @@ class DraftEndpointTests(TestCase):
             questionnaire_submission=sub, questionnaire_item=self.qi_media,
             response_media=make_media_file('d.mp3', b'x'))
         url = reverse('discard_questionnaire_draft', args=[self.pq.id])
-        r = self.client.post(url)
-        self.assertEqual(r.status_code, 200)
+        # AJAX (in-page start-over) keeps the JSON contract
+        r = self.client.post(url, HTTP_X_REQUESTED_WITH='fetch')
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertTrue(r.json()['discarded'])
         self.assertFalse(QuestionnaireSubmission.objects.filter(pk=sub.pk).exists())
         self.assertFalse(default_storage.exists(row.response_media.name))
 
     def test_discard_is_idempotent_when_no_draft(self):
         url = reverse('discard_questionnaire_draft', args=[self.pq.id])
-        r = self.client.post(url)
+        r = self.client.post(url, HTTP_X_REQUESTED_WITH='fetch')
         self.assertEqual(r.status_code, 200)
         self.assertFalse(r.json()['discarded'])
 
@@ -445,9 +447,25 @@ class DraftEndpointTests(TestCase):
             submission_state=SubmissionStateChoices.FINAL,
             submission_date='2026-07-01 10:00:00')
         url = reverse('discard_questionnaire_draft', args=[self.pq.id])
-        r = self.client.post(url)
+        r = self.client.post(url, HTTP_X_REQUESTED_WITH='fetch')
         self.assertEqual(r.status_code, 200)
         self.assertTrue(QuestionnaireSubmission.objects.filter(pk=final.pk).exists())
+
+    def test_discard_form_post_redirects_to_fresh_response_page(self):
+        from promapp.models import QuestionnaireSubmission
+        # The "Answer New Questionnaire" button on the list page is a plain
+        # form POST: after discarding the draft it redirects to a fresh
+        # attempt of THIS questionnaire (?fresh= nonce defeats the browser
+        # back/forward cache instead of returning to the list page).
+        sub = QuestionnaireSubmission.objects.create(
+            patient=self.patient, patient_questionnaire=self.pq,
+            user_submitting_questionnaire=self.patient.user)
+        url = reverse('discard_questionnaire_draft', args=[self.pq.id])
+        r = self.client.post(url)
+        self.assertEqual(r.status_code, 302)
+        expected = reverse('questionnaire_response', args=[self.pq.id])
+        self.assertTrue(r.headers['Location'].startswith(expected + '?fresh='))
+        self.assertFalse(QuestionnaireSubmission.objects.filter(pk=sub.pk).exists())
 
 
 @override_settings(FIELD_ENCRYPTION_KEY=TEST_ENCRYPTION_KEY)
