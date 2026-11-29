@@ -47,17 +47,6 @@
 
       <!-- In-progress draft (partially filled answers) for JS restore/autosave -->
       {{ draft_data|json_script:"draft_data_json" }}
-      <!-- Persistent autosave indicator: the user must always be able to see
-           that answers are saved automatically, in addition to the explicit
-           "Save & Continue" button. -->
-      <div id="draft-autosave" class="flex items-center space-x-2 text-xs text-gray-500" aria-live="polite">
-        <span id="draft-autosave-label">{% translate "Your answers are saved automatically as you go" %}</span>
-        <span id="draft-status" class="font-medium"></span>
-        {% if draft %}<button type="button" id="start-over-draft"
-              class="text-xs text-gray-500 underline hover:text-gray-700 ml-2">
-          {% translate "Start over" %}
-        </button>{% endif %}
-      </div>
       
       {% for item_data in items_with_translations %}
         {% with qi=item_data.questionnaire_item %}
@@ -664,21 +653,21 @@
             {% endif %}
           </div>
 
-          <!-- Navigation Buttons -->
-          <div class="flex justify-between mt-6 pt-4 border-t border-gray-200">
-            <button type="button" class="prev-btn px-4 py-2 text-base font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center">
+          <!-- Navigation Buttons: Previous (left), Save & Continue (center), Next/Skip (right) -->
+          <div class="flex flex-col sm:grid sm:grid-cols-3 sm:items-center gap-3 mt-6 pt-4 border-t border-gray-200">
+            <button type="button" class="prev-btn self-start sm:justify-self-start px-4 py-2 text-base font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center">
               <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
               </svg>
               {% translate "Previous Question" %}
             </button>
-            <div class="flex space-x-3">
-              <button type="button" class="save-draft-btn px-4 py-2 text-base font-medium text-white bg-gray-600 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 flex items-center">
-                {% translate "Save & Continue" %}
-                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
-                </svg>
-              </button>
+            <button type="button" class="save-draft-btn self-center sm:justify-self-center px-4 py-2 text-base font-medium text-white bg-gray-600 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 flex items-center">
+              {% translate "Save & Continue" %}
+              <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+              </svg>
+            </button>
+            <div class="flex space-x-3 justify-center sm:justify-self-end">
               <button type="button" class="next-btn px-4 py-2 text-base font-medium text-white bg-green-600 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 flex items-center">
                 {% translate "Next Question" %}
                 <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -696,6 +685,17 @@
         </div>
         {% endwith %}
       {% endfor %}
+
+      <!-- Persistent autosave indicator: kept at the bottom (below the
+           navigation buttons) so the question is always seen first. -->
+      <div id="draft-autosave" class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-gray-500" aria-live="polite">
+        <span id="draft-autosave-label">{% translate "Your answers are saved automatically as you go" %}</span>
+        <span id="draft-status" class="font-medium"></span>
+        {% if draft %}<button type="button" id="start-over-draft"
+              class="text-xs text-gray-500 underline hover:text-gray-700 ml-2">
+          {% translate "Start over" %}
+        </button>{% endif %}
+      </div>
 
       <!-- Thank You Section -->
       <div id="thank-you-section" class="bg-gradient-to-r from-green-50 to-blue-50 p-8 rounded-lg text-center transition-opacity duration-300 ease-in-out" style="display: none;">
@@ -948,6 +948,12 @@
       if (draftData.attempt_id) fd.append('attempt_id', draftData.attempt_id);
       return fd;
     }
+    // A 409 'stale' means this page's attempt id is no longer in progress
+    // (e.g. the draft was discarded via "Answer New Questionnaire" on the
+    // list page while this page was open/cached). Self-heal once: drop the
+    // stale id and save again — the server then starts a fresh attempt (its
+    // interval guard still applies). Anything else stops autosaving.
+    let staleRetried = false;
     function saveDraft() {
       if (submissionFinalized) return Promise.resolve(null);
       setDraftStatus('{% translate "Saving…" %}');  // visible feedback: autosave running
@@ -957,11 +963,18 @@
         body: buildDraftFormData()
       }).then(function(r) {
         if (r.status === 409) {
-          // 'stale' (attempt finalized — this or another tab submitted) or
-          // 'not_available' (interval). Stop autosaving, gentle notice.
-          submissionFinalized = true;
-          setDraftStatus('{% translate "Your progress is no longer available. Please reload the page." %}', false);
-          return null;
+          return r.json().catch(function() { return {}; }).then(function(data) {
+            if (data && data.error === 'stale' && !staleRetried) {
+              staleRetried = true;
+              draftData.attempt_id = null;   // force the server to start a new attempt
+              return saveDraft();
+            }
+            // 'stale' (attempt finalized — this or another tab submitted) or
+            // 'not_available' (interval). Stop autosaving, gentle notice.
+            submissionFinalized = true;
+            setDraftStatus('{% translate "Your progress is no longer available. Please reload the page." %}', false);
+            return null;
+          });
         }
         if (r.status === 413) {
           setDraftStatus('{% translate "The recorded file is too large to save. Please record a shorter file." %}', false);
@@ -1009,6 +1022,12 @@
       // Show and fade in new question
       const newQuestion = questions[index];
       newQuestion.style.display = 'block';
+      // Belt-and-braces: every other question is hidden inline, so the
+      // one-at-a-time flow never depends on a CSS utility (e.g. `hidden`)
+      // that might be absent from the served stylesheet.
+      questions.forEach((qEl, qIdx) => {
+        if (qIdx !== index) { qEl.style.display = 'none'; }
+      });
       // Force a reflow
       newQuestion.offsetHeight;
       newQuestion.style.opacity = '1';
@@ -1473,7 +1492,7 @@
         try {
           const res = await fetch("{% url 'discard_questionnaire_draft' patient_questionnaire.id %}", {
             method: 'POST',
-            headers: { 'X-CSRFToken': window.getCsrfToken() },
+            headers: { 'X-CSRFToken': window.getCsrfToken(), 'X-Requested-With': 'fetch' },
           });
           if (res.ok) {
             draftData.attempt_id = null;

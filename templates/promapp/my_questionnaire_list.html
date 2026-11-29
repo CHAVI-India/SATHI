@@ -93,7 +93,7 @@
                 </p>
                 {% if pq.in_progress %}
                   <p class="text-amber-700">
-                    {% blocktranslate with saved_ago=pq.in_progress.modified_date|timesince %}Draft in progress — last saved {{ saved_ago }} ago. Your button below resumes it, it does not start over.{% endblocktranslate %}
+                    {% blocktranslate with saved_ago=pq.in_progress.modified_date|timesince %}You have answered this questionnaire partially {{ saved_ago }} ago. Click the orange "Resume answering" button to continue from where you left off. If you wish to discard your previous answers and start new then click the green "Answer New Questionnaire" button.{% endblocktranslate %}
                   </p>
                 {% endif %}
                 {% if not pq.can_answer and pq.next_available %}
@@ -106,9 +106,21 @@
               </div>
 
               {% if pq.can_answer %}
-                <a href="{% url 'questionnaire_response' pq.id %}" class="inline-block {% if pq.in_progress %}bg-amber-600 hover:bg-amber-700{% else %}bg-green-600 hover:bg-green-700{% endif %} text-white py-2 px-4 rounded transition-colors font-semibold">
-                  {% if pq.in_progress %}{% translate "Resume answering" %}{% else %}{% translate "Answer Questionnaire" %}{% endif %}
-                </a>
+                <div class="flex flex-wrap items-center gap-3">
+                  <a href="{% url 'questionnaire_response' pq.id %}" class="inline-block {% if pq.in_progress %}bg-amber-600 hover:bg-amber-700{% else %}bg-green-600 hover:bg-green-700{% endif %} text-white py-2 px-4 rounded transition-colors font-semibold">
+                    {% if pq.in_progress %}{% translate "Resume answering" %}{% else %}{% translate "Answer Questionnaire" %}{% endif %}
+                  </a>
+                  {% if pq.in_progress %}
+                    <form method="post" action="{% url 'discard_questionnaire_draft' pq.id %}"
+                          data-confirm="{% translate 'Discard your saved answers and start a new attempt? You will be taken to a fresh questionnaire.' %}"
+                          class="inline">
+                      {% csrf_token %}
+                      <button type="submit" class="inline-block bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded transition-colors font-semibold">
+                        {% translate "Answer New Questionnaire" %}
+                      </button>
+                    </form>
+                  {% endif %}
+                </div>
               {% else %}
                 <button disabled class="inline-block bg-gray-400 text-white py-2 px-4 rounded cursor-not-allowed">
                   {% translate "Answer Questionnaire" %}
@@ -212,6 +224,21 @@
 {% block extra_js %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    // Confirm before discarding a saved draft ("Start over" buttons).
+    document.querySelectorAll('form[data-confirm]').forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            if (!window.confirm(form.dataset.confirm)) { e.preventDefault(); }
+        });
+    });
+
+    // The browser back/forward cache can restore this page as it was before
+    // the draft was created (e.g. after answering a few questions and
+    // pressing Back). Refresh so the draft state ("Resume answering" / note)
+    // is always current.
+    window.addEventListener('pageshow', function(e) {
+        if (e.persisted) { window.location.reload(); }
+    });
+
     // Simple tab switching between "My Questionnaires" and "Assessment Schedule"
     var tabs = document.querySelectorAll('.mn-tab');
     if (tabs.length < 2) return;

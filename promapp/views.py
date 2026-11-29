@@ -2247,6 +2247,13 @@ class MyQuestionnaireListView(LoginRequiredMixin, ListView):
             display_questionnaire=True
         ).select_related('questionnaire').order_by('questionnaire__questionnaire_order')
 
+    def dispatch(self, request, *args, **kwargs):
+        response = super().dispatch(request, *args, **kwargs)
+        # This page shows per-patient draft state ("Resume answering" etc.);
+        # never let a browser serve a cached copy of it.
+        response['Cache-Control'] = 'no-cache'
+        return response
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['patient'] = getattr(self.request.user, 'patient', None)
@@ -4147,6 +4154,16 @@ def discard_questionnaire_draft(request, pk):
         logger.info(f"Draft discarded for questionnaire "
                     f"{patient_questionnaire.questionnaire.id} "
                     f"(submission {draft_pk}) by patient {patient.id}")
+    # Plain form posts come from the "Answer New Questionnaire" button on
+    # My Questionnaires: after discarding the draft, go straight to a fresh
+    # (empty) attempt of THIS questionnaire, so the click visibly leads to
+    # a new questionnaire instead of back to the same list page. AJAX
+    # (the in-page start-over) keeps its JSON response. The ?fresh= nonce
+    # guarantees the browser opens a genuinely NEW page instead of
+    # restoring a cached copy that still references the cleared attempt.
+    if request.headers.get('x-requested-with') != 'fetch':
+        url = reverse_lazy('questionnaire_response', kwargs={'pk': pk})
+        return redirect(f"{url}?fresh={int(timezone.now().timestamp())}")
     return JsonResponse({'ok': True, 'discarded': draft is not None})
 
 # Translation Views
