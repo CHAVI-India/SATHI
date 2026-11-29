@@ -11,11 +11,12 @@ function readFixture() {
 
 /** Log in via the real allauth login form; land on the set's list page. */
 async function login(page, set) {
-  await page.goto(set.login_url);
+  const base = readFixture().base_url;
+  await page.goto(base + set.login_url);
   await page.fill('input[name="login"]', set.username);
   await page.fill('input[name="password"]', set.password);
   await Promise.all([
-    page.waitForURL(`**${set.list_url}**`),
+    page.waitForURL(base + set.list_url),
     page.click('button[type="submit"], input[type="submit"]'),
   ]);
   await page.waitForSelector('text=E2E browser instrument', { timeout: 15_000 });

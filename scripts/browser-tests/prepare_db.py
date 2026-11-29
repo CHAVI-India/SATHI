@@ -30,8 +30,6 @@ def main(repo_root):
     cur.execute(
         "SELECT 1 FROM pg_database WHERE datname = %s", (DB_NAME,))
     if cur.fetchone():
-        cur.close()
-        conn.close()
         print(f'dropping {DB_NAME}')
         drop_conn = psycopg2.connect(host=host, port=port, user=user,
                                      password=password, dbname='postgres')
