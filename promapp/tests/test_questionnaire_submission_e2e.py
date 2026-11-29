@@ -330,3 +330,97 @@ class RuleEndpointTests(E2EBase):
         r = self._rules(QuestionnaireItem(id=uuid4()), {})
         self.assertEqual(r.status_code, 400)
         self.assertIn('error', r.json())
+
+
+class FullSubmissionTests(E2EBase):
+    """POST the answer form exactly as the UI submits it (one multipart
+    form, every field), and verify the whole downstream chain."""
+
+    def _post_full_submission(self, **overrides):
+        """Build the happy-path payload; overrides replaces field values."""
+        q = {self.qi1.id: '2.00', self.qi2.id: '3.00', self.qi3.id: '1',
+             self.qi4.id: '',            # hidden by rule (q2=3)
+             self.qi5.id: '4', self.qi6.id: '6',
+             self.qi7.id: 'feeling ok'}
+        # temporal questions: hidden combined field empty + component boxes
+        q[self.qi8.id] = ''
+        q.update({f'{self.qi8.id}_{p}': v for p, v in
+                  [('day', '15'), ('month', '03'), ('year', '2026')]})
+        q[self.qi9.id] = ''
+        q.update({f'{self.qi9.id}_{p}': v for p, v in
+                  [('hour', '08'), ('minute', '30'), ('second', '')]})
+        q[self.qi10.id] = ''
+        q.update({f'{self.qi10.id}_{p}': v for p, v in
+                  [('day', '15'), ('month', '03'), ('year', '2026'),
+                   ('hour', '09'), ('minute', '15'), ('second', '')]})
+        q.update(overrides)
+        payload = {f'response_{qi_id}': value
+                   for qi_id, value in q.items()}
+        payload[f'response_media_{self.qi11.id}'] = media_upload()
+        return self.client.post(self.url_response, payload)
+
+    def test_full_submission_finalizes_and_computes_every_score(self):
+        r = self._post_full_submission()
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(r.headers['Location'],
+                         reverse('my_questionnaire_list'))
+
+        # exactly one submission, final, dated
+        sub = self._final_submission()
+        self.assertEqual(
+            QuestionnaireSubmission.objects.filter(
+                patient_questionnaire=self.pq).count(), 1)
+        self.assertIsNotNone(sub.submission_date)
+        self.assertIsNone(sub.current_question)
+
+        # one response row per item (11), canonical serializations
+        values = self._responses(sub)
+        self.assertEqual(len(values), 11)
+        self.assertEqual(values[str(self.qi1.id)], '2.00')
+        self.assertEqual(values[str(self.qi2.id)], '3.00')
+        self.assertEqual(values[str(self.qi3.id)], '1')
+        self.assertIsNone(values[str(self.qi4.id)])   # skipped
+        self.assertEqual(values[str(self.qi5.id)], '4')
+        self.assertEqual(values[str(self.qi6.id)], '6')
+        self.assertEqual(values[str(self.qi7.id)], 'feeling ok')
+        self.assertEqual(values[str(self.qi8.id)], '2026-03-15')
+        self.assertEqual(values[str(self.qi9.id)], '08:30:00')
+        self.assertEqual(values[str(self.qi10.id)], '2026-03-15 09:15:00')
+
+        # media stored
+        media_row = QuestionnaireItemResponse.objects.get(
+            questionnaire_submission=sub, questionnaire_item=self.qi11)
+        self.assertIsNotNone(media_row.response_media)
+        self.assertTrue(default_storage.exists(media_row.response_media.name))
+
+        # construct A: (2 + 3 + 1) / 3 = 2.00, q4 skipped -> 1 unanswered
+        score_a = self._score(self.construct_a)
+        self.assertEqual(float(score_a.score), 2.00)
+        self.assertEqual(score_a.items_answered, 3)
+        self.assertEqual(score_a.items_not_answered, 1)
+        self.assertIn('CALCULATION COMPLETED SUCCESSFULLY',
+                      score_a.calculation_log)
+
+        # construct B: ((4 + 6) / 20) * 100 = 50.00
+        score_b = self._score(self.construct_b)
+        self.assertEqual(float(score_b.score), 50.00)
+        self.assertEqual(score_b.items_answered, 2)
+        self.assertEqual(score_b.items_not_answered, 0)
+
+        # composite: Average(2.00, 50.00) = 26.00
+        comp = QuestionnaireConstructScoreComposite.objects.get(
+            questionnaire_submission=sub,
+            composite_construct_scale=self.composite)
+        self.assertEqual(float(comp.score), 26.00)
+
+        # scoring happened exactly once (no duplicate rows)
+        self.assertEqual(
+            QuestionnaireConstructScore.objects.filter(
+                questionnaire_submission=sub).count(), 2)
+
+    def test_list_shows_last_answered_after_submission(self):
+        self._post_full_submission()
+        r = self.client.get(reverse('my_questionnaire_list'))
+        self.assertContains(r, 'E2E instrument')
+        # a final submission exists -> the card shows the last-answered date
+        self.assertContains(r, 'Last answered')
