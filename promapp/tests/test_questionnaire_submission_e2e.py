@@ -239,3 +239,54 @@ class FixtureSanityTests(E2EBase):
         self.assertFalse(
             QuestionnaireSubmission.objects.filter(
                 patient_questionnaire=self.pq).exists())
+
+
+class RenderTests(E2EBase):
+    """GET /promapp/questionnaire/<pq>/response/ renders every widget type
+    exactly as the UI expects it."""
+
+    def _page(self):
+        return self.client.get(self.url_response)
+
+    def test_likert_options_render_with_numeric_values(self):
+        html = self._page().content.decode()
+        # 0-4 scale options carry their option_value (Decimal(10,2)) as the
+        # input value — stringified decimal, e.g. value="2.00"
+        for value in ('0.00', '1.00', '2.00', '3.00', '4.00'):
+            self.assertIn(f'value="{value}"', html)
+        # and the human labels are present
+        for label in ('Never', 'Rarely', 'Sometimes', 'Often', 'Always',
+                      'No', 'Yes'):
+            self.assertIn(label, html)
+
+    def test_range_input_carries_min_max_step(self):
+        html = self._page().content.decode()
+        self.assertIn(f'name="response_{self.qi5.id}"', html)
+        self.assertIn('type="range"', html)
+        # RangeScale min/max/increment are Decimal(10,2)
+        self.assertIn('min="0.00"', html)
+        self.assertIn('max="10.00"', html)
+
+    def test_temporal_component_boxes_render(self):
+        html = self._page().content.decode()
+        # date parts for q8, time parts for q9, both for q10
+        for part in ('day', 'month', 'year'):
+            self.assertIn(f'name="response_{self.qi8.id}_{part}"', html)
+        for part in ('hour', 'minute', 'second'):
+            self.assertIn(f'name="response_{self.qi9.id}_{part}"', html)
+            self.assertIn(f'name="response_{self.qi10.id}_{part}"', html)
+
+    def test_media_recorder_block_renders(self):
+        r = self._page()
+        self.assertContains(r, f'response_media_{self.qi11.id}')
+
+    def test_skip_rule_count_attached_to_q4(self):
+        # questionnaire_response.html stamps data-rules on the question block
+        r = self._page()
+        self.assertContains(r, 'data-rules="1"')
+
+    def test_list_page_shows_available_card(self):
+        r = self.client.get(reverse('my_questionnaire_list'))
+        self.assertContains(r, 'E2E instrument')
+        self.assertContains(r, 'Available now')
+        self.assertContains(r, self.url_response)
