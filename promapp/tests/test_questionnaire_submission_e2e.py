@@ -538,3 +538,50 @@ class ScoringEdgeCasesTests(E2EBase):
         score_a = self._score(self.construct_a)
         self.assertEqual(float(score_a.score), 1.67)  # (2 + 3 + 0) / 3
         self.assertIn('missing value', score_a.calculation_log)
+
+
+class ValidationFailureTests(E2EBase):
+    """Invalid UI input re-renders the page (200, generic error message — the
+    view does NOT render per-field errors) and MUST NOT create a submission
+    or any score row."""
+
+    ERROR_MSG = 'There was an error saving your responses. Please try again.'
+
+    def _assert_rejected(self, response):
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.ERROR_MSG)
+        self.assertFalse(QuestionnaireSubmission.objects.filter(
+            patient_questionnaire=self.pq).exists())
+        self.assertFalse(QuestionnaireConstructScore.objects.exists())
+
+    def test_out_of_range_range_value_rejected(self):
+        # q5 is a 0-10 Range; 11 violates the form's max_value
+        self._assert_rejected(self.client.post(
+            self.url_response, {f'response_{self.qi5.id}': '11'}))
+
+    def test_non_numeric_number_value_rejected(self):
+        self._assert_rejected(self.client.post(
+            self.url_response, {f'response_{self.qi3.id}': 'abc'}))
+
+    def test_invalid_likert_choice_rejected(self):
+        # '3' is not a valid choice: the form compares str(value) == str(Decimal)
+        self._assert_rejected(self.client.post(
+            self.url_response, {f'response_{self.qi1.id}': '3'}))
+
+    def test_incomplete_datetime_rejected(self):
+        # date parts without a year -> assemble_temporal_from_parts errors
+        payload = {
+            f'response_{self.qi10.id}': '',
+            f'response_{self.qi10.id}_day': '15',
+            f'response_{self.qi10.id}_month': '03',
+        }
+        self._assert_rejected(self.client.post(self.url_response, payload))
+
+    def test_invalid_calendar_date_rejected(self):
+        payload = {
+            f'response_{self.qi8.id}': '',
+            f'response_{self.qi8.id}_day': '31',
+            f'response_{self.qi8.id}_month': '02',
+            f'response_{self.qi8.id}_year': '2026',
+        }
+        self._assert_rejected(self.client.post(self.url_response, payload))
