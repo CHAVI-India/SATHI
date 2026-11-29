@@ -684,3 +684,106 @@ class DraftToFinalTests(E2EBase):
         r = self._autosave({f'response_{self.qi1.id}': '2.00'},
                            attempt_id=attempt_id)
         self.assertEqual(r.status_code, 409)  # stale attempt
+
+
+class IntervalTests(E2EBase):
+    """questionnaire_answer_interval: a final submission locks the
+    questionnaire for the interval; in-progress rows never do."""
+
+    def _set_interval(self, seconds):
+        self.questionnaire.questionnaire_answer_interval = seconds
+        self.questionnaire.save()
+
+    def _submit_minimal(self):
+        return self.client.post(self.url_response, {
+            f'response_{self.qi1.id}': '2.00',
+            f'response_{self.qi2.id}': '3.00',
+            f'response_{self.qi3.id}': '1',
+            f'response_{self.qi5.id}': '4',
+            f'response_{self.qi6.id}': '6',
+        })
+
+    def test_answer_page_locked_after_final_submission(self):
+        self._set_interval(4 * 86400)
+        r = self._submit_minimal()
+        self.assertEqual(r.status_code, 302)
+        # while locked, dispatch bounces both GET and POST to the list
+        # (no disabled-form page is rendered — see QuestionnaireResponseView.dispatch)
+        page = self.client.get(self.url_response)
+        self.assertEqual(page.status_code, 302)
+        self.assertEqual(page.headers['Location'],
+                         reverse('my_questionnaire_list'))
+        post = self.client.post(self.url_response, {
+            f'response_{self.qi1.id}': '2.00'})
+        self.assertEqual(post.status_code, 302)
+        self.assertEqual(post.headers['Location'],
+                         reverse('my_questionnaire_list'))
+        # nothing new was stored
+        self.assertEqual(QuestionnaireSubmission.objects.filter(
+            patient_questionnaire=self.pq,
+            submission_state='final').count(), 1)
+
+    def test_list_shows_not_available_badge(self):
+        self._set_interval(4 * 86400)
+        self._submit_minimal()
+        r = self.client.get(reverse('my_questionnaire_list'))
+        self.assertContains(r, 'Not available')
+
+    def test_draft_never_locks_the_questionnaire(self):
+        self._set_interval(4 * 86400)
+        # in-progress attempt only (no final)
+        self.client.post(reverse('save_questionnaire_draft',
+                                 args=[self.pq.id]),
+                         {'current_question': str(self.qi1.id),
+                          f'response_{self.qi1.id}': '2.00'})
+        page = self.client.get(self.url_response)
+        self.assertEqual(page.status_code, 200)
+        self.assertTrue(page.context['can_answer'])
+
+    def test_reavailable_after_interval_elapsed(self):
+        self._set_interval(4 * 86400)
+        self._submit_minimal()
+        sub = self._final_submission()
+        sub.submission_date = timezone.now() - timezone.timedelta(
+            seconds=4 * 86400 + 60)
+        sub.save()
+        page = self.client.get(self.url_response)
+        self.assertEqual(page.status_code, 200)
+        self.assertTrue(page.context['can_answer'])
+
+    def test_zero_interval_allows_immediate_second_submission(self):
+        # fixture default interval = 0 -> a second final is allowed
+        for _ in range(2):
+            self.assertEqual(self._submit_minimal().status_code, 302)
+        self.assertEqual(QuestionnaireSubmission.objects.filter(
+            patient_questionnaire=self.pq,
+            submission_state='final').count(), 2)
+        self.assertEqual(QuestionnaireConstructScore.objects.filter(
+            questionnaire_submission__patient_questionnaire=self.pq,
+            construct=self.construct_a).count(), 2)
+
+
+class PostSubmissionUiTests(E2EBase):
+    """After a final submission the patient can see their data."""
+
+    def _submit_minimal(self):
+        return self.client.post(self.url_response, {
+            f'response_{self.qi1.id}': '2.00',
+            f'response_{self.qi2.id}': '3.00',
+            f'response_{self.qi3.id}': '1',
+            f'response_{self.qi5.id}': '4',
+            f'response_{self.qi6.id}': '6',
+        })
+
+    def test_portal_shows_response_history_after_submission(self):
+        self._submit_minimal()
+        r = self.client.get(reverse('patient_portal'))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'Response History')
+        self.assertContains(r, 'E2E instrument')
+
+    def test_answer_page_is_answerable_again_with_zero_interval(self):
+        self._submit_minimal()
+        page = self.client.get(self.url_response)
+        self.assertEqual(page.status_code, 200)
+        self.assertTrue(page.context['can_answer'])
