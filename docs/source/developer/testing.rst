@@ -937,6 +937,34 @@ Test Coverage Goals
      - 85%+
      - 75%
 
+Browser E2E tests (Playwright)
+------------------------------
+
+In addition to the Django test-client suite and the jsdom behaviour tests
+(`scripts/js-tests/`), a Playwright suite drives the **real browser UI** of
+the patient questionnaire submission flow: login, the one-question-at-a-time
+answer flow with auto-advance and rule-based question hiding, the debounced
+autosave indicator, draft resume / start-over, media recording (Chromium fake
+media devices), interval lockout, and the portal response history. Server-side
+state (responses, construct/composite scores, media files) is asserted through
+the read-only ``e2e_browser_query`` management command.
+
+Run (hermetic: dedicated ``chaviprom_browser`` database, bootstrapped fixture,
+local dev server, all specs, ~1.8 min)::
+
+    bash scripts/browser-tests/run.sh
+
+One-time setup, spec inventory, and troubleshooting live in the suite README,
+which is the source of truth:
+
+- ``scripts/browser-tests/README.md``
+- Plan and execution findings: ``docs/QUESTIONNAIRE_SUBMISSION_BROWSER_TEST_PLAN.md``
+
+Companion Django suites (same instrument, same expected scores):
+
+- ``promapp/tests/test_questionnaire_submission_e2e.py`` (test client, 38 tests)
+- ``promapp/tests/test_questionnaire_drafts.py`` (draft endpoint contract)
+
 Resources
 ---------
 

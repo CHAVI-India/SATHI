@@ -166,6 +166,9 @@ Interval: 0 s for `main`/`skip`/`draft`/`media`; `4 * 86400` s for `locked`.
 - Create: `scripts/browser-tests/playwright.config.js`
 - Create: `scripts/browser-tests/tests/helpers.js`
 - Create: `scripts/browser-tests/run.sh`
+- Create: `scripts/browser-tests/prepare_db.py` (recreates `chaviprom_browser`
+  using the same Postgres credentials Django uses — repo `.env` via dotenv;
+  replaces interactive `dropdb`/`createdb` CLIs; see Execution Findings)
 - Create: `promapp/management/commands/e2e_browser_fixture.py`
 - Create: `promapp/management/commands/e2e_browser_query.py`
 - Modify: `.gitignore` (add `scripts/browser-tests/fixture.json`,
@@ -574,8 +577,7 @@ PORT=8765
 export DJANGO_DATABASE_NAME=$DB
 
 echo "== preparing dedicated database ($DB) =="
-dropdb --if-exists "$DB"
-createdb "$DB"
+venv/bin/python scripts/browser-tests/prepare_db.py
 venv/bin/python manage.py migrate --no-input
 
 echo "== bootstrapping fixture =="
@@ -1339,3 +1341,52 @@ git commit -m "docs: browser E2E test suite (run guide + developer docs)"
 - **Do not change production code to make a test pass** unless the test
   reveals a genuine bug; if it does, fix production in a separate,
   clearly-labelled commit and say so in the commit message.
+
+---
+
+## Execution Findings (plan vs. reality, all corrections committed)
+
+The suite was executed inline (commits `f797165` → `7a35e49` + spec 06). The
+production code was never changed; the test code diverged from the plan where
+the plan's assumptions were wrong:
+
+1. **DB preparation** — `dropdb`/`createdb` CLIs prompted for a password the
+   shell did not have. Replaced by `scripts/browser-tests/prepare_db.py`,
+   which recreates `chaviprom_browser` with the same Postgres credentials
+   Django itself uses (repo `.env` via `dotenv`; host=localhost, user=postgres).
+   `run.sh` calls it instead of the CLIs.
+2. **URL assertions** — Playwright's glob `**` cannot match zero path
+   segments, so `**/en-gb/.../**` never matched the URL it described. All
+   URL assertions use exact `base_url + path` strings; the start-over
+   redirect (`answer_url?fresh=<nonce>`) uses a prefix match. Playwright
+   1.65 passes a `URL` object (not string) to `waitForURL` predicates —
+   use `String(url)`.
+3. **Likert options** — the radio inputs are `sr-only` (visually hidden,
+   `peer`-styled by the option card); clicking the hidden input is
+   intercepted by the card and never lands. Click the visible card:
+   `.option-content[data-value="<stringified decimal>"]` (inside the
+   wrapping `<label>`, so the radio toggles natively and `change` fires).
+4. **Date/time advancement** — the dt component auto-advances on its own:
+   Date questions advance the moment the year box becomes complete and
+   valid; Time/DateTime (seconds left blank) advance on `focusout` from
+   the box group. Clicking `.next-btn` on a *valid-but-not-ready* time
+   double-advances (focusout advance + click-handler advance). The specs
+   therefore click the neutral `.question-number-display` badge (a
+   no-handler element outside the dt container) to produce exactly one
+   focusout. Unanswered dt questions are skipped with `.next-btn` safely
+   (empty answers never trigger the focusout advance).
+5. **List page controls** — "Resume answering" is an `<a>` (scoped
+   selector `a:has-text(...)`) because the note paragraph also contains
+   the phrase; the "Answer New Questionnaire" discard button is selected
+   via its `form[action*="discard"]`. The confirm dialog is accepted with
+   `page.on('dialog', d => d.accept())`.
+6. **Media** — the fake Chromium audio stream produced a real non-empty
+   webm; the documented DataTransfer fallback branch never ran (it stays
+   in the spec as a guard).
+7. **Media spec score assertion** — with only the media item answered,
+   both constructs have zero valid values → `score=None` rows + a
+   composite row at 0.00 (missing components treated as 0 — same
+   behaviour the Django suite pins).
+
+Result: 7 specs, 7 tests, green twice back-to-back in a fresh
+`chaviprom_browser` DB (~1.8 min per full run); Django suite 308/308.
