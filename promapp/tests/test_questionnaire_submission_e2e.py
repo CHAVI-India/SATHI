@@ -473,3 +473,68 @@ class SkipLogicTests(E2EBase):
         self.assertEqual(r.status_code, 302)
         values = self._responses(self._final_submission())
         self.assertEqual(values[str(self.qi4.id)], '1.00')
+
+
+class ScoringEdgeCasesTests(E2EBase):
+    """minimum_number_of_items, required items, and item_missing_value —
+    all exercised through a real UI submission."""
+
+    def _post(self, values):
+        return self.client.post(self.url_response,
+                                {f'response_{k}': v for k, v in values.items()})
+
+    def test_minimum_items_not_met_produces_null_score(self):
+        # only q1 answered -> construct A has 1 valid value < 3 minimum
+        r = self._post({self.qi1.id: '2.00'})
+        self.assertEqual(r.status_code, 302)
+        sub = self._final_submission()
+        score_a = QuestionnaireConstructScore.objects.get(
+            questionnaire_submission=sub, construct=self.construct_a)
+        self.assertIsNone(score_a.score)
+        self.assertIn('CALCULATION FAILED: Insufficient valid responses',
+                      score_a.calculation_log)
+        # construct B also below its minimum (0 valid < 2)
+        score_b = QuestionnaireConstructScore.objects.get(
+            questionnaire_submission=sub, construct=self.construct_b)
+        self.assertIsNone(score_b.score)
+        # Both constructs were PROCESSED (score rows exist, score None), so
+        # a composite row is created too; both missing components are
+        # treated as 0 -> Average(0, 0) = 0.00. (Documented behaviour: the
+        # composite is skipped only when NO construct score rows exist.)
+        comp = QuestionnaireConstructScoreComposite.objects.get(
+            questionnaire_submission=sub,
+            composite_construct_scale=self.composite)
+        self.assertEqual(float(comp.score), 0.00)
+        self.assertIn('MISSING (using 0)', comp.calculation_log)
+
+    def test_required_item_missing_blocks_score(self):
+        # q1 is is_required and is left blank; q2/q3 answered -> A cannot score
+        r = self._post({self.qi2.id: '3.00', self.qi3.id: '1',
+                        self.qi5.id: '4', self.qi6.id: '6'})
+        self.assertEqual(r.status_code, 302)
+        sub = self._final_submission()
+        score_a = QuestionnaireConstructScore.objects.get(
+            questionnaire_submission=sub, construct=self.construct_a)
+        self.assertIsNone(score_a.score)
+        self.assertIn('REQUIRED - MISSING', score_a.calculation_log)
+        # B is unaffected
+        score_b = QuestionnaireConstructScore.objects.get(
+            questionnaire_submission=sub, construct=self.construct_b)
+        self.assertEqual(float(score_b.score), 50.00)
+        # composite exists (A was processed) and treats the missing A score
+        # as 0: Average(0, 50.00) = 25.00
+        comp = QuestionnaireConstructScoreComposite.objects.get(
+            questionnaire_submission=sub,
+            composite_construct_scale=self.composite)
+        self.assertEqual(float(comp.score), 25.00)
+
+    def test_missing_value_substituted_into_equation(self):
+        self.i3.item_missing_value = Decimal('0')
+        self.i3.save()
+        # q3 left blank -> missing value 0 substitutes in the equation
+        r = self._post({self.qi1.id: '2.00', self.qi2.id: '3.00',
+                        self.qi5.id: '4', self.qi6.id: '6'})
+        self.assertEqual(r.status_code, 302)
+        score_a = self._score(self.construct_a)
+        self.assertEqual(float(score_a.score), 1.67)  # (2 + 3 + 0) / 3
+        self.assertIn('missing value', score_a.calculation_log)

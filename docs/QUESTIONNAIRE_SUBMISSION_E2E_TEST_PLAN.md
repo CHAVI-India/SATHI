@@ -756,9 +756,15 @@ class ScoringEdgeCasesTests(E2EBase):
         score_b = QuestionnaireConstructScore.objects.get(
             questionnaire_submission=sub, construct=self.construct_b)
         self.assertIsNone(score_b.score)
-        # no construct scored -> no composite row
-        self.assertFalse(QuestionnaireConstructScoreComposite.objects.filter(
-            questionnaire_submission=sub).exists())
+        # Both constructs were PROCESSED (score rows exist, score None), so
+        # a composite row is created too; both missing components are
+        # treated as 0 -> Average(0, 0) = 0.00. (Documented behaviour: the
+        # composite is skipped only when NO construct score rows exist.)
+        comp = QuestionnaireConstructScoreComposite.objects.get(
+            questionnaire_submission=sub,
+            composite_construct_scale=self.composite)
+        self.assertEqual(float(comp.score), 0.00)
+        self.assertIn('MISSING (using 0)', comp.calculation_log)
 
     def test_required_item_missing_blocks_score(self):
         # q1 is is_required and is left blank; q2/q3 answered -> A cannot score
