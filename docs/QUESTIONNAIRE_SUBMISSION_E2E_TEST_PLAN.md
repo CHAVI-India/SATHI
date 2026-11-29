@@ -498,10 +498,12 @@ class RuleEndpointTests(E2EBase):
         r = self._rules(self.qi1, {})
         self.assertTrue(r.json()['should_show'])
 
-    def test_unknown_item_id_404s(self):
-        from uuid import uuid4
+    def test_unknown_item_id_rejected(self):
+        # get_object_or_404 raises inside the view's try/except, which
+        # converts any error (including Http404) to a 400 with an error key
         r = self._rules(QuestionnaireItem(id=uuid4()), {})
-        self.assertEqual(r.status_code, 404)
+        self.assertEqual(r.status_code, 400)
+        self.assertIn('error', r.json())
 ```
 
 - [ ] **Step 2: Run the tests**

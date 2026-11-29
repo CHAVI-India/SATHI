@@ -290,3 +290,43 @@ class RenderTests(E2EBase):
         self.assertContains(r, 'E2E instrument')
         self.assertContains(r, 'Available now')
         self.assertContains(r, self.url_response)
+
+
+class RuleEndpointTests(E2EBase):
+    """POST /promapp/questionnaire/<qi>/evaluate-rules/ with a JSON body
+    {dependent_qi_id: response_value} — the exact call the UI makes (see
+    evaluateRules() in questionnaire_response.html)."""
+
+    def _rules(self, qi, responses):
+        import json
+        return self.client.post(
+            reverse('evaluate_question_rules', args=[qi.id]),
+            data=json.dumps(responses),
+            content_type='application/json',
+        )
+
+    def test_q4_hidden_when_q2_is_not_always(self):
+        # the UI POSTs the option's stringified decimal value
+        r = self._rules(self.qi4, {str(self.qi2.id): '3.00'})
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(r.json()['should_show'])
+
+    def test_q4_shown_when_q2_is_always(self):
+        r = self._rules(self.qi4, {str(self.qi2.id): '4.00'})
+        self.assertTrue(r.json()['should_show'])
+
+    def test_q4_shown_when_dependent_is_unanswered(self):
+        # No response for the dependent item -> rule is skipped -> shown.
+        r = self._rules(self.qi4, {})
+        self.assertTrue(r.json()['should_show'])
+
+    def test_q1_with_no_rules_is_always_shown(self):
+        r = self._rules(self.qi1, {})
+        self.assertTrue(r.json()['should_show'])
+
+    def test_unknown_item_id_rejected(self):
+        # get_object_or_404 raises inside the view's try/except, which
+        # converts any error (including Http404) to a 400 with an error key
+        r = self._rules(QuestionnaireItem(id=uuid4()), {})
+        self.assertEqual(r.status_code, 400)
+        self.assertIn('error', r.json())
