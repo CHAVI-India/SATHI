@@ -245,11 +245,36 @@ do not include. Choose one:
 - **B.** A separate migration user with a password, used only by the
   deploy script — cleanest separation, one secret to manage.
 - **C.** ``GRANT CREATE ON SCHEMA public TO <app-db-user>;`` — the
-  least-privilege option that fully suffices for ``migrate`` (new objects
-  are self-owned). Recommended for a single-app deployment.
+  least-privilege option for creating *new* objects (they are self-owned).
+  Recommended for a single-app deployment.
 
 If the app user runs migrations, execute the chosen statement **before**
 the cutover, so a pending migration cannot fail at deploy time.
+
+.. warning::
+
+   None of these options transfers ownership of **existing** objects.
+   ``GRANT CREATE ON SCHEMA`` only allows creating *new* objects in
+   ``public``; altering, dropping, or adding indexes to *existing*
+   tables/sequences requires being the **object owner** (or a superuser) —
+   the ``SELECT/INSERT/UPDATE/DELETE`` grants above are data access only.
+
+   Before the cutover, ``manage.py migrate`` typically runs as the master
+   user, so every migration's DDL works. After the cutover, ``migrate``
+   runs as the app user, which owns nothing pre-existing. The first
+   post-cutover migration that touches an existing object then fails with
+   ``InsufficientPrivilege: must be owner of table <name>``. (Hit in
+   production: the first post-cutover ``migrate`` stopped at an
+   ``ALTER TABLE ... ADD COLUMN``; no damage — DDL runs in a transaction —
+   but the update had to be paused until ownership was fixed. Every later
+   migration touching existing objects would have failed the same way.)
+
+   The complete fix — how to connect as the master user (including how
+to do it dynamically via IAM tokens when no static password exists on
+the host), the re-ownership statements, and the verification query — is in
+:ref:`phase-4-5` (**Phase 4.5 — transfer ownership of existing
+objects**, at the end of this document). Do it and verify it **before**
+the cutover deploy.
 
 One role and one database user per connecting instance
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -535,3 +560,348 @@ Known limits and pitfalls
 - **``psql`` is not preinstalled** anywhere by default.
 - **``sslmode=require``** encrypts without verifying; move to
   ``verify-full`` with the truststore PEM for the stronger posture.
+
+Phase 4.5 — Transfer ownership of existing objects (required for DDL)
+---------------------------------------------------------------------
+
+.. _phase-4-5:
+
+**One-time step. Do it and verify it *before* the cutover deploy.**
+Before the cutover, ``manage.py migrate`` ran as the master user, so all
+DDL worked. After the cutover, ``migrate`` runs as the app user, which
+owns **nothing** in the existing schema. Postgres allows DDL on
+existing objects (``ALTER TABLE``, ``CREATE INDEX`` on a table,
+``ALTER SEQUENCE``, …) to the **object owner or a superuser only**. The
+app user's grants (``SELECT/INSERT/UPDATE/DELETE``, ``USAGE`` on
+sequences, ``GRANT CREATE ON SCHEMA``) cover data access and creation of
+*new* objects — they do **not** transfer ownership of *existing* ones.
+This was hit in production: the first post-cutover ``migrate`` stopped at
+an ``ALTER TABLE … ADD COLUMN`` with ``InsufficientPrivilege: must be
+owner of table <name>`` (no damage — DDL is transactional — but every
+later migration touching existing objects would have failed the same
+way).
+
+This section is fully self-contained: every command is written out
+below, in order, with no reliance on any other section. Substitute your
+own values:
+
+- ``<vm-user>`` / ``<vm-ip>`` — the app server (e.g. ``ubuntu`` /
+  ``192.0.8.25``)
+- ``<region>`` — e.g. ``ap-south-1``
+- ``<endpoint>`` — the RDS hostname
+- ``<db-name>`` — the **application** database (not the instance's
+  master DB, if different)
+- ``<master-user>`` — the DB user that owns the pre-existing objects
+  (usually ``postgres``)
+- ``<app-db-user>`` — the IAM-auth app user migrations run as
+- ``<dbi-resource-id>`` — from ``aws rds describe-db-instances``
+  (``DbiResourceId``, ``db-…`` — *not* the instance identifier)
+- ``<account>`` — from ``aws sts get-caller-identity``
+
+Why the app VM: once the RDS instance is private, its security groups
+only allow 5432 from the app EC2 instance(s). CloudShell or a laptop
+cannot reach the endpoint at all, so psql must run on the app VM.
+
+Step 1 — SSH into the app VM
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: bash
+
+   ssh <vm-user>@<vm-ip>
+
+All subsequent steps run on the VM unless a step explicitly says
+"on your laptop / in CloudShell".
+
+Step 2 — make sure psql is installed on the VM
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: bash
+
+   which psql || echo "psql missing"
+   # if missing:
+   sudo apt update
+   sudo apt install -y postgresql-client
+   which psql
+
+Step 3 — obtain master-user credentials
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Two options. **Option A is preferred** (fully dynamic, IAM
+authentication only, no static password anywhere). Pick one, then
+continue to Step 4.
+
+**Option A — an IAM database-authentication token for the master user.**
+Token auth works for any DB user granted the ``rds_iam`` role. This
+needs two one-time setup pieces, then a repeatable token-mint command.
+
+**A.1 (one time)** Make ``<master-user>`` able to log in with tokens.
+Run *while you still have a working master credential* (the master
+password, still valid in Password-and-IAM mode) — from the VM:
+
+.. code-block:: bash
+
+   PGPASSWORD='<master-password>' psql \
+     "host=<endpoint> port=5432 dbname=<db-name> user=<master-user> sslmode=require" \
+     -c "GRANT rds_iam TO <master-user>;"
+
+.. note::
+
+   RDS rule: a user with the ``rds_iam`` role can log in **only** with
+   tokens, never with a password. After this grant the master password
+   is unusable for that user — verify you can mint tokens (A.2/A.3)
+   first, and treat master break-glass access as token-based from then
+   on.
+
+**A.2 (one time)** Let your AWS identity mint tokens for
+``<master-user>``. On your laptop (or CloudShell):
+
+.. code-block:: bash
+
+   aws configure set region <region>
+
+   cat > rds-maint-connect.json <<'JSON'
+   {"Version": "2012-10-17", "Statement": [{
+     "Effect": "Allow",
+     "Action": "rds-db:Connect",
+     "Resource": "arn:aws:rds-db:<region>:<account>:dbuser:db-<dbi-resource-id>/<master-user>"
+   }]}
+   JSON
+
+   aws iam create-policy \
+     --policy-name <maint-role>-rds-connect \
+     --policy-document file://rds-maint-connect.json
+
+Attach it to the IAM user you sign CloudShell with (or to a temporary
+IAM role you switch-role into for the maintenance window):
+
+.. code-block:: bash
+
+   aws iam attach-user-policy \
+     --user-arn arn:aws:iam::<account>:user/<your-cloudshell-user> \
+     --policy-arn arn:aws:iam::<account>:policy/<maint-role>-rds-connect
+
+Do **not** add this statement to the app's instance role — the app
+should only ever mint tokens for ``<app-db-user>``.
+
+**A.3** Mint the token (repeatable; valid 15 minutes). In CloudShell,
+where the ``aws`` CLI signs for the identity from A.2:
+
+.. code-block:: bash
+
+   aws rds generate-db-auth-token \
+     --region <region> \
+     --hostname <endpoint> \
+     --port 5432 \
+     --username <master-user>
+
+It prints one long opaque string — that is your password.
+
+**A.4** Get the token onto the VM within its 15-minute life and export
+it there: ``export DBTOKEN='<token>'``.
+
+**Option B — master password from AWS Secrets Manager (all on the
+VM).** No laptop, no CloudShell: the VM's AWS CLI reads the secret
+itself via the instance role, and ``DBTOKEN`` is set in one line.
+
+**B.1 (one time)** Make sure the master password is in Secrets
+Manager. If not, store it on your laptop (from stdin, so it never
+lands in shell history):
+
+.. code-block:: bash
+
+   printf '%s' '<master-password>' | \
+     aws secretsmanager put-secret-value \
+     --secret-id <secret-name> \
+     --secret-string stdin
+
+**B.2 (one time)** Let the VM's instance role read that one secret.
+Its policy currently allows only ``rds-db:Connect``. Either attach a
+scoped policy to the app role directly, or (cleaner) create a
+maintenance role with it and attach that role to the instance for the
+maintenance window only:
+
+.. code-block:: bash
+
+   # on your laptop (or CloudShell), once
+   aws configure set region <region>
+
+   cat > vm-read-maint-secret.json <<'JSON'
+   {"Version": "2012-10-17", "Statement": [{
+     "Effect": "Allow",
+     "Action": "secretsmanager:GetSecretValue",
+     "Resource": "arn:aws:secretsmanager:<region>:<account>:secret:<secret-name>*"
+   }]}
+   JSON
+
+   aws iam create-policy \
+     --policy-name <maint-role>-read-rds-master-secret \
+     --policy-document file://vm-read-maint-secret.json
+
+   # attach to the app role (or to your maintenance role instead):
+   aws iam attach-role-policy \
+     --role-name <app-role-name> \
+     --policy-arn arn:aws:iam::<account>:policy/<maint-role>-read-rds-master-secret
+
+(The ``*`` after the secret name covers the random suffix Secrets
+Manager appends to ARNs. Detach the policy afterwards if you want the
+role back to ``rds-db:Connect``-only.)
+
+**B.3 On the VM — set ``DBTOKEN`` from the secret (repeatable, no
+CloudShell):**
+
+.. code-block:: bash
+
+   export DBTOKEN="$(aws secretsmanager get-secret-value \
+     --secret-id <secret-name> \
+     --query SecretString --output text | tr -d '\n')"
+
+   # sanity check: length should match the real password, and the
+   # value must be a bare password (no quotes, no JSON braces)
+   printf '%s' "$DBTOKEN" | wc -c
+
+If the secret was stored as JSON (e.g. ``{"<master-user>": "…"}``),
+extract the field instead of the whole string:
+
+.. code-block:: bash
+
+   export DBTOKEN="$(aws secretsmanager get-secret-value \
+     --secret-id <secret-name> \
+     --query 'SecretString.<master-user>' --output text | tr -d '\n')"
+
+Then continue to Step 4 — ``PGPASSWORD="$DBTOKEN" psql …`` works
+as-is. Password logins keep working in Password-and-IAM mode, so this
+option is unaffected by the ``rds_iam`` caveat in A.1.
+
+Step 4 — open the psql session as the master user (on the VM)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: bash
+
+   PGPASSWORD="$DBTOKEN" psql \
+     "host=<endpoint> \
+      port=5432 \
+      dbname=<db-name> \
+      user=<master-user> \
+      sslmode=require"
+
+Each part matters:
+
+- ``host``/``port`` — the RDS endpoint; reachable only from this VM by
+  security-group design.
+- ``dbname=<db-name>`` — the **application** database. Do not connect to
+  the instance's master DB; the re-ownership below must only touch the
+  app DB.
+- ``user=<master-user>`` — owns all pre-existing objects; the
+  re-ownership only succeeds from this account.
+- ``sslmode=require`` — mandatory: RDS rejects non-TLS connections, and
+  IAM tokens are only accepted over TLS.
+- ``PGPASSWORD="$DBTOKEN"`` — the token (Option A) or password
+  (Option B) from Step 3, in place of a password.
+
+You should see the ``psql`` prompt, e.g. ``<db-name>=>``. You now have a
+master-user session on the app DB.
+
+Step 5 — generate the re-ownership statements (in the psql session)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: sql
+
+   SELECT pg_ownership('<app-db-user>', 'public');
+
+On PostgreSQL ≥ 15 this returns one statement per object in ``public``
+the app user does not already own — typically hundreds of rows, one per
+table/sequence/index:
+
+.. code-block:: sql
+
+   ALTER TABLE public.<name> OWNER TO <app-db-user>;
+   ALTER SEQUENCE public.<name>_id_seq OWNER TO <app-db-user>;
+   ALTER INDEX public.<name>_pkey OWNER TO <app-db-user>;
+
+Step 6 — execute the statements
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Pick one:
+
+- **6a. Interactively** — copy the full result set from Step 5 back into
+  the psql session and run it (one big paste; the statements execute in
+  sequence).
+- **6b. In one shot from the VM shell** (recommended; both ``psql``
+  calls fit inside the token's 15-minute window):
+
+.. code-block:: bash
+
+   PSQL='psql "host=<endpoint> port=5432 dbname=<db-name> user=<master-user> sslmode=require"'
+   PGPASSWORD="$DBTOKEN" $PSQL -At -c "SELECT pg_ownership('<app-db-user>','public');" | \
+     PGPASSWORD="$DBTOKEN" $PSQL
+
+The first ``psql -At`` prints the generated ``ALTER …`` statements
+(unformatted, one per line); the pipe feeds them into the second psql
+session, which executes them. Expect one echoed statement per line and
+no ``ERROR:`` lines. Then exit psql (``\q``).
+
+Step 7 — verify, as the app user, that nothing is left
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The app VM's instance role can already mint tokens for
+``<app-db-user>``, so verification runs entirely on the VM — no
+CloudShell, no laptop:
+
+.. code-block:: bash
+
+   # mint an app-user token using the VM's instance role
+   APPTOKEN=$(aws rds generate-db-auth-token \
+     --region <region> \
+     --hostname <endpoint> \
+     --port 5432 \
+     --username <app-db-user>)
+
+   # connect as the app user and run the ownership audit
+   PGPASSWORD="$APPTOKEN" psql \
+     "host=<endpoint> port=5432 dbname=<db-name> user=<app-db-user> sslmode=require" \
+     -c "SELECT current_user;" \
+     -c "SELECT c.relname, c.relkind, pg_get_userbyid(c.relowner) AS owner
+         FROM pg_class c
+         JOIN pg_namespace n ON n.oid = c.relnamespace
+         WHERE n.nspname = 'public'
+           AND c.relkind IN ('r', 'S', 'i', 'v', 'm')
+           AND pg_get_userbyid(c.relowner) <> current_user;"
+
+Expected: ``current_user`` = the app user, and the audit query returns
+**0 rows**. Any row it returns is an object that still needs re-owning —
+re-run Step 6 and verify again.
+
+Step 8 — resume an interrupted update (on the VM)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If a deploy's ``migrate`` is what stopped, nothing was half-applied (DDL
+is transactional) — just continue:
+
+.. code-block:: bash
+
+   cd /var/www/<app-dir>
+   source venv/bin/activate
+   python manage.py migrate
+   npm run tailwind:build        # or the project's build step
+   python manage.py collectstatic --noinput
+   sudo supervisorctl restart all
+   sudo supervisorctl status
+
+Notes
+~~~~~
+
+- **Scoped to this database.** ``pg_ownership(role, 'public')`` only
+  touches the *connected* database's ``public`` schema — the other
+  databases on the instance are untouched, as long as you connect to the
+  app DB (Step 4).
+- **Other clients are unaffected.** Re-owning an object never revokes
+  grants; every other user keeps exactly the privileges it had.
+- **Optional cleanup:** in the Step 4 session, also run
+  ``ALTER SCHEMA public OWNER TO <app-db-user>;`` for a consistent
+  ownership picture. Redundant once the objects are re-owned and
+  ``GRANT CREATE ON SCHEMA`` is in place, but harmless.
+- **Prevent recurrence.** The app user now owns everything it creates.
+  Foreign ownership can only reappear if someone runs DDL on the app
+  database as the master user (or another role) again. Keep ad-hoc DDL
+  to a minimum, and re-run the Step 7 audit before any deploy that
+  applies migrations touching existing tables.
