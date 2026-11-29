@@ -1,56 +1,79 @@
 #!/bin/bash
+#
+# Production update script for chavi-prom.
+# Fails fast: any failed step stops the script (no silent stale-code restarts).
 
-# Change to the directory
+set -euo pipefail
 
-cd /var/www/chavi-prom
+TARGET_DIR=/var/www/chavi-prom
 
-echo "Changed to Target Directory"
+log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
+trap 'log "FAILED at line $LINENO — check the output above."' ERR
 
-# Pull from repository
+cd "$TARGET_DIR"
+log "Changed to target directory"
 
-git pull
+# --- Pre-flight checks ------------------------------------------------------
+log "Checking for local modifications..."
+if ! git diff --quiet || ! git diff --cached --quiet; then
+    log "ERROR: local modifications detected. Stash or revert them, then re-run:"
+    git status --short
+    exit 1
+fi
 
-echo "Repository Updated"
+# Untracked files that git wants to overwrite would block the pull.
+# 'staticfiles/' is tracked in the repo now; a stray local copy must not exist.
+if git ls-files --others --exclude-standard | grep -qx 'staticfiles'; then
+    log "ERROR: untracked 'staticfiles/' directory exists and would block the pull. Remove it:"
+    log "  rm -rf $TARGET_DIR/staticfiles"
+    exit 1
+fi
 
-# Activate virtual environment
+# --- Pull from repository ---------------------------------------------------
+log "Current branch: $(git branch --show-current) | HEAD: $(git rev-parse --short HEAD)"
+if [ "$(git branch --show-current)" != "main" ]; then
+    log "ERROR: not on 'main' branch. Run: git checkout main"
+    exit 1
+fi
 
+git fetch origin
+BEHIND=$(git rev-list --count HEAD..origin/main)
+log "Local HEAD is $BEHIND commit(s) behind origin/main"
+if [ "$BEHIND" -eq 0 ]; then
+    log "Already up to date — nothing to pull."
+else
+    git pull --ff-only origin main
+fi
+log "HEAD after pull: $(git rev-parse --short HEAD) ($(git log -1 --pretty=%s))"
+
+# --- Python dependencies ----------------------------------------------------
 source /var/www/chavi-prom/venv/bin/activate
-echo "Activated Virtual Environment"
+log "Activated virtual environment"
 
-# Install dependencies
-
-echo "Installing Dependencies"
+log "Installing dependencies"
 pip install -r requirements.txt
 
-# Migrate database
-
-echo "Migrating Database"
+# --- Database migrations ----------------------------------------------------
+log "Migrating database"
 python manage.py migrate
 
-# Run NPM build
+# --- Frontend build ---------------------------------------------------------
+log "Running NPM build for Tailwind CSS"
+npm run tailwind:build
 
-echo "Running NPM build for Tailwind CSS"
-npm run tailwind:build 
-
-# Collect static files
-
-echo "Collecting Static Files"
+# --- Static files -----------------------------------------------------------
+log "Collecting static files"
 python manage.py collectstatic --noinput
 
-
-# Restart Gunicorn installed using Supervisor
-
-echo "Restarting Gunicorn"
+# --- Restart application ----------------------------------------------------
+log "Restarting Gunicorn (via supervisor)"
 sudo supervisorctl restart all
+sudo supervisorctl status
 
-# Server package updates
-
+# --- Server package updates -------------------------------------------------
+# Kept last so a package failure never blocks the app update above.
+log "Updating server packages"
 sudo apt update
-echo "Server package updates completed"
-
 sudo apt upgrade -y
-echo "Server packages upgraded"
 
-# Print timestamp
-
-echo "Time now: $(date)"
+log "Update completed at $(date '+%Y-%m-%d %H:%M:%S')"
