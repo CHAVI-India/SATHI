@@ -687,10 +687,10 @@ class SkipLogicTests(E2EBase):
         self.assertEqual(r.status_code, 302)
         values = self._responses(self._final_submission())
         self.assertEqual(values[str(self.qi4.id)], '2.00')
-        # q4 is in construct A but not in its equation -> score unchanged,
-        # all four items now answered
+        # q4 is in construct A but not in its equation; q2 itself changed
+        # 3 -> 4, so A = (2 + 4 + 1) / 3 = 2.33; all four items answered
         score_a = self._score(self.construct_a)
-        self.assertEqual(float(score_a.score), 2.00)
+        self.assertEqual(float(score_a.score), 2.33)
         self.assertEqual(score_a.items_answered, 4)
         self.assertEqual(score_a.items_not_answered, 0)
 
@@ -1197,6 +1197,11 @@ git commit -m "test(e2e): stabilize submission E2E suite (isolation/final fixes)
   `QuestionnaireResponseView.post` calls `calculate_scores_for_submission`
   explicitly only when no score rows exist yet — the once-only invariant is
   asserted in Tasks 4 and 8.
+- **Composite scores use the stored (rounded) component scores**, not the raw
+  equation results: e.g. with A stored as 2.33 and B as 50.00, the Average
+  composite is (2.33 + 50.00) / 2 = 26.165 — computed from the
+  `QuestionnaireConstructScore.score` values (Decimal 10,2), verified by
+  the calculation log.
 - **Do not change production code to make a test pass** unless the test
   reveals a genuine bug; if it does, fix production code in a separate commit
   with a clear message describing the bug.

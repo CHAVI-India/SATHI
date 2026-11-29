@@ -424,3 +424,52 @@ class FullSubmissionTests(E2EBase):
         self.assertContains(r, 'E2E instrument')
         # a final submission exists -> the card shows the last-answered date
         self.assertContains(r, 'Last answered')
+
+
+class SkipLogicTests(E2EBase):
+    """Skip behaviour end-to-end: the UI hides q4 unless q2 == '4'; the
+    server stores whatever the form submits (skipped = absent/empty)."""
+
+    def _post(self, values):
+        payload = {f'response_{qi_id}': v for qi_id, v in values.items()}
+        return self.client.post(self.url_response, payload)
+
+    def test_skipped_item_stores_none_and_score_is_unchanged(self):
+        # q2 = '3.00' (Often) -> q4 hidden -> UI would not send an answer for it
+        r = self._post({self.qi1.id: '2.00', self.qi2.id: '3.00',
+                        self.qi3.id: '1',
+                        self.qi5.id: '4', self.qi6.id: '6'})
+        self.assertEqual(r.status_code, 302)
+        sub = self._final_submission()
+        values = self._responses(sub)
+        self.assertIsNone(values[str(self.qi4.id)])
+        # score still (2+3+1)/3 = 2.00; the skipped item counts as unanswered
+        score_a = self._score(self.construct_a)
+        self.assertEqual(float(score_a.score), 2.00)
+        self.assertEqual(score_a.items_not_answered, 1)
+
+    def test_shown_item_answered_is_stored_and_counted(self):
+        # q2 = '4.00' (Always) -> q4 visible -> answered '2.00' (Yes)
+        r = self._post({self.qi1.id: '2.00', self.qi2.id: '4.00',
+                        self.qi3.id: '1', self.qi4.id: '2.00',
+                        self.qi5.id: '4', self.qi6.id: '6'})
+        self.assertEqual(r.status_code, 302)
+        values = self._responses(self._final_submission())
+        self.assertEqual(values[str(self.qi4.id)], '2.00')
+        # q4 is in construct A but not in its equation; q2 itself changed
+        # 3 -> 4, so A = (2 + 4 + 1) / 3 = 2.33; all four items answered
+        score_a = self._score(self.construct_a)
+        self.assertEqual(float(score_a.score), 2.33)
+        self.assertEqual(score_a.items_answered, 4)
+        self.assertEqual(score_a.items_not_answered, 0)
+
+    def test_server_does_not_enforce_skip_rules(self):
+        # Documents current behaviour: if JS is off (or the client is
+        # hand-crafted) and submits a value for a rule-hidden question, the
+        # server stores it — skip logic is a presentation-layer concern.
+        r = self._post({self.qi1.id: '2.00', self.qi2.id: '3.00',
+                        self.qi3.id: '1',
+                        self.qi4.id: '1.00'})  # q4 hidden (q2=3) but answered
+        self.assertEqual(r.status_code, 302)
+        values = self._responses(self._final_submission())
+        self.assertEqual(values[str(self.qi4.id)], '1.00')
