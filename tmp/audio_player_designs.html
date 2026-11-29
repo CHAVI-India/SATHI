@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Audio help widget — design directions v2</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f9fafb; color: #111827; margin: 0; padding: 2rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+  .note { color: #6b7280; font-size: .95rem; margin: 0 0 1.5rem; max-width: 62rem; }
+  .board { display: grid; gap: 1.25rem; max-width: 860px; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: .75rem; padding: 1.25rem 1.5rem; }
+  .card h2 { font-size: 1.05rem; margin: 0 0 .15rem; }
+  .card .desc { color: #6b7280; font-size: .88rem; margin: 0 0 1rem; }
+  .states { display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap; }
+  .state-tag { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: #9ca3af; margin-bottom: .5rem; }
+
+  /* shared bits */
+  .ring { transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .track { fill: none; stroke: #e5e7eb; }
+  .prog { fill: none; stroke: #2563eb; stroke-linecap: round; }
+  .icon { color: #2563eb; }
+  .pause { display: none; }
+  .playing .pause { display: block; }
+  .playing .play { display: none; }
+  button { font: inherit; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+
+  /* ============ 1. MEDIA TILE ============ */
+  .tile-btn { display: inline-flex; align-items: center; gap: 14px; background: #fff;
+              border: 1.5px solid #e5e7eb; border-radius: 14px; padding: 12px 18px 12px 14px;
+              box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .tile-btn:hover { background: #fafafa; border-color: #d1d5db; }
+  .tile-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px rgba(37,99,235,.35); }
+  .tile-dial { position: relative; width: 52px; height: 52px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .tile-dial svg.ring { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  .tile-dial .icon { width: 20px; height: 20px; }
+  .tile-label { font-size: 17px; font-weight: 500; color: #111827; }
+  .tile-sub { font-size: 12px; color: #6b7280; margin-top: 1px; }
+
+  /* ============ 2. TRANSPORT BAR ============ */
+  .transport-btn { display: inline-flex; align-items: center; gap: 14px; background: #fff;
+                   border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 12px 18px 12px 12px;
+                   box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .transport-btn:hover { background: #fafafa; }
+  .transport-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px rgba(37,99,235,.35); }
+  .transport-circle { position: relative; width: 52px; height: 52px; flex: none; border-radius: 50%;
+                      background: #2563eb; display: flex; align-items: center; justify-content: center; }
+  .transport-btn:hover .transport-circle { background: #1d4ed8; }
+  .transport-circle svg.ring { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  .transport-circle .track { stroke: rgba(255,255,255,.35); }
+  .transport-circle .prog { stroke: #fff; }
+  .transport-circle .icon { width: 20px; height: 20px; color: #fff; }
+  .transport-label { font-size: 17px; font-weight: 500; color: #1f2937; }
+
+  /* ============ 3. MINIMAL INLINE (no container) ============ */
+  .minimal-btn { display: inline-flex; align-items: center; gap: 10px; background: transparent;
+                 border: none; border-radius: 10px; padding: 8px 10px; }
+  .minimal-btn:hover { background: #f3f4f6; }
+  .minimal-btn:hover .icon { color: #1d4ed8; }
+  .minimal-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px rgba(37,99,235,.35); }
+  .minimal-dial { position: relative; width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .minimal-dial svg.ring { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  .minimal-dial .icon { width: 18px; height: 18px; }
+  .minimal-label { font-size: 17px; font-weight: 500; color: #374151; }
+
+  /* ============ 4. PLAYER BLOCK (hero dial, label underneath) ============ */
+  .block-btn { display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+               background: transparent; border: none; border-radius: 16px; padding: 12px; }
+  .block-btn:hover { background: #f3f4f6; }
+  .block-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px rgba(37,99,235,.35); }
+  .block-dial { position: relative; width: 76px; height: 76px; border-radius: 50%; background: #fff;
+                border: 1.5px solid #d1d5db; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+                display: flex; align-items: center; justify-content: center; }
+  .block-btn:hover .block-dial { border-color: #93c5fd; }
+  .block-dial svg.ring { position: absolute; top: 3px; left: 3px; width: calc(100% - 6px); height: calc(100% - 6px); }
+  .block-dial .icon { width: 28px; height: 28px; }
+  .block-label { font-size: 15px; font-weight: 500; color: #374151; }
+
+  /* ============ 5. PROGRESS-LINE BUTTON (bar instead of ring) ============ */
+  .barline-btn { position: relative; display: inline-flex; align-items: center; gap: 12px;
+                 background: #fff; border: 1.5px solid #e5e7eb; border-radius: 12px;
+                 padding: 15px 18px 17px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .barline-btn:hover { background: #fafafa; border-color: #d1d5db; }
+  .barline-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px rgba(37,99,235,.35); }
+  .barline-btn .icon { width: 24px; height: 24px; flex: none; fill: #2563eb; stroke: none; }
+  .barline-btn .icon.play { fill: none; stroke: #2563eb; stroke-width: 2; }
+  .barline-label { font-size: 17px; font-weight: 500; color: #111827; }
+  .barline-track { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #eff6ff; }
+  .barline-fill { display: block; height: 100%; width: 0%; background: #2563eb; }
+</style>
+</head>
+<body>
+<h1>Audio help widget — design directions (v2: different geometries)</h1>
+<p class="note">
+  Same behaviour everywhere: click to play (simulated 10 s, no sound), progress shown in the
+  button, icon becomes a pause, click to pause/resume, finishes back to the listening state,
+  one player at a time. <em>Disabled / error</em> shows the "could not be loaded" state.
+  The focus highlight is inset and never changes the button's size.
+</p>
+<div class="board" id="board"></div>
+
+<script>
+'use strict';
+var CIRC = 2 * Math.PI * 20;
+var DURATION = 10;
+var widgets = [];
+
+var SPEAKER = '<svg class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+  '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>' +
+  '<path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+  '<path stroke-linecap="round" stroke-linejoin="round" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+var PAUSE = '<svg class="icon pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+  '<path d="M9 5a1 1 0 0 1 1 1v12a1 1 0 0 1-2 0V6a1 1 0 0 1 1-1zm6 0a1 1 0 0 1 1 1v12a1 1 0 0 1-2 0V6a1 1 0 0 1 1-1z"></path></svg>';
+function ringSvg(cls) {
+  return '<svg class="ring ' + cls + '" viewBox="0 0 48 48" aria-hidden="true">' +
+    '<circle class="track" cx="24" cy="24" r="20" style="stroke-width:4"></circle>' +
+    '<circle class="prog" cx="24" cy="24" r="20" style="stroke-width:4;stroke-dasharray:' + CIRC + ';stroke-dashoffset:' + CIRC + '"></circle></svg>';
+}
+
+/* Each builder returns {root, btn, labelEl, setProgress} */
+function buildTile(label) {
+  var root = document.createElement('div');
+  root.innerHTML =
+    '<button type="button" class="tile-btn">' +
+      '<span class="tile-dial">' + ringSvg('') + SPEAKER + PAUSE + '</span>' +
+      '<span><span class="tile-label">' + label + '</span>' +
+      '<span class="tile-sub">Audio</span></span>' +
+    '</button>';
+  var prog = root.querySelector('.prog');
+  return { root: root, btn: root.querySelector('button'), labelEl: root.querySelector('.tile-label'),
+           setProgress: function (r) { prog.style.strokeDashoffset = CIRC * (1 - r); } };
+}
+function buildTransport(label) {
+  var root = document.createElement('div');
+  root.innerHTML =
+    '<button type="button" class="transport-btn">' +
+      '<span class="transport-circle">' + ringSvg('') + SPEAKER + PAUSE + '</span>' +
+      '<span class="transport-label">' + label + '</span>' +
+    '</button>';
+  var prog = root.querySelector('.prog');
+  return { root: root, btn: root.querySelector('button'), labelEl: root.querySelector('.transport-label'),
+           setProgress: function (r) { prog.style.strokeDashoffset = CIRC * (1 - r); } };
+}
+function buildMinimal(label) {
+  var root = document.createElement('div');
+  root.innerHTML =
+    '<button type="button" class="minimal-btn">' +
+      '<span class="minimal-dial">' + ringSvg('') + SPEAKER + PAUSE + '</span>' +
+      '<span class="minimal-label">' + label + '</span>' +
+    '</button>';
+  var prog = root.querySelector('.prog');
+  return { root: root, btn: root.querySelector('button'), labelEl: root.querySelector('.minimal-label'),
+           setProgress: function (r) { prog.style.strokeDashoffset = CIRC * (1 - r); } };
+}
+function buildBlock(label) {
+  var root = document.createElement('div');
+  root.innerHTML =
+    '<button type="button" class="block-btn">' +
+      '<span class="block-dial">' + ringSvg('') + SPEAKER + PAUSE + '</span>' +
+      '<span class="block-label">' + label + '</span>' +
+    '</button>';
+  var prog = root.querySelector('.prog');
+  return { root: root, btn: root.querySelector('button'), labelEl: root.querySelector('.block-label'),
+           setProgress: function (r) { prog.style.strokeDashoffset = CIRC * (1 - r); } };
+}
+function buildBarline(label) {
+  var root = document.createElement('div');
+  root.innerHTML =
+    '<button type="button" class="barline-btn">' +
+      SPEAKER + PAUSE +
+      '<span class="barline-label">' + label + '</span>' +
+      '<span class="barline-track"><span class="barline-fill"></span></span>' +
+    '</button>';
+  var fill = root.querySelector('.barline-fill');
+  return { root: root, btn: root.querySelector('button'), labelEl: root.querySelector('.barline-label'),
+           setProgress: function (r) { fill.style.width = (r * 100) + '%'; } };
+}
+
+function wire(w, idleLabel, playingLabel, disabled) {
+  var btn = w.btn, root = w.root;
+  var t = 0, playing = false, raf = null, last = 0;
+  function setState(p) {
+    playing = p;
+    root.classList.toggle('playing', p);
+    w.labelEl.textContent = p ? playingLabel : idleLabel;
+    if (disabled) return;
+  }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = null; }
+  function tick(now) {
+    if (!playing) return;
+    t += (now - last) / 1000; last = now;
+    if (t >= DURATION) { stop(); t = 0; w.setProgress(0); setState(false); return; }
+    w.setProgress(t / DURATION);
+    raf = requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click', function () {
+    if (disabled) return;
+    if (playing) { stop(); setState(false); return; }
+    widgets.forEach(function (o) { if (o !== w && o.isPlaying()) { o.pause(); } });
+    setState(true); last = performance.now();
+    raf = requestAnimationFrame(tick);
+  });
+  w.isPlaying = function () { return playing; };
+  w.pause = function () { stop(); setState(false); };
+  if (disabled) btn.disabled = true;
+  widgets.push(w);
+}
+
+var OPTIONS = [
+  { name: '1 — Media tile', desc: 'A small "media card": speaker with its progress ring on the left, the instruction on the right (with a small "Audio" caption). The whole tile is the button. Feels like a voice-note you can tap.', build: buildTile },
+  { name: '2 — Transport bar', desc: 'A classic media-transport shape: a solid blue round play button (with the progress ring on the button itself) inside a slim rectangular bar with the instruction beside it. The round button is the obvious thing to press.', build: buildTransport },
+  { name: '3 — Minimal inline', desc: 'No box at all: just the ring-speaker and the text, sitting in the question area like part of the content. Cleanest look; the hover tint is the only affordance. Risk: the least obvious "button".', build: buildMinimal },
+  { name: '4 — Player block', desc: 'A prominent round "media object" (larger dial, bolder) with the instruction centred underneath. Most presence of the options; reads as "this is a player", not a form control.', build: buildBlock },
+  { name: '5 — Progress-line button', desc: 'A white rectangular button (speaker + instruction) with the progress as a thin blue line along its bottom edge instead of a ring. The bar reads as "progress" very directly and the speaker icon stays large.', build: buildBarline }
+];
+
+var board = document.getElementById('board');
+OPTIONS.forEach(function (o) {
+  var card = document.createElement('section');
+  card.className = 'card';
+  var h = document.createElement('h2'); h.textContent = o.name;
+  var d = document.createElement('p'); d.className = 'desc'; d.textContent = o.desc;
+  var states = document.createElement('div'); states.className = 'states';
+  var c1 = document.createElement('div');
+  c1.innerHTML = '<div class="state-tag">Interactive (click it)</div>';
+  var live = o.build('Listen to the question');
+  c1.appendChild(live.root);
+  var c2 = document.createElement('div');
+  c2.innerHTML = '<div class="state-tag">Disabled / error</div>';
+  var err = o.build('The audio for this question could not be loaded');
+  c2.appendChild(err.root);
+  states.appendChild(c1); states.appendChild(c2);
+  card.appendChild(h); card.appendChild(d); card.appendChild(states);
+  board.appendChild(card);
+  wire(live, 'Listen to the question', 'Pause');
+  wire(err, 'The audio for this question could not be loaded', 'Pause', true);
+});
+</script>
+</body>
+</html>

@@ -32,7 +32,7 @@ time flow can stop audio when its question is hidden.
      {% endif %}>
   <audio preload="none" src="{{ media_url }}" aria-hidden="true"></audio>
   <button type="button"
-          class="sap-button {% if icon_only %}sap-icon-only{% else %}px-4 py-3 text-lg{% endif %} bg-blue-600 hover:bg-blue-700 text-white rounded-md font-medium inline-flex items-center focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+          class="sap-button{% if icon_only %} sap-icon-only{% endif %}"
           {% if icon_only %}aria-label="{% translate 'Listen to the option' %}"{% endif %}>
     <span class="sap-dial" aria-hidden="true">
       <svg class="sap-ring" viewBox="0 0 48 48" focusable="false">

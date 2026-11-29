@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 03:24+0530\n"
+"POT-Creation-Date: 2026-11-29 13:30+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Santam Chakraborty <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -114,7 +114,7 @@ msgstr ""
 #: templates/promapp/project_questionnaire_export_list.html:17
 #: templates/promapp/questionnaire_export_patient_list.html:21
 msgid "Project"
-msgstr ""
+msgstr "প্রজেক্ট"
 
 #: patientapp/forms.py:119
 msgid "Select the project to assign the patient to"
@@ -157,7 +157,7 @@ msgstr "ICD-11 কোড"
 #: patientapp/forms.py:282 templates/patientapp/project_list.html:31
 #: templates/promapp/project_export_list.html:45
 msgid "Project Name"
-msgstr ""
+msgstr "প্রজেক্টের নাম"
 
 #: patientapp/forms.py:287
 #, fuzzy
@@ -168,12 +168,12 @@ msgstr "পুরো নাম লিখুন..."
 #: patientapp/forms.py:297
 #: templates/patientapp/patient_project_confirm_delete.html:46
 msgid "Date Enrolled"
-msgstr ""
+msgstr "যোগদানের তারিখ"
 
 #: patientapp/forms.py:298
 #: templates/patientapp/patient_project_confirm_delete.html:52
 msgid "Date Exited"
-msgstr ""
+msgstr "প্রস্থানের তারিখ"
 
 #: patientapp/forms.py:339 patientapp/views.py:2820
 msgid "This patient is already assigned to this project."
@@ -851,29 +851,29 @@ msgstr "মৌলিক তথ্য"
 msgid "Configure scoring direction, thresholds, and normative values"
 msgstr "স্কোরিং দিক, থ্রেশহোল্ড এবং আদর্শ মান কনফিগার করুন"
 
-#: promapp/forms.py:590 templates/promapp/questionnaire_response.html:1557
+#: promapp/forms.py:590 templates/promapp/questionnaire_response.html:1710
 msgid ""
 "Please complete all parts of the answer, or leave them all blank to skip "
 "this question."
 msgstr ""
 "উত্তরের সব অংশ পূরণ করুন, অথবা এই প্রশ্নটি এড়িয়ে যেতে সবগুলোই খালি রাখুন।"
 
-#: promapp/forms.py:594 templates/promapp/questionnaire_response.html:1558
+#: promapp/forms.py:594 templates/promapp/questionnaire_response.html:1711
 msgid ""
 "The date you entered is not valid. Please check the day, month and year."
 msgstr "আপনি যে তারিখ দিয়েছেন তা সঠিক নয়। দিন, মাস ও বছর যাচাই করুন।"
 
-#: promapp/forms.py:598 templates/promapp/questionnaire_response.html:1559
+#: promapp/forms.py:598 templates/promapp/questionnaire_response.html:1712
 msgid ""
 "The time you entered is not valid. Please check the hour, minute and second."
 msgstr "আপনি যে সময় দিয়েছেন তা সঠিক নয়। ঘণ্টা, মিনিট ও সেকেন্ড যাচাই করুন।"
 
-#: promapp/forms.py:722 templates/promapp/questionnaire_response.html:222
+#: promapp/forms.py:722 templates/promapp/questionnaire_response.html:236
 msgid "Enter your response here..."
 msgstr "এখানে আপনার উত্তর লিখুন..."
 
 #: promapp/forms.py:730 promapp/forms.py:1510
-#: templates/promapp/questionnaire_response.html:232
+#: templates/promapp/questionnaire_response.html:246
 #: templates/promapp/staff_questionnaire_response.html:191
 msgid "Enter a number..."
 msgstr "একটি সংখ্যা লিখুন..."
@@ -883,7 +883,7 @@ msgstr "একটি সংখ্যা লিখুন..."
 msgid "Select Rules"
 msgstr "নিয়ম নির্বাচন করুন"
 
-#: promapp/forms.py:1074 promapp/views.py:3624
+#: promapp/forms.py:1074 promapp/views.py:3631
 msgid "All rules must belong to the same questionnaire item."
 msgstr "সমস্ত নিয়ম একই প্রশ্নাবলীর আইটেমের অন্তর্গত হতে হবে।"
 
@@ -978,7 +978,7 @@ msgstr ""
 "আপনি এখনও এই প্রশ্নাবলীর উত্তর দিতে পারবেন না। আপনি %(time)s পরে আবার উত্তর "
 "দিতে পারবেন।"
 
-#: promapp/views.py:1866 promapp/views.py:5519
+#: promapp/views.py:1866 promapp/views.py:5536
 msgid "You do not have permission to submit responses."
 msgstr "আপনার উত্তর জমা দেওয়ার অনুমতি নেই।"
 
@@ -1038,7 +1038,7 @@ msgstr "প্রশ্নাবলী নির্ধারণ পাওয়�
 msgid "An error occurred. Please try again."
 msgstr "একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
 
-#: promapp/views.py:3392 templates/patientapp/patient_detail.html:65
+#: promapp/views.py:3399 templates/patientapp/patient_detail.html:65
 #: templates/promapp/global_schedule_calendar.html:300
 #: templates/promapp/questionnaire_export_patient_list.html:62
 #: templates/promapp/schedule_statistics.html:123
@@ -1046,191 +1046,191 @@ msgstr "একটি ত্রুটি ঘটেছে। অনুগ্রহ
 msgid "Patient ID"
 msgstr "রোগীর আইডি"
 
-#: promapp/views.py:3393 templates/patientapp/patient_detail.html:89
+#: promapp/views.py:3400 templates/patientapp/patient_detail.html:89
 #: templates/patientapp/patient_list.html:83
 #: templates/promapp/questionnaire_export_patient_list.html:68
 msgid "Institution"
 msgstr "প্রতিষ্ঠান"
 
-#: promapp/views.py:3394
+#: promapp/views.py:3401
 #: templates/promapp/components/results_container.html:13
 msgid "Submission Date"
 msgstr "জমা দেওয়ার তারিখ"
 
-#: promapp/views.py:3491
+#: promapp/views.py:3498
 msgid "Please select a dependent item."
 msgstr "অনুগ্রহ করে একটি নির্ভরশীল আইটেম নির্বাচন করুন।"
 
-#: promapp/views.py:3495
+#: promapp/views.py:3502
 msgid "Selected item: {}"
 msgstr "নির্বাচিত আইটেম: {}"
 
-#: promapp/views.py:3497
+#: promapp/views.py:3504
 msgid "Invalid item selected."
 msgstr "অবৈধ আইটেম নির্বাচিত।"
 
-#: promapp/views.py:3505
+#: promapp/views.py:3512
 msgid "Please select an operator."
 msgstr "অনুগ্রহ করে একটি অপারেটর নির্বাচন করুন।"
 
-#: promapp/views.py:3513
+#: promapp/views.py:3520
 msgid "Valid operator for numeric comparison."
 msgstr "সংখ্যাগত তুলনার জন্য বৈধ অপারেটর।"
 
-#: promapp/views.py:3515
+#: promapp/views.py:3522
 #, fuzzy
 #| msgid "Valid operator for text comparison."
 msgid "Valid operator for date/time comparison (before/after/on)."
 msgstr "পাঠ্য তুলনার জন্য বৈধ অপারেটর।"
 
-#: promapp/views.py:3517
+#: promapp/views.py:3524
 msgid "Valid operator for text comparison."
 msgstr "পাঠ্য তুলনার জন্য বৈধ অপারেটর।"
 
-#: promapp/views.py:3519 promapp/views.py:3575
+#: promapp/views.py:3526 promapp/views.py:3582
 msgid "Invalid dependent item."
 msgstr "অবৈধ নির্ভরশীল আইটেম।"
 
-#: promapp/views.py:3527
+#: promapp/views.py:3534
 msgid "Please enter a comparison value."
 msgstr "অনুগ্রহ করে একটি তুলনামূলক মান লিখুন।"
 
-#: promapp/views.py:3536
+#: promapp/views.py:3543
 msgid "Valid numeric value."
 msgstr "বৈধ সংখ্যাগত মান।"
 
-#: promapp/views.py:3538 promapp/views.py:3549 promapp/views.py:3560
-#: promapp/views.py:3595 promapp/views.py:3608
+#: promapp/views.py:3545 promapp/views.py:3556 promapp/views.py:3567
+#: promapp/views.py:3602 promapp/views.py:3615
 msgid "Please enter a valid number."
 msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
 
-#: promapp/views.py:3545
+#: promapp/views.py:3552
 msgid "Valid Likert scale value."
 msgstr "বৈধ লিকার্ট স্কেল মান।"
 
-#: promapp/views.py:3547
+#: promapp/views.py:3554
 msgid "Please enter a valid Likert scale value."
 msgstr "অনুগ্রহ করে একটি বৈধ লিকার্ট স্কেল মান লিখুন।"
 
-#: promapp/views.py:3555
+#: promapp/views.py:3562
 msgid "Valid range value."
 msgstr "বৈধ পরিসীমা মান।"
 
-#: promapp/views.py:3557
+#: promapp/views.py:3564
 msgid "Value must be between {} and {}."
 msgstr "মান {} এবং {} এর মধ্যে হতে হবে।"
 
-#: promapp/views.py:3564
+#: promapp/views.py:3571
 #, fuzzy
 #| msgid "Valid text value."
 msgid "Valid date/time value."
 msgstr "বৈধ পাঠ্য মান।"
 
-#: promapp/views.py:3567
+#: promapp/views.py:3574
 msgid "Please enter a date like 2025-03-14 (YYYY-MM-DD)."
 msgstr ""
 
-#: promapp/views.py:3568
+#: promapp/views.py:3575
 msgid "Please enter a time like 14:30:00 (HH:MM:SS)."
 msgstr ""
 
-#: promapp/views.py:3569
+#: promapp/views.py:3576
 msgid ""
 "Please enter a date and time like 2025-03-14 14:30:00 (YYYY-MM-DD HH:MM:SS)."
 msgstr ""
 
-#: promapp/views.py:3571
+#: promapp/views.py:3578
 #, fuzzy
 #| msgid "Please enter a valid Likert scale value."
 msgid "Please enter a valid date/time value."
 msgstr "অনুগ্রহ করে একটি বৈধ লিকার্ট স্কেল মান লিখুন।"
 
-#: promapp/views.py:3573
+#: promapp/views.py:3580
 msgid "Valid text value."
 msgstr "বৈধ পাঠ্য মান।"
 
-#: promapp/views.py:3581
+#: promapp/views.py:3588
 msgid "Please select a logical operator."
 msgstr "অনুগ্রহ করে একটি যুক্তিগত অপারেটর নির্বাচন করুন।"
 
-#: promapp/views.py:3582
+#: promapp/views.py:3589
 msgid "Valid logical operator."
 msgstr "বৈধ যুক্তিগত অপারেটর।"
 
-#: promapp/views.py:3588
+#: promapp/views.py:3595
 msgid "Please enter a rule order."
 msgstr "অনুগ্রহ করে একটি নিয়মের ক্রম লিখুন।"
 
-#: promapp/views.py:3592 promapp/views.py:3605
+#: promapp/views.py:3599 promapp/views.py:3612
 msgid "Order must be greater than 0."
 msgstr "ক্রম ০ এর চেয়ে বড় হতে হবে।"
 
-#: promapp/views.py:3593
+#: promapp/views.py:3600
 msgid "Valid rule order."
 msgstr "বৈধ নিয়মের ক্রম।"
 
-#: promapp/views.py:3601
+#: promapp/views.py:3608
 msgid "Please enter a group order."
 msgstr "অনুগ্রহ করে একটি গ্রুপের ক্রম লিখুন।"
 
-#: promapp/views.py:3606
+#: promapp/views.py:3613
 msgid "Valid group order."
 msgstr "বৈধ গ্রুপের ক্রম।"
 
-#: promapp/views.py:3614
+#: promapp/views.py:3621
 msgid "Please select at least one rule."
 msgstr "অনুগ্রহ করে অন্তত একটি নিয়ম নির্বাচন করুন।"
 
-#: promapp/views.py:3619
+#: promapp/views.py:3626
 msgid "One or more invalid rules selected."
 msgstr "এক বা একাধিক অবৈধ নিয়ম নির্বাচিত।"
 
-#: promapp/views.py:3626
+#: promapp/views.py:3633
 msgid "Valid rule selection."
 msgstr "বৈধ নিয়ম নির্বাচন।"
 
-#: promapp/views.py:3628
+#: promapp/views.py:3635
 msgid "Error validating rules."
 msgstr "নিয়ম যাচাইকরণে ত্রুটি।"
 
-#: promapp/views.py:4260 promapp/views.py:4468 promapp/views.py:4675
-#: promapp/views.py:4851
+#: promapp/views.py:4277 promapp/views.py:4485 promapp/views.py:4692
+#: promapp/views.py:4868
 msgid "Translation saved successfully."
 msgstr "অনুবাদ সফলভাবে সংরক্ষিত হয়েছে।"
 
-#: promapp/views.py:5102
+#: promapp/views.py:5119
 msgid "Equation saved successfully."
 msgstr "সমীকরণ সফলভাবে সংরক্ষিত হয়েছে।"
 
-#: promapp/views.py:5144
+#: promapp/views.py:5161
 msgid "Construct scale updated successfully."
 msgstr "কনস্ট্রাক্ট স্কেল সফলভাবে আপডেট হয়েছে।"
 
-#: promapp/views.py:5158
+#: promapp/views.py:5175
 msgid "Construct scale deleted successfully."
 msgstr "কনস্ট্রাক্ট স্কেল সফলভাবে মুছে ফেলা হয়েছে।"
 
-#: promapp/views.py:5325
+#: promapp/views.py:5342
 msgid "Composite construct scale scoring created successfully."
 msgstr "যৌগিক কনস্ট্রাক্ট স্কেল স্কোরিং সফলভাবে তৈরি হয়েছে।"
 
-#: promapp/views.py:5329 promapp/views.py:5350
+#: promapp/views.py:5346 promapp/views.py:5367
 msgid "Please correct the errors below."
 msgstr "অনুগ্রহ করে নিচের ত্রুটিগুলি সংশোধন করুন।"
 
-#: promapp/views.py:5346
+#: promapp/views.py:5363
 msgid "Composite construct scale scoring updated successfully."
 msgstr "যৌগিক কনস্ট্রাক্ট স্কেল স্কোরিং সফলভাবে আপডেট হয়েছে।"
 
-#: promapp/views.py:5365
+#: promapp/views.py:5382
 msgid "Composite construct scale scoring deleted successfully."
 msgstr "যৌগিক কনস্ট্রাক্ট স্কেল স্কোরিং সফলভাবে মুছে ফেলা হয়েছে।"
 
-#: promapp/views.py:5542
+#: promapp/views.py:5559
 msgid "You do not have permission to submit questionnaires for this patient."
 msgstr "এই রোগীর জন্য প্রশ্নাবলী জমা দেওয়ার অনুমতি আপনার নেই।"
 
-#: promapp/views.py:5583
+#: promapp/views.py:5600
 #, python-format
 msgid ""
 "Questionnaire responses have been saved successfully for patient: "
@@ -1238,7 +1238,7 @@ msgid ""
 msgstr ""
 "রোগী: %(patient)s এর জন্য প্রশ্নাবলীর প্রতিক্রিয়া সফলভাবে সংরক্ষিত হয়েছে।"
 
-#: promapp/views.py:5589
+#: promapp/views.py:5606
 msgid ""
 "An error occurred while saving the responses. Please try again or contact "
 "support if the problem persists."
@@ -1246,7 +1246,7 @@ msgstr ""
 "প্রতিক্রিয়া সংরক্ষণ করার সময় একটি ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা "
 "করুন অথবা সমস্যা থাকলে সাপোর্টে যোগাযোগ করুন।"
 
-#: promapp/views.py:5595
+#: promapp/views.py:5612
 msgid ""
 "There was an error with the form. Please check all fields and try again."
 msgstr ""
@@ -1406,6 +1406,7 @@ msgid "Forgot your password?"
 msgstr "পাসওয়ার্ড ভুলে গেছেন?"
 
 #: templates/account/login.html:76 templates/mfa/authenticate.html:79
+#: venv/lib/python3.13/site-packages/django/utils/text.py:299
 msgid "or"
 msgstr "অথবা"
 
@@ -1427,6 +1428,7 @@ msgstr "আপনার ইমেইল ঠিকানা লিখুন এ�
 #: templates/account/password_reset.html:22
 #: templates/account/password_reset.html:29
 #: templates/account/request_login_code.html:45
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1999
 msgid "Email address"
 msgstr "ইমেইল ঠিকানা"
 
@@ -1796,6 +1798,7 @@ msgstr "আপনি কি নিশ্চিত যে এই আইটেম�
 #: templates/promapp/patient_questionnaire_management.html:165
 #: templates/promapp/questionnaire_item_rule_groups_list.html:107
 #: templates/promapp/questionnaire_item_rules_list.html:151
+#: venv/lib/python3.13/site-packages/django/forms/formsets.py:499
 msgid "Delete"
 msgstr "মুছে ফেলুন"
 
@@ -1863,6 +1866,7 @@ msgstr[1] ""
 #: templates/promapp/partials/likert_scale_list_table.html:108
 #: templates/promapp/partials/likert_scale_list_table.html:146
 #: templates/promapp/partials/likert_scale_list_table.html:153
+#: venv/lib/python3.13/site-packages/alabaster/relations.html:9
 msgid "Previous"
 msgstr "পূর্ববর্তী"
 
@@ -1881,6 +1885,7 @@ msgstr "পূর্ববর্তী"
 #: templates/promapp/partials/likert_scale_list_table.html:120
 #: templates/promapp/partials/likert_scale_list_table.html:182
 #: templates/promapp/partials/likert_scale_list_table.html:189
+#: venv/lib/python3.13/site-packages/alabaster/relations.html:13
 msgid "Next"
 msgstr "পরবর্তী"
 
@@ -1910,7 +1915,7 @@ msgstr "থেকে"
 #: templates/promapp/partials/construct_scale_list_table.html:114
 #: templates/promapp/partials/item_list_table.html:192
 #: templates/promapp/partials/likert_scale_list_table.html:133
-#: templates/promapp/questionnaire_response.html:19
+#: templates/promapp/questionnaire_response.html:56
 msgid "of"
 msgstr "এর"
 
@@ -2636,7 +2641,6 @@ msgstr "তফসিল ক্যালেন্ডার"
 #: templates/promapp/global_schedule_calendar.html:98
 #: templates/promapp/schedule_statistics.html:5
 #: templates/promapp/schedule_statistics.html:11
-#| msgid "System Statistics"
 msgid "Statistics"
 msgstr "পরিসংখ্যান"
 
@@ -2815,7 +2819,7 @@ msgstr "বিকল্প সরান"
 
 #: templates/patientapp/partials/diagnosis_block.html:51
 msgid "Treatment for this Diagnosis"
-msgstr ""
+msgstr "এই রোগের চিকিৎসা"
 
 #: templates/patientapp/partials/patient_portal_media_card.html:23
 msgid "Latest Media Response"
@@ -3065,8 +3069,8 @@ msgstr "চলমান"
 #: templates/patientapp/patient_detail.html:191
 #: templates/promapp/global_schedule_calendar.html:311
 #: templates/promapp/global_schedule_calendar.html:329
-#: templates/promapp/my_questionnaire_list.html:139
-#: templates/promapp/my_questionnaire_list.html:188
+#: templates/promapp/my_questionnaire_list.html:151
+#: templates/promapp/my_questionnaire_list.html:200
 msgid "Completed"
 msgstr "সম্পন্ন"
 
@@ -3089,11 +3093,11 @@ msgstr "বরাদ্দের তারিখ"
 
 #: templates/patientapp/patient_detail.html:250
 msgid "Enrolled"
-msgstr ""
+msgstr "যোগদান"
 
 #: templates/patientapp/patient_detail.html:257
 msgid "Exited"
-msgstr ""
+msgstr "প্রস্থান"
 
 #: templates/patientapp/patient_detail.html:263
 #: templates/patientapp/redcap/redcap_dashboard.html:48
@@ -3105,7 +3109,7 @@ msgstr "সক্রিয়"
 #: templates/patientapp/patient_detail.html:272
 #: templates/patientapp/project_list.html:44
 msgid "REDCap"
-msgstr ""
+msgstr "REDCap"
 
 #: templates/patientapp/patient_detail.html:289
 #, fuzzy
@@ -3381,7 +3385,7 @@ msgstr "লুকান"
 
 #: templates/patientapp/patient_project_confirm_delete.html:14
 msgid "from the project"
-msgstr ""
+msgstr "প্রজেক্ট থেকে"
 
 #: templates/patientapp/patient_project_confirm_delete.html:29
 #, fuzzy
@@ -3409,11 +3413,11 @@ msgstr ""
 
 #: templates/patientapp/patient_project_confirm_delete.html:76
 msgid "The patient was enrolled on"
-msgstr ""
+msgstr "রোগী যোগদান করেছিলেন"
 
 #: templates/patientapp/patient_project_confirm_delete.html:97
 msgid "Remove from Project"
-msgstr ""
+msgstr "প্রজেক্ট থেকে মুছে ফেলুন"
 
 #: templates/patientapp/patient_project_form.html:15
 #: templates/promapp/patient_questionnaire_management.html:252
@@ -3422,11 +3426,11 @@ msgstr "বরাদ্দ করুন"
 
 #: templates/patientapp/patient_project_form.html:15
 msgid "to a project"
-msgstr ""
+msgstr "একটি প্রজেক্টে"
 
 #: templates/patientapp/patient_project_form.html:17
 msgid "Update project assignment for"
-msgstr ""
+msgstr "প্রজেক্ট নিয়োগ হালনাগাদ করুন"
 
 #: templates/patientapp/patient_project_form.html:36
 #: templates/patientapp/patient_project_form.html:120
@@ -3437,13 +3441,15 @@ msgstr "রোগী আপডেট করুন"
 
 #: templates/patientapp/patient_project_form.html:94
 msgid "Leave empty if the patient is still actively enrolled in the project."
-msgstr ""
+msgstr "যদি রোগী এখনো প্রজেক্টে সক্রিয়ভাবে থাকেন, তবে খালি রাখুন।"
 
 #: templates/patientapp/project_form.html:15
 msgid ""
 "After creating the project, you will be redirected to assign it to the "
 "patient."
 msgstr ""
+"প্রজেক্ট তৈরি করার পর, রোগীকে নিয়োগ করার জন্য আপনাকে সামনের পাতায় নিয়ে "
+"যাওয়া হবে।"
 
 #: templates/patientapp/project_form.html:34
 #, fuzzy
@@ -3486,7 +3492,7 @@ msgstr "কার্যক্রম"
 
 #: templates/patientapp/project_list.html:58
 msgid "No projects yet. Create one to get started."
-msgstr ""
+msgstr "এখনো কোনো প্রজেক্ট নেই। শুরু করতে একটি তৈরি করুন।"
 
 #: templates/patientapp/redcap/partials/metadata_status.html:5
 #: templates/patientapp/redcap/wizard/step1_result.html:10
@@ -3714,7 +3720,7 @@ msgstr "রপ্তানি"
 #: templates/patientapp/redcap/wizard/step2_id_fields.html:37
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:366
 #: templates/promapp/construct_scale_form.html:31
-#: templates/promapp/questionnaire_response.html:769
+#: templates/promapp/questionnaire_response.html:770
 msgid "Back"
 msgstr "ফিরে যান"
 
@@ -3897,8 +3903,7 @@ msgid "Recent Export Log"
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:186
-#: templates/promapp/questionnaire_response.html:586
-#| msgid "End Date"
+#: templates/promapp/questionnaire_response.html:576
 msgid "Date"
 msgstr "তারিখ"
 
@@ -4949,6 +4954,7 @@ msgstr ""
 
 #: templates/patientapp/redcap/wizard/step1_result.html:64
 #: templates/patientapp/redcap/wizard/step1_result.html:65
+#: venv/lib/python3.13/site-packages/django/forms/widgets.py:915
 #, fuzzy
 #| msgid "Years"
 msgid "Yes"
@@ -4956,6 +4962,7 @@ msgstr "বছর"
 
 #: templates/patientapp/redcap/wizard/step1_result.html:64
 #: templates/patientapp/redcap/wizard/step1_result.html:65
+#: venv/lib/python3.13/site-packages/django/forms/widgets.py:916
 #, fuzzy
 #| msgid "None"
 msgid "No"
@@ -5126,7 +5133,7 @@ msgstr "জনসংখ্যার তুলনা"
 #: templates/promapp/components/aggregated_results_section.html:23
 #: templates/promapp/global_schedule_calendar.html:315
 #: templates/promapp/global_schedule_calendar.html:331
-#: templates/promapp/my_questionnaire_list.html:180
+#: templates/promapp/my_questionnaire_list.html:192
 msgid "Available"
 msgstr "উপলব্ধ"
 
@@ -5327,7 +5334,8 @@ msgstr ""
 "ব্যক্তিগত ফলাফল তুলনার জন্য অনুরূপ রোগীদের সমষ্টিগত ডেটার সাথে দেখানো হয়"
 
 #: templates/promapp/components/aggregation_metadata_card.html:200
-#: templates/promapp/questionnaire_response.html:618
+#: templates/promapp/questionnaire_response.html:608
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2613
 msgid "Time"
 msgstr "সময়"
 
@@ -6127,6 +6135,8 @@ msgstr "হল"
 #: templates/promapp/components/other_constructs_vertical_tabs.html:296
 #: templates/promapp/components/topline_vertical_tabs.html:287
 #: templates/promapp/components/topline_vertical_tabs.html:296
+#: venv/lib/python3.13/site-packages/django/db/models/base.py:1666
+#: venv/lib/python3.13/site-packages/django/forms/models.py:933
 msgid "and"
 msgstr "এবং"
 
@@ -6214,6 +6224,34 @@ msgstr "কোন জমা দেওয়া উপলব্ধ নেই।"
 #: templates/promapp/item_list.html:89
 msgid "Search"
 msgstr "খুঁজুন"
+
+#: templates/promapp/components/simple_audio_player.html:25
+#: templates/promapp/components/simple_audio_player.html:36
+#: templates/promapp/components/simple_audio_player.html:63
+msgid "Listen to the option"
+msgstr "বিকল্পটি শুনুন"
+
+#: templates/promapp/components/simple_audio_player.html:26
+#: templates/promapp/components/simple_audio_player.html:30
+msgid "Pause"
+msgstr "বিরতি"
+
+#: templates/promapp/components/simple_audio_player.html:27
+msgid "The audio for this option could not be loaded"
+msgstr "এই বিকল্পের অডিও লোড করা যায়নি"
+
+#: templates/promapp/components/simple_audio_player.html:29
+#: templates/promapp/components/simple_audio_player.html:55
+msgid "Listen to the question"
+msgstr "প্রশ্নটি শুনুন"
+
+#: templates/promapp/components/simple_audio_player.html:31
+msgid "The audio for this question could not be loaded"
+msgstr "এই প্রশ্নটির অডিও লোড করা যায়নি"
+
+#: templates/promapp/components/simple_audio_player.html:65
+msgid "Listen to the audio for this question"
+msgstr "এই প্রশ্নের অডিও শুনুন"
 
 #: templates/promapp/components/topline_results_section.html:8
 #: templates/promapp/components/topline_vertical_tabs.html:10
@@ -7309,6 +7347,8 @@ msgstr "অডিও সফলভাবে সংরক্ষিত হয়ে
 
 #: templates/promapp/likert_option_row.html:17
 #: templates/promapp/questionnaire_item_rules_list.html:115
+#: venv/lib/python3.13/site-packages/django/forms/formsets.py:484
+#: venv/lib/python3.13/site-packages/django/forms/formsets.py:491
 msgid "Order"
 msgstr "ক্রম"
 
@@ -7317,6 +7357,7 @@ msgid "Value"
 msgstr "মান"
 
 #: templates/promapp/likert_option_row.html:36
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2525
 msgid "Text"
 msgstr "টেক্সট"
 
@@ -7431,12 +7472,10 @@ msgid "No media"
 msgstr "কোন মিডিয়া নেই"
 
 #: templates/promapp/my_questionnaire_list.html:37
-#| msgid "Assessment Schedule Calendar"
 msgid "Assessment Schedule"
 msgstr "মূল্যায়ন সময়সূচি"
 
 #: templates/promapp/my_questionnaire_list.html:68
-#| msgid "Available"
 msgid "Available now"
 msgstr "এখনই উপলব্ধ"
 
@@ -7459,11 +7498,15 @@ msgstr "কখনো নয়"
 #: templates/promapp/my_questionnaire_list.html:96
 #, python-format
 msgid ""
-"Draft in progress — last saved %(saved_ago)s ago. Your button below resumes "
-"it, it does not start over."
+"You have answered this questionnaire partially %(saved_ago)s ago. Click the "
+"orange \"Resume answering\" button to continue from where you left off. If "
+"you wish to discard your previous answers and start new then click the green"
+" \"Answer New Questionnaire\" button."
 msgstr ""
-"খসড়া চলমান — শেষ সংরক্ষণ %(saved_ago)s আগে। নিচের বাটনটি তা আবার চালু করবে,"
-" নতুন করে শুরু করবে না।"
+"আপনি %(saved_ago)s আগে এই প্রশ্নাবলীর আংশিক উত্তর দিয়েছেন। থামা জায়গা থেকে"
+" চালু করতে নারান্জের \"Resume answering\" বোতামে ক্লিক করুন। আগের উত্তর বাদ "
+"দিয়ে নতুন করে শুরু করতে সবুজ \"Answer New Questionnaire\" বোতামে ক্লিক "
+"করুন।"
 
 #: templates/promapp/my_questionnaire_list.html:101
 msgid "You can answer this questionnaire again in:"
@@ -7474,54 +7517,64 @@ msgstr "আপনি এই প্রশ্নাবলীর উত্তর �
 msgid "(after %(available_date)s)"
 msgstr "(%(available_date)s-এর পরে)"
 
-#: templates/promapp/my_questionnaire_list.html:110
+#: templates/promapp/my_questionnaire_list.html:111
 msgid "Resume answering"
 msgstr "উত্তর দেওয়া আবার শুরু করুন"
 
-#: templates/promapp/my_questionnaire_list.html:110
-#: templates/promapp/my_questionnaire_list.html:114
+#: templates/promapp/my_questionnaire_list.html:111
+#: templates/promapp/my_questionnaire_list.html:126
 msgid "Answer Questionnaire"
 msgstr "প্রশ্নাবলীর উত্তর দিন"
 
-#: templates/promapp/my_questionnaire_list.html:123
+#: templates/promapp/my_questionnaire_list.html:115
+msgid ""
+"Discard your saved answers and start a new attempt? You will be taken to a "
+"fresh questionnaire."
+msgstr ""
+"আপনার সংরক্ষিত উত্তরগুলো ত্যাগ করে নতুন চেষ্টা শুরু করবেন? আপনি একটি নতুন "
+"প্রশ্নাবলীতে নিয়ে যাবেন।"
+
+#: templates/promapp/my_questionnaire_list.html:119
+#, fuzzy
+#| msgid "Answer Questionnaire"
+msgid "Answer New Questionnaire"
+msgstr "প্রশ্নাবলীর উত্তর দিন"
+
+#: templates/promapp/my_questionnaire_list.html:135
 msgid "No questionnaires are currently available for you."
 msgstr "বর্তমানে আপনার জন্য কোন প্রশ্নাবলী উপলব্ধ নেই।"
 
-#: templates/promapp/my_questionnaire_list.html:135
-#| msgid "Available (Click to Answer)"
+#: templates/promapp/my_questionnaire_list.html:147
 msgid "Available now (click to answer)"
 msgstr "এখনই উপলব্ধ (উত্তর দিতে ক্লিক করুন)"
 
-#: templates/promapp/my_questionnaire_list.html:143
+#: templates/promapp/my_questionnaire_list.html:155
 msgid "Not yet available (future schedule)"
 msgstr "এখনো উপলব্ধ নয় (আগামী সময়সূচি)"
 
-#: templates/promapp/my_questionnaire_list.html:155
-#: templates/promapp/my_questionnaire_list.html:159
-#: templates/promapp/questionnaire_response.html:609
+#: templates/promapp/my_questionnaire_list.html:167
+#: templates/promapp/my_questionnaire_list.html:171
+#: templates/promapp/questionnaire_response.html:599
 msgid "Today"
 msgstr "আজ"
 
-#: templates/promapp/my_questionnaire_list.html:163
+#: templates/promapp/my_questionnaire_list.html:175
 msgid "Upcoming"
 msgstr "আসন্ন"
 
-#: templates/promapp/my_questionnaire_list.html:167
+#: templates/promapp/my_questionnaire_list.html:179
 msgid "Past"
 msgstr "অতীত"
 
-#: templates/promapp/my_questionnaire_list.html:183
-#| msgid "Last answered:"
+#: templates/promapp/my_questionnaire_list.html:195
 msgid "Answer"
 msgstr "উত্তর দিন"
 
-#: templates/promapp/my_questionnaire_list.html:193
-#| msgid "Not available"
+#: templates/promapp/my_questionnaire_list.html:205
 msgid "Not yet available"
 msgstr "এখনও উপলব্ধ নয়"
 
-#: templates/promapp/my_questionnaire_list.html:204
-#| msgid "All Scheduled Assessments"
+#: templates/promapp/my_questionnaire_list.html:216
 msgid "No scheduled assessments yet."
 msgstr "এখনও কোনো নির্ধারিত মূল্যায়ন নেই।"
 
@@ -7621,6 +7674,7 @@ msgid "Media files:"
 msgstr "মিডিয়া ফাইল:"
 
 #: templates/promapp/partials/item_list_table.html:124
+#: venv/lib/python3.13/site-packages/django/db/models/fields/files.py:423
 msgid "Image"
 msgstr "ছবি"
 
@@ -7907,7 +7961,6 @@ msgid "PRO Review"
 msgstr "PRO পর্যালোচনা"
 
 #: templates/promapp/prom_review.html:36
-#| msgid "Loading plot..."
 msgid "Loading Plots"
 msgstr "প্লট লোড হচ্ছে..."
 
@@ -7925,12 +7978,10 @@ msgid "Print Report"
 msgstr "রিপোর্ট মুদ্রণ করুন"
 
 #: templates/promapp/prom_review.html:190
-#| msgid "Composite Construct Scores"
 msgid "Topline Construct Scores"
 msgstr "প্রধান গঠন স্কোর"
 
 #: templates/promapp/prom_review.html:192
-#| msgid "Create Response Scales"
 msgid "Item Response Plots"
 msgstr "প্রশ্নভিত্তিক উত্তর প্লটসমূহ"
 
@@ -7940,7 +7991,6 @@ msgstr "সমান্তরাল কাজ পাঠানো হচ্ছে
 
 #: templates/promapp/prom_review.html:370
 #: templates/promapp/prom_review.html:624
-#| msgid "Saving..."
 msgid "Starting..."
 msgstr "শুরু হচ্ছে..."
 
@@ -7949,7 +7999,6 @@ msgid "Processing plots in parallel..."
 msgstr "প্লটগুলো একসাথে প্রক্রিয়া হচ্ছে..."
 
 #: templates/promapp/prom_review.html:409
-#| msgid "Loading more results..."
 msgid "Waiting for results..."
 msgstr "ফলাফলের জন্য অপেক্ষা করা হচ্ছে..."
 
@@ -7958,7 +8007,6 @@ msgid "All plots loaded!"
 msgstr "সব চার্ট লোড হয়েছে!"
 
 #: templates/promapp/prom_review.html:530
-#| msgid "Completed"
 msgid "Complete"
 msgstr "সম্পন্ন"
 
@@ -7971,23 +8019,19 @@ msgid "Phase"
 msgstr "পর্ব"
 
 #: templates/promapp/prom_review.html:624
-#| msgid "Loading item plot..."
 msgid "Loading construct score plots..."
 msgstr "কনস্ট্রাক্ট স্কোর প্লট লোড হচ্ছে..."
 
 #: templates/promapp/prom_review.html:629
-#| msgid "Loading more results..."
 msgid "Loading remaining construct plots..."
 msgstr "বাকি কনস্ট্রাক্ট প্লট লোড হচ্ছে..."
 
 #: templates/promapp/prom_review.html:629
 #: templates/promapp/prom_review.html:634
-#| msgid "Searching..."
 msgid "Processing..."
 msgstr "প্রক্রিয়াধীন..."
 
 #: templates/promapp/prom_review.html:634
-#| msgid "Loading item plot..."
 msgid "Loading item response plots..."
 msgstr "আইটেম রেসপন্স প্লট লোড হচ্ছে..."
 
@@ -7996,7 +8040,6 @@ msgid "Plot"
 msgstr "প্লট"
 
 #: templates/promapp/prom_review.html:756
-#| msgid "Error loading results"
 msgid "Error loading plot"
 msgstr "প্লট লোড করতে ত্রুটি"
 
@@ -9712,7 +9755,7 @@ msgstr "প্রথম প্রশ্নাবলী তৈরি করুন
 msgid "Questionnaire Response"
 msgstr "প্রশ্নাবলীর প্রতিক্রিয়া"
 
-#: templates/promapp/questionnaire_response.html:42
+#: templates/promapp/questionnaire_response.html:79
 #, python-format
 msgid ""
 "You cannot answer this questionnaire yet. You can answer it again in "
@@ -9721,86 +9764,79 @@ msgstr ""
 "আপনি এখনও এই প্রশ্নাবলীর উত্তর দিতে পারবেন না। আপনি "
 "%(next_available|timeuntil)s পর আবার এর উত্তর দিতে পারবেন।"
 
-#: templates/promapp/questionnaire_response.html:54
-msgid "Your answers are saved automatically as you go"
-msgstr "আপনার উত্তরগুলো স্বয়ংক্রিয়ভাবে সংরক্ষিত হচ্ছে"
-
-#: templates/promapp/questionnaire_response.html:58
-#| msgid "Started"
-msgid "Start over"
-msgstr "আবার শুরু করুন"
-
-#: templates/promapp/questionnaire_response.html:589
-#| msgid "Days"
+#: templates/promapp/questionnaire_response.html:579
 msgid "Day"
 msgstr "দিন"
 
-#: templates/promapp/questionnaire_response.html:595
-#| msgid "Months"
+#: templates/promapp/questionnaire_response.html:585
 msgid "Month"
 msgstr "মাস"
 
-#: templates/promapp/questionnaire_response.html:602
-#| msgid "Years"
+#: templates/promapp/questionnaire_response.html:592
 msgid "Year"
 msgstr "বছর"
 
-#: templates/promapp/questionnaire_response.html:610
-#| msgid "Registered"
+#: templates/promapp/questionnaire_response.html:600
 msgid "Yesterday"
 msgstr "গতকাল"
 
-#: templates/promapp/questionnaire_response.html:611
+#: templates/promapp/questionnaire_response.html:601
 msgid "One week ago"
 msgstr "এক সপ্তাহ আগে"
 
-#: templates/promapp/questionnaire_response.html:621
+#: templates/promapp/questionnaire_response.html:611
 msgid "Hour"
 msgstr "ঘণ্টা"
 
-#: templates/promapp/questionnaire_response.html:628
+#: templates/promapp/questionnaire_response.html:618
 msgid "Minute"
 msgstr "মিনিট"
 
-#: templates/promapp/questionnaire_response.html:635
+#: templates/promapp/questionnaire_response.html:625
 msgid "Second"
 msgstr "সেকেন্ড"
 
-#: templates/promapp/questionnaire_response.html:643
-#| msgid "None"
+#: templates/promapp/questionnaire_response.html:633
 msgid "Now"
 msgstr "এখন"
 
-#: templates/promapp/questionnaire_response.html:648
+#: templates/promapp/questionnaire_response.html:638
 msgid "Seconds are optional - if left blank, :00 is used."
 msgstr "সেকেন্ড ঐচ্ছিক - খালি রাখলে :00 ব্যবহার হবে।"
 
-#: templates/promapp/questionnaire_response.html:662
-#| msgid "No rules defined for this question yet."
+#: templates/promapp/questionnaire_response.html:652
 msgid "You have a saved recording for this question."
 msgstr "এই প্রশ্নের জন্য একটি সংরক্ষিত রেকর্ডিং আছে।"
 
-#: templates/promapp/questionnaire_response.html:668
+#: templates/promapp/questionnaire_response.html:658
 msgid "Keep this recording, or record a new one to replace it."
 msgstr "এই রেকর্ডিংটি রাখুন, অথবা এটির বদলে নতুন করে রেকর্ড করুন।"
 
-#: templates/promapp/questionnaire_response.html:682
+#: templates/promapp/questionnaire_response.html:672
 msgid "Previous Question"
 msgstr "পূর্ববর্তী প্রশ্ন"
 
-#: templates/promapp/questionnaire_response.html:686
+#: templates/promapp/questionnaire_response.html:675
 msgid "Save & Continue"
 msgstr "সংরক্ষণ ও চালিয়ে যান"
 
-#: templates/promapp/questionnaire_response.html:692
+#: templates/promapp/questionnaire_response.html:682
 msgid "Next Question"
 msgstr "পরবর্তী প্রশ্ন"
 
-#: templates/promapp/questionnaire_response.html:698
+#: templates/promapp/questionnaire_response.html:688
 msgid "Skip to Submit"
 msgstr "জমা দিতে এড়িয়ে যান"
 
-#: templates/promapp/questionnaire_response.html:722
+#: templates/promapp/questionnaire_response.html:702
+msgid "Your answers are saved automatically as you go"
+msgstr "আপনার উত্তরগুলো স্বয়ংক্রিয়ভাবে সংরক্ষিত হচ্ছে"
+
+#: templates/promapp/questionnaire_response.html:706
+msgid "Start over"
+msgstr "আবার শুরু করুন"
+
+#: templates/promapp/questionnaire_response.html:723
 #, python-format
 msgid ""
 "\n"
@@ -9811,7 +9847,7 @@ msgstr ""
 "                এই %(questionnaire_name)s এর উত্তর দেওয়ার জন্য ধন্যবাদ।\n"
 "              "
 
-#: templates/promapp/questionnaire_response.html:728
+#: templates/promapp/questionnaire_response.html:729
 msgid ""
 "You may now submit your answers by clicking on the red submit button. If you"
 " wish to review your answers please click on the back to questionnaire "
@@ -9822,79 +9858,72 @@ msgstr ""
 "ফিরে যান বোতামে ক্লিক করুন যা আপনাকে আপনার সমস্ত প্রতিক্রিয়া পর্যালোচনা "
 "করতে দেবে।"
 
-#: templates/promapp/questionnaire_response.html:738
+#: templates/promapp/questionnaire_response.html:739
 #: templates/promapp/questionnaire_rules.html:35
 msgid "Back to Questionnaire"
 msgstr "প্রশ্নাবলীতে ফিরে যান"
 
-#: templates/promapp/questionnaire_response.html:745
-#| msgid "Score improved from previous submission"
+#: templates/promapp/questionnaire_response.html:746
 msgid "Preview before submission"
 msgstr "জমা দেওয়ার আগে প্রিভিউ"
 
-#: templates/promapp/questionnaire_response.html:748
-#: templates/promapp/questionnaire_response.html:775
+#: templates/promapp/questionnaire_response.html:749
+#: templates/promapp/questionnaire_response.html:776
 #: templates/promapp/staff_questionnaire_response.html:294
 msgid "Submit Responses"
 msgstr "প্রতিক্রিয়া জমা দিন"
 
-#: templates/promapp/questionnaire_response.html:763
+#: templates/promapp/questionnaire_response.html:764
 msgid "Preview of your answers"
 msgstr "আপনার উত্তরগুলোর প্রিভিউ"
 
-#: templates/promapp/questionnaire_response.html:914
+#: templates/promapp/questionnaire_response.html:1046
 msgid "Welcome back — your saved answers were restored."
 msgstr "আবার স্বাগতম — আপনার সংরক্ষিত উত্তরগুলো পুনরুদ্ধার করা হয়েছে।"
 
-#: templates/promapp/questionnaire_response.html:962
-#| msgid "Loading..."
+#: templates/promapp/questionnaire_response.html:1100
 msgid "Saving…"
 msgstr "সংরক্ষণ হচ্ছে…"
 
-#: templates/promapp/questionnaire_response.html:972
+#: templates/promapp/questionnaire_response.html:1116
 msgid "Your progress is no longer available. Please reload the page."
 msgstr "আপনার অগ্রগতি আর উপলব্ধ নেই। অনুগ্রহ করে পাতাটি আবার লোড করুন।"
 
-#: templates/promapp/questionnaire_response.html:976
-#| msgid ""
-#| "The uploaded file is too large. Please record a shorter video or contact "
-#| "your administrator."
+#: templates/promapp/questionnaire_response.html:1121
 msgid "The recorded file is too large to save. Please record a shorter file."
 msgstr ""
 "রেকর্ড করা ফাইলটি সংরক্ষণের জন্য অতিরিক্ত বড়। অনুগ্রহ করে একটি ছোট ফাইল "
 "রেকর্ড করুন।"
 
-#: templates/promapp/questionnaire_response.html:979
+#: templates/promapp/questionnaire_response.html:1124
 msgid "Could not save your progress."
 msgstr "আপনার অগ্রগতি সংরক্ষণ করা যায়নি।"
 
-#: templates/promapp/questionnaire_response.html:993
+#: templates/promapp/questionnaire_response.html:1138
 msgid "Auto-saved"
 msgstr "অটো-সেভ হয়েছে"
 
-#: templates/promapp/questionnaire_response.html:996
+#: templates/promapp/questionnaire_response.html:1141
 msgid "Could not save your progress — check your connection."
 msgstr "আপনার অগ্রগতি সংরক্ষণ করা যায়নি — আপনার সংযোগ পরীক্ষা করুন।"
 
-#: templates/promapp/questionnaire_response.html:1073
+#: templates/promapp/questionnaire_response.html:1225
 #, python-brace-format
-#| msgid "No patients with responses for this questionnaire."
 msgid "You have answered all {COUNT} questions in this questionnaire."
 msgstr "আপনি এই প্রশ্নাবলীর {COUNT}টি প্রশ্নের সব উত্তর দিয়েছেন।"
 
-#: templates/promapp/questionnaire_response.html:1074
+#: templates/promapp/questionnaire_response.html:1226
 #, python-brace-format
 msgid ""
 "You have answered {ANSWERED} of {TOTAL} questions in this questionnaire."
 msgstr ""
 "এই প্রশ্নাবলীতে {ANSWERED}টি প্রশ্নের উত্তর দিয়েছেন (মোট {TOTAL}টির মধ্যে)।"
 
-#: templates/promapp/questionnaire_response.html:1162
-#| msgid "Last answered:"
+#: templates/promapp/questionnaire_response.html:1314
 msgid "Not answered"
 msgstr "উত্তর দেওয়া হয়নি"
 
-#: templates/promapp/questionnaire_response.html:1449
+#: templates/promapp/questionnaire_response.html:1602
 msgid ""
 "The uploaded file is too large. Please record a shorter video or contact "
 "your administrator."
@@ -9902,72 +9931,93 @@ msgstr ""
 "আপলোড করা ফাইলটি অত্যন্ত বড়। অনুগ্রহ করে একটি ছোট ভিডিও রেকর্ড করুন অথবা "
 "আপনার প্রশাসকের সাথে যোগাযোগ করুন।"
 
-#: templates/promapp/questionnaire_response.html:1452
-#: templates/promapp/questionnaire_response.html:1456
+#: templates/promapp/questionnaire_response.html:1605
+#: templates/promapp/questionnaire_response.html:1609
 msgid "There was an error submitting your responses. Please try again."
 msgstr ""
 "আপনার প্রতিক্রিয়া জমা দেওয়ায় ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
 
-#: templates/promapp/questionnaire_response.html:1481
+#: templates/promapp/questionnaire_response.html:1634
 msgid "Discard your saved answers and start over?"
 msgstr "আপনার সংরক্ষিত উত্তরগুলো মুছে ফেলে আবার শুরু করবেন?"
 
-#: templates/promapp/questionnaire_response.html:1512
+#: templates/promapp/questionnaire_response.html:1665
 msgid "Could not discard the saved answers. Please reload."
 msgstr "সংরক্ষিত উত্তরগুলো মুছে ফেলা যায়নি। অনুগ্রহ করে পুনরায় লোড করুন।"
 
-#: templates/promapp/questionnaire_response.html:1515
+#: templates/promapp/questionnaire_response.html:1668
 msgid "Could not discard the saved answers."
 msgstr "সংরক্ষিত উত্তরগুলো মুছে ফেলা যায়নি।"
 
-#: templates/promapp/questionnaire_response.html:1551
+#: templates/promapp/questionnaire_response.html:1704
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:25
+#: venv/lib/python3.13/site-packages/tornado/locale.py:282
 msgid "January"
 msgstr "জানুয়ারি"
 
-#: templates/promapp/questionnaire_response.html:1551
+#: templates/promapp/questionnaire_response.html:1704
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:26
+#: venv/lib/python3.13/site-packages/tornado/locale.py:283
 msgid "February"
 msgstr "ফেব্রুয়ারি"
 
-#: templates/promapp/questionnaire_response.html:1551
-#| msgid "Search"
+#: templates/promapp/questionnaire_response.html:1704
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:27
+#: venv/lib/python3.13/site-packages/tornado/locale.py:284
 msgid "March"
 msgstr "মার্চ"
 
-#: templates/promapp/questionnaire_response.html:1552
+#: templates/promapp/questionnaire_response.html:1705
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:28
+#: venv/lib/python3.13/site-packages/tornado/locale.py:285
 msgid "April"
 msgstr "এপ্রিল"
 
-#: templates/promapp/questionnaire_response.html:1552
+#: templates/promapp/questionnaire_response.html:1705
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:29
+#: venv/lib/python3.13/site-packages/tornado/locale.py:286
 msgid "May"
 msgstr "মে"
 
-#: templates/promapp/questionnaire_response.html:1552
+#: templates/promapp/questionnaire_response.html:1705
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:30
+#: venv/lib/python3.13/site-packages/tornado/locale.py:287
 msgid "June"
 msgstr "জুন"
 
-#: templates/promapp/questionnaire_response.html:1553
+#: templates/promapp/questionnaire_response.html:1706
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:31
+#: venv/lib/python3.13/site-packages/tornado/locale.py:288
 msgid "July"
 msgstr "জুলাই"
 
-#: templates/promapp/questionnaire_response.html:1553
+#: templates/promapp/questionnaire_response.html:1706
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:32
+#: venv/lib/python3.13/site-packages/tornado/locale.py:289
 msgid "August"
 msgstr "আগস্ট"
 
-#: templates/promapp/questionnaire_response.html:1553
-#| msgid "Remember me"
+#: templates/promapp/questionnaire_response.html:1706
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:33
+#: venv/lib/python3.13/site-packages/tornado/locale.py:290
 msgid "September"
 msgstr "সেপ্টেম্বর"
 
-#: templates/promapp/questionnaire_response.html:1554
+#: templates/promapp/questionnaire_response.html:1707
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:34
+#: venv/lib/python3.13/site-packages/tornado/locale.py:291
 msgid "October"
 msgstr "অক্টোবর"
 
-#: templates/promapp/questionnaire_response.html:1554
+#: templates/promapp/questionnaire_response.html:1707
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:35
+#: venv/lib/python3.13/site-packages/tornado/locale.py:292
 msgid "November"
 msgstr "নভেম্বর"
 
-#: templates/promapp/questionnaire_response.html:1554
-#| msgid "Remember me"
+#: templates/promapp/questionnaire_response.html:1707
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:36
+#: venv/lib/python3.13/site-packages/tornado/locale.py:293
 msgid "December"
 msgstr "ডিসেম্বর"
 
@@ -10556,6 +10606,1814 @@ msgstr ""
 "আপনার নিরাপত্তার জন্য, আপনি চিনতে পারছেন না বা আর ব্যবহার করছেন না এমন সেশন "
 "থেকে সাইন আউট করুন।"
 
+#: venv/lib/python3.13/site-packages/alabaster/layout.html:99
+#, fuzzy
+#| msgid "Average score"
+msgid "Page source"
+msgstr "গড় স্কোর"
+
+#: venv/lib/python3.13/site-packages/alabaster/navigation.html:1
+#, fuzzy
+#| msgid "aggregation"
+msgid "Navigation"
+msgstr "একত্রিতকরণ"
+
+#: venv/lib/python3.13/site-packages/alabaster/relations.html:2
+#, fuzzy
+#| msgid "Related items:"
+msgid "Related Topics"
+msgstr "সম্পর্কিত আইটেম:"
+
+#: venv/lib/python3.13/site-packages/alabaster/relations.html:4
+#, fuzzy
+#| msgid "Documentation"
+msgid "Documentation overview"
+msgstr "ডকুমেন্টেশন"
+
+#: venv/lib/python3.13/site-packages/click/_termui_impl.py:186
+msgid "d"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/_termui_impl.py:734
+#, python-brace-format
+msgid "{editor}: Editing failed"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/_termui_impl.py:738
+#, python-brace-format
+msgid "{editor}: Editing failed: {e}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/_winconsole.py:151
+#: venv/lib/python3.13/site-packages/click/_winconsole.py:168
+#, python-brace-format
+msgid "Windows error: {error}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:104
+msgid "Aborted!"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:109
+#, fuzzy
+#| msgid "Created"
+msgid "deprecated"
+msgstr "তৈরি করা হয়েছে"
+
+#: venv/lib/python3.13/site-packages/click/core.py:1305
+#, fuzzy
+#| msgid "options"
+msgid "Options"
+msgstr "বিকল্প"
+
+#: venv/lib/python3.13/site-packages/click/core.py:1318
+#, fuzzy
+#| msgid "Additional Features:"
+msgid "Positional arguments"
+msgstr "অতিরিক্ত বৈশিষ্ট্য:"
+
+#: venv/lib/python3.13/site-packages/click/core.py:1390
+#, python-brace-format
+msgid "Got unexpected extra argument ({args})"
+msgid_plural "Got unexpected extra arguments ({args})"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:1406
+msgid "DeprecationWarning: The command {name!r} is deprecated.{extra_message}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:2003
+msgid "Commands"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:2034
+#, fuzzy
+#| msgid "Missing Value"
+msgid "Missing command."
+msgstr "অনুপস্থিত মান"
+
+#: venv/lib/python3.13/site-packages/click/core.py:2584
+#, fuzzy
+msgid "Value must be an iterable."
+msgstr "মান {} এবং {} এর মধ্যে হতে হবে।"
+
+#: venv/lib/python3.13/site-packages/click/core.py:2607
+#, python-brace-format
+msgid "Takes {nargs} values but 1 was given."
+msgid_plural "Takes {nargs} values but {len} were given."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:2800
+msgid ""
+"DeprecationWarning: The {param_type} {name!r} is deprecated.{extra_message}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:3275
+#, python-brace-format
+msgid "Name '{name}' defined twice"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:3291
+msgid "Boolean option {decl!r} cannot use the same flag for true/false."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:3310
+msgid "Could not determine name for option with declarations {decls!r}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:3317
+#, python-brace-format
+msgid ""
+"No options defined but a name was passed ({name}). Did you mean to declare "
+"an argument instead? Did you mean to pass '--{name}'?"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:3408
+#, python-brace-format
+msgid "env var: {var}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:3411
+#, python-brace-format
+msgid "default: {default}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:3474
+msgid "(dynamic)"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/core.py:3773
+#, python-brace-format
+msgid ""
+"Arguments take exactly one parameter declaration, got {length}: {decls}."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/decorators.py:399
+#, fuzzy
+#| msgid "Please confirm your identity to continue"
+msgid "Do you want to continue?"
+msgstr "চালিয়ে যেতে অনুগ্রহ করে আপনার পরিচয় নিশ্চিত করুন"
+
+#: venv/lib/python3.13/site-packages/click/decorators.py:400
+msgid "Confirm the action without prompting."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/decorators.py:480
+#, python-format
+msgid "%(prog)s, version %(version)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/decorators.py:554
+#: venv/lib/python3.13/site-packages/click/decorators.py:596
+msgid "Show the version and exit."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/decorators.py:622
+msgid "Show this message and exit."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:29
+#, python-brace-format
+msgid "Did you mean {possibility}?"
+msgid_plural "(Did you mean one of: {possibilities}?)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:62
+#: venv/lib/python3.13/site-packages/click/exceptions.py:108
+#: venv/lib/python3.13/site-packages/click/termui.py:275
+#, fuzzy, python-brace-format
+#| msgid "Error: "
+msgid "Error: {message}"
+msgstr "ত্রুটি: "
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:99
+#, python-brace-format
+msgid "Try '{command} {option}' for help."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:152
+#, python-brace-format
+msgid "Invalid value: {message}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:154
+#, python-brace-format
+msgid "Invalid value for {param_hint}: {message}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:214
+#, fuzzy
+#| msgid "Missing Value"
+msgid "Missing argument"
+msgstr "অনুপস্থিত মান"
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:216
+#, fuzzy
+#| msgid "Missing Value"
+msgid "Missing option"
+msgstr "অনুপস্থিত মান"
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:218
+#, fuzzy
+#| msgid "Missing Value"
+msgid "Missing parameter"
+msgstr "অনুপস্থিত মান"
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:220
+#, fuzzy, python-brace-format
+#| msgid "Missing Value"
+msgid "Missing {param_type}"
+msgstr "অনুপস্থিত মান"
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:227
+#, python-brace-format
+msgid "Missing parameter: {param_name}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:249
+msgid "No such option {name!r}."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:285
+msgid "No such command {name!r}."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:350
+msgid "unknown error"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/exceptions.py:357
+msgid "Could not open file {filename!r}: {message}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/formatting.py:167
+msgid "Usage:"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/parser.py:145
+#, python-brace-format
+msgid "Invalid start character for option ({option})"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/parser.py:203
+msgid "Argument {name!r} takes {nargs} values."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/parser.py:382
+msgid "Option {name!r} does not take a value."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/parser.py:445
+msgid "Option {name!r} requires an argument."
+msgid_plural "Option {name!r} requires {nargs} arguments."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/click/shell_completion.py:416
+msgid "Shell completion is not supported for Bash versions older than 4.4."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/shell_completion.py:423
+msgid "Couldn't detect Bash version, shell completion is not supported."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/termui.py:256
+#, fuzzy
+#| msgid "New password confirmation"
+msgid "Repeat for confirmation"
+msgstr "নতুন পাসওয়ার্ড নিশ্চিতকরণ"
+
+#: venv/lib/python3.13/site-packages/click/termui.py:286
+msgid "Error: The two entered values do not match."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/termui.py:340
+#, fuzzy
+#| msgid "Error validating rules."
+msgid "Error: invalid input"
+msgstr "নিয়ম যাচাইকরণে ত্রুটি।"
+
+#: venv/lib/python3.13/site-packages/click/termui.py:638
+msgid "Unknown color {colour!r}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/termui.py:1013
+#, fuzzy
+#| msgid "Please confirm your identity to continue"
+msgid "Press any key to continue..."
+msgstr "চালিয়ে যেতে অনুগ্রহ করে আপনার পরিচয় নিশ্চিত করুন"
+
+#: venv/lib/python3.13/site-packages/click/types.py:450
+#, python-brace-format
+msgid ""
+"Choose from:\n"
+"\t{choices}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:487
+msgid "{value!r} is not {choice}."
+msgid_plural "{value!r} is not one of {choices}."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:493
+#, python-brace-format
+msgid "Choice({choices})"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:581
+msgid "{value!r} does not match the format {format}."
+msgid_plural "{value!r} does not match the formats {formats}."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:605
+#, fuzzy
+#| msgid "Please enter a valid number."
+msgid "{value!r} is not a valid {number_type}."
+msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
+
+#: venv/lib/python3.13/site-packages/click/types.py:690
+#, python-brace-format
+msgid "{value} is not in the range {range}."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:877
+msgid "{value!r} is not a valid boolean. Recognized values: {states}"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:903
+#, fuzzy
+msgid "{value!r} is not a valid UUID."
+msgstr "সঠিক আইডি লিখুন..."
+
+#: venv/lib/python3.13/site-packages/click/types.py:1130
+msgid "file"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:1132
+msgid "directory"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:1134
+msgid "path"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:1182
+msgid "{name} {filename!r} does not exist."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:1191
+msgid "{name} {filename!r} is a file."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:1199
+msgid "{name} {filename!r} is a directory."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:1208
+msgid "{name} {filename!r} is not readable."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:1217
+msgid "{name} {filename!r} is not writable."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:1226
+msgid "{name} {filename!r} is not executable."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/click/types.py:1298
+#, python-brace-format
+msgid "{len_type} values are required, but {len_value} was given."
+msgid_plural "{len_type} values are required, but {len_value} were given."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/click/utils.py:350
+#: venv/lib/python3.13/site-packages/click/utils.py:377
+#, python-brace-format
+msgid "Unknown standard stream '{name}'"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/contrib/messages/apps.py:16
+msgid "Messages"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/contrib/sitemaps/apps.py:8
+#, fuzzy
+#| msgid "Save Changes"
+msgid "Site Maps"
+msgstr "পরিবর্তন সংরক্ষণ করুন"
+
+#: venv/lib/python3.13/site-packages/django/contrib/staticfiles/apps.py:9
+#, fuzzy
+#| msgid "Statistics"
+msgid "Static Files"
+msgstr "পরিসংখ্যান"
+
+#: venv/lib/python3.13/site-packages/django/contrib/syndication/apps.py:7
+msgid "Syndication"
+msgstr ""
+
+#. Translators: String used to replace omitted page numbers in elided page
+#. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
+#: venv/lib/python3.13/site-packages/django/core/paginator.py:33
+msgid "…"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/paginator.py:35
+msgid "That page number is not an integer"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/paginator.py:36
+msgid "That page number is less than 1"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/paginator.py:37
+msgid "That page contains no results"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:22
+#, fuzzy
+msgid "Enter a valid value."
+msgstr "সর্বোচ্চ মান লিখুন"
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:70
+#, fuzzy
+msgid "Enter a valid domain name."
+msgstr "আইটেমের নাম লিখুন"
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:153
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:775
+#, fuzzy
+msgid "Enter a valid URL."
+msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:200
+#, fuzzy
+msgid "Enter a valid integer."
+msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:211
+#, fuzzy
+msgid "Enter a valid email address."
+msgstr "আইটেমের নাম লিখুন"
+
+#. Translators: "letters" means latin letters: a-z and A-Z.
+#: venv/lib/python3.13/site-packages/django/core/validators.py:289
+#, fuzzy
+#| msgid "Variable names can contain letters, numbers, and underscores"
+msgid ""
+"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
+msgstr "ভেরিয়েবলের নামে অক্ষর, সংখ্যা এবং আন্ডারস্কোর থাকতে পারে"
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:297
+msgid ""
+"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or"
+" hyphens."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:309
+#: venv/lib/python3.13/site-packages/django/core/validators.py:318
+#: venv/lib/python3.13/site-packages/django/core/validators.py:332
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2299
+#, fuzzy, python-format
+msgid "Enter a valid %(protocol)s address."
+msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:311
+msgid "IPv4"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:320
+#: venv/lib/python3.13/site-packages/django/utils/ipv6.py:43
+msgid "IPv6"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:334
+msgid "IPv4 or IPv6"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:375
+msgid "Enter only digits separated by commas."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:381
+#, python-format
+msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:416
+#, python-format
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:425
+#, python-format
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:434
+#, python-format
+msgid "Ensure this value is a multiple of step size %(limit_value)s."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:441
+#, python-format
+msgid ""
+"Ensure this value is a multiple of step size %(limit_value)s, starting from "
+"%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:473
+#, python-format
+msgid ""
+"Ensure this value has at least %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at least %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:491
+#, python-format
+msgid ""
+"Ensure this value has at most %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at most %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:514
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:366
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:405
+#, fuzzy
+msgid "Enter a number."
+msgstr "একটি সংখ্যা লিখুন..."
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:516
+#, python-format
+msgid "Ensure that there are no more than %(max)s digit in total."
+msgid_plural "Ensure that there are no more than %(max)s digits in total."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:521
+#, python-format
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:526
+#, python-format
+msgid ""
+"Ensure that there are no more than %(max)s digit before the decimal point."
+msgid_plural ""
+"Ensure that there are no more than %(max)s digits before the decimal point."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:597
+#, python-format
+msgid ""
+"File extension “%(extension)s” is not allowed. Allowed extensions are: "
+"%(allowed_extensions)s."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/core/validators.py:659
+msgid "Null characters are not allowed."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/base.py:1668
+#, fuzzy, python-format
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr "এই ইমেইল দিয়ে ইতিমধ্যে একজন ব্যবহারকারী রয়েছে।"
+
+#: venv/lib/python3.13/site-packages/django/db/models/constraints.py:22
+#, python-format
+msgid "Constraint “%(name)s” is violated."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:94
+#, fuzzy
+#| msgid "-- Search and select a patient --"
+msgid "- Select an option -"
+msgstr "-- রোগী খুঁজুন এবং নির্বাচন করুন --"
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:143
+#, python-format
+msgid "Value %(value)r is not a valid choice."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:144
+#, fuzzy
+#| msgid "Each code can only be used once"
+msgid "This field cannot be null."
+msgstr "প্রতিটি কোড মাত্র একবার ব্যবহার করা যাবে"
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:145
+#, fuzzy
+#| msgid "Each code can only be used once"
+msgid "This field cannot be blank."
+msgstr "প্রতিটি কোড মাত্র একবার ব্যবহার করা যাবে"
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:146
+#, fuzzy, python-format
+msgid "%(model_name)s with this %(field_label)s already exists."
+msgstr "এই ইমেইল দিয়ে ইতিমধ্যে একজন ব্যবহারকারী রয়েছে।"
+
+#. Translators: The 'lookup_type' is one of 'date', 'year' or
+#. 'month'. Eg: "Title must be unique for pub_date year"
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:150
+#, python-format
+msgid ""
+"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:187
+#, python-format
+msgid "Field of type: %(field_type)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1203
+#, python-format
+msgid "“%(value)s” value must be either True or False."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1204
+#, python-format
+msgid "“%(value)s” value must be either True, False, or None."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1206
+msgid "Boolean (Either True or False)"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1256
+#, python-format
+msgid "String (up to %(max_length)s)"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1258
+msgid "String (unlimited)"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1367
+msgid "Comma-separated integers"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1468
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
+"format."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1472
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1607
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
+"date."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1476
+msgid "Date (without time)"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1603
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD "
+"HH:MM[:ss[.uuuuuu]][TZ] format."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1611
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD "
+"HH:MM[:ss[.uuuuuu]][TZ]) but it is an invalid date/time."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1616
+msgid "Date (with time)"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1743
+#, python-format
+msgid "“%(value)s” value must be a decimal number."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1745
+#, fuzzy
+#| msgid "December"
+msgid "Decimal number"
+msgstr "ডিসেম্বর"
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1947
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in [DD] "
+"[[HH:]MM:]ss[.uuuuuu] format."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1951
+#, fuzzy
+#| msgid "Documentation"
+msgid "Duration"
+msgstr "ডকুমেন্টেশন"
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2024
+#, fuzzy
+#| msgid "Filter by instrument"
+msgid "File path"
+msgstr "যন্ত্র দিয়ে ফিল্টার করুন"
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2102
+#, python-format
+msgid "“%(value)s” value must be a float."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2104
+msgid "Floating point number"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2144
+#, python-format
+msgid "“%(value)s” value must be an integer."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2146
+#, fuzzy
+msgid "Integer"
+msgstr "বিরতি"
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2242
+msgid "Big (8 byte) integer"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2259
+#, fuzzy
+msgid "Small integer"
+msgstr "বিরতি"
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2267
+#, fuzzy
+#| msgid "IP Address"
+msgid "IPv4 address"
+msgstr "IP ঠিকানা"
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2298
+#, fuzzy
+#| msgid "IP Address"
+msgid "IP address"
+msgstr "IP ঠিকানা"
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2389
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2390
+#, python-format
+msgid "“%(value)s” value must be either None, True or False."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2392
+msgid "Boolean (Either True, False or None)"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2443
+msgid "Positive big integer"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2458
+msgid "Positive integer"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2473
+msgid "Positive small integer"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2489
+#, python-format
+msgid "Slug (up to %(max_length)s)"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2605
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
+"format."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2609
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
+"invalid time."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2721
+msgid "URL"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2745
+msgid "Raw binary data"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2748
+#, python-format
+msgid "“%(value)s” is not a valid binary value."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2821
+#, python-format
+msgid "“%(value)s” is not a valid UUID."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2823
+msgid "Universally unique identifier"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/files.py:247
+msgid "File"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/json.py:26
+msgid "A JSON object"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/json.py:28
+#, fuzzy
+msgid "Value must be valid JSON."
+msgstr "মান {} এবং {} এর মধ্যে হতে হবে।"
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/related.py:991
+#, python-format
+msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/related.py:994
+msgid "Foreign Key (type determined by related field)"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/related.py:1369
+msgid "One-to-one relationship"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/related.py:1426
+#, python-format
+msgid "%(from)s-%(to)s relationship"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/related.py:1428
+#, python-format
+msgid "%(from)s-%(to)s relationships"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/db/models/fields/related.py:1476
+msgid "Many-to-many relationship"
+msgstr ""
+
+#. Translators: If found as last label character, these punctuation
+#. characters will prevent the default label_suffix to be appended to
+#. the label
+#: venv/lib/python3.13/site-packages/django/forms/boundfield.py:188
+msgid ":?.!"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:93
+msgid "This field is required."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:315
+#, fuzzy
+msgid "Enter a whole number."
+msgstr "একটি সংখ্যা লিখুন..."
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:486
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:1246
+#, fuzzy
+msgid "Enter a valid date."
+msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:509
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:1247
+#, fuzzy
+msgid "Enter a valid time."
+msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:536
+#, fuzzy
+msgid "Enter a valid date/time."
+msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:570
+#, fuzzy
+msgid "Enter a valid duration."
+msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:571
+#, fuzzy, python-brace-format
+msgid "The number of days must be between {min_days} and {max_days}."
+msgstr "মান {} এবং {} এর মধ্যে হতে হবে।"
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:640
+msgid "No file was submitted. Check the encoding type on the form."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:641
+msgid "No file was submitted."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:642
+msgid "The submitted file is empty."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:644
+#, python-format
+msgid ""
+"Ensure this filename has at most %(max)d character (it has %(length)d)."
+msgid_plural ""
+"Ensure this filename has at most %(max)d characters (it has %(length)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:649
+msgid "Please either submit a file or check the clear checkbox, not both."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:717
+msgid ""
+"Upload a valid image. The file you uploaded was either not an image or a "
+"corrupted image."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:864
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:951
+#: venv/lib/python3.13/site-packages/django/forms/models.py:1625
+#, python-format
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:953
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:1073
+#: venv/lib/python3.13/site-packages/django/forms/models.py:1623
+#, fuzzy
+msgid "Enter a list of values."
+msgstr "সর্বোচ্চ মান লিখুন"
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:1074
+#, fuzzy
+msgid "Enter a complete value."
+msgstr "সর্বোচ্চ মান লিখুন"
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:1318
+#, fuzzy
+msgid "Enter a valid UUID."
+msgstr "সঠিক আইডি লিখুন..."
+
+#: venv/lib/python3.13/site-packages/django/forms/fields.py:1348
+#, fuzzy
+msgid "Enter a valid JSON."
+msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
+
+#. Translators: This is the default suffix added to form field labels
+#: venv/lib/python3.13/site-packages/django/forms/forms.py:97
+msgid ":"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/forms.py:239
+#, python-format
+msgid "(Hidden field %(name)s) %(error)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/formsets.py:61
+#, python-format
+msgid ""
+"ManagementForm data is missing or has been tampered with. Missing fields: "
+"%(field_names)s. You may need to file a bug report if the issue persists."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/formsets.py:65
+#, fuzzy, python-format
+msgid "Please submit at most %(num)d form."
+msgid_plural "Please submit at most %(num)d forms."
+msgstr[0] "অনুগ্রহ করে অন্তত একটি নিয়ম নির্বাচন করুন।"
+msgstr[1] "অনুগ্রহ করে অন্তত একটি নিয়ম নির্বাচন করুন।"
+
+#: venv/lib/python3.13/site-packages/django/forms/formsets.py:70
+#, fuzzy, python-format
+msgid "Please submit at least %(num)d form."
+msgid_plural "Please submit at least %(num)d forms."
+msgstr[0] "অনুগ্রহ করে অন্তত একটি নিয়ম নির্বাচন করুন।"
+msgstr[1] "অনুগ্রহ করে অন্তত একটি নিয়ম নির্বাচন করুন।"
+
+#: venv/lib/python3.13/site-packages/django/forms/models.py:926
+#, fuzzy, python-format
+msgid "Please correct the duplicate data for %(field)s."
+msgstr "অনুগ্রহ করে নিচের ত্রুটিগুলি সংশোধন করুন।"
+
+#: venv/lib/python3.13/site-packages/django/forms/models.py:931
+#, fuzzy, python-format
+msgid "Please correct the duplicate data for %(field)s, which must be unique."
+msgstr "অনুগ্রহ করে নিচের ত্রুটিগুলি সংশোধন করুন।"
+
+#: venv/lib/python3.13/site-packages/django/forms/models.py:938
+#, fuzzy, python-format
+msgid ""
+"Please correct the duplicate data for %(field_name)s which must be unique "
+"for the %(lookup)s in %(date_field)s."
+msgstr "অনুগ্রহ করে নিচের ত্রুটিগুলি সংশোধন করুন।"
+
+#: venv/lib/python3.13/site-packages/django/forms/models.py:947
+#, fuzzy
+msgid "Please correct the duplicate values below."
+msgstr "অনুগ্রহ করে নিচের ত্রুটিগুলি সংশোধন করুন।"
+
+#: venv/lib/python3.13/site-packages/django/forms/models.py:1385
+msgid "The inline value did not match the parent instance."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/models.py:1476
+msgid ""
+"Select a valid choice. That choice is not one of the available choices."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/models.py:1627
+#, fuzzy, python-format
+msgid "“%(pk)s” is not a valid value."
+msgstr "সর্বোচ্চ মান লিখুন"
+
+#: venv/lib/python3.13/site-packages/django/forms/utils.py:229
+#, python-format
+msgid ""
+"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
+"may be ambiguous or it may not exist."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/forms/widgets.py:573
+#, fuzzy
+msgid "Clear"
+msgstr "সব পরিষ্কার করুন"
+
+#: venv/lib/python3.13/site-packages/django/forms/widgets.py:574
+#, fuzzy
+msgid "Currently"
+msgstr "বর্তমান ফাইল:"
+
+#: venv/lib/python3.13/site-packages/django/forms/widgets.py:575
+#, fuzzy
+msgid "Change"
+msgstr "পরিসীমা"
+
+#: venv/lib/python3.13/site-packages/django/forms/widgets.py:914
+msgid "Unknown"
+msgstr ""
+
+#. Translators: %s is the name of a model, e.g. "No City matches the
+#. given query."
+#: venv/lib/python3.13/site-packages/django/shortcuts.py:105
+#: venv/lib/python3.13/site-packages/django/shortcuts.py:125
+#: venv/lib/python3.13/site-packages/django/shortcuts.py:149
+#: venv/lib/python3.13/site-packages/django/shortcuts.py:168
+#, python-format
+msgid "No %s matches the given query."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/tasks/base.py:35
+msgctxt "Task"
+msgid "Ready"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/tasks/base.py:37
+msgctxt "Task"
+msgid "Running"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/tasks/base.py:39
+msgctxt "Task"
+msgid "Failed"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/tasks/base.py:41
+msgctxt "Task"
+msgid "Successful"
+msgstr ""
+
+#. Translators: Please do not add spaces around commas.
+#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:879
+msgid "yes,no,maybe"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:909
+#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:926
+#, python-format
+msgid "%(size)d byte"
+msgid_plural "%(size)d bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:928
+#, python-format
+msgid "%s KB"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:930
+#, python-format
+msgid "%s MB"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:932
+#, python-format
+msgid "%s GB"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:934
+#, python-format
+msgid "%s TB"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:936
+#, python-format
+msgid "%s PB"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dateformat.py:74
+msgid "p.m."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dateformat.py:75
+msgid "a.m."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dateformat.py:80
+msgid "PM"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dateformat.py:81
+msgid "AM"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dateformat.py:153
+msgid "midnight"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dateformat.py:155
+msgid "noon"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:7
+#: venv/lib/python3.13/site-packages/tornado/locale.py:296
+msgid "Monday"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:8
+#: venv/lib/python3.13/site-packages/tornado/locale.py:297
+msgid "Tuesday"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:9
+#: venv/lib/python3.13/site-packages/tornado/locale.py:298
+msgid "Wednesday"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:10
+#: venv/lib/python3.13/site-packages/tornado/locale.py:299
+msgid "Thursday"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:11
+#: venv/lib/python3.13/site-packages/tornado/locale.py:300
+msgid "Friday"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:12
+#: venv/lib/python3.13/site-packages/tornado/locale.py:301
+msgid "Saturday"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:13
+#: venv/lib/python3.13/site-packages/tornado/locale.py:302
+msgid "Sunday"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:16
+#, fuzzy
+msgid "Mon"
+msgstr "মাস"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:17
+msgid "Tue"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:18
+msgid "Wed"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:19
+msgid "Thu"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:20
+msgid "Fri"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:21
+#, fuzzy
+msgid "Sat"
+msgstr "রোগী আপডেট করুন"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:22
+#, fuzzy
+#| msgid "Sum"
+msgid "Sun"
+msgstr "যোগফল"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:39
+#, fuzzy
+#| msgid "and"
+msgid "jan"
+msgstr "এবং"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:40
+msgid "feb"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:41
+#, fuzzy
+#| msgid "are"
+msgid "mar"
+msgstr "হল"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:42
+#, fuzzy
+#| msgid "are"
+msgid "apr"
+msgstr "হল"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:43
+#, fuzzy
+#| msgid "Day"
+msgid "may"
+msgstr "দিন"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:44
+msgid "jun"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:45
+msgid "jul"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:46
+#, fuzzy
+msgid "aug"
+msgstr "আগে"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:47
+msgid "sep"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:48
+msgid "oct"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:49
+msgid "nov"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:50
+msgid "dec"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:53
+msgctxt "abbrev. month"
+msgid "Jan."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:54
+msgctxt "abbrev. month"
+msgid "Feb."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:55
+#, fuzzy
+msgctxt "abbrev. month"
+msgid "March"
+msgstr "খুঁজুন"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:56
+#, fuzzy
+#| msgid "April"
+msgctxt "abbrev. month"
+msgid "April"
+msgstr "এপ্রিল"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:57
+#, fuzzy
+#| msgid "May"
+msgctxt "abbrev. month"
+msgid "May"
+msgstr "মে"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:58
+#, fuzzy
+#| msgid "June"
+msgctxt "abbrev. month"
+msgid "June"
+msgstr "জুন"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:59
+#, fuzzy
+#| msgid "July"
+msgctxt "abbrev. month"
+msgid "July"
+msgstr "জুলাই"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:60
+msgctxt "abbrev. month"
+msgid "Aug."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:61
+msgctxt "abbrev. month"
+msgid "Sept."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:62
+msgctxt "abbrev. month"
+msgid "Oct."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:63
+msgctxt "abbrev. month"
+msgid "Nov."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:64
+msgctxt "abbrev. month"
+msgid "Dec."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:67
+#, fuzzy
+#| msgid "January"
+msgctxt "alt. month"
+msgid "January"
+msgstr "জানুয়ারি"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:68
+#, fuzzy
+#| msgid "February"
+msgctxt "alt. month"
+msgid "February"
+msgstr "ফেব্রুয়ারি"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:69
+#, fuzzy
+msgctxt "alt. month"
+msgid "March"
+msgstr "খুঁজুন"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:70
+#, fuzzy
+#| msgid "April"
+msgctxt "alt. month"
+msgid "April"
+msgstr "এপ্রিল"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:71
+#, fuzzy
+#| msgid "May"
+msgctxt "alt. month"
+msgid "May"
+msgstr "মে"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:72
+#, fuzzy
+#| msgid "June"
+msgctxt "alt. month"
+msgid "June"
+msgstr "জুন"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:73
+#, fuzzy
+#| msgid "July"
+msgctxt "alt. month"
+msgid "July"
+msgstr "জুলাই"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:74
+#, fuzzy
+#| msgid "August"
+msgctxt "alt. month"
+msgid "August"
+msgstr "আগস্ট"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:75
+#, fuzzy
+#| msgid "September"
+msgctxt "alt. month"
+msgid "September"
+msgstr "সেপ্টেম্বর"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:76
+#, fuzzy
+#| msgid "October"
+msgctxt "alt. month"
+msgid "October"
+msgstr "অক্টোবর"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:77
+#, fuzzy
+#| msgid "November"
+msgctxt "alt. month"
+msgid "November"
+msgstr "নভেম্বর"
+
+#: venv/lib/python3.13/site-packages/django/utils/dates.py:78
+#, fuzzy
+#| msgid "December"
+msgctxt "alt. month"
+msgid "December"
+msgstr "ডিসেম্বর"
+
+#: venv/lib/python3.13/site-packages/django/utils/ipv6.py:20
+msgid "This is not a valid IPv6 address."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/text.py:76
+#, python-format
+msgctxt "String to return when truncating text"
+msgid "%(truncated_text)s…"
+msgstr ""
+
+#. Translators: This string is used as a separator between list elements
+#: venv/lib/python3.13/site-packages/django/utils/text.py:318
+#: venv/lib/python3.13/site-packages/django/utils/timesince.py:135
+msgid ", "
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/utils/timesince.py:8
+#, python-format
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/django/utils/timesince.py:9
+#, python-format
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/django/utils/timesince.py:10
+#, python-format
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/django/utils/timesince.py:11
+#, python-format
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/django/utils/timesince.py:12
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/django/utils/timesince.py:13
+#, python-format
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.13/site-packages/django/views/csrf.py:30
+#, fuzzy
+msgid "Forbidden"
+msgstr "লুকানো"
+
+#: venv/lib/python3.13/site-packages/django/views/csrf.py:31
+msgid "CSRF verification failed. Request aborted."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/csrf.py:35
+msgid ""
+"You are seeing this message because this HTTPS site requires a “Referer "
+"header” to be sent by your web browser, but none was sent. This header is "
+"required for security reasons, to ensure that your browser is not being "
+"hijacked by third parties."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/csrf.py:41
+msgid ""
+"If you have configured your browser to disable “Referer” headers, please re-"
+"enable them, at least for this site, or for HTTPS connections, or for “same-"
+"origin” requests."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/csrf.py:46
+msgid ""
+"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or"
+" including the “Referrer-Policy: no-referrer” header, please remove them. "
+"The CSRF protection requires the “Referer” header to do strict referer "
+"checking. If you’re concerned about privacy, use alternatives like <a "
+"rel=\"noreferrer\" …> for links to third-party sites."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/csrf.py:55
+msgid ""
+"You are seeing this message because this site requires a CSRF cookie when "
+"submitting forms. This cookie is required for security reasons, to ensure "
+"that your browser is not being hijacked by third parties."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/csrf.py:61
+msgid ""
+"If you have configured your browser to disable cookies, please re-enable "
+"them, at least for this site, or for “same-origin” requests."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/csrf.py:67
+msgid "More information is available with DEBUG=True."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:44
+msgid "No year specified"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:64
+#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:115
+#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:214
+#, fuzzy
+#| msgid "Delete Treatment"
+msgid "Date out of range"
+msgstr "চিকিৎসা মুছে দিন "
+
+#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:94
+msgid "No month specified"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:147
+msgid "No day specified"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:194
+msgid "No week specified"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:353
+#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:384
+#, fuzzy, python-format
+msgid "No %(verbose_name_plural)s available"
+msgstr "কোন প্রশ্নাবলী উপলব্ধ নেই"
+
+#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:680
+#, python-format
+msgid ""
+"Future %(verbose_name_plural)s not available because "
+"%(class_name)s.allow_future is False."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:720
+#, python-format
+msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/generic/detail.py:56
+#, fuzzy, python-format
+msgid "No %(verbose_name)s found matching the query"
+msgstr "এখনও কোন আইটেম উপলব্ধ নেই।"
+
+#: venv/lib/python3.13/site-packages/django/views/generic/list.py:70
+msgid "Page is not “last”, nor can it be converted to an int."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/generic/list.py:77
+#, python-format
+msgid "Invalid page (%(page_number)s): %(message)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/generic/list.py:173
+#, python-format
+msgid "Empty list and “%(class_name)s.allow_empty” is False."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/static.py:49
+msgid "Directory indexes are not allowed here."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/static.py:51
+#, python-format
+msgid "“%(path)s” does not exist"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/static.py:68
+#: venv/lib/python3.13/site-packages/django/views/templates/directory_index.html:9
+#: venv/lib/python3.13/site-packages/django/views/templates/directory_index.html:12
+#, python-format
+msgid "Index of %(directory)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:7
+#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:197
+msgid "The install worked successfully! Congratulations!"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:199
+#, python-format
+msgid ""
+"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
+"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:201
+#, python-format
+msgid ""
+"You are seeing this page because <a "
+"href=\"https://docs.djangoproject.com/en/%(version)s/ref/settings/#debug\" "
+"target=\"_blank\" rel=\"noopener\">DEBUG=True</a> is in your settings file "
+"and you have not configured any URLs."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:220
+#, fuzzy
+#| msgid "Documentation"
+msgid "Django Documentation"
+msgstr "ডকুমেন্টেশন"
+
+#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:221
+msgid "Topics, references, &amp; how-to’s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:229
+msgid "Tutorial: A Polling App"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:230
+msgid "Get started with Django"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:238
+msgid "Django Community"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:239
+msgid "Connect, get help, or contribute"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/docs/views.py:41
+msgid "Log in"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/kombu/transport/qpid.py:1311
+#, python-format
+msgid "Attempting to connect to qpid with SASL mechanism %s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/kombu/transport/qpid.py:1316
+#, python-format
+msgid "Connected to qpid with SASL mechanism %s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/kombu/transport/qpid.py:1334
+#, python-format
+msgid "Unable to connect to qpid with SASL mechanism %s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/semantic_version/django_fields.py:50
+msgid "Enter a valid version number in X.Y.Z format."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/semantic_version/django_fields.py:52
+#, fuzzy
+#| msgid "Version:"
+msgid "Version"
+msgstr "সংস্করণ:"
+
+#: venv/lib/python3.13/site-packages/semantic_version/django_fields.py:86
+msgid "Enter a valid version number spec list in ==X.Y.Z,>=A.B.C format."
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/semantic_version/django_fields.py:88
+#, fuzzy
+#| msgid "Re-send Verification"
+msgid "Version specification list"
+msgstr "নতুন যাচাইকরণ অনুরোধ করুন"
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:378
+msgid "1 second ago"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:384
+msgid "1 minute ago"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:389
+msgid "1 hour ago"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:392
+#, python-format
+msgid "%(time)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:394
+#, fuzzy
+#| msgid "Yesterday"
+msgid "yesterday"
+msgstr "গতকাল"
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:394
+#, python-format
+msgid "yesterday at %(time)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:396
+#, fuzzy, python-format
+msgid "%(weekday)s"
+msgstr "সপ্তাহ"
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:396
+#, fuzzy, python-format
+msgid "%(weekday)s at %(time)s"
+msgstr "সপ্তাহ"
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:399
+#: venv/lib/python3.13/site-packages/tornado/locale.py:452
+#, python-format
+msgid "%(month_name)s %(day)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:401
+#, python-format
+msgid "%(month_name)s %(day)s at %(time)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:406
+#, python-format
+msgid "%(month_name)s %(day)s, %(year)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:408
+#, python-format
+msgid "%(month_name)s %(day)s, %(year)s at %(time)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:446
+#, python-format
+msgid "%(weekday)s, %(month_name)s %(day)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/locale.py:469
+#, python-format
+msgid "%(commas)s and %(last)s"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/test/locale_test.py:70
+msgctxt "law"
+msgid "right"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/test/locale_test.py:71
+msgctxt "good"
+msgid "right"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/test/locale_test.py:72
+#: venv/lib/python3.13/site-packages/tornado/test/locale_test.py:74
+msgctxt "organization"
+msgid "club"
+msgstr ""
+
+#: venv/lib/python3.13/site-packages/tornado/test/locale_test.py:76
+#: venv/lib/python3.13/site-packages/tornado/test/locale_test.py:77
+msgctxt "stick"
+msgid "club"
+msgstr ""
+
+#, python-format
+#~ msgid ""
+#~ "Draft in progress — last saved %(saved_ago)s ago. Your button below resumes "
+#~ "it, it does not start over."
+#~ msgstr ""
+#~ "খসড়া চলমান — শেষ সংরক্ষণ %(saved_ago)s আগে। নিচের বাটনটি তা আবার চালু করবে,"
+#~ " নতুন করে শুরু করবে না।"
+
 #~ msgid "Not Available"
 #~ msgstr "অনুপলব্ধ"
 
@@ -10627,142 +12485,6 @@ msgstr ""
 
 #~ msgid "Construct Scale:"
 #~ msgstr "গঠন স্কেল:"
-
-#, fuzzy
-#~ msgid "Enter a valid value."
-#~ msgstr "সর্বোচ্চ মান লিখুন"
-
-#, fuzzy
-#~ msgid "Enter a valid domain name."
-#~ msgstr "আইটেমের নাম লিখুন"
-
-#, fuzzy
-#~ msgid "Enter a valid URL."
-#~ msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
-
-#, fuzzy
-#~ msgid "Enter a valid integer."
-#~ msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
-
-#, fuzzy
-#~ msgid "Enter a number."
-#~ msgstr "একটি সংখ্যা লিখুন..."
-
-#, fuzzy, python-format
-#~ msgid "%(model_name)s with this %(field_labels)s already exists."
-#~ msgstr "এই ইমেইল দিয়ে ইতিমধ্যে একজন ব্যবহারকারী রয়েছে।"
-
-#, fuzzy, python-format
-#~ msgid "%(model_name)s with this %(field_label)s already exists."
-#~ msgstr "এই ইমেইল দিয়ে ইতিমধ্যে একজন ব্যবহারকারী রয়েছে।"
-
-#, fuzzy
-#~ msgid "Integer"
-#~ msgstr "বিরতি"
-
-#, fuzzy
-#~ msgid "Value must be valid JSON."
-#~ msgstr "মান {} এবং {} এর মধ্যে হতে হবে।"
-
-#, fuzzy
-#~ msgid "Enter a whole number."
-#~ msgstr "একটি সংখ্যা লিখুন..."
-
-#, fuzzy
-#~ msgid "Enter a valid date."
-#~ msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
-
-#, fuzzy
-#~ msgid "Enter a valid time."
-#~ msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
-
-#, fuzzy
-#~ msgid "Enter a valid date/time."
-#~ msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
-
-#, fuzzy
-#~ msgid "Enter a valid duration."
-#~ msgstr "অনুগ্রহ করে একটি বৈধ সংখ্যা লিখুন।"
-
-#, fuzzy, python-brace-format
-#~ msgid "The number of days must be between {min_days} and {max_days}."
-#~ msgstr "মান {} এবং {} এর মধ্যে হতে হবে।"
-
-#, fuzzy
-#~ msgid "Enter a list of values."
-#~ msgstr "সর্বোচ্চ মান লিখুন"
-
-#, fuzzy
-#~ msgid "Enter a complete value."
-#~ msgstr "সর্বোচ্চ মান লিখুন"
-
-#, fuzzy
-#~ msgid "Enter a valid UUID."
-#~ msgstr "সঠিক আইডি লিখুন..."
-
-#, fuzzy, python-format
-#~ msgid "Please submit at least %(num)d form."
-#~ msgid_plural "Please submit at least %(num)d forms."
-#~ msgstr[0] "অনুগ্রহ করে অন্তত একটি নিয়ম নির্বাচন করুন।"
-#~ msgstr[1] "অনুগ্রহ করে অন্তত একটি নিয়ম নির্বাচন করুন।"
-
-#, fuzzy, python-format
-#~ msgid "Please correct the duplicate data for %(field)s."
-#~ msgstr "অনুগ্রহ করে নিচের ত্রুটিগুলি সংশোধন করুন।"
-
-#, fuzzy
-#~ msgid "Please correct the duplicate values below."
-#~ msgstr "অনুগ্রহ করে নিচের ত্রুটিগুলি সংশোধন করুন।"
-
-#, fuzzy
-#~ msgid "Clear"
-#~ msgstr "সব পরিষ্কার করুন"
-
-#, fuzzy
-#~ msgid "Currently"
-#~ msgstr "বর্তমান ফাইল:"
-
-#, fuzzy
-#~ msgid "Change"
-#~ msgstr "পরিসীমা"
-
-#, fuzzy
-#~ msgid "Mon"
-#~ msgstr "মাস"
-
-#, fuzzy
-#~ msgid "Sat"
-#~ msgstr "রোগী আপডেট করুন"
-
-#, fuzzy
-#~ msgid "aug"
-#~ msgstr "আগে"
-
-#, fuzzy
-#~ msgctxt "abbrev. month"
-#~ msgid "March"
-#~ msgstr "খুঁজুন"
-
-#, fuzzy
-#~ msgctxt "alt. month"
-#~ msgid "March"
-#~ msgstr "খুঁজুন"
-
-#, fuzzy
-#~ msgid "Forbidden"
-#~ msgstr "লুকানো"
-
-#, fuzzy, python-format
-#~ msgid "No %(verbose_name_plural)s available"
-#~ msgstr "কোন প্রশ্নাবলী উপলব্ধ নেই"
-
-#, fuzzy, python-format
-#~ msgid "No %(verbose_name)s found matching the query"
-#~ msgstr "এখনও কোন আইটেম উপলব্ধ নেই।"
-
-#, fuzzy, python-format
-#~ msgid "%(weekday)s"
-#~ msgstr "সপ্তাহ"
 
 #~ msgid "Welcome to Chavi PROM Application"
 #~ msgstr "CHAVI PROM অ্যাপ্লিকেশনে স্বাগতম"

@@ -6,23 +6,38 @@
 
 {% block extra_css %}
 <style>
-/* Simple audio player (question audio help): one big button with a
-   speaker icon inside a circular progress dial and plain-language text.
-   The dial fills as the audio plays. The JS (extra_js) toggles the
-   .sap-playing class and drives the dial; keep this in sync with it. */
+/* Simple audio player (question audio help): a dark round "player"
+   button - a charcoal circle with the speaker icon and a progress ring
+   around its edge - with the plain-language instruction underneath
+   (question-level players only; option-level players are icon-only).
+   The ring fills as the audio plays. The JS (extra_js) toggles the
+   .sap-playing class and drives the ring; keep this in sync with it. */
 .simple-audio-player { display: flex; justify-content: center; }
-.sap-dial { position: relative; width: 3.5rem; height: 3.5rem; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
-.sap-ring { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-.sap-ring-track { fill: none; stroke: rgba(255, 255, 255, 0.3); stroke-width: 4; }
-.sap-ring-progress { fill: none; stroke: #ffffff; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 125.664; stroke-dashoffset: 125.664; transform: rotate(-90deg); transform-origin: 50% 50%; }
-.sap-icon { width: 1.4rem; height: 1.4rem; }
+.sap-button { display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+              background: transparent; border: none; padding: 8px; border-radius: 20px;
+              cursor: pointer; font: inherit; }
+.sap-button:hover { background: #f3f4f6; }
+.sap-button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px rgba(37, 99, 235, 0.4); }
+.sap-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.sap-dial { position: relative; width: 76px; height: 76px; flex-shrink: 0; border-radius: 50%;
+            background: #111827; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            display: flex; align-items: center; justify-content: center; }
+.sap-button:hover .sap-dial { background: #1f2937; }
+.sap-ring { position: absolute; top: 3px; left: 3px; width: calc(100% - 6px); height: calc(100% - 6px); }
+.sap-ring-track { fill: none; stroke: rgba(255, 255, 255, 0.25); stroke-width: 4; }
+.sap-ring-progress { fill: none; stroke: #ffffff; stroke-width: 4; stroke-linecap: round;
+                     stroke-dasharray: 125.664; stroke-dashoffset: 125.664;
+                     transform: rotate(-90deg); transform-origin: 50% 50%; }
+.sap-icon { width: 28px; height: 28px; color: #ffffff; }
 .sap-icon-pause { display: none; }
 .sap-button.sap-playing .sap-icon-pause { display: block; }
 .sap-button.sap-playing .sap-icon-play { display: none; }
-.sap-label { margin-left: 0.75rem; text-align: left; }
-/* Icon-only variant (Likert option audio help): compact square button,
-   just the dial, no text. */
-.sap-button.sap-icon-only { padding: 0.5rem; justify-content: center; }
+.sap-label { font-size: 16px; font-weight: 500; color: #1f2937; text-align: center; }
+/* Icon-only variant (Likert option audio help): the same dark circle,
+   smaller, with no instruction text. */
+.sap-button.sap-icon-only { padding: 4px; gap: 0; }
+.sap-button.sap-icon-only .sap-dial { width: 56px; height: 56px; }
+.sap-button.sap-icon-only .sap-icon { width: 20px; height: 20px; }
 </style>
 {% endblock %}
 
