@@ -74,7 +74,7 @@ def sarvam_tts(text, language_code='en-IN', config=None):
         # Call Sarvam AI TTS API using SDK
         response = client.text_to_speech.convert(
             text=text,
-            target_language_code=language_code,
+            language_code=language_code,
             speaker=speaker,
             pace=0.9,
             enable_preprocessing=True,
