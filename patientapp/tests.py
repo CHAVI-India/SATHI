@@ -1078,9 +1078,13 @@ class CollectExportRowsIdentifierTests(SimpleTestCase):
         with mock.patch('promapp.models.QuestionnaireSubmission') as sub_model, \
                 mock.patch('promapp.models.QuestionnaireItemResponse', response_model), \
                 mock.patch.object(views, 'RedcapInstanceToSubmissionMapping', instance_model):
-            sub_model.objects.filter.return_value = submission_qs
-            return views._collect_export_rows_per_fm(
+            sub_model.final_submissions.return_value.filter.return_value = submission_qs
+            result = views._collect_export_rows_per_fm(
                 mapping, [fm], {self.PATIENT_PK: '49'})
+            # The export must read through the finals-only helper, never the
+            # raw manager (in-progress drafts must not be exported).
+            sub_model.final_submissions.assert_called()
+            return result
 
     def test_identifiers_are_kept_alongside_the_mapped_answers(self):
         result = self._collect(
