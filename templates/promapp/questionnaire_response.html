@@ -4,6 +4,28 @@
 
 {% block title %}{% translate "Questionnaire Response" %} - {{ patient_questionnaire.questionnaire.name }}{% endblock %}
 
+{% block extra_css %}
+<style>
+/* Simple audio player (question audio help): one big button with a
+   speaker icon inside a circular progress dial and plain-language text.
+   The dial fills as the audio plays. The JS (extra_js) toggles the
+   .sap-playing class and drives the dial; keep this in sync with it. */
+.simple-audio-player { display: flex; justify-content: center; }
+.sap-dial { position: relative; width: 3.5rem; height: 3.5rem; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+.sap-ring { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.sap-ring-track { fill: none; stroke: rgba(255, 255, 255, 0.3); stroke-width: 4; }
+.sap-ring-progress { fill: none; stroke: #ffffff; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 125.664; stroke-dashoffset: 125.664; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.sap-icon { width: 1.4rem; height: 1.4rem; }
+.sap-icon-pause { display: none; }
+.sap-button.sap-playing .sap-icon-pause { display: block; }
+.sap-button.sap-playing .sap-icon-play { display: none; }
+.sap-label { margin-left: 0.75rem; text-align: left; }
+/* Icon-only variant (Likert option audio help): compact square button,
+   just the dial, no text. */
+.sap-button.sap-icon-only { padding: 0.5rem; justify-content: center; }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="max-w-3xl mx-auto px-4 py-8">
   <div class="bg-white shadow rounded-lg p-6">
@@ -90,10 +112,7 @@
                   {% with media_url=item.media.url media_name=item.media.name media_type=item.get_media_type %}
                     <div class="mb-4">
                       {% if media_type == 'audio' %}
-                        <audio controls class="w-full max-w-md">
-                          <source src="{{ media_url }}" type="audio/mpeg">
-                          Your browser does not support the audio element.
-                        </audio>
+                        {% include "promapp/components/simple_audio_player.html" with media_url=media_url %}
                       {% elif media_type == 'video' %}
                         <video controls class="w-full max-w-md h-auto rounded">
                           <source src="{{ media_url }}" type="video/mp4">
@@ -116,10 +135,7 @@
                       {% with media_url=item_translation.media.url media_name=item_translation.media.name media_type=item.get_media_type|default:'other' %}
                         <div class="mb-4">
                           {% if media_type == 'audio' %}
-                            <audio controls class="w-full max-w-md">
-                              <source src="{{ media_url }}" type="audio/mpeg">
-                              Your browser does not support the audio element.
-                            </audio>
+                            {% include "promapp/components/simple_audio_player.html" with media_url=media_url %}
                           {% elif media_type == 'video' %}
                             <video controls class="w-full max-w-md h-auto rounded">
                               <source src="{{ media_url }}" type="video/mp4">
@@ -142,10 +158,7 @@
                           {% with media_url=en_translation.media.url media_name=en_translation.media.name media_type=item.get_media_type|default:'other' %}
                             <div class="mb-4">
                               {% if media_type == 'audio' %}
-                                <audio controls class="w-full max-w-md">
-                                  <source src="{{ media_url }}" type="audio/mpeg">
-                                  Your browser does not support the audio element.
-                                </audio>
+                                {% include "promapp/components/simple_audio_player.html" with media_url=media_url %}
                               {% elif media_type == 'video' %}
                                 <video controls class="w-full max-w-md h-auto rounded">
                                   <source src="{{ media_url }}" type="video/mp4">
@@ -168,10 +181,7 @@
                               {% with media_url=first_translation.media.url media_name=first_translation.media.name media_type=item.get_media_type|default:'other' %}
                                 <div class="mb-4">
                                   {% if media_type == 'audio' %}
-                                    <audio controls class="w-full max-w-md">
-                                      <source src="{{ media_url }}" type="audio/mpeg">
-                                      Your browser does not support the audio element.
-                                    </audio>
+                                    {% include "promapp/components/simple_audio_player.html" with media_url=media_url %}
                                   {% elif media_type == 'video' %}
                                     <video controls class="w-full max-w-md h-auto rounded">
                                       <source src="{{ media_url }}" type="video/mp4">
@@ -249,10 +259,7 @@
                                     {% if media_type == 'image' %}
                                       <img src="{{ media_url }}" alt="{{ option.option_text }}" class="w-12 h-12 object-cover rounded">
                                     {% elif media_type == 'audio' %}
-                                      <audio controls class="w-full max-w-[100px]">
-                                        <source src="{{ media_url }}" type="audio/mpeg">
-                                        Your browser does not support the audio element.
-                                      </audio>
+                                      {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                     {% elif media_type == 'video' %}
                                       <video controls class="w-full max-w-[100px] h-auto rounded">
                                         <source src="{{ media_url }}" type="video/mp4">
@@ -276,10 +283,7 @@
                                         {% if media_type == 'image' %}
                                           <img src="{{ media_url }}" alt="{{ option.option_text }}" class="w-12 h-12 object-cover rounded">
                                         {% elif media_type == 'audio' %}
-                                          <audio controls class="w-full max-w-[100px]">
-                                            <source src="{{ media_url }}" type="audio/mpeg">
-                                            Your browser does not support the audio element.
-                                          </audio>
+                                          {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                         {% elif media_type == 'video' %}
                                           <video controls class="w-full max-w-[100px] h-auto rounded">
                                             <source src="{{ media_url }}" type="video/mp4">
@@ -303,10 +307,7 @@
                                             {% if media_type == 'image' %}
                                               <img src="{{ media_url }}" alt="{{ option.option_text }}" class="w-12 h-12 object-cover rounded">
                                             {% elif media_type == 'audio' %}
-                                              <audio controls class="w-full max-w-[100px]">
-                                                <source src="{{ media_url }}" type="audio/mpeg">
-                                                Your browser does not support the audio element.
-                                              </audio>
+                                              {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                             {% elif media_type == 'video' %}
                                               <video controls class="w-full max-w-[100px] h-auto rounded">
                                                 <source src="{{ media_url }}" type="video/mp4">
@@ -330,10 +331,7 @@
                                                 {% if media_type == 'image' %}
                                                   <img src="{{ media_url }}" alt="{{ option.option_text }}" class="w-12 h-12 object-cover rounded">
                                                 {% elif media_type == 'audio' %}
-                                                  <audio controls class="w-full max-w-[100px]">
-                                                    <source src="{{ media_url }}" type="audio/mpeg">
-                                                    Your browser does not support the audio element.
-                                                  </audio>
+                                                  {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                                 {% elif media_type == 'video' %}
                                                   <video controls class="w-full max-w-[100px] h-auto rounded">
                                                     <source src="{{ media_url }}" type="video/mp4">
@@ -394,10 +392,7 @@
                                     {% if media_type == 'image' %}
                                       <img src="{{ media_url }}" alt="{{ option.option_text }}" class="w-12 h-12 object-cover rounded">
                                     {% elif media_type == 'audio' %}
-                                      <audio controls class="w-full max-w-[100px]">
-                                        <source src="{{ media_url }}" type="audio/mpeg">
-                                        Your browser does not support the audio element.
-                                      </audio>
+                                      {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                     {% elif media_type == 'video' %}
                                       <video controls class="w-full max-w-[100px] h-auto rounded">
                                         <source src="{{ media_url }}" type="video/mp4">
@@ -421,10 +416,7 @@
                                         {% if media_type == 'image' %}
                                           <img src="{{ media_url }}" alt="{{ option.option_text }}" class="w-12 h-12 object-cover rounded">
                                         {% elif media_type == 'audio' %}
-                                          <audio controls class="w-full max-w-[100px]">
-                                            <source src="{{ media_url }}" type="audio/mpeg">
-                                            Your browser does not support the audio element.
-                                          </audio>
+                                          {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                         {% elif media_type == 'video' %}
                                           <video controls class="w-full max-w-[100px] h-auto rounded">
                                             <source src="{{ media_url }}" type="video/mp4">
@@ -448,10 +440,7 @@
                                             {% if media_type == 'image' %}
                                               <img src="{{ media_url }}" alt="{{ option.option_text }}" class="w-12 h-12 object-cover rounded">
                                             {% elif media_type == 'audio' %}
-                                              <audio controls class="w-full max-w-[100px]">
-                                                <source src="{{ media_url }}" type="audio/mpeg">
-                                                Your browser does not support the audio element.
-                                              </audio>
+                                              {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                             {% elif media_type == 'video' %}
                                               <video controls class="w-full max-w-[100px] h-auto rounded">
                                                 <source src="{{ media_url }}" type="video/mp4">
@@ -475,10 +464,7 @@
                                                 {% if media_type == 'image' %}
                                                   <img src="{{ media_url }}" alt="{{ option.option_text }}" class="w-12 h-12 object-cover rounded">
                                                 {% elif media_type == 'audio' %}
-                                                  <audio controls class="w-full max-w-[100px]">
-                                                    <source src="{{ media_url }}" type="audio/mpeg">
-                                                    Your browser does not support the audio element.
-                                                  </audio>
+                                                  {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                                 {% elif media_type == 'video' %}
                                                   <video controls class="w-full max-w-[100px] h-auto rounded">
                                                     <source src="{{ media_url }}" type="video/mp4">
@@ -777,6 +763,137 @@
 {% include 'promapp/components/media_recorder_script.html' %}
 
 <script>
+  // Simple audio player widget for question audio help files.
+  // One big button per audio: a speaker icon inside a circular progress
+  // dial plus a plain-language label ("Listen to the question"). No
+  // volume or speed controls and no scrubbing - the dial fills as the
+  // audio plays. While playing the icon becomes a pause icon and the
+  // label becomes "Pause"; clicking it pauses (the dial keeps its
+  // position). When the audio finishes, the button returns to its
+  // listening state and clicking it plays the audio again from the
+  // beginning. window.sapPauseIn(root) stops every player inside root;
+  // the question flow below calls it when a question is hidden.
+  (function () {
+    var RING_CIRCUMFERENCE = 2 * Math.PI * 20; // r=20 in the dial viewBox
+
+    function playersIn(root) {
+      return Array.prototype.slice.call((root || document).querySelectorAll('.simple-audio-player'));
+    }
+
+    function setProgress(player, ratio) {
+      var ring = player.querySelector('.sap-ring-progress');
+      if (!ring) return;
+      if (ratio == null || isNaN(ratio) || ratio < 0) ratio = 0;
+      if (ratio > 1) ratio = 1;
+      ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
+    }
+
+    function setPlaying(player, playing) {
+      var btn = player.querySelector('.sap-button');
+      if (!btn) return;
+      btn.classList.toggle('sap-playing', playing);
+    }
+
+    function setLabel(player, text) {
+      var label = player.querySelector('.sap-label');
+      if (label && text) { label.textContent = text; return; }
+      // Icon-only variant has no visible label: keep the accessible
+      // name in sync via the button's aria-label instead.
+      var btn = player.querySelector('.sap-button');
+      if (btn && text) btn.setAttribute('aria-label', text);
+    }
+
+    function stopTicking(player) {
+      if (player._sapRaf) { cancelAnimationFrame(player._sapRaf); player._sapRaf = null; }
+    }
+
+    function startTicking(player) {
+      stopTicking(player);
+      var tick = function () {
+        var audio = player.querySelector('audio');
+        if (audio && !audio.paused && audio.duration > 0) {
+          setProgress(player, audio.currentTime / audio.duration);
+        }
+        if (audio && !audio.paused) { player._sapRaf = requestAnimationFrame(tick); }
+      };
+      player._sapRaf = requestAnimationFrame(tick);
+    }
+
+    function pauseAll(root) {
+      playersIn(root).forEach(function (p) {
+        var a = p.querySelector('audio');
+        if (a && !a.paused) a.pause();
+      });
+    }
+
+    function initPlayer(player) {
+      var audio = player.querySelector('audio');
+      var btn = player.querySelector('.sap-button');
+      if (!audio || !btn) return;
+      var idleLabel = player.getAttribute('data-sap-label-idle');
+      var playingLabel = player.getAttribute('data-sap-label-playing');
+
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        if (audio.paused) {
+          // Only one audio help may be heard at a time: stop the others.
+          pauseAll(document);
+          var started = audio.play();
+          if (started && started.catch) {
+            started.catch(function () { audio.play().catch(function () {}); });
+          }
+        } else {
+          audio.pause();
+        }
+      });
+
+      audio.addEventListener('play', function () {
+        setPlaying(player, true);
+        setLabel(player, playingLabel);
+        startTicking(player);
+      });
+
+      audio.addEventListener('pause', function () {
+        setPlaying(player, false);
+        setLabel(player, idleLabel);
+        stopTicking(player);
+        // Keep the dial where it is so "Listen to the question" resumes
+        // from the same point.
+      });
+
+      audio.addEventListener('ended', function () {
+        stopTicking(player);
+        audio.currentTime = 0;
+        setProgress(player, 0);
+        setPlaying(player, false);
+        setLabel(player, idleLabel);
+      });
+
+      audio.addEventListener('error', function () {
+        btn.disabled = true;
+        setLabel(player, player.getAttribute('data-sap-label-error') || idleLabel);
+      });
+    }
+
+    function init() {
+      playersIn(document).forEach(function (p) {
+        if (!p._sapInit) { p._sapInit = true; initPlayer(p); }
+      });
+    }
+
+    // Called by the page's question flow to stop any audio help playing
+    // in a question that is about to be hidden.
+    window.sapPauseIn = pauseAll;
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+
+<script>
   // Get the rule evaluation URL template with a dummy UUID
   const ruleEvalBase = "{% url 'evaluate_question_rules' '00000000-0000-0000-0000-000000000000' %}";
   function getRuleEvalUrl(questionId) {
@@ -1011,9 +1128,10 @@
       thankYouSection.style.display = 'none';
       previewSection.style.display = 'none';
       
-      // Fade out current question
+      // Fade out current question (and stop any audio help playing in it)
       const currentQuestion = questions[currentQuestionIndex];
       if (currentQuestion) {
+        if (window.sapPauseIn) window.sapPauseIn(currentQuestion);
         currentQuestion.style.opacity = '0';
         await new Promise(resolve => setTimeout(resolve, 300)); // Wait for fade out
         currentQuestion.style.display = 'none';
@@ -1208,9 +1326,10 @@
       // Hide the preview if it was open
       previewSection.style.display = 'none';
 
-      // Hide current question
+      // Hide current question (and stop any audio help playing in it)
       const currentQuestion = questions[currentQuestionIndex];
       if (currentQuestion) {
+        if (window.sapPauseIn) window.sapPauseIn(currentQuestion);
         currentQuestion.style.opacity = '0';
         await new Promise(resolve => setTimeout(resolve, 300)); // Wait for fade out
         currentQuestion.style.display = 'none';

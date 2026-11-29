@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Developer Documentation &#8212; SATHI: Self Reported Assessment and Tracking for Health Insights Version 2.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=ca260e30" />
+    <script src="../_static/documentation_options.js?v=44449404"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Installation" href="installation.html" />
+    <link rel="prev" title="Exporting Data to REDCap" href="../healthcare_worker/exporting_data_to_redcap.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+<div style="text-align: center; padding: 10px 0; background: #0066cc; margin-bottom: 10px;">
+  <a id="sathi-back-to-site" href="/" rel="home"
+     style="color: #ffffff; font-size: 1.1em; font-weight: bold; text-decoration: underline;">
+    &larr; Back to the SATHI main site
+  </a>
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var i = p.indexOf('/docs/');
+      if (i > 0) {
+        document.getElementById('sathi-back-to-site').href = p.slice(0, i) + '/';
+      }
+    })();
+  </script>
+</div>
+
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="developer-documentation">
+<h1>Developer Documentation<a class="headerlink" href="#developer-documentation" title="Link to this heading">¶</a></h1>
+<p>This section provides technical documentation for developers installing, configuring, and extending SATHI.</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Developer Guides:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#development-installation">Development Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#production-installation">Production Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#maintenance">Maintenance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#system-overview">System Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#django-apps-structure">Django Apps Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#technology-stack">Technology Stack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#data-model-architecture">Data Model Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#data-flow-architecture">Data Flow Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#security-architecture">Security Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#performance-optimization">Performance Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#extensibility-points">Extensibility Points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#design-patterns">Design Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#future-enhancements">Future Enhancements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#conclusion">Conclusion</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="security.html">Security &amp; Permissions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="security.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html#roles-and-permissions-configuration">Roles and Permissions Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html#redcap-permissions">REDCap Permissions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html#institution-based-access-control">Institution-Based Access Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html#content-security-policy-csp">Content Security Policy (CSP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html#field-level-encryption">Field-Level Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html#authentication-session-security">Authentication &amp; Session Security</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html#best-practices">Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html#resources">Resources</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="aws_rds_iam_database_authentication.html">AWS RDS IAM Database Authentication</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="aws_rds_iam_database_authentication.html#how-it-works">How it works</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_rds_iam_database_authentication.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_rds_iam_database_authentication.html#phase-0-gather-facts">Phase 0 — Gather facts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_rds_iam_database_authentication.html#phase-1-create-the-iam-role-and-policy">Phase 1 — Create the IAM role and policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_rds_iam_database_authentication.html#phase-2-attach-the-role-to-the-ec2-instance">Phase 2 — Attach the role to the EC2 instance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_rds_iam_database_authentication.html#phase-3-enable-iam-authentication-on-the-rds-instance">Phase 3 — Enable IAM authentication on the RDS instance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_rds_iam_database_authentication.html#phase-4-create-the-database-user-and-grants">Phase 4 — Create the database user and grants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_rds_iam_database_authentication.html#phase-5-verify-the-token-path-before-touching-the-app">Phase 5 — Verify the token path before touching the app</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_rds_iam_database_authentication.html#app-side-changes">App-side changes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_rds_iam_database_authentication.html#deployment-and-cutover">Deployment and cutover</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_rds_iam_database_authentication.html#phase-6-hardening-and-operations">Phase 6 — Hardening and operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_rds_iam_database_authentication.html#known-limits-and-pitfalls">Known limits and pitfalls</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="logging_audit.html">Logging Configuration Audit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="logging_audit.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging_audit.html#inventory-of-log-files">Inventory of log files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging_audit.html#phi-exposure-findings">PHI exposure findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging_audit.html#log-rotation-findings">Log-rotation findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging_audit.html#remediation-applied">Remediation applied</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging_audit.html#outstanding-follow-up-items">Outstanding / follow-up items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging_audit.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="roles_and_permissions_configuration.html">Roles and Permissions Configuration Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="roles_and_permissions_configuration.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roles_and_permissions_configuration.html#default-user-groups">Default User Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roles_and_permissions_configuration.html#patients-group">1. Patients Group</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roles_and_permissions_configuration.html#healthcare-providers-group">2. Healthcare Providers Group</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roles_and_permissions_configuration.html#patient-registration-staff-group">3. Patient Registration Staff Group</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roles_and_permissions_configuration.html#questionnaire-creators-group">4. Questionnaire Creators Group</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roles_and_permissions_configuration.html#redcap-data-managers-group">5. REDCap Data Managers Group</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roles_and_permissions_configuration.html#permission-matrix-summary">Permission Matrix Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roles_and_permissions_configuration.html#implementation-guide">Implementation Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roles_and_permissions_configuration.html#best-practices">Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roles_and_permissions_configuration.html#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roles_and_permissions_configuration.html#related-documentation">Related Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="frontend_development.html">Frontend Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frontend_development.html#tailwind-css-setup">Tailwind CSS Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frontend_development.html#language-switching">Language Switching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frontend_development.html#vertical-tabs-implementation">Vertical Tabs Implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frontend_development.html#django-cotton-components">Django Cotton Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frontend_development.html#best-practices">Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frontend_development.html#resources">Resources</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ui_components.html">UI Components Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ui_components.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_components.html#card-components">Card Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_components.html#button-components">Button Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_components.html#dropdown-components">Dropdown Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_components.html#list-card-component">List Card Component</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_components.html#paginator-component">Paginator Component</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_components.html#best-practices">Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_components.html#resources">Resources</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="data_integration.html">Data Integration Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="data_integration.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_integration.html#date-reference-system">Date Reference System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_integration.html#adding-new-date-fields">Adding New Date Fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_integration.html#adding-new-models-with-dates">Adding New Models with Dates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_integration.html#time-interval-calculations">Time Interval Calculations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_integration.html#data-import-export">Data Import/Export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_integration.html#best-practices">Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_integration.html#testing">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_integration.html#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_integration.html#resources">Resources</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="internationalization.html">Internationalization &amp; Translation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#architecture">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#language-configuration">Language Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#adding-a-new-language">Adding a New Language</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#database-content-translation">Database Content Translation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#user-interface-translation">User Interface Translation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#language-switching">Language Switching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#translation-workflow">Translation Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#makefile-reference">Makefile Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#translation-file-structure">Translation File Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#best-practices">Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#testing-translations">Testing Translations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html#resources">Resources</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="pwa_setup.html">Progressive Web App (PWA) Setup</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pwa_setup.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pwa_setup.html#pwa-components">PWA Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pwa_setup.html#web-app-manifest">Web App Manifest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pwa_setup.html#service-worker">Service Worker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pwa_setup.html#content-security-policy-csp">Content Security Policy (CSP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pwa_setup.html#caching-strategies">Caching Strategies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pwa_setup.html#cache-management">Cache Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pwa_setup.html#offline-support">Offline Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pwa_setup.html#testing">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pwa_setup.html#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pwa_setup.html#best-practices">Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pwa_setup.html#resources">Resources</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="performance.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html#performance-metrics">Performance Metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html#lazy-loading-implementation">Lazy Loading Implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html#caching-strategy">Caching Strategy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html#database-optimization">Database Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html#frontend-optimization">Frontend Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html#monitoring-profiling">Monitoring &amp; Profiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html#best-practices">Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html#resources">Resources</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#testing-stack">Testing Stack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#unit-testing">Unit Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#integration-testing">Integration Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#ui-ux-testing">UI/UX Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#performance-testing">Performance Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#security-testing">Security Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#test-data-factories">Test Data Factories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#running-tests">Running Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#continuous-integration">Continuous Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#best-practices">Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#browser-e2e-tests-playwright">Browser E2E tests (Playwright)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#resources">Resources</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api_reference.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html#patient-management">Patient Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html#prom-management">PROM Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html#provider-management">Provider Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html#core-application">Core Application</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="docstring_guide.html">Writing Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="docstring_guide.html#docstring-style">Docstring Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docstring_guide.html#documenting-views">Documenting Views</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docstring_guide.html#documenting-models">Documenting Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docstring_guide.html#documenting-forms">Documenting Forms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docstring_guide.html#documenting-utilities">Documenting Utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docstring_guide.html#documenting-classes">Documenting Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docstring_guide.html#special-sections">Special Sections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docstring_guide.html#best-practices">Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docstring_guide.html#type-hints">Type Hints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docstring_guide.html#checking-documentation">Checking Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docstring_guide.html#tools">Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docstring_guide.html#references">References</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../index.html">SATHI: Self Reported Assessment and Tracking for Health Insights</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../patient/index.html">Patient Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../healthcare_worker/index.html">Healthcare Worker Documentation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Developer Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html">Security &amp; Permissions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aws_rds_iam_database_authentication.html">AWS RDS IAM Database Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging_audit.html">Logging Configuration Audit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roles_and_permissions_configuration.html">Roles and Permissions Configuration Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frontend_development.html">Frontend Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_components.html">UI Components Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_integration.html">Data Integration Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internationalization.html">Internationalization &amp; Translation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pwa_setup.html">Progressive Web App (PWA) Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="performance.html">Performance Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">Testing Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html">API Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docstring_guide.html">Writing Documentation</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="../healthcare_worker/exporting_data_to_redcap.html" title="previous chapter">Exporting Data to REDCap</a></li>
+      <li>Next: <a href="installation.html" title="next chapter">Installation</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+
+    <div class="footer">
+      &#169;2026, CHAVI Team.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/developer/index.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,23 @@
+/* Mermaid diagram styling */
+.mermaid {
+    max-width: 100% !important;
+    width: 100%;
+}
+
+.mermaid svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Ensure text doesn't get cut off */
+.mermaid .node rect {
+    stroke-width: 2px;
+}
+
+.mermaid .node text {
+    font-size: 14px;
+}
+
+.mermaid .edgeLabel {
+    font-size: 12px;
+}
