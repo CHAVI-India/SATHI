@@ -17,7 +17,7 @@ Accessing SATHI
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-To access SATHI please use the following link: https://sathi.chavi.ai. Alterantively you can scan the following QR code to access the application:
+To access SATHI please use the following link: https://sathi.chavi.ai. Alternatively you can scan the following QR code to access the application:
 
 .. image:: ../_static/images/sathi_qr.png
    :alt: SATHI QR Code
@@ -28,7 +28,7 @@ Application Installation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-SATHI is a website which can be acccessed over the browser like any other website like Google, Facebook etc. However you caninstall the application in your mobile phone, desktop or tablet. This allows you to access the website easily. 
+SATHI is a website which can be accessed over the browser like any other website like Google, Facebook etc. However you can install the application in your mobile phone, desktop or tablet. This allows you to access the website easily. 
 
 When you visit the website (https://sathi.chavi.ai) on a mobile browser, please click the three dots in the top right corner and you will be able to see a setting to add app to the home screen in Google Chrome. Click this to install the application on the mobile phone (see the screenshot below).
 
@@ -58,7 +58,7 @@ Login (Password Based)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-To login to the poprtal please click on the link to login on the Navigation bar on the top. Alternatively you can visit the login page at https://sathi.chavi.ai/login . In order to login you must provide an username or the registered email address along with the password. 
+To login to the portal please click on the link to login on the Navigation bar on the top. Alternatively you can visit the login page at https://sathi.chavi.ai/login . In order to login you must provide a username or the registered email address along with the password. 
 
 .. image:: ../_static/images/login_page.png
    :alt: Login Form
@@ -70,7 +70,7 @@ Email Code Login
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-An alternative mechanism is to request a one-time code via email. You can click the "Signin using Email code" to request a code to the registered email ID. Please note if the email is not registered, email will not be sent. If you do not receive the mail in 5 minutes, please check your spam folder.
+An alternative mechanism is to request a one-time code via email. You can click the "Sign in with email code" option to request a code to the registered email ID. Please note if the email is not registered, no email will be sent. If you do not receive the mail in 5 minutes, please check your spam folder.
 
 .. image:: ../_static/images/login_email_code.png
    :alt: Login Email Code

@@ -13,5 +13,7 @@ To access the patient portal, please click the "Patient Portal" button on the ho
    :width: 300px
    :align: center
 
-When you access the patient portal you will see individual plots for question you have answered over a period of time. This shows how your problems have increased or decreased. It can help you to understand your health issues better and discuss these with your healthcare providers better. 
+When you access the patient portal you will see individual plots for questions you have answered over a period of time. This shows how your problems have increased or decreased. It can help you to understand your health issues better and discuss these with your healthcare providers better.
+
+The portal also lists your **Response History** — every completed questionnaire can be opened as a readable report, and the print view of a report can be printed or saved as a PDF.
 
