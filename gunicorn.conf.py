@@ -16,8 +16,8 @@ workers = 5 # as using 2 cpus
 worker_class = "gthread"
 threads = 2 # 
 timeout = 1000  
-max_requests = 1000  
-max_requests_jitter = 50  
+max_requests = 500  
+max_requests_jitter = 100  
 keepalive=150
 worker_connections = 1000
 
