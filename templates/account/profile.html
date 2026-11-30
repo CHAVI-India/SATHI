@@ -1,5 +1,13 @@
 {% extends "account/profile_base.html" %}
 {% load i18n %}
+{% comment %}
+Profile overview — the landing page of the profile layout.
+
+Shows a "Welcome, {name}" heading (person's full name, falling back to
+the username) and the user's account data: name, username, e-mail,
+member since, last login and role. Linked from the "My Profile" item in
+the navbar and listed as the first tab in profile_base.html.
+{% endcomment %}
 
 {% block profile_title %}{% translate "My Profile" %}{% endblock %}
 

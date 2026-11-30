@@ -2,6 +2,15 @@
 {% load i18n %}
 {% load humanize %}
 {% load cotton %}
+{% comment %}
+Profile tab: active user sessions (allauth usersessions, usersessions_list).
+
+Lists the devices/browsers/IPs where the user is currently signed in.
+The form's action depends on session_count: with more than one session it
+POSTs to usersessions_list (signs out all other sessions), otherwise it
+POSTs to account_logout (ends the current session).
+Context: `sessions`, `session_count`, `show_last_seen_at`.
+{% endcomment %}
 
 {% block profile_title %}{% translate "Sessions" %}{% endblock %}
 

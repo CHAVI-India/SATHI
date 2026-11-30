@@ -47,7 +47,15 @@ class IndexView(TemplateView):
 
 
 class ProfileView(LoginRequiredMixin, TemplateView):
-    """Profile overview page that displays the signed-in user's own data."""
+    """Profile overview page (account/profile/).
+
+    Renders the first tab of the profile layout
+    (templates/account/profile_base.html): a "Welcome, {name}" heading
+    plus the user's own account data. Entry point for the account
+    management tabs (e-mail, password, connections, 2FA, sessions),
+    linked from the navbar's "My Profile" item. Unauthenticated users
+    are redirected to the login page.
+    """
 
     template_name = 'account/profile.html'
     login_url = 'account_login'

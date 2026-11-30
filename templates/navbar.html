@@ -1,5 +1,20 @@
 {% load i18n %}
 {% load static %}
+{% comment %}
+Global navigation bar (desktop + mobile menus).
+
+Authenticated area (right side, desktop; bottom of the mobile menu):
+- "Welcome, {name}" — plain text (not a link); uses the person's full
+  name, falling back to the username.
+- "My Profile" — links to the profile overview (profile URL,
+  templates/account/profile_base.html layout).
+- "Logout" — POST form to account_logout (CSRF; ACCOUNT_LOGOUT_ON_GET
+  is False, so a plain GET link would not work).
+
+Account management links (e-mail, password, connections, 2FA, sessions)
+were moved out of this navbar into the profile page's vertical tabs; do
+not re-add them here.
+{% endcomment %}
 
 <nav class="bg-blue-600">
   <div class="mx-auto px-4 sm:px-6 lg:px-8">

@@ -1,5 +1,29 @@
 {% extends "base.html" %}
 {% load i18n %}
+{% comment %}
+Profile page layout — shared by every account/profile page.
+
+Provides:
+- The "My Profile" page heading.
+- Vertical tab navigation (left column on desktop, stacked above the
+  content on smaller screens). Tabs link to the account views:
+    My Profile                -> profile (chaviprom.views.ProfileView)
+    E-mail Address            -> account_email
+    Change Password           -> account_change_password
+    Account Connections       -> socialaccount_connections
+    Two-Factor Authentication -> mfa_index
+    Sessions                  -> usersessions_list
+- The active tab is highlighted by comparing request.path with the
+  reverse-resolved URL of each tab.
+
+Blocks for child templates:
+- profile_title:   the page <title> (falls back to "My Profile").
+- profile_content: the active section's content.
+
+Child templates: account/profile.html (overview), account/email.html,
+account/password_change.html, mfa/index.html,
+socialaccount/connections.html, usersessions/usersession_list.html.
+{% endcomment %}
 
 {% block title %}{% block profile_title %}{% translate "My Profile" %}{% endblock %}{% endblock %}
 

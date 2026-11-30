@@ -1,6 +1,16 @@
 {% extends "account/profile_base.html" %}
 {% load i18n %}
 {% load cotton %}
+{% comment %}
+Profile tab: third-party (social) account connections
+(socialaccount_connections).
+
+No social provider is currently configured in this project (the Google
+provider app is installed, but no provider credentials are set), so the
+page shows an informational notice instead of a connection list. If
+providers are enabled later, replace the notice with the provider
+connection UI.
+{% endcomment %}
 
 {% block profile_title %}{% translate "Account Connections" %}{% endblock %}
 

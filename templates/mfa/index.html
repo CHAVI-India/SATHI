@@ -1,6 +1,16 @@
 {% extends "account/profile_base.html" %}
 {% load i18n %}
 {% load cotton %}
+{% comment %}
+Profile tab: two-factor authentication (allauth MFA index, mfa_index).
+
+Sections shown depend on MFA_SUPPORTED_TYPES:
+- Authenticator app (TOTP): activate / deactivate.
+- Security keys (WebAuthn): list / add.
+- Recovery codes: view / download / generate (only when MFA is enabled).
+Context: `MFA_SUPPORTED_TYPES`, `authenticators`, `is_mfa_enabled`
+(provided by allauth's context processor).
+{% endcomment %}
 
 {% block profile_title %}{% translate "Two-Factor Authentication" %}{% endblock %}
 

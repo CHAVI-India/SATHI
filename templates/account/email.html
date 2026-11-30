@@ -1,6 +1,13 @@
 {% extends "account/profile_base.html" %}
 {% load i18n %}
 {% load cotton %}
+{% comment %}
+Profile tab: manage e-mail addresses.
+
+Rendered by allauth's EmailView (account_email). Lists the user's e-mail
+addresses with verification/primary status, allows re-sending verification
+and adding new e-mails. Context: `form` (AddEmailForm), `can_add_email`.
+{% endcomment %}
 
 {% block profile_title %}{% translate "E-mail Addresses" %}{% endblock %}
 
