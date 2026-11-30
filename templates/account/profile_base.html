@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% block profile_title %}{% translate "My Profile" %}{% endblock %}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-6">
+      <h1 class="text-2xl font-bold text-gray-900">{% translate "My Profile" %}</h1>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-6">
+      <!-- Profile section tabs (vertical) -->
+      <div class="shrink-0 lg:w-64">
+        <nav class="bg-white rounded-md shadow-md ring-1 ring-black ring-opacity-5 overflow-hidden lg:sticky lg:top-24" aria-label="{% translate 'Profile sections' %}">
+          <ul class="flex flex-col">
+            {% url 'profile' as tab_profile %}
+            <li>
+              <a href="{{ tab_profile }}"
+                 class="flex items-center px-4 py-3 text-sm font-medium whitespace-nowrap border-l-4 {% if request.path == tab_profile %}border-blue-600 bg-blue-50 text-blue-700 font-semibold{% else %}border-transparent text-gray-700 hover:bg-gray-50 hover:text-gray-900{% endif %}">
+                {% translate "My Profile" %}
+              </a>
+            </li>
+            {% url 'account_email' as tab_email %}
+            <li>
+              <a href="{{ tab_email }}"
+                 class="flex items-center px-4 py-3 text-sm font-medium whitespace-nowrap border-l-4 {% if request.path == tab_email %}border-blue-600 bg-blue-50 text-blue-700 font-semibold{% else %}border-transparent text-gray-700 hover:bg-gray-50 hover:text-gray-900{% endif %}">
+                {% translate "E-mail Address" %}
+              </a>
+            </li>
+            {% url 'account_change_password' as tab_password %}
+            <li>
+              <a href="{{ tab_password }}"
+                 class="flex items-center px-4 py-3 text-sm font-medium whitespace-nowrap border-l-4 {% if request.path == tab_password %}border-blue-600 bg-blue-50 text-blue-700 font-semibold{% else %}border-transparent text-gray-700 hover:bg-gray-50 hover:text-gray-900{% endif %}">
+                {% translate "Change Password" %}
+              </a>
+            </li>
+            {% url 'socialaccount_connections' as tab_connections %}
+            <li>
+              <a href="{{ tab_connections }}"
+                 class="flex items-center px-4 py-3 text-sm font-medium whitespace-nowrap border-l-4 {% if request.path == tab_connections %}border-blue-600 bg-blue-50 text-blue-700 font-semibold{% else %}border-transparent text-gray-700 hover:bg-gray-50 hover:text-gray-900{% endif %}">
+                {% translate "Account Connections" %}
+              </a>
+            </li>
+            {% url 'mfa_index' as tab_mfa %}
+            <li>
+              <a href="{{ tab_mfa }}"
+                 class="flex items-center px-4 py-3 text-sm font-medium whitespace-nowrap border-l-4 {% if request.path == tab_mfa %}border-blue-600 bg-blue-50 text-blue-700 font-semibold{% else %}border-transparent text-gray-700 hover:bg-gray-50 hover:text-gray-900{% endif %}">
+                {% translate "Two-Factor Authentication" %}
+              </a>
+            </li>
+            {% url 'usersessions_list' as tab_sessions %}
+            <li>
+              <a href="{{ tab_sessions }}"
+                 class="flex items-center px-4 py-3 text-sm font-medium whitespace-nowrap border-l-4 {% if request.path == tab_sessions %}border-blue-600 bg-blue-50 text-blue-700 font-semibold{% else %}border-transparent text-gray-700 hover:bg-gray-50 hover:text-gray-900{% endif %}">
+                {% translate "Sessions" %}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Active section content -->
+      <div class="flex-1 min-w-0">
+        {% block profile_content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

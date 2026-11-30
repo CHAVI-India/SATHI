@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CHAVI-PROM 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 13:30+0530\n"
+"POT-Creation-Date: 2026-11-30 21:32+0530\n"
 "PO-Revision-Date: 2026-05-11 06:39+0530\n"
 "Last-Translator: CHAVI-PROM Team\n"
 "Language-Team: Dzongkha\n"
@@ -257,14 +257,14 @@ msgstr ""
 
 #: patientapp/forms.py:470
 msgid ""
-"Optional. Only relevant when the form is part of an event, a repeating form,"
-" or a repeating event. When set, the system uses this field's existing date "
+"Optional. Only relevant when the form is part of an event, a repeating form, "
+"or a repeating event. When set, the system uses this field's existing date "
 "value in REDCap to automatically suggest which questionnaire submission "
-"corresponds to which event or instance. For example, if a visit form records"
-" the visit date and your quality-of-life form is in the same event, "
-"assigning the visit date field here lets the system match submissions by "
-"date proximity. This field may belong to a different REDCap form — the "
-"system resolves the correct form from metadata."
+"corresponds to which event or instance. For example, if a visit form records "
+"the visit date and your quality-of-life form is in the same event, assigning "
+"the visit date field here lets the system match submissions by date "
+"proximity. This field may belong to a different REDCap form — the system "
+"resolves the correct form from metadata."
 msgstr ""
 
 #: patientapp/forms.py:483
@@ -375,28 +375,23 @@ msgstr "མཐར་ཚས་མའོངས་ལམ་འབབ་མི་ཅ
 msgid "End date is required when treatment is not ongoing."
 msgstr "བཅོས་ཐབས་འགྲོ་བཞིན་པ་མིན་པའི་སྐབས་ལ་མཐར་ཚས་དགོས"
 
-#: patientapp/views.py:880
-#: templates/promapp/components/filters_section.html:81
+#: patientapp/views.py:880 templates/promapp/components/filters_section.html:81
 msgid "3 submissions"
 msgstr "འགྲོ་བསྐུར ལང་པ ༣"
 
-#: patientapp/views.py:881
-#: templates/promapp/components/filters_section.html:82
+#: patientapp/views.py:881 templates/promapp/components/filters_section.html:82
 msgid "5 submissions"
 msgstr "འགྲོ་བསྐུར ལང་པ ༥"
 
-#: patientapp/views.py:882
-#: templates/promapp/components/filters_section.html:83
+#: patientapp/views.py:882 templates/promapp/components/filters_section.html:83
 msgid "10 submissions"
 msgstr "འགྲོ་བསྐུར ལང་པ ༡༠"
 
-#: patientapp/views.py:883
-#: templates/promapp/components/filters_section.html:84
+#: patientapp/views.py:883 templates/promapp/components/filters_section.html:84
 msgid "15 submissions"
 msgstr "འགྲོ་བསྐུར ལང་པ ༡༥"
 
-#: patientapp/views.py:884
-#: templates/promapp/components/filters_section.html:85
+#: patientapp/views.py:884 templates/promapp/components/filters_section.html:85
 msgid "All submissions"
 msgstr "འགྲོ་བསྐུར་ཚང་མ"
 
@@ -791,9 +786,9 @@ msgstr ""
 #: patientapp/views.py:5306
 #, python-format
 msgid ""
-"Exported %(rows)s row(s); %(skipped)s row(s) skipped and %(blanked)s cell(s)"
-" left blank because their stored answers do not fit the REDCap field format."
-" See the warnings below and validation_errors.csv inside the archive. Your "
+"Exported %(rows)s row(s); %(skipped)s row(s) skipped and %(blanked)s cell(s) "
+"left blank because their stored answers do not fit the REDCap field format. "
+"See the warnings below and validation_errors.csv inside the archive. Your "
 "export file is ready for download."
 msgstr ""
 
@@ -801,8 +796,8 @@ msgstr ""
 #, python-format
 msgid ""
 "Nothing could be exported: every row failed validation (%(skipped)s row(s) "
-"skipped). The archive contains the column headers and validation_errors.csv,"
-" so you can fix the answers or the field mappings and run the export again."
+"skipped). The archive contains the column headers and validation_errors.csv, "
+"so you can fix the answers or the field mappings and run the export again."
 msgstr ""
 
 #: patientapp/views.py:5346
@@ -854,22 +849,17 @@ msgstr "བརྟསི་ཐིས་པོ་དང་ཀ་མཐའ་ཚད
 msgid ""
 "Please complete all parts of the answer, or leave them all blank to skip "
 "this question."
-msgstr ""
-"ལན་གྱི་ཆ་དག་ཚང་མ་བཀང་གནང་། ཡང་ན་ཚང་མ་ཁ་བྲག་ཤོག་ཅིང་དྲི་བ་དེ་བརྒལ་མ་གནང་།"
+msgstr "ལན་གྱི་ཆ་དག་ཚང་མ་བཀང་གནང་། ཡང་ན་ཚང་མ་ཁ་བྲག་ཤོག་ཅིང་དྲི་བ་དེ་བརྒལ་མ་གནང་།"
 
 #: promapp/forms.py:594 templates/promapp/questionnaire_response.html:1711
 msgid ""
 "The date you entered is not valid. Please check the day, month and year."
-msgstr ""
-"ཁྱེད་ཀྱིས་བཙུགས་པའི་སྤྱན་ཅན་དེ་སྒུར་ཡིག་མིན། "
-"ཉིན་དང་ཟླ་དང་ལོ་ལ་གནས་གཏེར་གནང་།"
+msgstr "ཁྱེད་ཀྱིས་བཙུགས་པའི་སྤྱན་ཅན་དེ་སྒུར་ཡིག་མིན། ཉིན་དང་ཟླ་དང་ལོ་ལ་གནས་གཏེར་གནང་།"
 
 #: promapp/forms.py:598 templates/promapp/questionnaire_response.html:1712
 msgid ""
 "The time you entered is not valid. Please check the hour, minute and second."
-msgstr ""
-"ཁྱེད་ཀྱིས་བཙུགས་པའི་དུས་ཚོད་དེ་སྒུར་ཡིག་མིན། "
-"ཆུ་ཚོད་དང་ཀོད་ཆུད་དང་སྐར་ཆ་ལ་གནས་གཏེར་གནང་།"
+msgstr "ཁྱེད་ཀྱིས་བཙུགས་པའི་དུས་ཚོད་དེ་སྒུར་ཡིག་མིན། ཆུ་ཚོད་དང་ཀོད་ཆུད་དང་སྐར་ཆ་ལ་གནས་གཏེར་གནང་།"
 
 #: promapp/forms.py:722 templates/promapp/questionnaire_response.html:236
 msgid "Enter your response here..."
@@ -908,7 +898,7 @@ msgid ""
 "composite scale"
 msgstr "བསདུས་འཚད་པ་འདིའི་དོན་ལ་བརྟསི་ཐིས་པོ་དང་ཀ་མཐའ་ཚད་སྒྲིག་གཞི"
 
-#: promapp/forms.py:1473
+#: promapp/forms.py:1473 templates/account/profile.html:44
 #: templates/patientapp/patient_project_confirm_delete.html:37
 #: templates/patientapp/redcap/redcap_export.html:188
 #: templates/patientapp/redcap/redcap_patient_ids.html:112
@@ -976,9 +966,7 @@ msgstr "འདྲི་ཞུ་རང་ལུགས་པ་ལ་བསྐུ
 msgid ""
 "You cannot answer this questionnaire yet. You can answer it again in "
 "%(time)s."
-msgstr ""
-"ཁྱོད་ཀྱིས་འདྲི་ཞུ་འདིའི་ལན་འདི་སྤྲོད་མི་ཐོབ་ ཁྱོད་ཀྱིས་%(time)s "
-"ལ་བསྐྱར་ལན་འདི་སྤྲོད་ཐོབ"
+msgstr "ཁྱོད་ཀྱིས་འདྲི་ཞུ་འདིའི་ལན་འདི་སྤྲོད་མི་ཐོབ་ ཁྱོད་ཀྱིས་%(time)s ལ་བསྐྱར་ལན་འདི་སྤྲོད་ཐོབ"
 
 #: promapp/views.py:1866 promapp/views.py:5536
 msgid "You do not have permission to submit responses."
@@ -994,17 +982,15 @@ msgstr "ཁྱོད་ཀྱི་ལན་འདི་མེད་ལཇོག
 msgid ""
 "Your responses have been saved successfully. You have completed all "
 "available questionnaires."
-msgstr ""
-"ཁྱོད་ཀྱི་ལན་འདི་མེད་ལཇོགས་བཞག་ཞིག་ "
-"ཁྱོད་ཀྱིས་འདྲི་ཞུ་རང་ལུགས་པ་ཚང་མ་མཚར་ཕྱིན་ཞིག"
+msgstr "ཁྱོད་ཀྱི་ལན་འདི་མེད་ལཇོགས་བཞག་ཞིག་ ཁྱོད་ཀྱིས་འདྲི་ཞུ་རང་ལུགས་པ་ཚང་མ་མཚར་ཕྱིན་ཞིག"
 
 #: promapp/views.py:1987
 msgid ""
 "An error occurred while saving your responses. Please try again or contact "
 "support if the problem persists."
 msgstr ""
-"ཁྱོད་ཀྱི་ལན་འདི་བཞག་སྐབས་ངོར་འཁྲུལ་བྱུང་ "
-"བསྐྱར་འབད་གནང་བཞི་བར་གནད་དོན་མཐུད་པའིན་རོགས་རམ་ལ་འཐུལ་བ་གནང"
+"ཁྱོད་ཀྱི་ལན་འདི་བཞག་སྐབས་ངོར་འཁྲུལ་བྱུང་ བསྐྱར་འབད་གནང་བཞི་བར་གནད་དོན་མཐུད་པའིན་རོགས་རམ་ལ་འཐུལ་"
+"བ་གནང"
 
 #: promapp/views.py:1993
 msgid "There was an error saving your responses. Please try again."
@@ -1052,8 +1038,7 @@ msgstr "ང་གསོ་བའི་ཐོ་གྲངས"
 msgid "Institution"
 msgstr "སལོབ་སྡེ"
 
-#: promapp/views.py:3401
-#: templates/promapp/components/results_container.html:13
+#: promapp/views.py:3401 templates/promapp/components/results_container.html:13
 msgid "Submission Date"
 msgstr "འགྲོ་བསྐུར་ཚས་གྲངས"
 
@@ -1233,8 +1218,7 @@ msgstr "ཁྱོད་ལ་ང་གསོ་བ་འདིའི་དོན
 #: promapp/views.py:5600
 #, python-format
 msgid ""
-"Questionnaire responses have been saved successfully for patient: "
-"%(patient)s"
+"Questionnaire responses have been saved successfully for patient: %(patient)s"
 msgstr "ང་གསོ་བ: %(patient)s གི་དོན་ལ་འདྲི་ཞུའི་ལན་འདི་མེད་ལཇོགས་བཞག་ཞིག"
 
 #: promapp/views.py:5606
@@ -1242,8 +1226,7 @@ msgid ""
 "An error occurred while saving the responses. Please try again or contact "
 "support if the problem persists."
 msgstr ""
-"ལན་འདི་བཞག་སྐབས་ངོར་འཁྲུལ་བྱུང་ "
-"བསྐྱར་འབད་གནང་བཞི་གནད་དོན་མཐུད་པའིན་རོགས་རམ་ལ་འཐུལ་བ་གནང"
+"ལན་འདི་བཞག་སྐབས་ངོར་འཁྲུལ་བྱུང་ བསྐྱར་འབད་གནང་བཞི་གནད་དོན་མཐུད་པའིན་རོགས་རམ་ལ་འཐུལ་བ་གནང"
 
 #: promapp/views.py:5612
 msgid ""
@@ -1256,11 +1239,9 @@ msgstr "ལོག་གིན་ཀོཊ་བརིས་གནང"
 
 #: templates/account/confirm_login_code.html:18
 msgid ""
-"We've sent a login code to your email address. Please enter it below to sign"
-" in."
-msgstr ""
-"ངོས་ཀྱིས་ཁྱོད་ཀྱི་འི་མེལ་ལ་ལོག་གིན་ཀོཊ་བསྐུར་ཞིག་ "
-"སིས་ལོག་གིན་འབད་གི་དོན་ལ་འོག་ལ་བརིས་གནང"
+"We've sent a login code to your email address. Please enter it below to sign "
+"in."
+msgstr "ངོས་ཀྱིས་ཁྱོད་ཀྱི་འི་མེལ་ལ་ལོག་གིན་ཀོཊ་བསྐུར་ཞིག་ སིས་ལོག་གིན་འབད་གི་དོན་ལ་འོག་ལ་བརིས་གནང"
 
 #: templates/account/confirm_login_code.html:27
 msgid "Login code"
@@ -1285,47 +1266,41 @@ msgstr "ཀོཊ་མ་ཐོབ་གི?"
 msgid "Request a new code"
 msgstr "ཀོཊ་གསར་པ་ཞུ་གནང"
 
-#: templates/account/email.html:5 templates/account/email.html:12
+#: templates/account/email.html:5 templates/account/email.html:10
 msgid "E-mail Addresses"
 msgstr "འི་མེལ་གནས་སིང"
 
-#: templates/account/email.html:15
+#: templates/account/email.html:12
 msgid "Manage your email addresses and verification status"
 msgstr "ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་དང་བདག་བརྟག་གནས་ཚུལ་འཚིང་གནང"
 
-#: templates/account/email.html:22
+#: templates/account/email.html:19
 msgid "Your Email Addresses"
 msgstr "ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང"
 
-#: templates/account/email.html:42
+#: templates/account/email.html:39
 msgid "Verified"
 msgstr "བདག་བརྟག་ཞིག"
 
-#: templates/account/email.html:44
+#: templates/account/email.html:41
 msgid "Unverified"
 msgstr "བདག་བརྟག་མ་ཞིག"
 
-#: templates/account/email.html:47
+#: templates/account/email.html:44
 msgid "Primary"
 msgstr "གཙོ་བོ"
 
-#: templates/account/email.html:59
+#: templates/account/email.html:56
 msgid "Re-send Verification"
 msgstr "བདག་བརྟག་བསྐྱར་བསྐུར"
 
-#: templates/account/email.html:71
+#: templates/account/email.html:68
 msgid "Add E-mail Address"
 msgstr "འི་མེལ་གནས་སིང་བཚུགས"
 
-#: templates/account/email.html:78
+#: templates/account/email.html:75
 msgid "Add E-mail"
 msgstr "འི་མེལ་བཚུགས"
-
-#: templates/account/email.html:86 templates/account/email_confirm.html:40
-#: templates/account/email_confirm.html:71
-#: templates/account/verification_sent.html:51
-msgid "Back to Login"
-msgstr "ལོག་གིན་ལ་ལོག"
 
 #: templates/account/email_confirm.html:5
 #: templates/account/email_confirm.html:17
@@ -1335,16 +1310,21 @@ msgstr "འི་མེལ་གནས་སིང་གཏན་ཁ་གནང
 #: templates/account/email_confirm.html:26
 #, python-format
 msgid ""
-"Please confirm that <strong>%(email)s</strong> is an e-mail address for user"
-" %(confirmation.email_address.user)s."
+"Please confirm that <strong>%(email)s</strong> is an e-mail address for user "
+"%(confirmation.email_address.user)s."
 msgstr ""
-"<strong>%(email)s</strong> བལྟ་སྤྱོད་མི %(confirmation.email_address.user)s "
-"གི་འི་མེལ་གནས་སིང་ཡིན་པ་གཏན་ཁ་གནང"
+"<strong>%(email)s</strong> བལྟ་སྤྱོད་མི %(confirmation.email_address.user)s གི་འི་"
+"མེལ་གནས་སིང་ཡིན་པ་གཏན་ཁ་གནང"
 
-#: templates/account/email_confirm.html:34
-#: templates/mfa/reauthenticate.html:75
+#: templates/account/email_confirm.html:34 templates/mfa/reauthenticate.html:75
 msgid "Confirm"
 msgstr "གཏན་ཁ་གནང"
+
+#: templates/account/email_confirm.html:40
+#: templates/account/email_confirm.html:71
+#: templates/account/verification_sent.html:51
+msgid "Back to Login"
+msgstr "ལོག་གིན་ལ་ལོག"
 
 #: templates/account/email_confirm.html:55
 msgid "Invalid Confirmation Link"
@@ -1354,9 +1334,7 @@ msgstr "གཏན་ཁའི་སྒྲོམ་འབྲེལ་མི་འ
 msgid ""
 "This e-mail confirmation link expired or is invalid. Please request a new "
 "confirmation email."
-msgstr ""
-"འི་མེལ་གཏན་ཁའི་སྒྲོམ་འབྲེལ་དུས་ཚད་འདས་ཞིག་བར་མི་འཐད་ "
-"གཏན་ཁའི་འི་མེལ་གསར་པ་ཞུ་གནང"
+msgstr "འི་མེལ་གཏན་ཁའི་སྒྲོམ་འབྲེལ་དུས་ཚད་འདས་ཞིག་བར་མི་འཐད་ གཏན་ཁའི་འི་མེལ་གསར་པ་ཞུ་གནང"
 
 #: templates/account/email_confirm.html:66
 msgid "Request New Confirmation"
@@ -1364,8 +1342,7 @@ msgstr "གཏན་ཁ་གསར་པ་ཞུ་གནང"
 
 #: templates/account/email_confirm.html:81
 msgid "Email confirmation helps secure your account and enables all features."
-msgstr ""
-"འི་མེལ་གཏན་ཁ་གིས་ཁྱོད་ཀྱི་འཀའུངས་བདག་པོ་བཞོ་དང་ཐམས་ཅད་ཚང་མ་འཐོན་ཐང་བཞོ"
+msgstr "འི་མེལ་གཏན་ཁ་གིས་ཁྱོད་ཀྱི་འཀའུངས་བདག་པོ་བཞོ་དང་ཐམས་ཅད་ཚང་མ་འཐོན་ཐང་བཞོ"
 
 #: templates/account/inactive.html:5 templates/account/inactive.html:17
 msgid "Account Inactive"
@@ -1375,17 +1352,15 @@ msgstr "འཀའུངས་འགོར་མེད"
 msgid ""
 "Your account is currently inactive. Please contact your administrator to "
 "activate your account."
-msgstr ""
-"ཁྱོད་ཀྱི་འཀའུངས་ད་ལྟ་འགོར་མེད་ "
-"ཁྱོད་ཀྱི་འཀའུངས་འགོར་བཞོ་གི་དོན་ལ་བདག་འཚིང་ལ་འཐུལ་བ་གནང"
+msgstr "ཁྱོད་ཀྱི་འཀའུངས་ད་ལྟ་འགོར་མེད་ ཁྱོད་ཀྱི་འཀའུངས་འགོར་བཞོ་གི་དོན་ལ་བདག་འཚིང་ལ་འཐུལ་བ་གནང"
 
 #: templates/account/inactive.html:38
 msgid "You cannot access the application until your account is activated."
 msgstr "ཁྱོད་ཀྱི་འཀའུངས་འགོར་མ་བཞོ་བར་དུ་འབྲེལ་གི་ཕབ་འཐོན་ཐང་མི་ཐོབ"
 
 #: templates/account/inactive.html:45 templates/account/logout.html:5
-#: templates/account/logout.html:25 templates/navbar.html:187
-#: templates/navbar.html:334 templates/usersessions/usersession_list.html:114
+#: templates/account/logout.html:25
+#: templates/usersessions/usersession_list.html:114
 msgid "Sign Out"
 msgstr "ལོག་འཐོན"
 
@@ -1402,7 +1377,6 @@ msgid "Forgot your password?"
 msgstr "གསང་ཚིག་བརྗེད་ཡོད་དམ?"
 
 #: templates/account/login.html:76 templates/mfa/authenticate.html:79
-#: venv/lib/python3.13/site-packages/django/utils/text.py:299
 msgid "or"
 msgstr "བར་ཡང་ན་"
 
@@ -1417,15 +1391,13 @@ msgstr "འི་མེལ་བལྟ་ལོག་གིན་འབད"
 
 #: templates/account/login_by_code.html:13
 msgid "Enter your email address and we'll send you a secure login code."
-msgstr ""
-"ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང་ ངོས་ཀྱིས་བདག་པོའི་ལོག་གིན་ཀོཊ་བསྐུར་གནང"
+msgstr "ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང་ ངོས་ཀྱིས་བདག་པོའི་ལོག་གིན་ཀོཊ་བསྐུར་གནང"
 
 #: templates/account/login_by_code.html:22
 #: templates/account/login_by_code.html:29
 #: templates/account/password_reset.html:22
 #: templates/account/password_reset.html:29
 #: templates/account/request_login_code.html:45
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1999
 msgid "Email address"
 msgstr "འི་མེལ་གནས་སིང"
 
@@ -1495,31 +1467,24 @@ msgid "Cancel"
 msgstr "མེད་གཏོང"
 
 #: templates/account/password_change.html:5
-#: templates/account/password_change.html:12
-#: templates/account/password_change.html:93
-#: templates/account/password_reset_from_key.html:5 templates/navbar.html:149
-#: templates/navbar.html:312
+#: templates/account/password_change.html:10
+#: templates/account/password_change.html:90
+#: templates/account/password_reset_from_key.html:5
+#: templates/account/profile_base.html:36
 msgid "Change Password"
 msgstr "གསང་བ་གསང་ཚིག་བརཇེ་གནང"
 
-#: templates/account/password_change.html:33
+#: templates/account/password_change.html:30
 msgid "Current Password"
 msgstr "ད་ལྟའི་གསང་བ་གསང་ཚིག"
 
-#: templates/account/password_change.html:53
+#: templates/account/password_change.html:50
 msgid "New Password"
 msgstr "གསང་བ་གསང་ཚིག་གསར་པ"
 
-#: templates/account/password_change.html:73
+#: templates/account/password_change.html:70
 msgid "Confirm New Password"
 msgstr "གསང་བ་གསང་ཚིག་གསར་པ་གཏན་ཁ་གནང"
-
-#: templates/account/password_change.html:99
-#: templates/account/password_set.html:82
-#: templates/patientapp/redcap/redcap_wizard.html:28
-#: templates/socialaccount/connections.html:37
-msgid "Back to Dashboard"
-msgstr "དེས་བོརཊ་ལ་ལོག"
 
 #: templates/account/password_reset.html:5
 msgid "Password Reset"
@@ -1530,8 +1495,8 @@ msgid ""
 "Forgotten your password? Enter your email address below, and we'll email "
 "instructions for setting a new one."
 msgstr ""
-"གསང་བ་གསང་ཚིག་བརཇེད་སོང? འོག་ལ་ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང་ "
-"ངོས་ཀྱིས་གསར་པ་བཞག་གི་སྒོ་དོན་འི་མེལ་བསྐུར་གནང"
+"གསང་བ་གསང་ཚིག་བརཇེད་སོང? འོག་ལ་ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང་ ངོས་ཀྱིས་གསར་པ་བཞག་གི་སྒོ་དོན་"
+"འི་མེལ་བསྐུར་གནང"
 
 #: templates/account/password_reset.html:41
 msgid "Reset My Password"
@@ -1552,19 +1517,19 @@ msgstr "ཁྱོད་ཀྱི་འི་མེལ་བདག་གནང"
 
 #: templates/account/password_reset_done.html:23
 msgid ""
-"We've emailed you instructions for setting your password, if an account with"
-" that email address exists. You should receive them shortly."
+"We've emailed you instructions for setting your password, if an account with "
+"that email address exists. You should receive them shortly."
 msgstr ""
-"ངོས་ཀྱིས་ཁྱོད་ལ་གསང་བ་གསང་ཚིག་བཞག་གི་སྒོ་དོན་འི་མེལ་བསྐུར་ཞིག་ "
-"འི་མེལ་གནས་སིང་འདི་དང་བཅས་པའི་འཀའུངས་ཡོད་པའིན་ མ་གྱོགས་ཐོབ་གནང"
+"ངོས་ཀྱིས་ཁྱོད་ལ་གསང་བ་གསང་ཚིག་བཞག་གི་སྒོ་དོན་འི་མེལ་བསྐུར་ཞིག་ འི་མེལ་གནས་སིང་འདི་དང་བཅས་པའི་"
+"འཀའུངས་ཡོད་པའིན་ མ་གྱོགས་ཐོབ་གནང"
 
 #: templates/account/password_reset_done.html:29
 msgid ""
 "If you don't receive an email, please make sure you've entered the address "
 "you registered with, and check your spam folder."
 msgstr ""
-"འི་མེལ་མ་ཐོབ་པའིན་ ཁྱོད་ཀྱིས་ཐོ་སྐྱོན་བཞོས་པའི་གནས་སིང་བརིས་ཞིག་གཏན་ཁ་གནང་ "
-"དང་སྤམ་གི་གནས་ཞོག་བདག་གནང"
+"འི་མེལ་མ་ཐོབ་པའིན་ ཁྱོད་ཀྱིས་ཐོ་སྐྱོན་བཞོས་པའི་གནས་སིང་བརིས་ཞིག་གཏན་ཁ་གནང་ དང་སྤམ་གི་གནས་ཞོག་བདག་"
+"གནང"
 
 #: templates/account/password_reset_from_key.html:21
 msgid "Bad Token"
@@ -1575,8 +1540,8 @@ msgid ""
 "The password reset link was invalid, possibly because it has already been "
 "used. Please request a new password reset."
 msgstr ""
-"གསང་བ་གསང་ཚིག་བསྐྱར་གཞིའི་སྒྲོམ་འབྲེལ་མི་འཐད་ སྔོན་ལ་བལྟ་ཞིག་གནང་ "
-"གསང་བ་གསང་ཚིག་བསྐྱར་གཞི་གསར་པ་ཞུ་གནང"
+"གསང་བ་གསང་ཚིག་བསྐྱར་གཞིའི་སྒྲོམ་འབྲེལ་མི་འཐད་ སྔོན་ལ་བལྟ་ཞིག་གནང་ གསང་བ་གསང་ཚིག་བསྐྱར་གཞི་གསར་པ་"
+"ཞུ་གནང"
 
 #: templates/account/password_reset_from_key.html:30
 msgid "Request New Reset"
@@ -1587,8 +1552,8 @@ msgid ""
 "Please enter your new password twice so we can verify you typed it in "
 "correctly."
 msgstr ""
-"ཁྱོད་ཀྱི་གསང་བ་གསང་ཚིག་གསར་པ་ལན་གཉིས་བརིས་གནང་ "
-"ངོས་ཀྱིས་ཡང་དག་པ་བརིས་ཞིག་བདག་བརྟག་འབད་གི་དོན་ལ"
+"ཁྱོད་ཀྱི་གསང་བ་གསང་ཚིག་གསར་པ་ལན་གཉིས་བརིས་གནང་ ངོས་ཀྱིས་ཡང་དག་པ་བརིས་ཞིག་བདག་བརྟག་འབད་གི་"
+"དོན་ལ"
 
 #: templates/account/password_reset_from_key.html:46
 #: templates/account/password_reset_from_key.html:53
@@ -1619,8 +1584,7 @@ msgstr "གསང་བ་གསང་ཚིག་མེད་ལཇོགས་
 msgid "Your password has been set. You may go ahead and sign in now."
 msgstr "ཁྱོད་ཀྱི་གསང་བ་གསང་ཚིག་བཞག་ཞིག་ ད་ལྟ་ལོག་གིན་འབད་ཐོབ"
 
-#: templates/account/password_set.html:5
-#: templates/account/password_set.html:12
+#: templates/account/password_set.html:5 templates/account/password_set.html:12
 #: templates/account/password_set.html:76
 msgid "Set Password"
 msgstr "གསང་བ་གསང་ཚིག་བཞག་གནང"
@@ -1633,6 +1597,91 @@ msgstr "ཁྱོད་ཀྱི་འཀའུངས་གི་དོན་ལ
 #: templates/account/reauthenticate.html:84
 msgid "Confirm Password"
 msgstr "གསང་བ་གསང་ཚིག་གཏན་ཁ་གནང"
+
+#: templates/account/password_set.html:82
+#: templates/patientapp/redcap/redcap_wizard.html:28
+msgid "Back to Dashboard"
+msgstr "དེས་བོརཊ་ལ་ལོག"
+
+#: templates/account/profile.html:4 templates/account/profile_base.html:4
+#: templates/account/profile_base.html:10
+#: templates/account/profile_base.html:22 templates/navbar.html:126
+#: templates/navbar.html:246
+#, fuzzy
+#| msgid "My Portal"
+msgid "My Profile"
+msgstr "ངའི་སྒོ་མོ"
+
+#: templates/account/profile.html:10 templates/navbar.html:124
+#: templates/navbar.html:244
+#, python-format
+msgid "Welcome, %(name)s"
+msgstr ""
+
+#: templates/account/profile.html:13
+#, fuzzy
+#| msgid "Set a password for your account"
+msgid "Here is an overview of your account."
+msgstr "ཁྱོད་ཀྱི་འཀའུངས་གི་དོན་ལ་གསང་བ་གསང་ཚིག་བཞག་གནང"
+
+#: templates/account/profile.html:30
+#, fuzzy
+#| msgid "Add E-mail"
+msgid "E-mail"
+msgstr "འི་མེལ་བཚུགས"
+
+#: templates/account/profile.html:34
+#, fuzzy
+#| msgid "Remember me"
+msgid "Member since"
+msgstr "ང་དྲན་གནང"
+
+#: templates/account/profile.html:38
+#, fuzzy
+#| msgid "Login"
+msgid "Last login"
+msgstr "ལོག་གིན"
+
+#: templates/account/profile.html:42
+msgid "Role"
+msgstr ""
+
+#: templates/account/profile.html:44
+#, fuzzy
+#| msgid "Staff Entry"
+msgid "Staff"
+msgstr "ལས་བྱེད་པའི་བརིས་འཞུག"
+
+#: templates/account/profile.html:44
+msgid "User"
+msgstr ""
+
+#: templates/account/profile_base.html:16
+msgid "Profile sections"
+msgstr ""
+
+#: templates/account/profile_base.html:29
+#, fuzzy
+#| msgid "E-mail Addresses"
+msgid "E-mail Address"
+msgstr "འི་མེལ་གནས་སིང"
+
+#: templates/account/profile_base.html:43
+#: templates/socialaccount/connections.html:5
+#: templates/socialaccount/connections.html:10
+msgid "Account Connections"
+msgstr "འཀའུངས་འབྲེལ་མཐུད"
+
+#: templates/account/profile_base.html:50 templates/mfa/authenticate.html:5
+#: templates/mfa/authenticate.html:11 templates/mfa/index.html:5
+#: templates/mfa/index.html:10
+msgid "Two-Factor Authentication"
+msgstr "གཉིས་ཀྱི་བདག་བརྟག"
+
+#: templates/account/profile_base.html:57
+#: templates/usersessions/usersession_list.html:6
+msgid "Sessions"
+msgstr "གཏམ་ཐོགས"
 
 #: templates/account/reauthenticate.html:6
 #: templates/account/reauthenticate.html:11
@@ -1652,8 +1701,7 @@ msgid ""
 "For your security, please confirm your password before accessing sensitive "
 "account settings."
 msgstr ""
-"ཁྱོད་ཀྱི་བདག་པོའི་དོན་ལ་ "
-"བདག་པོའི་འཀའུངས་སྒྲིག་གཞི་འཐོན་ཐང་གནང་སྔོན་ལ་གསང་བ་གསང་ཚིག་གཏན་ཁ་གནང"
+"ཁྱོད་ཀྱི་བདག་པོའི་དོན་ལ་ བདག་པོའི་འཀའུངས་སྒྲིག་གཞི་འཐོན་ཐང་གནང་སྔོན་ལ་གསང་བ་གསང་ཚིག་གཏན་ཁ་གནང"
 
 #: templates/account/reauthenticate.html:50
 #: templates/mfa/activate_totp.html:113 templates/mfa/deactivate_totp.html:57
@@ -1665,14 +1713,12 @@ msgid "Enter your password"
 msgstr "གསང་བ་གསང་ཚིག་བརིས་གནང"
 
 #: templates/account/reauthenticate.html:96
-msgid ""
-"This verification helps protect your account from unauthorized changes."
+msgid "This verification helps protect your account from unauthorized changes."
 msgstr "བདག་བརྟག་འདི་གིས་ཁྱོད་ཀྱི་འཀའུངས་དབང་མེད་པའི་བརཇེ་བཅོས་བསྐྱབ་བཞོ"
 
 #: templates/account/request_login_code.html:15
 msgid "Enter your email address and we'll send you a secure login code"
-msgstr ""
-"ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང་ ངོས་ཀྱིས་བདག་པོའི་ལོག་གིན་ཀོཊ་བསྐུར་གནང"
+msgstr "ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང་ ངོས་ཀྱིས་བདག་པོའི་ལོག་གིན་ཀོཊ་བསྐུར་གནང"
 
 #: templates/account/request_login_code.html:56
 msgid "Enter your email address"
@@ -1702,9 +1748,7 @@ msgstr "ཐོ་འགོད་མི་ཐུབ"
 msgid ""
 "User registration is currently disabled. Please contact your administrator "
 "for access to this system."
-msgstr ""
-"བལྟ་སྤྱོད་མིའི་ཐོ་སྐྱོན་ད་ལྟ་བཀག་ཞིག་ "
-"རབ་གནས་འདིའི་འཐོན་ཐང་གི་དོན་ལ་བདག་འཚིང་ལ་འཐུལ་བ་གནང"
+msgstr "བལྟ་སྤྱོད་མིའི་ཐོ་སྐྱོན་ད་ལྟ་བཀག་ཞིག་ རབ་གནས་འདིའི་འཐོན་ཐང་གི་དོན་ལ་བདག་འཚིང་ལ་འཐུལ་བ་གནང"
 
 #: templates/account/signup.html:38
 msgid "If you already have an account, please use the login page instead."
@@ -1729,14 +1773,12 @@ msgid ""
 "finalize the signup process. Please contact us if you do not receive it "
 "within a few minutes."
 msgstr ""
-"ངོས་ཀྱིས་ཁྱོད་ལ་བདག་བརྟག་གི་དོན་ལ་འི་མེལ་བསྐུར་ཞིག་ "
-"ཐོ་སྐྱོན་གི་བྱའ་རིམ་མཇུག་འབད་གི་དོན་ལ་སྒྲོམ་འབྲེལ་འཁྲིད་གནང་ "
-"སྐར་མ་ཁ་ནང་ལ་མ་ཐོབ་པའིན་ངོས་ལ་འཐུལ་བ་གནང"
+"ངོས་ཀྱིས་ཁྱོད་ལ་བདག་བརྟག་གི་དོན་ལ་འི་མེལ་བསྐུར་ཞིག་ ཐོ་སྐྱོན་གི་བྱའ་རིམ་མཇུག་འབད་གི་དོན་ལ་སྒྲོམ་འབྲེལ་"
+"འཁྲིད་གནང་ སྐར་མ་ཁ་ནང་ལ་མ་ཐོབ་པའིན་ངོས་ལ་འཐུལ་བ་གནང"
 
 #: templates/account/verification_sent.html:38
 msgid "Check your email inbox and spam folder for the verification link."
-msgstr ""
-"བདག་བརྟག་སྒྲོམ་འབྲེལ་གི་དོན་ལ་འི་མེལ་བསྒམ་སྔིང་དང་སྤམ་གི་གནས་ཞོག་བདག་གནང"
+msgstr "བདག་བརྟག་སྒྲོམ་འབྲེལ་གི་དོན་ལ་འི་མེལ་བསྒམ་སྔིང་དང་སྤམ་གི་གནས་ཞོག་བདག་གནང"
 
 #: templates/account/verification_sent.html:46
 msgid "Manage Email Addresses"
@@ -1744,21 +1786,19 @@ msgstr "འི་མེལ་གནས་སིང་འཚིང་གནང"
 
 #: templates/account/verification_sent.html:60
 msgid "The verification link will expire after 24 hours for security reasons."
-msgstr ""
-"བདག་པོའི་རྒྱུ་མཚན་གྱིས་བདག་བརྟག་སྒྲོམ་འབྲེལ་ཅུ་ཚོད་ ༢༤ གི་རྗེས་ལ་དུས་ཚད་འདས"
+msgstr "བདག་པོའི་རྒྱུ་མཚན་གྱིས་བདག་བརྟག་སྒྲོམ་འབྲེལ་ཅུ་ཚོད་ ༢༤ གི་རྗེས་ལ་དུས་ཚད་འདས"
 
 #: templates/base.html:91
 msgid "Select Language"
 msgstr "སྐད་གཏོགས་གནང"
 
-#: templates/cotton/action_buttons.html:16
-#: templates/cotton/view_button.html:14 templates/mfa/index.html:88
+#: templates/cotton/action_buttons.html:16 templates/cotton/view_button.html:14
+#: templates/mfa/index.html:86
 #: templates/promapp/partials/questionnaire_list_table.html:15
 msgid "View"
 msgstr "བལྟ"
 
-#: templates/cotton/action_buttons.html:29
-#: templates/cotton/edit_button.html:13
+#: templates/cotton/action_buttons.html:29 templates/cotton/edit_button.html:13
 #: templates/patientapp/patient_detail.html:199
 #: templates/patientapp/patient_detail.html:277
 #: templates/patientapp/project_list.html:47
@@ -1793,7 +1833,6 @@ msgstr "དོན་ཚན་འདི་བསུབ་འབད་པ་གཏ
 #: templates/promapp/patient_questionnaire_management.html:165
 #: templates/promapp/questionnaire_item_rule_groups_list.html:107
 #: templates/promapp/questionnaire_item_rules_list.html:151
-#: venv/lib/python3.13/site-packages/django/forms/formsets.py:499
 msgid "Delete"
 msgstr "བསུབ"
 
@@ -1802,8 +1841,7 @@ msgstr "བསུབ"
 msgid "Create Translations"
 msgstr "བསྒྱུར་མེད་གསར་གནང"
 
-#: templates/cotton/action_buttons.html:87
-#: templates/cotton/save_button.html:26
+#: templates/cotton/action_buttons.html:87 templates/cotton/save_button.html:26
 #: templates/patientapp/redcap/redcap_field_mappings.html:315
 #: templates/patientapp/redcap/redcap_patient_ids.html:195
 #: templates/patientapp/redcap/redcap_patient_ids.html:360
@@ -1861,7 +1899,6 @@ msgstr[1] ""
 #: templates/promapp/partials/likert_scale_list_table.html:108
 #: templates/promapp/partials/likert_scale_list_table.html:146
 #: templates/promapp/partials/likert_scale_list_table.html:153
-#: venv/lib/python3.13/site-packages/alabaster/relations.html:9
 msgid "Previous"
 msgstr "སྔོན་མ"
 
@@ -1880,7 +1917,6 @@ msgstr "སྔོན་མ"
 #: templates/promapp/partials/likert_scale_list_table.html:120
 #: templates/promapp/partials/likert_scale_list_table.html:182
 #: templates/promapp/partials/likert_scale_list_table.html:189
-#: venv/lib/python3.13/site-packages/alabaster/relations.html:13
 msgid "Next"
 msgstr "འོག་མ"
 
@@ -1951,12 +1987,11 @@ msgid ""
 "being. Healthcare workers can view these answers to gain a better "
 "understanding about their patients health."
 msgstr ""
-"SATHI "
-"གིས་ང་གསོ་བཚུགས་ལ་རང་གི་བདེ་ཐག་དང་བདེ་སྐྱིད་སྐོར་ལ་འདྲི་ཞུ་ལན་བརིས་ཐོབ་ "
-"བདེ་ཐག་གི་བྱའ་བཀོད་བཞོས་པས་ལན་འདི་བལྟ་བར་ང་གསོ་བའི་བདེ་ཐག་ལེགས་གོ་བརད་ཐོབ་ཐུབ"
+"SATHI གིས་ང་གསོ་བཚུགས་ལ་རང་གི་བདེ་ཐག་དང་བདེ་སྐྱིད་སྐོར་ལ་འདྲི་ཞུ་ལན་བརིས་ཐོབ་ བདེ་ཐག་གི་བྱའ་བཀོད་"
+"བཞོས་པས་ལན་འདི་བལྟ་བར་ང་གསོ་བའི་བདེ་ཐག་ལེགས་གོ་བརད་ཐོབ་ཐུབ"
 
 #: templates/index.html:51 templates/index.html:282 templates/navbar.html:17
-#: templates/navbar.html:218 templates/patientapp/patient_list.html:6
+#: templates/navbar.html:158 templates/patientapp/patient_list.html:6
 #: templates/patientapp/patient_list.html:27
 #: templates/promapp/components/aggregation_metadata_card.html:72
 #: templates/promapp/components/aggregation_metadata_card.html:112
@@ -1972,8 +2007,7 @@ msgstr "ང་གསོ་བཚུགས"
 msgid ""
 "Answer questionnaires about your health and well-being using your phone or "
 "computer."
-msgstr ""
-"ཁྱོད་ཀྱི་ཁ་པར་བར་ཀམ་ཕིའུ་ཏར་བལྟ་བར་རང་གི་བདེ་ཐག་དང་བདེ་སྐྱིད་སྐོར་ལ་འདྲི་ཞུ་ལན་བརིས་གནང"
+msgstr "ཁྱོད་ཀྱི་ཁ་པར་བར་ཀམ་ཕིའུ་ཏར་བལྟ་བར་རང་གི་བདེ་ཐག་དང་བདེ་སྐྱིད་སྐོར་ལ་འདྲི་ཞུ་ལན་བརིས་གནང"
 
 #: templates/index.html:58 templates/index.html:79 templates/index.html:100
 msgid "Login to Start"
@@ -2004,14 +2038,15 @@ msgstr "འདྲི་ཞུ་ལན་བརིས"
 msgid "Answer questionnaires about your health and well-being"
 msgstr "རང་གི་བདེ་ཐག་དང་བདེ་སྐྱིད་སྐོར་ལ་འདྲི་ཞུ་ལན་བརིས"
 
-#: templates/index.html:131 templates/promapp/my_questionnaire_list.html:4
+#: templates/index.html:131 templates/navbar.html:110 templates/navbar.html:236
+#: templates/promapp/my_questionnaire_list.html:4
 #: templates/promapp/my_questionnaire_list.html:23
 #: templates/promapp/my_questionnaire_list.html:30
 msgid "My Questionnaires"
 msgstr "ངའི་འདྲི་ཞུ"
 
-#: templates/index.html:147 templates/navbar.html:113
-#: templates/navbar.html:299 templates/patientapp/patient_portal.html:5
+#: templates/index.html:147 templates/navbar.html:113 templates/navbar.html:239
+#: templates/patientapp/patient_portal.html:5
 msgid "My Portal"
 msgstr "ངའི་སྒོ་མོ"
 
@@ -2043,7 +2078,7 @@ msgstr "འདྲི་ཞུ་འཚིང་གནང"
 msgid "Create and manage electronic patient-reported outcome questionnaires"
 msgstr "གལོག་འབྲེལ་པར་ང་གསོ་བའི་འབྲས་བུའི་འདྲི་ཞུ་གསར་དང་འཚིང་གནང"
 
-#: templates/index.html:210 templates/navbar.html:74 templates/navbar.html:265
+#: templates/index.html:210 templates/navbar.html:74 templates/navbar.html:205
 msgid "Questionnaire Guidance"
 msgstr "འདྲི་ཞུ་སྒོ་དོན"
 
@@ -2060,16 +2095,16 @@ msgid ""
 "SATHI aims to improve patient care by enabling integration of electronic "
 "patient-reported outcome and experience measures in routine clinical "
 "practice. The software is released under an open source Apache 2.0 liscence "
-"to accelerate developement and adoption. SATHI is also free software and can"
-" be installed and used by any organization. Our goal is to empower patients "
+"to accelerate developement and adoption. SATHI is also free software and can "
+"be installed and used by any organization. Our goal is to empower patients "
 "to actively participate in their healthcare journey while providing "
 "healthcare providers with insights into these issues to improve the patient-"
 "provider relationship."
 msgstr ""
-"SATHI གིས་ང་གསོ་བའི་སེམས་ཞུ་ལེགས་བཞོ་གི་དམིགས་ཡུལ་ཡིན་ "
-"གལོག་འབྲེལ་པར་ང་གསོ་བའི་འབྲས་བུ/ཉམས་མྱོང་འཚད་པ་གཏང་སརོལ་བྱའ་གཞི་ནང་བསདུ་ཐོབ་གི་ཐབས་བཞོ་བར་"
-" "
-"སོཕཊ་ཻར་འདི་འགྲོ་བསྐུར་བར་ངོས་ཀྱི་དམིགས་ཡུལ་ནི་ང་གསོ་བཚུགས་ལ་བདེ་ཐག་གི་འགྲོ་ལ་འབད་སྒྲུབ་བྱེད་ཐོབ་བཞོ་བར་བདེ་ཐག་གི་བྱའ་བཀོད་བཞོས་པ་ལ་གནད་དོན་འདིའི་གོ་བརད་བཞོ་བར་ང་གསོ་བ་དང་བྱའ་བཀོད་བཞོས་པའི་འབྲེལ་བ་ལེགས་བཞོ"
+"SATHI གིས་ང་གསོ་བའི་སེམས་ཞུ་ལེགས་བཞོ་གི་དམིགས་ཡུལ་ཡིན་ གལོག་འབྲེལ་པར་ང་གསོ་བའི་འབྲས་བུ/ཉམས་མྱོང་"
+"འཚད་པ་གཏང་སརོལ་བྱའ་གཞི་ནང་བསདུ་ཐོབ་གི་ཐབས་བཞོ་བར་ སོཕཊ་ཻར་འདི་འགྲོ་བསྐུར་བར་ངོས་ཀྱི་དམིགས་ཡུལ་ནི་"
+"ང་གསོ་བཚུགས་ལ་བདེ་ཐག་གི་འགྲོ་ལ་འབད་སྒྲུབ་བྱེད་ཐོབ་བཞོ་བར་བདེ་ཐག་གི་བྱའ་བཀོད་བཞོས་པ་ལ་གནད་དོན་"
+"འདིའི་གོ་བརད་བཞོ་བར་ང་གསོ་བ་དང་བྱའ་བཀོད་བཞོས་པའི་འབྲེལ་བ་ལེགས་བཞོ"
 
 #: templates/index.html:243
 msgid "Key Features"
@@ -2089,16 +2124,13 @@ msgstr "འདྲི་ཞུ་རེ་རེའི་དོན་ལ་བས
 msgid ""
 "Native multi-lingual support and internationalization thanks to the awesome "
 "Django Project which currently supports "
-msgstr ""
-"Django འབྲེལ་ཕྲིས་གྱིས་སྐད་མང་པོ་དང་རྒྱལ་སྤྱིའི་རོགས་རམ་བཞོ་ "
-"ད་ལྟ་རོགས་རམ་བཞོ་དོན "
+msgstr "Django འབྲེལ་ཕྲིས་གྱིས་སྐད་མང་པོ་དང་རྒྱལ་སྤྱིའི་རོགས་རམ་བཞོ་ ད་ལྟ་རོགས་རམ་བཞོ་དོན "
 
 #: templates/index.html:250
 msgid ""
 "Integration of media elements like audio, video and images in the questions "
 "to enable design of modern questionnaires."
-msgstr ""
-"དྲི་བའི་ནང་ལ་སྒྲ་དང་བརྔན་དང་པར་བཅས་པའི་བར་གནས་བསདུ་བར་དེང་རབས་གྱི་འདྲི་ཞུ་བཞོ་ཐོབ་བཞོ"
+msgstr "དྲི་བའི་ནང་ལ་སྒྲ་དང་བརྔན་དང་པར་བཅས་པའི་བར་གནས་བསདུ་བར་དེང་རབས་གྱི་འདྲི་ཞུ་བཞོ་ཐོབ་བཞོ"
 
 #: templates/index.html:251
 msgid "Providers can review responses provided over a period of time."
@@ -2115,13 +2147,14 @@ msgid ""
 "same questionnaire during their healthcare journey and compare it with the "
 "current patient."
 msgstr ""
-"བདེ་ཐག་གི་འགྲོ་ལ་ང་གསོ་བ་གཞན་དང་འདྲི་ཞུ་གཅིག་ལ་བརིས་ཞིག་པའི་བསདུས་ལན་བལྟ་བར་ད་ལྟའི་ང་གསོ་བ་དང་བསདུར་འབད་ཐོབ"
+"བདེ་ཐག་གི་འགྲོ་ལ་ང་གསོ་བ་གཞན་དང་འདྲི་ཞུ་གཅིག་ལ་བརིས་ཞིག་པའི་བསདུས་ལན་བལྟ་བར་ད་ལྟའི་ང་གསོ་བ་དང་"
+"བསདུར་འབད་ཐོབ"
 
 #: templates/index.html:266
 msgid "System Statistics"
 msgstr "རབ་གནས་ཀྱི་གྲངས་ཀི་ཞིབ་འཇུགས"
 
-#: templates/index.html:299 templates/navbar.html:53 templates/navbar.html:246
+#: templates/index.html:299 templates/navbar.html:53 templates/navbar.html:186
 #: templates/patientapp/partials/patient_table.html:33
 #: templates/patientapp/partials/patient_table.html:71
 #: templates/patientapp/patient_list.html:99
@@ -2190,8 +2223,7 @@ msgstr "ཀོཊ་འདི་ཁྱོད་ཀྱི་བདག་བརྟ
 msgid "Enter the Verification Code"
 msgstr "བདག་བརྟག་ཀོཊ་བརིས་གནང"
 
-#: templates/mfa/activate_totp.html:93
-#: templates/mfa/totp/activate_form.html:91
+#: templates/mfa/activate_totp.html:93 templates/mfa/totp/activate_form.html:91
 msgid "Enter the 6-digit code from your authenticator app:"
 msgstr "ཁྱོད་ཀྱི་བདག་བརྟག་འབྲེལ་ཕྲིས་ནས་འང་གྲངས ༦ གི་ཀོཊ་བརིས་གནང:"
 
@@ -2199,23 +2231,16 @@ msgstr "ཁྱོད་ཀྱི་བདག་བརྟག་འབྲེལ་
 msgid "Verification Code"
 msgstr "བདག་བརྟག་ཀོཊ"
 
-#: templates/mfa/activate_totp.html:144 templates/mfa/index.html:36
+#: templates/mfa/activate_totp.html:144 templates/mfa/index.html:34
 #: templates/mfa/totp/activate_form.html:152
 msgid "Activate"
 msgstr "འགོར་བཞོ"
-
-#: templates/mfa/authenticate.html:5 templates/mfa/authenticate.html:11
-#: templates/mfa/index.html:5 templates/mfa/index.html:12
-#: templates/navbar.html:169 templates/navbar.html:322
-msgid "Two-Factor Authentication"
-msgstr "གཉིས་ཀྱི་བདག་བརྟག"
 
 #: templates/mfa/authenticate.html:12
 msgid ""
 "Your account is protected by two-factor authentication. Please enter an "
 "authenticator code:"
-msgstr ""
-"ཁྱོད་ཀྱི་འཀའུངས་གཉིས་ཀྱི་བདག་བརྟག་གིས་བསྐྱབ་བཞིག་ བདག་བརྟག་ཀོཊ་བརིས་གནང:"
+msgstr "ཁྱོད་ཀྱི་འཀའུངས་གཉིས་ཀྱི་བདག་བརྟག་གིས་བསྐྱབ་བཞིག་ བདག་བརྟག་ཀོཊ་བརིས་གནང:"
 
 #: templates/mfa/authenticate.html:17
 msgid "Enter Authentication Code"
@@ -2238,8 +2263,8 @@ msgid ""
 "Open your authenticator app and enter the 6-digit code. If you don't have "
 "access to your authenticator, you can use a recovery code instead."
 msgstr ""
-"ཁྱོད་ཀྱི་བདག་བརྟག་འབྲེལ་ཕྲིས་ཕྱེ་བར་འང་གྲངས ༦ གི་ཀོཊ་བརིས་གནང་ "
-"བདག་བརྟག་འཐོན་ཐང་མེད་པའིན་ བསྐྱར་གསོ་ཀོཊ་བལྟ་ཐོབ"
+"ཁྱོད་ཀྱི་བདག་བརྟག་འབྲེལ་ཕྲིས་ཕྱེ་བར་འང་གྲངས ༦ གི་ཀོཊ་བརིས་གནང་ བདག་བརྟག་འཐོན་ཐང་མེད་པའིན་ བསྐྱར་"
+"གསོ་ཀོཊ་བལྟ་ཐོབ"
 
 #: templates/mfa/deactivate_totp.html:5 templates/mfa/deactivate_totp.html:10
 #: templates/mfa/totp/deactivate_form.html:5
@@ -2262,91 +2287,89 @@ msgid ""
 "Deactivating your authenticator app will reduce the security of your "
 "account. You will only need your password to log in."
 msgstr ""
-"བདག་བརྟག་འབྲེལ་ཕྲིས་འགོར་མེད་བཞོས་པས་ཁྱོད་ཀྱི་འཀའུངས་ཀྱི་བདག་པོ་བྷམས་འགྱུར་ "
-"ལོག་གིན་འབད་གི་དོན་ལ་གསང་བ་གསང་ཚིག་གཅིག་དགོས"
+"བདག་བརྟག་འབྲེལ་ཕྲིས་འགོར་མེད་བཞོས་པས་ཁྱོད་ཀྱི་འཀའུངས་ཀྱི་བདག་པོ་བྷམས་འགྱུར་ ལོག་གིན་འབད་གི་དོན་ལ་"
+"གསང་བ་གསང་ཚིག་གཅིག་དགོས"
 
 #: templates/mfa/deactivate_totp.html:39
 #: templates/mfa/totp/deactivate_form.html:49
 msgid ""
-"Are you sure you want to deactivate your authenticator app? This action will"
-" remove two-factor authentication from your account."
+"Are you sure you want to deactivate your authenticator app? This action will "
+"remove two-factor authentication from your account."
 msgstr ""
-"ཁྱོད་ཀྱི་བདག་བརྟག་འབྲེལ་ཕྲིས་འགོར་མེད་བཞོ་གཏན་ཁ་ཡིན་ན? "
-"བྱའ་འདི་གིས་ཁྱོད་ཀྱི་འཀའུངས་ནས་གཉིས་ཀྱི་བདག་བརྟག་བསུབ་གནང"
+"ཁྱོད་ཀྱི་བདག་བརྟག་འབྲེལ་ཕྲིས་འགོར་མེད་བཞོ་གཏན་ཁ་ཡིན་ན? བྱའ་འདི་གིས་ཁྱོད་ཀྱི་འཀའུངས་ནས་གཉིས་ཀྱི་བདག་"
+"བརྟག་བསུབ་གནང"
 
 #: templates/mfa/deactivate_totp.html:69
 msgid "Yes, Deactivate"
 msgstr "ཡིན་ འགོར་མེད་བཞོ"
 
-#: templates/mfa/index.html:18
+#: templates/mfa/index.html:16
 msgid "Authenticator App"
 msgstr "བདག་བརྟག་འབྲེལ་ཕྲིས"
 
-#: templates/mfa/index.html:21
+#: templates/mfa/index.html:19
 msgid "Authentication using an authenticator app is active."
 msgstr "བདག་བརྟག་འབྲེལ་ཕྲིས་བལྟ་བར་བདག་བརྟག་འགོར་ཡོད"
 
-#: templates/mfa/index.html:27 templates/mfa/totp/deactivate_form.html:68
+#: templates/mfa/index.html:25 templates/mfa/totp/deactivate_form.html:68
 msgid "Deactivate"
 msgstr "འགོར་མེད་བཞོ"
 
-#: templates/mfa/index.html:31
+#: templates/mfa/index.html:29
 msgid "An authenticator app is not active."
 msgstr "བདག་བརྟག་འབྲེལ་ཕྲིས་འགོར་མེད"
 
-#: templates/mfa/index.html:45
+#: templates/mfa/index.html:43
 msgid "Security Keys"
 msgstr "བདག་པོའི་ལདེ་མིག"
 
-#: templates/mfa/index.html:48
+#: templates/mfa/index.html:46
 #, python-format
 msgid "You have added %(count)s security key."
 msgid_plural "You have added %(count)s security keys."
 msgstr[0] "ཁྱེད་ཀྱིས་བདེ་འཇགས་ལདེ་མིག %(count)s བཀོན་ཟིན་ཡོད།"
 msgstr[1] "ཁྱེད་ཀྱིས་བདེ་འཇགས་ལདེ་མིག %(count)s བཀོན་ཟིན་ཡོད།"
 
-#: templates/mfa/index.html:54
+#: templates/mfa/index.html:52
 msgid "Manage"
 msgstr "འཚིང་གནང"
 
-#: templates/mfa/index.html:58
+#: templates/mfa/index.html:56
 msgid "No security keys have been added."
 msgstr "བདག་པོའི་ལདེ་མིག་བཚུགས་མ་ཞིག"
 
-#: templates/mfa/index.html:63 templates/patientapp/diagnosis_form.html:73
+#: templates/mfa/index.html:61 templates/patientapp/diagnosis_form.html:73
 #: templates/patientapp/partials/treatment_type_form_modal.html:21
 #: templates/patientapp/treatment_form.html:143
 #: templates/patientapp/treatment_type_form.html:23
 msgid "Add"
 msgstr "བཚུགས"
 
-#: templates/mfa/index.html:73 templates/mfa/recovery_codes/generate.html:5
+#: templates/mfa/index.html:71 templates/mfa/recovery_codes/generate.html:5
 #: templates/mfa/recovery_codes/generate.html:11
 #: templates/mfa/recovery_codes/index.html:5
 #: templates/mfa/recovery_codes/index.html:11
 msgid "Recovery Codes"
 msgstr "བསྐྱར་གསོ་ཀོཊ"
 
-#: templates/mfa/index.html:76 templates/mfa/recovery_codes/index.html:13
+#: templates/mfa/index.html:74 templates/mfa/recovery_codes/index.html:13
 #, python-format
 msgid ""
 "There is %(unused_count)s out of %(total_count)s recovery codes available."
 msgid_plural ""
 "There are %(unused_count)s out of %(total_count)s recovery codes available."
-msgstr[0] ""
-"%(unused_count)s ནས་ བསྐྱར་གསོ་ཀོཊ %(total_count)s ནང་ བེད་ཐོགས་ཀྱི་ཡོད།"
-msgstr[1] ""
-"%(unused_count)s ནས་ བསྐྱར་གསོ་ཀོཊ %(total_count)s ནང་ བེད་ཐོགས་ཀྱི་ཡོད།"
+msgstr[0] "%(unused_count)s ནས་ བསྐྱར་གསོ་ཀོཊ %(total_count)s ནང་ བེད་ཐོགས་ཀྱི་ཡོད།"
+msgstr[1] "%(unused_count)s ནས་ བསྐྱར་གསོ་ཀོཊ %(total_count)s ནང་ བེད་ཐོགས་ཀྱི་ཡོད།"
 
-#: templates/mfa/index.html:78
+#: templates/mfa/index.html:76
 msgid "No recovery codes set up."
 msgstr "བསྐྱར་གསོ་ཀོཊ་བཞག་མ་ཞིག"
 
-#: templates/mfa/index.html:93
+#: templates/mfa/index.html:91
 msgid "Download"
 msgstr "ཕབ་ལེན"
 
-#: templates/mfa/index.html:100 templates/mfa/recovery_codes/generate.html:76
+#: templates/mfa/index.html:98 templates/mfa/recovery_codes/generate.html:76
 msgid "Generate"
 msgstr "གསར་བསྐྲུན"
 
@@ -2376,13 +2399,11 @@ msgid ""
 "sensitive account settings. Enter the 6-digit code from your authenticator "
 "app."
 msgstr ""
-"བདག་པོའི་རྒྱུ་མཚན་གྱིས་ "
-"བདག་པོའི་འཀའུངས་སྒྲིག་གཞི་འཐོན་ཐང་གནང་སྔོན་ལ་ཁྱོད་ཀྱི་ངོ་བོ་བདག་བརྟག་དགོས་ "
+"བདག་པོའི་རྒྱུ་མཚན་གྱིས་ བདག་པོའི་འཀའུངས་སྒྲིག་གཞི་འཐོན་ཐང་གནང་སྔོན་ལ་ཁྱོད་ཀྱི་ངོ་བོ་བདག་བརྟག་དགོས་ "
 "བདག་བརྟག་འབྲེལ་ཕྲིས་ནས་འང་གྲངས ༦ གི་ཀོཊ་བརིས་གནང"
 
 #: templates/mfa/recovery_codes/generate.html:12
-msgid ""
-"You are about to generate a new set of recovery codes for your account."
+msgid "You are about to generate a new set of recovery codes for your account."
 msgstr "ཁྱོད་ཀྱི་འཀའུངས་གི་དོན་ལ་བསྐྱར་གསོ་ཀོཊ་གསར་པ་གསར་བསྐྲུན་གནང"
 
 #: templates/mfa/recovery_codes/generate.html:17
@@ -2404,11 +2425,11 @@ msgstr "གཏན་ཁ་ཡིན་ན?"
 
 #: templates/mfa/recovery_codes/generate.html:54
 msgid ""
-"Generating new recovery codes will replace all existing codes. Make sure you"
-" have saved your current codes if needed."
+"Generating new recovery codes will replace all existing codes. Make sure you "
+"have saved your current codes if needed."
 msgstr ""
-"བསྐྱར་གསོ་ཀོཊ་གསར་པ་གསར་བསྐྲུན་གིས་ཡོད་པའི་ཀོཊ་ཐམས་ཅད་བརཇེ་གནང་ "
-"དགོས་པའིན་ད་ལྟའི་ཀོཊ་བཞག་ཞིག་གཏན་ཁ་གནང"
+"བསྐྱར་གསོ་ཀོཊ་གསར་པ་གསར་བསྐྲུན་གིས་ཡོད་པའི་ཀོཊ་ཐམས་ཅད་བརཇེ་གནང་ དགོས་པའིན་ད་ལྟའི་ཀོཊ་བཞག་ཞིག་"
+"གཏན་ཁ་གནང"
 
 #: templates/mfa/recovery_codes/generate.html:95
 msgid "What happens next?"
@@ -2444,8 +2465,8 @@ msgid ""
 "Store these recovery codes in a safe place. Each code can only be used once "
 "to access your account if you lose your authenticator device."
 msgstr ""
-"བསྐྱར་གསོ་ཀོཊ་འདི་བདག་པོའི་ས་གནས་ལ་བཞག་གནང་ ཀོཊ་རེ་རེ་ལན་གཅིག་བལྟ་ཐོབ་ "
-"བདག་བརྟག་གི་འབྲེལ་ཁམས་ལག་པའིན་འཀའུངས་འཐོན་ཐང་གི་དོན་ལ་བལྟ་ཐོབ"
+"བསྐྱར་གསོ་ཀོཊ་འདི་བདག་པོའི་ས་གནས་ལ་བཞག་གནང་ ཀོཊ་རེ་རེ་ལན་གཅིག་བལྟ་ཐོབ་ བདག་བརྟག་གི་འབྲེལ་ཁམས་"
+"ལག་པའིན་འཀའུངས་འཐོན་ཐང་གི་དོན་ལ་བལྟ་ཐོབ"
 
 #: templates/mfa/recovery_codes/index.html:45
 msgid "Unused codes"
@@ -2485,8 +2506,7 @@ msgid ""
 "below with your authenticator app. Then, input the verification code "
 "generated by the app below."
 msgstr ""
-"གཉིས་ཀྱི་བདག་བརྟག་གིས་འཀའུངས་བསྐྱབ་གི་དོན་ལ་ "
-"བདག་བརྟག་འབྲེལ་ཕྲིས་བལྟ་བར་འོག་གི་ QR ཀོཊ་སྐན་གནང་ "
+"གཉིས་ཀྱི་བདག་བརྟག་གིས་འཀའུངས་བསྐྱབ་གི་དོན་ལ་ བདག་བརྟག་འབྲེལ་ཕྲིས་བལྟ་བར་འོག་གི་ QR ཀོཊ་སྐན་གནང་ "
 "དེ་ནས་འབྲེལ་ཕྲིས་ཀྱིས་གསར་བསྐྲུན་བཞོས་པའི་བདག་བརྟག་ཀོཊ་བརིས་གནང"
 
 #: templates/mfa/totp/activate_form.html:17
@@ -2518,8 +2538,7 @@ msgstr "ཀོཊ་སྐན་མི་ཐོབ?"
 msgid ""
 "You can store this secret and use it to reinstall your authenticator app at "
 "a later time."
-msgstr ""
-"གསང་བ་འདི་བཞག་བར་རྗེས་ལ་བདག་བརྟག་འབྲེལ་ཕྲིས་བསྐྱར་བཞག་གི་དོན་ལ་བལྟ་ཐོབ"
+msgstr "གསང་བ་འདི་བཞག་བར་རྗེས་ལ་བདག་བརྟག་འབྲེལ་ཕྲིས་བསྐྱར་བཞག་གི་དོན་ལ་བལྟ་ཐོབ"
 
 #: templates/mfa/totp/activate_form.html:74
 msgid "Authenticator secret"
@@ -2527,10 +2546,9 @@ msgstr "བདག་བརྟག་གསང་བ"
 
 #: templates/mfa/totp/activate_form.html:81
 msgid ""
-"Enter this code manually in your authenticator app if you cannot scan the QR"
-" code."
-msgstr ""
-"QR ཀོཊ་སྐན་མི་ཐོབ་པའིན་ བདག་བརྟག་འབྲེལ་ཕྲིས་ནང་ཀོཊ་འདི་ལག་ཐབས་བརིས་གནང"
+"Enter this code manually in your authenticator app if you cannot scan the QR "
+"code."
+msgstr "QR ཀོཊ་སྐན་མི་ཐོབ་པའིན་ བདག་བརྟག་འབྲེལ་ཕྲིས་ནང་ཀོཊ་འདི་ལག་ཐབས་བརིས་གནང"
 
 #: templates/mfa/totp/activate_form.html:89
 msgid "Enter Verification Code"
@@ -2542,11 +2560,11 @@ msgstr "བདག་པོའི་སལོབ"
 
 #: templates/mfa/totp/activate_form.html:138
 msgid ""
-"Keep your authenticator app secure and backed up. If you lose access to your"
-" device, you can use recovery codes to regain access to your account."
+"Keep your authenticator app secure and backed up. If you lose access to your "
+"device, you can use recovery codes to regain access to your account."
 msgstr ""
-"བདག་བརྟག་འབྲེལ་ཕྲིས་བདག་པོ་དང་བསྐྱར་བཞག་བར་བཞག་གནང་ "
-"འབྲེལ་ཁམས་འཐོན་ཐང་ལག་པའིན་ བསྐྱར་གསོ་ཀོཊ་བལྟ་བར་འཀའུངས་འཐོན་ཐང་བསྐྱར་ཐོབ"
+"བདག་བརྟག་འབྲེལ་ཕྲིས་བདག་པོ་དང་བསྐྱར་བཞག་བར་བཞག་གནང་ འབྲེལ་ཁམས་འཐོན་ཐང་ལག་པའིན་ བསྐྱར་གསོ་ཀོཊ་"
+"བལྟ་བར་འཀའུངས་འཐོན་ཐང་བསྐྱར་ཐོབ"
 
 #: templates/mfa/totp/deactivate_form.html:12
 msgid ""
@@ -2570,8 +2588,7 @@ msgstr "བྲའུསར་ཡིད་བྲལ་སྒྲིག་གཞི
 msgid ""
 "If you choose to trust this browser, you will not be asked for a "
 "verification code the next time you sign in."
-msgstr ""
-"བྲའུསར་འདི་ཡིད་བྲལ་གནང་པའིན་ འོག་ལོག་གིན་འབད་སྐབས་བདག་བརྟག་ཀོཊ་འདྲི་མི་ཞུ"
+msgstr "བྲའུསར་འདི་ཡིད་བྲལ་གནང་པའིན་ འོག་ལོག་གིན་འབད་སྐབས་བདག་བརྟག་ཀོཊ་འདྲི་མི་ཞུ"
 
 #: templates/mfa/trust.html:60
 #, python-format
@@ -2592,30 +2609,30 @@ msgid ""
 "authentication for future logins. Only trust devices you own and use "
 "regularly."
 msgstr ""
-"བྲའུསར་འདི་ཡིད་བྲལ་གིས་འབྲེལ་ཁམས་དྲན་གནང་བར་མ་འོངས་གི་ལོག་གིན་གཉིས་ཀྱི་བདག་བརྟག་བཀག་གནང་"
-" ཁྱོད་ཀྱི་དང་གཏང་སརོལ་བལྟ་པའི་འབྲེལ་ཁམས་གཅིག་ཡིད་བྲལ་གནང"
+"བྲའུསར་འདི་ཡིད་བྲལ་གིས་འབྲེལ་ཁམས་དྲན་གནང་བར་མ་འོངས་གི་ལོག་གིན་གཉིས་ཀྱི་བདག་བརྟག་བཀག་གནང་ ཁྱོད་ཀྱི་"
+"དང་གཏང་སརོལ་བལྟ་པའི་འབྲེལ་ཁམས་གཅིག་ཡིད་བྲལ་གནང"
 
-#: templates/navbar.html:15 templates/navbar.html:216
+#: templates/navbar.html:15 templates/navbar.html:156
 msgid "Home"
 msgstr "ཁྱིམ"
 
-#: templates/navbar.html:18 templates/navbar.html:219
+#: templates/navbar.html:18 templates/navbar.html:159
 #: templates/patientapp/patient_list.html:37
 msgid "Schedule Calendar"
 msgstr "དུས་ཚོད་ཕྱག་ལེབ"
 
-#: templates/navbar.html:20 templates/navbar.html:221
+#: templates/navbar.html:20 templates/navbar.html:161
 #: templates/promapp/global_schedule_calendar.html:98
 #: templates/promapp/schedule_statistics.html:5
 #: templates/promapp/schedule_statistics.html:11
 msgid "Statistics"
 msgstr "གྲངས་འཛིན"
 
-#: templates/navbar.html:26 templates/navbar.html:226
+#: templates/navbar.html:26 templates/navbar.html:166
 msgid "Instruments"
 msgstr "འབྲི་ཁམས"
 
-#: templates/navbar.html:35 templates/navbar.html:229
+#: templates/navbar.html:35 templates/navbar.html:169
 #: templates/patientapp/patient_list.html:46
 #: templates/promapp/questionnaire_create.html:6
 #: templates/promapp/questionnaire_create.html:215
@@ -2623,14 +2640,14 @@ msgstr "འབྲི་ཁམས"
 msgid "Create Questionnaire"
 msgstr "འདྲི་ཞུ་གསར་གནང"
 
-#: templates/navbar.html:39 templates/navbar.html:232
+#: templates/navbar.html:39 templates/navbar.html:172
 #: templates/promapp/construct_scale_list.html:5
 #: templates/promapp/construct_scale_list.html:12
 #: templates/promapp/questionnaire_guidance.html:580
 msgid "Construct Scales"
 msgstr "གཞི་བརཇོད་ཀྱི་འཚད་པ"
 
-#: templates/navbar.html:44 templates/navbar.html:237
+#: templates/navbar.html:44 templates/navbar.html:177
 msgid "Composite Construct Scales"
 msgstr "བསདུས་གཞི་བརཇོད་ཀྱི་འཚད་པ"
 
@@ -2641,37 +2658,37 @@ msgstr "བསདུས་གཞི་བརཇོད་ཀྱི་འཚད་
 msgid "Items (Questions)"
 msgstr "དོན་ཚན (དྲི་བ)"
 
-#: templates/navbar.html:57 templates/navbar.html:250
+#: templates/navbar.html:57 templates/navbar.html:190
 #: templates/promapp/likert_scale_list.html:5
 #: templates/promapp/likert_scale_list.html:12
 msgid "Likert Scales"
 msgstr "ལིཀརྟ་འཚད་པ"
 
-#: templates/navbar.html:62 templates/navbar.html:255
+#: templates/navbar.html:62 templates/navbar.html:195
 #: templates/promapp/range_scale_list.html:5
 #: templates/promapp/range_scale_list.html:12
 msgid "Range Scales"
 msgstr "རེནཇ་འཚད་པ"
 
-#: templates/navbar.html:71 templates/navbar.html:263
+#: templates/navbar.html:71 templates/navbar.html:203
 msgid "Help & Guidance"
 msgstr "རོགས་རམ & སྒོ་དོན"
 
-#: templates/navbar.html:82 templates/navbar.html:272
+#: templates/navbar.html:82 templates/navbar.html:212
 msgid "Manage Questionnaire"
 msgstr "འདྲི་ཞུ་འཚིང་གནང"
 
-#: templates/navbar.html:86 templates/navbar.html:275
+#: templates/navbar.html:86 templates/navbar.html:215
 msgid "Assign Questionnaire to Patient"
 msgstr "ང་གསོ་བ་ལ་འདྲི་ཞུ་གཏོགས་གནང"
 
-#: templates/navbar.html:92 templates/navbar.html:281
+#: templates/navbar.html:92 templates/navbar.html:221
 #: templates/promapp/questionnaire_export_list.html:5
 #: templates/promapp/questionnaire_export_list.html:12
 msgid "Export Questionnaire Responses"
 msgstr "འདྲི་ཞུའི་ལན་ཕྱིར་བཚོན"
 
-#: templates/navbar.html:102 templates/navbar.html:288
+#: templates/navbar.html:102 templates/navbar.html:228
 #: templates/patientapp/patient_detail.html:232
 #: templates/patientapp/project_list.html:5
 #: templates/patientapp/project_list.html:10
@@ -2679,51 +2696,27 @@ msgstr "འདྲི་ཞུའི་ལན་ཕྱིར་བཚོན"
 msgid "Projects"
 msgstr "ལས་གཞི"
 
-#: templates/navbar.html:103 templates/navbar.html:289
+#: templates/navbar.html:103 templates/navbar.html:229
 msgid "Admin"
 msgstr "འཚིང་གནང་པ"
 
-#: templates/navbar.html:106 templates/navbar.html:292
+#: templates/navbar.html:106 templates/navbar.html:232
 msgid "Documentation"
 msgstr "ཡིག་ཚགས"
 
-#: templates/navbar.html:110 templates/navbar.html:296
-#: templates/patientapp/partials/patient_portal_plots.html:141
-msgid "Complete a Questionnaire"
-msgstr "འདྲི་ཞུ་ཞིག་བསྒྲུབས"
+#: templates/navbar.html:130 templates/navbar.html:250
+msgid "Logout"
+msgstr ""
 
-#: templates/navbar.html:137 templates/navbar.html:307
-msgid "Account Settings"
-msgstr "འཀའུངས་སྒྲིག་གཞི"
-
-#: templates/navbar.html:143 templates/navbar.html:309
-msgid "Change Email"
-msgstr "འི་མེལ་བརཇེ་གནང"
-
-#: templates/navbar.html:155 templates/navbar.html:315
-#: templates/socialaccount/connections.html:5
-#: templates/socialaccount/connections.html:12
-msgid "Account Connections"
-msgstr "འཀའུངས་འབྲེལ་མཐུད"
-
-#: templates/navbar.html:163 templates/navbar.html:320
-msgid "Security"
-msgstr "བདག་པོ"
-
-#: templates/navbar.html:175 templates/navbar.html:325
-#: templates/usersessions/usersession_list.html:6
-msgid "Sessions"
-msgstr "གཏམ་ཐོགས"
-
-#: templates/navbar.html:194 templates/navbar.html:340
+#: templates/navbar.html:134 templates/navbar.html:254
 msgid "Login"
 msgstr "ལོག་གིན"
 
-#: templates/navbar.html:204
+#: templates/navbar.html:144
 msgid "Open main menu"
 msgstr "གཏསོ་བོའི་མེནུ་ཕྱེ་གནང"
 
-#: templates/navbar.html:242
+#: templates/navbar.html:182
 msgid "Items"
 msgstr "དོན་ཚན"
 
@@ -2733,14 +2726,12 @@ msgstr "ནད་བརྟག་བསུབ་གནང"
 
 #: templates/patientapp/diagnosis_confirm_delete.html:20
 msgid ""
-"Are you sure you want to delete this diagnosis? This action cannot be "
-"undone."
+"Are you sure you want to delete this diagnosis? This action cannot be undone."
 msgstr "ནད་བརྟག་འདི་བསུབ་གཏན་ཁ་ཡིན་ན? བྱའ་འདི་བསྐྱར་མི་ཐོབ"
 
 #: templates/patientapp/diagnosis_form.html:62
 msgid ""
-"Opens in a new tab. After adding, refresh this page to see the new "
-"diagnosis."
+"Opens in a new tab. After adding, refresh this page to see the new diagnosis."
 msgstr "ཏེབ་གསར་པ་ནང་ཕྱེ་གནང་ བཚུགས་རྗེས་ནད་གསར་པ་མཐོང་གི་དོན་ལ་ཕྱག་གསར་གནང"
 
 #: templates/patientapp/diagnosis_form.html:73
@@ -2761,11 +2752,11 @@ msgstr "ནད་བརྟག་རིགས་གསར་པ་བཚུགས
 
 #: templates/patientapp/diagnosislist_form.html:14
 msgid ""
-"Add a new diagnosis type to the system. This will be available for selection"
-" when adding patient diagnoses."
+"Add a new diagnosis type to the system. This will be available for selection "
+"when adding patient diagnoses."
 msgstr ""
-"རབ་གནས་ལ་ནད་བརྟག་རིགས་གསར་པ་བཚུགས་གནང་ "
-"ང་གསོ་བའི་ནད་བརྟག་བཚུགས་སྐབས་གཏོགས་གི་དོན་ལ་ཡོད་གནང"
+"རབ་གནས་ལ་ནད་བརྟག་རིགས་གསར་པ་བཚུགས་གནང་ ང་གསོ་བའི་ནད་བརྟག་བཚུགས་སྐབས་གཏོགས་གི་དོན་ལ་ཡོད་"
+"གནང"
 
 #: templates/patientapp/diagnosislist_form.html:32
 msgid "Add Diagnosis Type"
@@ -2885,8 +2876,8 @@ msgid ""
 "You haven't responded to the selected items yet, or try selecting different "
 "items to view your response trends."
 msgstr ""
-"ཁྱོད་ཀྱིས་གཏོགས་ཞིག་པའི་དོན་ཚན་ལ་ད་ལྟ་ལན་བརིས་མ་ཞིག་ "
-"ལན་གི་འགྲོ་རིམ་བལྟ་གི་དོན་ལ་དོན་ཚན་གཞན་གཏོགས་གནང"
+"ཁྱོད་ཀྱིས་གཏོགས་ཞིག་པའི་དོན་ཚན་ལ་ད་ལྟ་ལན་བརིས་མ་ཞིག་ ལན་གི་འགྲོ་རིམ་བལྟ་གི་དོན་ལ་དོན་ཚན་གཞན་"
+"གཏོགས་གནང"
 
 #: templates/patientapp/partials/patient_portal_plots.html:132
 msgid "No response data yet"
@@ -2897,6 +2888,10 @@ msgid ""
 "Complete some questionnaires to see your response trends and patterns over "
 "time."
 msgstr "ལན་གི་འགྲོ་རིམ་དང་རིས་སུ་བལྟ་གི་དོན་ལ་འདྲི་ཞུ་འག་མཐུད་གནང"
+
+#: templates/patientapp/partials/patient_portal_plots.html:141
+msgid "Complete a Questionnaire"
+msgstr "འདྲི་ཞུ་ཞིག་བསྒྲུབས"
 
 #: templates/patientapp/partials/patient_table.html:27
 #: templates/promapp/components/filters_section.html:287
@@ -3363,8 +3358,8 @@ msgstr "བདག་པོའི་གཞི་གཏམ"
 #: templates/patientapp/patient_project_confirm_delete.html:72
 #, fuzzy
 #| msgid ""
-#| "Are you sure you want to delete this treatment type? This action cannot be "
-#| "undone."
+#| "Are you sure you want to delete this treatment type? This action cannot "
+#| "be undone."
 msgid ""
 "This action will remove the patient from the project. This action cannot be "
 "undone."
@@ -3406,8 +3401,7 @@ msgstr "སྨན་པ་ད་དུང་སྒྲུང་གཞི་ནང
 msgid ""
 "After creating the project, you will be redirected to assign it to the "
 "patient."
-msgstr ""
-"སྒྲུང་གཞི་བཟོས་རྗེས་, སྨན་པ་ལ་གཏོགས་དགོས་པའི་ཐད་དུ་བསྐུར་འགྲོ་རྒྱུ་ཡིན།"
+msgstr "སྒྲུང་གཞི་བཟོས་རྗེས་, སྨན་པ་ལ་གཏོགས་དགོས་པའི་ཐད་དུ་བསྐུར་འགྲོ་རྒྱུ་ཡིན།"
 
 #: templates/patientapp/project_form.html:34
 #, fuzzy
@@ -3616,8 +3610,8 @@ msgstr "ང་གསོ་བའི་འདྲི་ཞུ་གི་དོན
 #: templates/patientapp/redcap/redcap_dashboard.html:171
 msgid ""
 "Map REDCap study IDs to SATHI patients and match questionnaire submissions "
-"to REDCap events/instances. This step requires form mappings to be completed"
-" first."
+"to REDCap events/instances. This step requires form mappings to be completed "
+"first."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_dashboard.html:177
@@ -3706,8 +3700,7 @@ msgstr "ཀོཊ་ཕབ་ལེན"
 
 #: templates/patientapp/redcap/redcap_export.html:55
 msgid ""
-"No form mappings configured yet. Please set up form and field mappings "
-"first."
+"No form mappings configured yet. Please set up form and field mappings first."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:63
@@ -3775,8 +3768,8 @@ msgstr "གཏོགས་ཞིག"
 
 #: templates/patientapp/redcap/redcap_export.html:112
 msgid ""
-"No patients with a REDCap study ID mapping found. Please assign study IDs on"
-" the Patient IDs page first."
+"No patients with a REDCap study ID mapping found. Please assign study IDs on "
+"the Patient IDs page first."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:116
@@ -3791,8 +3784,8 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:130
 msgid ""
-"Download a CSV file formatted for REDCap import. You will upload it manually"
-" in REDCap."
+"Download a CSV file formatted for REDCap import. You will upload it manually "
+"in REDCap."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_export.html:142
@@ -4031,7 +4024,8 @@ msgstr "MFA སྒྲིག་གཞི་ལ་ལོག"
 #, python-format
 msgid ""
 "\n"
-"          You are about to delete the mapping between <strong>%(form_name)s</strong> and <strong>%(questionnaire_name)s</strong>.\n"
+"          You are about to delete the mapping between <strong>%(form_name)s</"
+"strong> and <strong>%(questionnaire_name)s</strong>.\n"
 "        "
 msgstr ""
 
@@ -4084,8 +4078,8 @@ msgstr ""
 #: templates/patientapp/redcap/redcap_form_mapping_form.html:48
 msgid ""
 "When a form is part of an event, repeating, or in a repeating event, the "
-"system cannot automatically determine which questionnaire submission maps to"
-" which REDCap instance. Setting this field allows the system to compare the "
+"system cannot automatically determine which questionnaire submission maps to "
+"which REDCap instance. Setting this field allows the system to compare the "
 "questionnaire submission date against an existing date already recorded in "
 "REDCap (e.g. a visit date in another form) and suggest the closest match "
 "automatically. This is optional — you can still assign matches manually."
@@ -4159,8 +4153,8 @@ msgstr "འདྲི་ཞུའི་ལན་ཕྱིར་བཚོན"
 
 #: templates/patientapp/redcap/redcap_form_mappings.html:36
 msgid ""
-"REDCap metadata has not been fetched yet. Go back and click 'Fetch Metadata'"
-" to load forms and fields from REDCap before adding mappings."
+"REDCap metadata has not been fetched yet. Go back and click 'Fetch Metadata' "
+"to load forms and fields from REDCap before adding mappings."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_form_mappings.html:52
@@ -4209,8 +4203,8 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_form_mappings.html:124
 msgid ""
-"No field mappings configured. Data export will not include any questionnaire"
-" responses."
+"No field mappings configured. Data export will not include any questionnaire "
+"responses."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_form_mappings.html:126
@@ -4279,7 +4273,8 @@ msgstr "དེས་བོརཊ་ལ་ལོག"
 #, python-format
 msgid ""
 "\n"
-"          You are about to delete the configuration for <strong>%(url)s</strong>.\n"
+"          You are about to delete the configuration for <strong>%(url)s</"
+"strong>.\n"
 "        "
 msgstr ""
 
@@ -4347,7 +4342,9 @@ msgstr "འགྲོ་བསྐུར་ཚས་གྲངས"
 #, python-format
 msgid ""
 "\n"
-"          You are about to clear <strong>%(count)s</strong> saved submission match(es) for patient <strong>%(patient_name)s</strong> (ID: %(patient_id)s).\n"
+"          You are about to clear <strong>%(count)s</strong> saved submission "
+"match(es) for patient <strong>%(patient_name)s</strong> (ID: "
+"%(patient_id)s).\n"
 "        "
 msgstr ""
 
@@ -4453,8 +4450,8 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_match_submissions.html:98
 msgid ""
-"Auto-suggestions unavailable. You may enter instance numbers manually or use"
-" sequential assignment."
+"Auto-suggestions unavailable. You may enter instance numbers manually or use "
+"sequential assignment."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_match_submissions.html:105
@@ -4572,7 +4569,8 @@ msgstr ""
 #, python-format
 msgid ""
 "\n"
-"          You are about to clear the REDCap study ID mapping for patient <strong>%(patient_name)s</strong> (ID: %(patient_id)s).\n"
+"          You are about to clear the REDCap study ID mapping for patient "
+"<strong>%(patient_name)s</strong> (ID: %(patient_id)s).\n"
 "        "
 msgstr ""
 
@@ -4652,9 +4650,9 @@ msgstr "འགྲོ་བསྐུར་ཚས་གྲངས"
 #: templates/patientapp/redcap/redcap_patient_ids.html:71
 msgid ""
 "Shows how many questionnaire submissions are linked to REDCap instances. 'X "
-"of Y matched' means X submissions are linked to specific REDCap "
-"events/instances out of Y total submissions. Click 'Match Submissions' to "
-"link remaining submissions."
+"of Y matched' means X submissions are linked to specific REDCap events/"
+"instances out of Y total submissions. Click 'Match Submissions' to link "
+"remaining submissions."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_patient_ids.html:79
@@ -4810,8 +4808,8 @@ msgstr ""
 
 #: templates/patientapp/redcap/redcap_patient_ids.html:391
 msgid ""
-"The following auto-matched patient IDs will be saved to the database. Please"
-" review before confirming."
+"The following auto-matched patient IDs will be saved to the database. Please "
+"review before confirming."
 msgstr ""
 
 #: templates/patientapp/redcap/redcap_patient_ids.html:413
@@ -4910,7 +4908,6 @@ msgstr ""
 
 #: templates/patientapp/redcap/wizard/step1_result.html:64
 #: templates/patientapp/redcap/wizard/step1_result.html:65
-#: venv/lib/python3.13/site-packages/django/forms/widgets.py:915
 #, fuzzy
 #| msgid "Years"
 msgid "Yes"
@@ -4918,7 +4915,6 @@ msgstr "ལོ"
 
 #: templates/patientapp/redcap/wizard/step1_result.html:64
 #: templates/patientapp/redcap/wizard/step1_result.html:65
-#: venv/lib/python3.13/site-packages/django/forms/widgets.py:916
 #, fuzzy
 #| msgid "None"
 msgid "No"
@@ -5005,15 +5001,14 @@ msgstr ""
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:162
 msgid ""
 "The system uses this existing REDCap date field to automatically suggest "
-"which questionnaire submission maps to which event or instance, by comparing"
-" dates. Optional — you can still assign matches manually."
+"which questionnaire submission maps to which event or instance, by comparing "
+"dates. Optional — you can still assign matches manually."
 msgstr ""
 
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:75
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:168
 msgid ""
-"May belong to a different form — resolved automatically from REDCap "
-"metadata."
+"May belong to a different form — resolved automatically from REDCap metadata."
 msgstr ""
 
 #: templates/patientapp/redcap/wizard/step3_form_mapping.html:90
@@ -5044,8 +5039,7 @@ msgstr "བཅོས་ཐབས་བསུབ་གནང"
 
 #: templates/patientapp/treatment_confirm_delete.html:26
 msgid ""
-"Are you sure you want to delete this treatment? This action cannot be "
-"undone."
+"Are you sure you want to delete this treatment? This action cannot be undone."
 msgstr "བཅོས་ཐབས་འདི་བསུབ་གཏན་ཁ་ཡིན་ན? བྱའ་འདི་བསྐྱར་མི་ཐོབ"
 
 #: templates/patientapp/treatment_form.html:64
@@ -5221,11 +5215,11 @@ msgstr "སལོབ"
 #: templates/promapp/components/aggregation_metadata_card.html:89
 msgid ""
 "Try selecting 'Date of Registration' as the start date reference, or adjust "
-"the population filters to include more patients with the selected start date"
-" type."
+"the population filters to include more patients with the selected start date "
+"type."
 msgstr ""
-"འགོ་བརཚམས་ཚེས་གི་ཚེས་རིགས་'ཐོ་སྐྱོན་གི་ཚེས' གཏོགས་བལྟ་གནང་ "
-"བར་མི་འབོར་སཞིང་བརཇེ་བར་ང་གསོ་བ་གཞན་བཚུགས་གནང"
+"འགོ་བརཚམས་ཚེས་གི་ཚེས་རིགས་'ཐོ་སྐྱོན་གི་ཚེས' གཏོགས་བལྟ་གནང་ བར་མི་འབོར་སཞིང་བརཇེ་བར་ང་གསོ་བ་གཞན་"
+"བཚུགས་གནང"
 
 #: templates/promapp/components/aggregation_metadata_card.html:116
 msgid "With Data"
@@ -5240,20 +5234,17 @@ msgid ""
 "Try extending the time range, adjusting the submission date filter, or "
 "selecting a different questionnaire to include more responses in the "
 "aggregation."
-msgstr ""
-"དུས་ཚོད་རེནཇ་བརཊང་གནང་ "
-"བར་བསདུས་ནང་ལན་གཞན་བཚུགས་གི་དོན་ལ་འདྲི་ཞུ་གཞན་གཏོགས་གནང"
+msgstr "དུས་ཚོད་རེནཇ་བརཊང་གནང་ བར་བསདུས་ནང་ལན་གཞན་བཚུགས་གི་དོན་ལ་འདྲི་ཞུ་གཞན་གཏོགས་གནང"
 
 #: templates/promapp/components/aggregation_metadata_card.html:139
 #, fuzzy
 #| msgid ""
-#| "Individual results are shown with aggregated data from similar patients for "
-#| "comparison"
+#| "Individual results are shown with aggregated data from similar patients "
+#| "for comparison"
 msgid ""
 "Individual results are shown with aggregated data from similar patients for "
 "comparison. Detailed statistics will appear as plots load."
-msgstr ""
-"བསདུར་གི་དོན་ལ་ང་གསོ་བ་འདྲ་མཐུན་གི་བསདུས་གཞི་རྟེན་དང་བཅས་པའི་འབྲས་བུ་བསྟན"
+msgstr "བསདུར་གི་དོན་ལ་ང་གསོ་བ་འདྲ་མཐུན་གི་བསདུས་གཞི་རྟེན་དང་བཅས་པའི་འབྲས་བུ་བསྟན"
 
 #: templates/promapp/components/aggregation_metadata_card.html:152
 #: templates/promapp/components/aggregation_metadata_card.html:157
@@ -5281,12 +5272,10 @@ msgstr " རི་མོ་སྟེང་ལ་ཐིག་ཐིག་དང�
 msgid ""
 "Individual results are shown with aggregated data from similar patients for "
 "comparison"
-msgstr ""
-"བསདུར་གི་དོན་ལ་ང་གསོ་བ་འདྲ་མཐུན་གི་བསདུས་གཞི་རྟེན་དང་བཅས་པའི་འབྲས་བུ་བསྟན"
+msgstr "བསདུར་གི་དོན་ལ་ང་གསོ་བ་འདྲ་མཐུན་གི་བསདུས་གཞི་རྟེན་དང་བཅས་པའི་འབྲས་བུ་བསྟན"
 
 #: templates/promapp/components/aggregation_metadata_card.html:200
 #: templates/promapp/questionnaire_response.html:608
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2613
 msgid "Time"
 msgstr "དུས་ཚོད"
 
@@ -5453,8 +5442,7 @@ msgstr "གཞི་བརཇོད་གཞན་གི་འགྲོ་འབ
 msgid ""
 "Other construct scores show all construct scores which are not part of the "
 "topline results."
-msgstr ""
-"གཞི་བརཇོད་གཞན་གི་འགྲོ་འབྲས་ཀྱིས་གཏསོ་བོའི་འབྲས་བུ་མིན་པའི་གཞི་བརཇོད་འགྲོ་འབྲས་ཐམས་ཅད་བསྟན"
+msgstr "གཞི་བརཇོད་གཞན་གི་འགྲོ་འབྲས་ཀྱིས་གཏསོ་བོའི་འབྲས་བུ་མིན་པའི་གཞི་བརཇོད་འགྲོ་འབྲས་ཐམས་ཅད་བསྟན"
 
 #: templates/promapp/components/construct_scores_section.html:130
 msgid "No construct scores available."
@@ -5625,8 +5613,7 @@ msgstr "འགྲོ་འབྲས་ཐིག:"
 msgid ""
 "Scores are represented as a line plot joining the scores at each time point "
 "for a given patient."
-msgstr ""
-"ང་གསོ་བ་གཅིག་གི་དུས་ཚོད་ཐིག་རེ་རེ་ལ་འགྲོ་འབྲས་མཐུད་པའི་ཐིག་རི་མོ་གིས་བསྟན"
+msgstr "ང་གསོ་བ་གཅིག་གི་དུས་ཚོད་ཐིག་རེ་རེ་ལ་འགྲོ་འབྲས་མཐུད་པའི་ཐིག་རི་མོ་གིས་བསྟན"
 
 #: templates/promapp/components/help_card.html:78
 msgid "Points:"
@@ -5635,11 +5622,11 @@ msgstr "ཐིག:"
 #: templates/promapp/components/help_card.html:78
 msgid ""
 "Black solid circles representing the actual scores for each time point. You "
-"can hover over the point to see the actual score value at that specific time"
-" point along with the date on which the response was provided."
+"can hover over the point to see the actual score value at that specific time "
+"point along with the date on which the response was provided."
 msgstr ""
-"དུས་ཚོད་ཐིག་རེ་རེ་གི་དངོས་འགྲོ་འབྲས་བསྟན་པའི་ནག་པོ་གོར་གོར་ "
-"ཐིག་སྟེང་ལ་འགྲོ་འབྲས་དང་ལན་བྲིས་པའི་ཚེས་བལྟ་ཐོབ"
+"དུས་ཚོད་ཐིག་རེ་རེ་གི་དངོས་འགྲོ་འབྲས་བསྟན་པའི་ནག་པོ་གོར་གོར་ ཐིག་སྟེང་ལ་འགྲོ་འབྲས་དང་ལན་བྲིས་པའི་ཚེས་"
+"བལྟ་ཐོབ"
 
 #: templates/promapp/components/help_card.html:84
 msgid "Threshold Score Line:"
@@ -5652,10 +5639,8 @@ msgid ""
 "others, scores below the threshold indicate improvement (e.g., symptom "
 "severity). This is represented as a straight line in the plot."
 msgstr ""
-"གསོ་བའི་དོན་དམ་བར་ཁྱམས་ཡིན་ "
-"གཞི་བརཇོད་འགའི་བར་ཁྱམས་སྟེང་གི་འགྲོ་འབྲས་ཀྱིས་ཡག་པོ་བསྟན་ "
-"གཞན་གི་བར་ཁྱམས་འོག་གི་འགྲོ་འབྲས་ཀྱིས་ཡག་པོ་བསྟན་ "
-"རི་མོ་ནང་ཐིག་དྲང་པོ་གིས་བསྟན"
+"གསོ་བའི་དོན་དམ་བར་ཁྱམས་ཡིན་ གཞི་བརཇོད་འགའི་བར་ཁྱམས་སྟེང་གི་འགྲོ་འབྲས་ཀྱིས་ཡག་པོ་བསྟན་ གཞན་གི་བར་"
+"ཁྱམས་འོག་གི་འགྲོ་འབྲས་ཀྱིས་ཡག་པོ་བསྟན་ རི་མོ་ནང་ཐིག་དྲང་པོ་གིས་བསྟན"
 
 #: templates/promapp/components/help_card.html:90
 msgid "Normative Score Line:"
@@ -5663,13 +5648,12 @@ msgstr "གཏང་སརོལ་འགྲོ་འབྲས་ཐིག:"
 
 #: templates/promapp/components/help_card.html:90
 msgid ""
-"This represents the population mean score for the construct. For example, in"
-" the EORTC QLQ C30, the normative score for Global Health Status is 61.3, "
-"and for the CX24 Symptom Experience, it is 22.1."
+"This represents the population mean score for the construct. For example, in "
+"the EORTC QLQ C30, the normative score for Global Health Status is 61.3, and "
+"for the CX24 Symptom Experience, it is 22.1."
 msgstr ""
-"གཞི་བརཇོད་གི་མི་འབོར་བར་མ་འགྲོ་འབྲས་བསྟན་ དཔེར་ན་ EORTC QLQ C30 ནང་Global "
-"Health Status གི་གཏང་སརོལ་འགྲོ་འབྲས་ 61.3 ཡིན་ དང་ CX24 Symptom Experience "
-"གི་དོན་ལ་ 22.1 ཡིན"
+"གཞི་བརཇོད་གི་མི་འབོར་བར་མ་འགྲོ་འབྲས་བསྟན་ དཔེར་ན་ EORTC QLQ C30 ནང་Global Health "
+"Status གི་གཏང་སརོལ་འགྲོ་འབྲས་ 61.3 ཡིན་ དང་ CX24 Symptom Experience གི་དོན་ལ་ 22.1 ཡིན"
 
 #: templates/promapp/components/help_card.html:96
 msgid "Normative score standard deviation bands:"
@@ -5689,8 +5673,8 @@ msgid ""
 "Dashed gray lines representing scores from other similar patients in the "
 "system used to generate the aggregated line plot. These are patient "
 "responses for the same construct and have been calculated to ensure that "
-"time intervals match. For example data of all patients who have responded at"
-" three months from their start of treamtent will be aggregated together "
+"time intervals match. For example data of all patients who have responded at "
+"three months from their start of treamtent will be aggregated together "
 "irrespective of the actual start dates. You can select the type of date to "
 "limit the aggregation further in the filters section above. Doing this will "
 "ensure that data of patients who have that particular date type available "
@@ -5699,10 +5683,9 @@ msgid ""
 "adjuvant radiotherapy and data of other patients will be excluded from "
 "calculation of the aggregated line plot."
 msgstr ""
-"རབ་གནས་ནང་ང་གསོ་བ་འདྲ་མཐུན་གི་འགྲོ་འབྲས་བསྟན་པའི་སྐྱ་ཐིག་ཐིག་ "
-"བསདུས་ཐིག་རི་མོ་གསར་བསྐྲུན་གི་དོན་ལ་བལྟ་ཞིག་ "
-"ང་གསོ་བ་གཅིག་གི་གཞི་བརཇོད་གི་དོན་ལ་ལན་ཡིན་དང་དུས་ཚོད་བར་ཐག་མཐུན་པའི་དོན་ལ་རཚིས་ཞིག་"
-" སཞིང་བྱའ་རིམ་ནང་བསདུས་བར་ཁྱམས་གི་དོན་ལ་ཚེས་རིགས་གཏོགས་ཐོབ"
+"རབ་གནས་ནང་ང་གསོ་བ་འདྲ་མཐུན་གི་འགྲོ་འབྲས་བསྟན་པའི་སྐྱ་ཐིག་ཐིག་ བསདུས་ཐིག་རི་མོ་གསར་བསྐྲུན་གི་དོན་ལ་"
+"བལྟ་ཞིག་ ང་གསོ་བ་གཅིག་གི་གཞི་བརཇོད་གི་དོན་ལ་ལན་ཡིན་དང་དུས་ཚོད་བར་ཐག་མཐུན་པའི་དོན་ལ་རཚིས་ཞིག་ "
+"སཞིང་བྱའ་རིམ་ནང་བསདུས་བར་ཁྱམས་གི་དོན་ལ་ཚེས་རིགས་གཏོགས་ཐོབ"
 
 #: templates/promapp/components/help_card.html:109
 msgid "Error bars:"
@@ -5717,9 +5700,8 @@ msgid ""
 "calculated after you select the corresponding option in the filter section "
 "above."
 msgstr ""
-"བསདུས་འགྲོ་འབྲས་མཐ་ལ་སྐྱ་བར་ཀྱིས་ནོར་བར་བསྟན་ ནོར་བར་འདི་གཏང་སརོལ་བར་ཐག་བར་ "
-"IQR བར་ 95%% ཡིད་བརལ་བར་ཐག་བསྟན་ཐོབ་ "
-"སཞིང་བྱའ་རིམ་ནང་གཏོགས་མཐུན་གི་བྱའ་གཏོགས་རྗེས་རཚིས་གནང"
+"བསདུས་འགྲོ་འབྲས་མཐ་ལ་སྐྱ་བར་ཀྱིས་ནོར་བར་བསྟན་ ནོར་བར་འདི་གཏང་སརོལ་བར་ཐག་བར་ IQR བར་ 95%% "
+"ཡིད་བརལ་བར་ཐག་བསྟན་ཐོབ་ སཞིང་བྱའ་རིམ་ནང་གཏོགས་མཐུན་གི་བྱའ་གཏོགས་རྗེས་རཚིས་གནང"
 
 #: templates/promapp/components/help_card.html:115
 msgid "Treatment and diagnosis date indicators:"
@@ -5730,7 +5712,8 @@ msgid ""
 "Dashed vertical lines indicating important medical events if selected by "
 "clicking the checkboxes in the patient information section below."
 msgstr ""
-"འོག་གི་ང་གསོ་བའི་གནས་ཚུལ་བྱའ་རིམ་ནང་བརྟག་གཏོགས་གིས་གཏོགས་ཞིག་པའིན་གསོ་བའི་ཁྱད་གནས་དོན་དམ་བསྟན་པའི་ཐིག་ཐིག"
+"འོག་གི་ང་གསོ་བའི་གནས་ཚུལ་བྱའ་རིམ་ནང་བརྟག་གཏོགས་གིས་གཏོགས་ཞིག་པའིན་གསོ་བའི་ཁྱད་གནས་དོན་དམ་བསྟན་"
+"པའི་ཐིག་ཐིག"
 
 #: templates/promapp/components/help_card.html:122
 msgid "Status Indicators:"
@@ -5774,8 +5757,8 @@ msgid ""
 "outcomes. The color of this line changes based on the type of date being "
 "selected."
 msgstr ""
-"ཡག་པོའི་ཕྱོགས: བར་མ་ལ་ཉེ་པོའི་འགྲོ་འབྲས་ཀྱིས་འབྲས་བུ་ཡག་པོ་བསྟན་ "
-"ཐིག་འདིའི་ཚོན་ནི་གཏོགས་ཞིག་པའི་ཚེས་རིགས་གིས་བརཇེ"
+"ཡག་པོའི་ཕྱོགས: བར་མ་ལ་ཉེ་པོའི་འགྲོ་འབྲས་ཀྱིས་འབྲས་བུ་ཡག་པོ་བསྟན་ ཐིག་འདིའི་ཚོན་ནི་གཏོགས་ཞིག་པའི་ཚེས་"
+"རིགས་གིས་བརཇེ"
 
 #: templates/promapp/components/help_card.html:154
 msgid "Format:"
@@ -6076,8 +6059,6 @@ msgstr "ཡིན"
 #: templates/promapp/components/other_constructs_vertical_tabs.html:296
 #: templates/promapp/components/topline_vertical_tabs.html:287
 #: templates/promapp/components/topline_vertical_tabs.html:296
-#: venv/lib/python3.13/site-packages/django/db/models/base.py:1666
-#: venv/lib/python3.13/site-packages/django/forms/models.py:933
 msgid "and"
 msgstr "དང"
 
@@ -6198,11 +6179,11 @@ msgstr "དྲི་བ་འདི་འི་ཨོ་ཌི་ཧོ་བས
 #: templates/promapp/components/topline_vertical_tabs.html:10
 msgid ""
 "Topline results show all construct scores which require attention as they "
-"have significantly worsened than before or they are worse than the threshold"
-" or normative score values."
+"have significantly worsened than before or they are worse than the threshold "
+"or normative score values."
 msgstr ""
-"གཏསོ་བོའི་འབྲས་བུ་ཀྱིས་སེམས་དགོས་པའི་གཞི་བརཇོད་འགྲོ་འབྲས་ཐམས་ཅད་བསྟན་ "
-"འདི་ཀྱིས་སྔོན་ལས་དམན་སོང་བར་བར་ཁྱམས་བར་གཏང་སརོལ་འགྲོ་འབྲས་ལས་དམན་པོ་ཡིན"
+"གཏསོ་བོའི་འབྲས་བུ་ཀྱིས་སེམས་དགོས་པའི་གཞི་བརཇོད་འགྲོ་འབྲས་ཐམས་ཅད་བསྟན་ འདི་ཀྱིས་སྔོན་ལས་དམན་སོང་བར་"
+"བར་ཁྱམས་བར་གཏང་སརོལ་འགྲོ་འབྲས་ལས་དམན་པོ་ཡིན"
 
 #: templates/promapp/components/topline_results_section.html:54
 msgid "Clinical Significance:"
@@ -6273,11 +6254,11 @@ msgstr "ལན་དགོས་པའི་མཞད་བར་དོན་ཚ
 
 #: templates/promapp/construct_equation_form.html:46
 msgid ""
-"The minimum number of items that must be answered to calculate the score for"
-" this construct scale. Set to 0 if there is no minimum requirement."
+"The minimum number of items that must be answered to calculate the score for "
+"this construct scale. Set to 0 if there is no minimum requirement."
 msgstr ""
-"གཞི་བརཇོད་འཚད་པ་འདིའི་འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་ལན་དགོས་པའི་མཞད་བར་དོན་ཚན་གྲངས་"
-" མཞད་བར་བར་ཁྱམས་མེད་པའིན་ 0 བཞག་གནང"
+"གཞི་བརཇོད་འཚད་པ་འདིའི་འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་ལན་དགོས་པའི་མཞད་བར་དོན་ཚན་གྲངས་ མཞད་བར་བར་"
+"ཁྱམས་མེད་པའིན་ 0 བཞག་གནང"
 
 #: templates/promapp/construct_equation_form.html:53
 msgid "Scale Equation"
@@ -6294,8 +6275,8 @@ msgid ""
 "There are no items in this scale that can be used in equations. Please add "
 "items to the scale before creating an equation."
 msgstr ""
-"འཚད་པ་འདི་ནང་རཚིས་བརཇོད་ནང་བལྟ་ཐོབ་པའི་དོན་ཚན་མེད་ "
-"རཚིས་བརཇོད་གསར་གནང་སྔོན་ལ་འཚད་པ་ནང་དོན་ཚན་བཚུགས་གནང"
+"འཚད་པ་འདི་ནང་རཚིས་བརཇོད་ནང་བལྟ་ཐོབ་པའི་དོན་ཚན་མེད་ རཚིས་བརཇོད་གསར་གནང་སྔོན་ལ་འཚད་པ་ནང་དོན་"
+"ཚན་བཚུགས་གནང"
 
 #: templates/promapp/construct_equation_form.html:89
 msgid "Add items to the scale first"
@@ -6380,8 +6361,7 @@ msgid ""
 "Multiple conditions with elif: if condition1 then value1 elif condition2 "
 "then value2 else value3"
 msgstr ""
-"རྐྱེན་མང་པོ elif དང: if རྐྱེནཡ then གརིན་ཐགཡ elif རྐྱེནར then གརིན་ཐགར else "
-"གརིན་ཐགལ"
+"རྐྱེན་མང་པོ elif དང: if རྐྱེནཡ then གརིན་ཐགཡ elif རྐྱེནར then གརིན་ཐགར else གརིན་ཐགལ"
 
 #: templates/promapp/construct_equation_form.html:146
 msgid "Comparisons: >, <, >=, <=, ==, !="
@@ -6508,10 +6488,9 @@ msgstr "དོན་ཚན་བཚུགས་ཐབས:"
 
 #: templates/promapp/construct_equation_form.html:304
 msgid ""
-"Click on any item below to add it to your equation, or drag and drop it into"
-" the equation text area."
-msgstr ""
-"འོག་གི་དོན་ཚན་ལ་མཞེས་ནས་རཚིས་བརཇོད་ནང་བཚུགས་བར་རཚིས་བརཇོད་ཡིགེ་ས་ནང་འདྲེན་བཞག་གནང"
+"Click on any item below to add it to your equation, or drag and drop it into "
+"the equation text area."
+msgstr "འོག་གི་དོན་ཚན་ལ་མཞེས་ནས་རཚིས་བརཇོད་ནང་བཚུགས་བར་རཚིས་བརཇོད་ཡིགེ་ས་ནང་འདྲེན་བཞག་གནང"
 
 #: templates/promapp/construct_equation_form.html:314
 msgid "Click to add to equation or drag and drop"
@@ -6639,9 +6618,7 @@ msgstr "གཞི་བརཇོད་འཚད་པ་གཅིག་བར་
 msgid ""
 "Select one or more construct scales. Use the search box to find scales "
 "quickly."
-msgstr ""
-"གཞི་བརཇོད་འཚད་པ་གཅིག་བར་མང་པོ་གཏོགས་གནང་ "
-"བཚོལ་ས་བལྟ་ནས་མགྱོགས་པར་འཚད་པ་འཚོལ་ཐོབ"
+msgstr "གཞི་བརཇོད་འཚད་པ་གཅིག་བར་མང་པོ་གཏོགས་གནང་ བཚོལ་ས་བལྟ་ནས་མགྱོགས་པར་འཚད་པ་འཚོལ་ཐོབ"
 
 #: templates/promapp/item_create.html:147
 #: templates/promapp/item_update.html:149
@@ -6657,12 +6634,12 @@ msgstr "བསདུས་དོན་ཚན་ ID"
 #: templates/promapp/item_create.html:158
 #: templates/promapp/item_update.html:160
 msgid ""
-"This id is used to indicate the question when the answers are exported. Only"
-" lowercase letters, numbers, and underscores allowed. No spaces or special "
+"This id is used to indicate the question when the answers are exported. Only "
+"lowercase letters, numbers, and underscores allowed. No spaces or special "
 "characters."
 msgstr ""
-"ID འདི་ལན་ཕྱིར་བཚུགས་དུས་དྲི་བ་བརད་གི་དོན་ལ་བལྟ་ "
-"ཡིགེ་ཅུང་གྲངས་འོག་ཐིག་བཚུགས་ཐོབ་ བར་ཐག་བར་དམིགས་ཡིགེ་བལྟ་མི་ཐོབ"
+"ID འདི་ལན་ཕྱིར་བཚུགས་དུས་དྲི་བ་བརད་གི་དོན་ལ་བལྟ་ ཡིགེ་ཅུང་གྲངས་འོག་ཐིག་བཚུགས་ཐོབ་ བར་ཐག་བར་"
+"དམིགས་ཡིགེ་བལྟ་མི་ཐོབ"
 
 #: templates/promapp/item_create.html:162
 msgid "Item Name (Question Text)"
@@ -6677,8 +6654,7 @@ msgstr "དོན་ཚན་མིང་བརིས་གནང"
 msgid ""
 "Enter the text of the Question for example In the past week how often did "
 "you have nausea"
-msgstr ""
-"དྲི་བའི་ཡིགེ་བརིས་གནང་དཔེར་ན་ བདུན་ཕྲག་སྔོན་མ་ནང་འཁརུ་གི་ཚད་གྲངས་རེ་བྱུང"
+msgstr "དྲི་བའི་ཡིགེ་བརིས་གནང་དཔེར་ན་ བདུན་ཕྲག་སྔོན་མ་ནང་འཁརུ་གི་ཚད་གྲངས་རེ་བྱུང"
 
 #: templates/promapp/item_create.html:171
 msgid "Item Media (Media file attached to the question)"
@@ -6696,8 +6672,8 @@ msgstr "བར་དྲི་བའི་ཡིགེ་ལས་སྒྲ་ག
 
 #: templates/promapp/item_create.html:186
 msgid ""
-"Preview the generated audio below. You can upload it manually or generate it"
-" after creating the item."
+"Preview the generated audio below. You can upload it manually or generate it "
+"after creating the item."
 msgstr "འོག་ལ་གསར་པའི་སྒྲ་སྔོན་བལྟ་ ལག་ཕྱིར་བཇུག་བར་དོན་ཚན་གསར་རྗེས་གསར་ཐོབ"
 
 #: templates/promapp/item_create.html:190
@@ -6713,9 +6689,7 @@ msgstr "སྒྲ་སྔོན་བལྟ:"
 msgid ""
 "Tip: Create the item first, then use the translation form to generate and "
 "save audio for each language."
-msgstr ""
-"སལོབ: "
-"སྔོན་ལ་དོན་ཚན་གསར་གནང་དེ་ནས་བསྒྱུར་ཕོརམ་བལྟ་ནས་སྐད་རེ་རེའི་སྒྲ་གསར་བཞག་ཐོབ"
+msgstr "སལོབ: སྔོན་ལ་དོན་ཚན་གསར་གནང་དེ་ནས་བསྒྱུར་ཕོརམ་བལྟ་ནས་སྐད་རེ་རེའི་སྒྲ་གསར་བཞག་ཐོབ"
 
 #: templates/promapp/item_create.html:210
 #: templates/promapp/item_update.html:254
@@ -6724,8 +6698,7 @@ msgstr "འགྲོ་འབྲས་གི་དོན་ལ་དགོས"
 
 #: templates/promapp/item_create.html:216
 #: templates/promapp/item_update.html:260
-msgid ""
-"Check this if the item must be answered for construct score calculation"
+msgid "Check this if the item must be answered for construct score calculation"
 msgstr "གཞི་བརཇོད་འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་དོན་ཚན་ལན་དགོས་པའིན་བརྟག་གནང"
 
 #: templates/promapp/item_create.html:221
@@ -6778,9 +6751,8 @@ msgid ""
 "be a Null when missing. This is usually the correct practice so do not set "
 "the value unless the scoring document specifies this explicitly."
 msgstr ""
-"དོན་ཚན་ལན་མ་བྲིས་དུས་བཞག་གི་གརིན་ཐག་ གྲངས་ 2 བར་ཕིལྟ་བར་ཡིན་ སྟོང་བཞག་པའིན་ "
-"Null ཡིན་ "
-"འདི་གཏང་སརོལ་ཡག་པོ་ཡིན་འགྲོ་འབྲས་ཡིག་ཚ་ནང་གསལ་བཞག་མེད་པའིན་བཞག་མ་གནང"
+"དོན་ཚན་ལན་མ་བྲིས་དུས་བཞག་གི་གརིན་ཐག་ གྲངས་ 2 བར་ཕིལྟ་བར་ཡིན་ སྟོང་བཞག་པའིན་ Null ཡིན་ འདི་"
+"གཏང་སརོལ་ཡག་པོ་ཡིན་འགྲོ་འབྲས་ཡིག་ཚ་ནང་གསལ་བཞག་མེད་པའིན་བཞག་མ་གནང"
 
 #: templates/promapp/item_create.html:289
 #: templates/promapp/item_update.html:322
@@ -6877,8 +6849,7 @@ msgstr "གསར་གི..."
 msgid ""
 "Audio preview ready! Save the item to use this audio, or upload a different "
 "file."
-msgstr ""
-"སྒྲ་སྔོན་བལྟ་གརེད! སྒྲ་འདི་བལྟ་གི་དོན་ལ་དོན་ཚན་བཞག་གནང་བར་གཞི་གཞན་བཇུག་གནང"
+msgstr "སྒྲ་སྔོན་བལྟ་གརེད! སྒྲ་འདི་བལྟ་གི་དོན་ལ་དོན་ཚན་བཞག་གནང་བར་གཞི་གཞན་བཇུག་གནང"
 
 #: templates/promapp/item_create.html:430
 #: templates/promapp/item_translation_form.html:402
@@ -7065,8 +7036,8 @@ msgid ""
 "Check this box and click 'Save Translation' to permanently delete the "
 "current media file. The file will not be deleted until you save the form."
 msgstr ""
-"ས་འདི་བརྟག་གནང་དེ་ནས་ 'བསྒྱུར་བཞག' མཞེས་ནས་ད་ལྟའི་བརྔན་གཞི་རྟག་པར་བསལ་ "
-"ཕོརམ་བཞག་སྔོན་ལ་གཞི་བསལ་མི་གནང"
+"ས་འདི་བརྟག་གནང་དེ་ནས་ 'བསྒྱུར་བཞག' མཞེས་ནས་ད་ལྟའི་བརྔན་གཞི་རྟག་པར་བསལ་ ཕོརམ་བཞག་སྔོན་ལ་གཞི་"
+"བསལ་མི་གནང"
 
 #: templates/promapp/item_translation_form.html:197
 msgid "Generate Audio from Text"
@@ -7151,8 +7122,8 @@ msgstr "སྒྲ་གསར་སྔོན་ལ་མིང་ས་ནང་
 
 #: templates/promapp/item_translation_form.html:397
 msgid ""
-"Audio generated successfully! Listen to the preview and click Save to add it"
-" to the media field."
+"Audio generated successfully! Listen to the preview and click Save to add it "
+"to the media field."
 msgstr "སྒྲ་གསར་ཚང་ཞིག! སྔོན་བལྟ་མཉན་ནས་བརྔན་ས་ནང་བཚུགས་གི་དོན་ལ་བཞག་མཞེས་གནང"
 
 #: templates/promapp/item_translation_form.html:405
@@ -7236,9 +7207,7 @@ msgstr "ད་ལྟའི་བརྔན་གཞི་བསལ་གནང"
 msgid ""
 "Check this box to remove the current media file. This is useful if the "
 "current file has validation issues."
-msgstr ""
-"ད་ལྟའི་བརྔན་གཞི་བསལ་གི་དོན་ལ་ས་འདི་བརྟག་གནང་ "
-"གཞི་ལ་འོས་བརྟག་གནད་ཡོད་པའིན་ཕན་ཐོགས་ཡིན"
+msgstr "ད་ལྟའི་བརྔན་གཞི་བསལ་གི་དོན་ལ་ས་འདི་བརྟག་གནང་ གཞི་ལ་འོས་བརྟག་གནད་ཡོད་པའིན་ཕན་ཐོགས་ཡིན"
 
 #: templates/promapp/item_update.html:206
 msgid "Upload an image, video, or audio file to display with this item"
@@ -7272,8 +7241,6 @@ msgstr "སྒྲ་བཞག་ཚང་ཞིག!"
 
 #: templates/promapp/likert_option_row.html:17
 #: templates/promapp/questionnaire_item_rules_list.html:115
-#: venv/lib/python3.13/site-packages/django/forms/formsets.py:484
-#: venv/lib/python3.13/site-packages/django/forms/formsets.py:491
 msgid "Order"
 msgstr "གོ་རིམ"
 
@@ -7282,7 +7249,6 @@ msgid "Value"
 msgstr "གརིན་ཐག"
 
 #: templates/promapp/likert_option_row.html:36
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2525
 msgid "Text"
 msgstr "ཡིགེ"
 
@@ -7425,13 +7391,12 @@ msgstr "ནམ་ཡང་མེད"
 msgid ""
 "You have answered this questionnaire partially %(saved_ago)s ago. Click the "
 "orange \"Resume answering\" button to continue from where you left off. If "
-"you wish to discard your previous answers and start new then click the green"
-" \"Answer New Questionnaire\" button."
+"you wish to discard your previous answers and start new then click the green "
+"\"Answer New Questionnaire\" button."
 msgstr ""
-"ཁྱེད་ཀྱིས་ %(saved_ago)s མདུན་དུ་འདྲི་ཞུ་འདིའི་ལན་མཚམས་ལྷག་པ་གནང་ཡོད། "
-"གནོན་པའི་ལོག་ཁར་མུ་མཐུད་བྱེད་ཕྱིར་\"Resume answering\" གནོན་སྒམ་གནོན་གནང་། "
-"སྔོན་པའི་ལན་ཚོ་སུད་ཏེ་གསར་པ་ནས་འགོ་འཛུགས་བྱེད་ཕྱིར་\"Answer New "
-"Questionnaire\" གནོན་སྒམ་གནོན་གནང་།"
+"ཁྱེད་ཀྱིས་ %(saved_ago)s མདུན་དུ་འདྲི་ཞུ་འདིའི་ལན་མཚམས་ལྷག་པ་གནང་ཡོད། གནོན་པའི་ལོག་ཁར་མུ་མཐུད་"
+"བྱེད་ཕྱིར་\"Resume answering\" གནོན་སྒམ་གནོན་གནང་། སྔོན་པའི་ལན་ཚོ་སུད་ཏེ་གསར་པ་ནས་འགོ་འཛུགས་"
+"བྱེད་ཕྱིར་\"Answer New Questionnaire\" གནོན་སྒམ་གནོན་གནང་།"
 
 #: templates/promapp/my_questionnaire_list.html:101
 msgid "You can answer this questionnaire again in:"
@@ -7456,8 +7421,7 @@ msgid ""
 "Discard your saved answers and start a new attempt? You will be taken to a "
 "fresh questionnaire."
 msgstr ""
-"ཁྱེད་ཀྱིས་ཉར་ཟིན་ལན་ཚོ་སུད་ཏེ་གསར་པ་ཞིག་འགོ་འཛུགས་གནང་གམ? "
-"ཁྱེད་རང་གསར་པ་འདྲི་ཞུ་གཞིར་བཏང་འགྲོ།"
+"ཁྱེད་ཀྱིས་ཉར་ཟིན་ལན་ཚོ་སུད་ཏེ་གསར་པ་ཞིག་འགོ་འཛུགས་གནང་གམ? ཁྱེད་རང་གསར་པ་འདྲི་ཞུ་གཞིར་བཏང་འགྲོ།"
 
 #: templates/promapp/my_questionnaire_list.html:119
 #, fuzzy
@@ -7599,7 +7563,6 @@ msgid "Media files:"
 msgstr "བརྔན་གཞི:"
 
 #: templates/promapp/partials/item_list_table.html:124
-#: venv/lib/python3.13/site-packages/django/db/models/fields/files.py:423
 msgid "Image"
 msgstr "པར"
 
@@ -7698,8 +7661,8 @@ msgstr "འདྲི་ཞུ་དུས་ཐོ་བཞག"
 
 #: templates/promapp/patient_questionnaire_management.html:89
 msgid ""
-"No questionnaires assigned to this patient yet. Please assign questionnaires"
-" first."
+"No questionnaires assigned to this patient yet. Please assign questionnaires "
+"first."
 msgstr "ང་གསོ་བ་ལ་འདྲི་ཞུ་བཚུགས་མེད་ སྔོན་ལ་འདྲི་ཞུ་བཚུགས་གནང"
 
 #: templates/promapp/patient_questionnaire_management.html:97
@@ -7770,11 +7733,8 @@ msgstr "ང་གསོ་བ་ཐམས་ཅད་ཕྱིར"
 #| "Select a patient to export their responses to this questionnaire. Each "
 #| "patient may have multiple submissions."
 msgid ""
-"Select a project to export questionnaire responses for its assigned "
-"patients."
-msgstr ""
-"འདྲི་ཞུ་འདི་ལ་ལན་ཕྱིར་གི་དོན་ལ་ང་གསོ་བ་གཏོགས་གནང་ "
-"ང་གསོ་བ་རེ་རེ་ལ་ལན་མང་པོ་ཡོད་ཐོབ"
+"Select a project to export questionnaire responses for its assigned patients."
+msgstr "འདྲི་ཞུ་འདི་ལ་ལན་ཕྱིར་གི་དོན་ལ་ང་གསོ་བ་གཏོགས་གནང་ ང་གསོ་བ་རེ་རེ་ལ་ལན་མང་པོ་ཡོད་ཐོབ"
 
 #: templates/promapp/project_export_list.html:20
 #, fuzzy
@@ -7810,8 +7770,7 @@ msgstr "ལན་ཡོད་པའི་འདྲི་ཞུ་མེད"
 
 #: templates/promapp/project_export_list.html:116
 #, fuzzy
-#| msgid ""
-#| "Create and manage electronic patient-reported outcome questionnaires"
+#| msgid "Create and manage electronic patient-reported outcome questionnaires"
 msgid ""
 "Projects will appear here once patients assigned to them complete "
 "questionnaires."
@@ -8092,9 +8051,7 @@ msgstr "ཡོད་པའི་དོན་ཚན (དྲི་བ)"
 msgid ""
 "Each item is shown once. Items belonging to multiple construct scales show "
 "all their constructs."
-msgstr ""
-"དོན་ཚན་རེ་རེ་སྐབས་གཅིག་བསྟན་ "
-"གཞི་བརཇོད་འཚད་པ་མང་པོ་ལ་ཡོད་པའིན་གཞི་བརཇོད་ཐམས་ཅད་བསྟན"
+msgstr "དོན་ཚན་རེ་རེ་སྐབས་གཅིག་བསྟན་ གཞི་བརཇོད་འཚད་པ་མང་པོ་ལ་ཡོད་པའིན་གཞི་བརཇོད་ཐམས་ཅད་བསྟན"
 
 #: templates/promapp/questionnaire_create.html:145
 #: templates/promapp/questionnaire_detail.html:109
@@ -8168,9 +8125,7 @@ msgstr "འདྲི་ཞུ་འདི་ནང་དོན་ཚན་བཚ
 msgid ""
 "Select a questionnaire to export responses. You will then be able to select "
 "which patients' responses to export."
-msgstr ""
-"ལན་ཕྱིར་གི་དོན་ལ་འདྲི་ཞུ་གཏོགས་གནང་ "
-"དེ་ནས་ང་གསོ་བའི་ལན་ཕྱིར་གི་དོན་ལ་གཏོགས་ཐོབ"
+msgstr "ལན་ཕྱིར་གི་དོན་ལ་འདྲི་ཞུ་གཏོགས་གནང་ དེ་ནས་ང་གསོ་བའི་ལན་ཕྱིར་གི་དོན་ལ་གཏོགས་ཐོབ"
 
 #: templates/promapp/questionnaire_export_list.html:34
 #: templates/promapp/questionnaire_export_patient_list.html:31
@@ -8221,9 +8176,7 @@ msgstr "འདྲི་ཞུ་ལ་ལོག"
 msgid ""
 "Select a patient to export their responses to this questionnaire. Each "
 "patient may have multiple submissions."
-msgstr ""
-"འདྲི་ཞུ་འདི་ལ་ལན་ཕྱིར་གི་དོན་ལ་ང་གསོ་བ་གཏོགས་གནང་ "
-"ང་གསོ་བ་རེ་རེ་ལ་ལན་མང་པོ་ཡོད་ཐོབ"
+msgstr "འདྲི་ཞུ་འདི་ལ་ལན་ཕྱིར་གི་དོན་ལ་ང་གསོ་བ་གཏོགས་གནང་ ང་གསོ་བ་རེ་རེ་ལ་ལན་མང་པོ་ཡོད་ཐོབ"
 
 #: templates/promapp/questionnaire_export_patient_list.html:115
 msgid "Export"
@@ -8256,8 +8209,8 @@ msgid ""
 "the correct order. Follow this workflow to ensure your questionnaire is "
 "properly configured."
 msgstr ""
-"འདྲི་ཞུ་གསར་གི་དོན་ལ་གྲེད་བཞི་གོ་རིམ་བཞིན་ཚང་དགོས་པའི་ཡིགེ་བྱའ་རིམ་བཞི་ཡོད་ "
-"འདྲི་ཞུ་ཡག་པོ་བཞག་གི་དོན་ལ་བྱའ་རིམ་འདི་རདེས་གནང"
+"འདྲི་ཞུ་གསར་གི་དོན་ལ་གྲེད་བཞི་གོ་རིམ་བཞིན་ཚང་དགོས་པའི་ཡིགེ་བྱའ་རིམ་བཞི་ཡོད་ འདྲི་ཞུ་ཡག་པོ་བཞག་གི་དོན་"
+"ལ་བྱའ་རིམ་འདི་རདེས་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:33
 msgid "Create Construct"
@@ -8345,33 +8298,30 @@ msgstr "འཚད་མི་ཐོབ་པའི་ཁྱད་ཅོས་ག
 
 #: templates/promapp/questionnaire_guidance.html:187
 msgid ""
-"Latent traits are traits that cannot be measured directly and hence need the"
-" use of patient reported outcome measures. These are subjective in nature "
-"and purpose of patient reported outcome measures is to obtain a "
-"'quantitative' value for these latent traits such that they can be "
-"'measured' like another objective outcome. This measures can then be "
-"compared and used for response assessment."
+"Latent traits are traits that cannot be measured directly and hence need the "
+"use of patient reported outcome measures. These are subjective in nature and "
+"purpose of patient reported outcome measures is to obtain a 'quantitative' "
+"value for these latent traits such that they can be 'measured' like another "
+"objective outcome. This measures can then be compared and used for response "
+"assessment."
 msgstr ""
-"སབེད་པའི་ཁྱད་ཅོས་ནི་ཐད་ཀར་འཚད་མི་ཐོབ་པའི་ཁྱད་ཅོས་ཡིན་ "
-"དེ་བྲིན་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པ་དགོས་ "
-"འདི་དག་རང་བཞིན་ཡིན་དེ་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པའི་དགོས་པ་ནི་སབེད་པའི་ཁྱད་ཅོས་འདི་ལ་"
-" 'གྲངས་ཀྱི' གརིན་ཐག་ཐོབ་གི་དོན་ལ་ཡིན་ "
-"འཚད་པ་འདི་དེ་ནས་བསདུར་ནས་ལན་བརྟག་བལྟ་གི་དོན་ལ་བལྟ་ཐོབ"
+"སབེད་པའི་ཁྱད་ཅོས་ནི་ཐད་ཀར་འཚད་མི་ཐོབ་པའི་ཁྱད་ཅོས་ཡིན་ དེ་བྲིན་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པ་དགོས་ "
+"འདི་དག་རང་བཞིན་ཡིན་དེ་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པའི་དགོས་པ་ནི་སབེད་པའི་ཁྱད་ཅོས་འདི་ལ་ 'གྲངས་"
+"ཀྱི' གརིན་ཐག་ཐོབ་གི་དོན་ལ་ཡིན་ འཚད་པ་འདི་དེ་ནས་བསདུར་ནས་ལན་བརྟག་བལྟ་གི་དོན་ལ་བལྟ་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:190
 msgid ""
 "Patient reported outcome measures are designed to measure these latent "
 "traits using constructs. In the current system, we have to start by "
 "defininig the Constructs. You can get information about the latent traits "
-"and constructs being measured by a given patient reported outcome measure in"
-" the initial development and validation paper. It is important to note that "
-"a questionnaire that does not have a construct cannot be theoretically be "
-"used to measure a latent trait."
+"and constructs being measured by a given patient reported outcome measure in "
+"the initial development and validation paper. It is important to note that a "
+"questionnaire that does not have a construct cannot be theoretically be used "
+"to measure a latent trait."
 msgstr ""
-"ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པ་ནི་གཞི་བརཇོད་བལྟ་ནས་སབེད་པའི་ཁྱད་ཅོས་འཚད་གི་དོན་ལ་བཞག་ཡིན་"
-" ད་ལྟའི་རགྱུད་ནང་གཞི་བརཇོད་བཞག་ནས་འགོ་དགོས་ "
-"སབེད་པའི་ཁྱད་ཅོས་དང་གཞི་བརཇོད་གི་སྐོར་བརཇོད་འགོ་བརཇོད་ཡིགེ་ནང་ཐོབ་ "
-"གཞི་བརཇོད་མེད་པའི་འདྲི་ཞུ་གིས་སབེད་པའི་ཁྱད་ཅོས་འཚད་མི་ཐོབ་པ་དོན་གཅེས་ཡིན"
+"ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པ་ནི་གཞི་བརཇོད་བལྟ་ནས་སབེད་པའི་ཁྱད་ཅོས་འཚད་གི་དོན་ལ་བཞག་ཡིན་ ད་ལྟའི་"
+"རགྱུད་ནང་གཞི་བརཇོད་བཞག་ནས་འགོ་དགོས་ སབེད་པའི་ཁྱད་ཅོས་དང་གཞི་བརཇོད་གི་སྐོར་བརཇོད་འགོ་བརཇོད་ཡིགེ་"
+"ནང་ཐོབ་ གཞི་བརཇོད་མེད་པའི་འདྲི་ཞུ་གིས་སབེད་པའི་ཁྱད་ཅོས་འཚད་མི་ཐོབ་པ་དོན་གཅེས་ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:193
 msgid "Key Characteristics:"
@@ -8490,13 +8440,11 @@ msgid ""
 "Clinical Important Difference (The minimum difference between two scores "
 "that would be considered clinically important)."
 msgstr ""
-"གཞི་བརཇོད་འཚད་པ་ནི་དྲི་བ་(དོན་ཚན)་གི་ཚོགས་བལྟ་ནས་'སབེད་པའི་ཁྱད་ཅོས' "
-"འཚད་གི་དོན་ལ་བཞག་པའི་འཚད་པ་ཡིན་ "
-"གཞི་བརཇོད་རེ་རེ་ལ་འབྲེལ་བའི་དྲི་བ་(དོན་ཚན)་ཚོགས་གཅིག་ཡོད་ "
-"ང་གསོ་བ་བརྟག་བལྟ་གི་དོན་ལ་བལྟ་ཐོབ་པའི་འཚད་པ་དཔེར་ན: གཏང་སྲོལ་འགྲོ་འབྲས "
-"(བདེ་ཐང་མི་བཞིན་ནང་གཞི་བརཇོད་འགྲོ་འབྲས), བར་ཐག་འགྲོ་འབྲས "
-"(ནད་གནས་ཚུལ་བཞག་གི་དོན་ལ་བལྟ་པའི་འགྲོ་འབྲས), མཞད་བར་སམན་འཁྲུལ་གྲེད་བར་ཐག "
-"(འགྲོ་འབྲས་གཉིས་བར་སམན་འཁྲུལ་གྲེད་བར་མཞད་བར་ཐག)"
+"གཞི་བརཇོད་འཚད་པ་ནི་དྲི་བ་(དོན་ཚན)་གི་ཚོགས་བལྟ་ནས་'སབེད་པའི་ཁྱད་ཅོས' འཚད་གི་དོན་ལ་བཞག་པའི་འཚད་"
+"པ་ཡིན་ གཞི་བརཇོད་རེ་རེ་ལ་འབྲེལ་བའི་དྲི་བ་(དོན་ཚན)་ཚོགས་གཅིག་ཡོད་ ང་གསོ་བ་བརྟག་བལྟ་གི་དོན་ལ་བལྟ་"
+"ཐོབ་པའི་འཚད་པ་དཔེར་ན: གཏང་སྲོལ་འགྲོ་འབྲས (བདེ་ཐང་མི་བཞིན་ནང་གཞི་བརཇོད་འགྲོ་འབྲས), བར་ཐག་འགྲོ་"
+"འབྲས (ནད་གནས་ཚུལ་བཞག་གི་དོན་ལ་བལྟ་པའི་འགྲོ་འབྲས), མཞད་བར་སམན་འཁྲུལ་གྲེད་བར་ཐག (འགྲོ་འབྲས་གཉིས་"
+"བར་སམན་འཁྲུལ་གྲེད་བར་མཞད་བར་ཐག)"
 
 #: templates/promapp/questionnaire_guidance.html:239
 msgid "Construct Scale Elements:"
@@ -8615,11 +8563,11 @@ msgstr "Likert དང་རེནཇ་འཚད་པ་བཞག་པའི�
 #: templates/promapp/questionnaire_guidance.html:290
 msgid ""
 "This is the most common type of response element used in Patient Reported "
-"Outcome measure and comprises of a set of ordered responses. Typically these"
-" responses will have numerical value with an associated text description"
+"Outcome measure and comprises of a set of ordered responses. Typically these "
+"responses will have numerical value with an associated text description"
 msgstr ""
-"འདི་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པ་ནང་བལྟ་ཐུན་མོང་པོ་ལན་རཀྱེན་རིགས་ཡིན་དེ་གོ་རིམ་བཞག་པའི་ལན་ཚོགས་གཅིག་གིས་བཞག་"
-" ཐུན་མོང་ལན་འདི་ལ་གྲངས་ཀྱི་གརིན་ཐག་དང་འབྲེལ་བའི་ཡིགེ་བརཇོད་ཡོད"
+"འདི་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པ་ནང་བལྟ་ཐུན་མོང་པོ་ལན་རཀྱེན་རིགས་ཡིན་དེ་གོ་རིམ་བཞག་པའི་ལན་ཚོགས་"
+"གཅིག་གིས་བཞག་ ཐུན་མོང་ལན་འདི་ལ་གྲངས་ཀྱི་གརིན་ཐག་དང་འབྲེལ་བའི་ཡིགེ་བརཇོད་ཡོད"
 
 #: templates/promapp/questionnaire_guidance.html:293
 msgid ""
@@ -8628,9 +8576,8 @@ msgid ""
 "data entry. Moreover you can also reuse a response scale for other items "
 "from other instruments if they share the same scale."
 msgstr ""
-"Likert ལན་འཚད་པ་ཐུན་མོང་འདྲི་ཞུའི་དོན་ཚན་བར་བགོད་ "
-"སྔོན་ལ་འཚད་པ་བཞག་བཇུག་ནས་རགྱུད་གིས་བསྐྱར་གཏང་བྲིས་འཞུག་བཀག་ "
-"དབྱིགས་ཚ་གཞན་ལས་འཚད་པ་གཅིག་པའིན་ལན་འཚད་པ་བསྐྱར་བལྟ་ཐོབ"
+"Likert ལན་འཚད་པ་ཐུན་མོང་འདྲི་ཞུའི་དོན་ཚན་བར་བགོད་ སྔོན་ལ་འཚད་པ་བཞག་བཇུག་ནས་རགྱུད་གིས་བསྐྱར་"
+"གཏང་བྲིས་འཞུག་བཀག་ དབྱིགས་ཚ་གཞན་ལས་འཚད་པ་གཅིག་པའིན་ལན་འཚད་པ་བསྐྱར་བལྟ་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:296
 msgid "When creating a likert scale you can specify the following:"
@@ -8676,8 +8623,7 @@ msgid ""
 "option. Please be careful when using this as the meaning of the emoji may "
 "not be same as the text to all patients"
 msgstr ""
-"གཏོགས་དང་བསྟན་གི་བརྔན་རིས་བཞག་བཇུག་གནང་ "
-"བརྔན་རིས་གི་དོན་དང་ཡིགེ་གཅིག་མིན་ཐོབ་པ་ཞུགས་གནང"
+"གཏོགས་དང་བསྟན་གི་བརྔན་རིས་བཞག་བཇུག་གནང་ བརྔན་རིས་གི་དོན་དང་ཡིགེ་གཅིག་མིན་ཐོབ་པ་ཞུགས་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:304
 msgid ""
@@ -8685,15 +8631,14 @@ msgid ""
 "with the option. This can be used to provide a picture / image or a audio / "
 "video file which describes the option itself."
 msgstr ""
-"གཏོགས་དང་བསྟན་གི་བརྔན་གཞི་བཞག་བཇུག་གནང་ གཏོགས་བརཇོད་གི་དོན་ལ་པར / "
-"བརྔན་བར་སྒྲ / བརྔན་གཞི་བལྟ་ཐོབ"
+"གཏོགས་དང་བསྟན་གི་བརྔན་གཞི་བཞག་བཇུག་གནང་ གཏོགས་བརཇོད་གི་དོན་ལ་པར / བརྔན་བར་སྒྲ / བརྔན་གཞི་བལྟ་"
+"ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:307
 msgid ""
-"If you have created a option by mistake and wish to delete it then click the"
-" checkbox under delete and save the form. The option will be deleted."
-msgstr ""
-"ནོར་གིས་གཏོགས་གསར་པའིན་བསལ་འོག་ལ་བསལ་འོག་ས་བརྟག་ནས་ཕོརམ་བཞག་གནང་གཏོགས་བསལ་གནང"
+"If you have created a option by mistake and wish to delete it then click the "
+"checkbox under delete and save the form. The option will be deleted."
+msgstr "ནོར་གིས་གཏོགས་གསར་པའིན་བསལ་འོག་ལ་བསལ་འོག་ས་བརྟག་ནས་ཕོརམ་བཞག་གནང་གཏོགས་བསལ་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:309
 #: templates/promapp/questionnaire_guidance.html:336
@@ -8711,14 +8656,13 @@ msgstr "འབྱུང་ཐག: ནམ་ཡང་མེད་ ཀད་ཚམ
 #: templates/promapp/questionnaire_guidance.html:323
 msgid ""
 "Unlike a Likert scale, a numeric scale is designed to present a series of "
-"numbers on a ruler. This is typically used in visual analog scales like Pain"
-" scales. Unlike a likert scale, the range scale has a fixed increment "
-"between each number."
+"numbers on a ruler. This is typically used in visual analog scales like Pain "
+"scales. Unlike a likert scale, the range scale has a fixed increment between "
+"each number."
 msgstr ""
-"Likert "
-"འཚད་པ་དང་མི་འདྲ་གྲངས་ཀྱི་འཚད་པ་ནི་ཐིག་འབར་ལ་གྲངས་ཚིགས་བསྟན་གི་དོན་ལ་བཞག་ཡིན་"
-" འདི་ཐུན་མོང་བལྟ་སྔལ་འཚད་པ་བཞིན་ཞུགས་བསྔལ་འཚད་པ་བཞིན་བལྟ་ Likert "
-"འཚད་པ་དང་མི་འདྲ་རེནཇ་འཚད་པ་ལ་གྲངས་རེ་རེ་བར་བརྟན་པོ་འཕེལ་ཐག་ཡོད"
+"Likert འཚད་པ་དང་མི་འདྲ་གྲངས་ཀྱི་འཚད་པ་ནི་ཐིག་འབར་ལ་གྲངས་ཚིགས་བསྟན་གི་དོན་ལ་བཞག་ཡིན་ འདི་ཐུན་"
+"མོང་བལྟ་སྔལ་འཚད་པ་བཞིན་ཞུགས་བསྔལ་འཚད་པ་བཞིན་བལྟ་ Likert འཚད་པ་དང་མི་འདྲ་རེནཇ་འཚད་པ་ལ་"
+"གྲངས་རེ་རེ་བར་བརྟན་པོ་འཕེལ་ཐག་ཡོད"
 
 #: templates/promapp/questionnaire_guidance.html:326
 msgid "When creating a range scale you can specify the following:"
@@ -8734,8 +8678,8 @@ msgid ""
 "Please enter the minimum value of the numeric range which is specified in "
 "the questionnaire. For example with a pain scale the minimum value is 0."
 msgstr ""
-"འདྲི་ཞུ་ནང་བཞག་པའི་གྲངས་ཀྱི་རེནཇ་གི་མཞད་བར་གརིན་ཐག་བརིས་གནང་ "
-"དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཞད་བར་གརིན་ཐག་ 0 ཡིན"
+"འདྲི་ཞུ་ནང་བཞག་པའི་གྲངས་ཀྱི་རེནཇ་གི་མཞད་བར་གརིན་ཐག་བརིས་གནང་ དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཞད་"
+"བར་གརིན་ཐག་ 0 ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:331
 #: templates/promapp/range_scale_form.html:72
@@ -8747,8 +8691,8 @@ msgid ""
 "Please enter the maximum value of the numeric range which is specified in "
 "the questionnaire. For example with a pain scale the maximum value is 10."
 msgstr ""
-"འདྲི་ཞུ་ནང་བཞག་པའི་གྲངས་ཀྱི་རེནཇ་གི་མཐོ་བར་གརིན་ཐག་བརིས་གནང་ "
-"དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཐོ་བར་གརིན་ཐག་ 10 ཡིན"
+"འདྲི་ཞུ་ནང་བཞག་པའི་གྲངས་ཀྱི་རེནཇ་གི་མཐོ་བར་གརིན་ཐག་བརིས་གནང་ དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཐོ་བར་"
+"གརིན་ཐག་ 10 ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:332
 #: templates/promapp/range_scale_form.html:80
@@ -8760,8 +8704,7 @@ msgid ""
 "Please enter the increment between each number in the numeric range. For "
 "example with a pain scale the increment is 1."
 msgstr ""
-"གྲངས་ཀྱི་རེནཇ་ནང་གྲངས་རེ་རེ་བར་འཕེལ་ཐག་བརིས་གནང་ "
-"དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་འཕེལ་ཐག་ 1 ཡིན"
+"གྲངས་ཀྱི་རེནཇ་ནང་གྲངས་རེ་རེ་བར་འཕེལ་ཐག་བརིས་གནང་ དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་འཕེལ་ཐག་ 1 ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:333
 #: templates/promapp/range_scale_form.html:90
@@ -8770,11 +8713,11 @@ msgstr "མཞད་བར་གརིན་ཐག་ཡིགེ"
 
 #: templates/promapp/questionnaire_guidance.html:333
 msgid ""
-"Please enter the text corresponding to the minimum value. For example with a"
-" pain scale the minimum value text is 'No Pain'."
+"Please enter the text corresponding to the minimum value. For example with a "
+"pain scale the minimum value text is 'No Pain'."
 msgstr ""
-"མཞད་བར་གརིན་ཐག་དང་མཐུན་པའི་ཡིགེ་བརིས་གནང་ "
-"དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཞད་བར་གརིན་ཐག་ཡིགེ་ 'ཞུགས་བསྔལ་མེད' ཡིན"
+"མཞད་བར་གརིན་ཐག་དང་མཐུན་པའི་ཡིགེ་བརིས་གནང་ དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཞད་བར་གརིན་ཐག་ཡིགེ་ "
+"'ཞུགས་བསྔལ་མེད' ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:334
 #: templates/promapp/range_scale_form.html:98
@@ -8783,11 +8726,11 @@ msgstr "མཐོ་བར་གརིན་ཐག་ཡིགེ"
 
 #: templates/promapp/questionnaire_guidance.html:334
 msgid ""
-"Please enter the text corresponding to the maximum value. For example with a"
-" pain scale the maximum value text is 'Worst Pain'."
+"Please enter the text corresponding to the maximum value. For example with a "
+"pain scale the maximum value text is 'Worst Pain'."
 msgstr ""
-"མཐོ་བར་གརིན་ཐག་དང་མཐུན་པའི་ཡིགེ་བརིས་གནང་ "
-"དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཐོ་བར་གརིན་ཐག་ཡིགེ་ 'ཞུགས་བསྔལ་ཞེན་པོ' ཡིན"
+"མཐོ་བར་གརིན་ཐག་དང་མཐུན་པའི་ཡིགེ་བརིས་གནང་ དཔེར་ན་ཞུགས་བསྔལ་འཚད་པ་ལ་མཐོ་བར་གརིན་ཐག་ཡིགེ་ "
+"'ཞུགས་བསྔལ་ཞེན་པོ' ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:338
 msgid "Pain Scales: 0 (No Pain) to 10 (Worst Pain)"
@@ -8816,9 +8759,9 @@ msgid ""
 "The responses to the questions can be used to calculate the score of the "
 "construct based on the equation specified for the construct scale."
 msgstr ""
-"གཞི་བརཇོད་འཚད་པ་རེ་རེ་ལ་དོན་ཐག་གརིན་ཐག་འཚད་གི་དོན་ལ་བལྟ་པའི་དོན་ཚན་གཅིག་བར་མང་པོ་ཡོད་"
-" དོན་ཚན་འདི་དྲི་བ་རེ་རེ་བཞིན་བལྟ་ཐོབ་ "
-"དྲི་བའི་ལན་གིས་གཞི་བརཇོད་འཚད་པའི་རཚིས་བརཇོད་བལྟ་ནས་གཞི་བརཇོད་འགྲོ་འབྲས་རཚིས་ཐོབ"
+"གཞི་བརཇོད་འཚད་པ་རེ་རེ་ལ་དོན་ཐག་གརིན་ཐག་འཚད་གི་དོན་ལ་བལྟ་པའི་དོན་ཚན་གཅིག་བར་མང་པོ་ཡོད་ དོན་"
+"ཚན་འདི་དྲི་བ་རེ་རེ་བཞིན་བལྟ་ཐོབ་ དྲི་བའི་ལན་གིས་གཞི་བརཇོད་འཚད་པའི་རཚིས་བརཇོད་བལྟ་ནས་གཞི་བརཇོད་འགྲོ་"
+"འབྲས་རཚིས་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:373
 msgid "When creating an item you can specify the following:"
@@ -8835,9 +8778,8 @@ msgid ""
 "is recommended that if an official scoring manual is available, then the "
 "abbreviation used in the manual are provided here."
 msgstr ""
-"དྲི་བའི་བསདུས་མིང་བརིས་བཇུག་གནང་ འདི་ PROM "
-"གཞི་རྐྱེན་ཕྱིར་དུས་བརྟག་གི་དོན་ལ་པན་ཐགས་ཡིན་ "
-"གཏང་སྲོལ་འགྲོ་འབྲས་ལམ་སྟོན་ཡོད་པའིན་ལམ་སྟོན་ནང་བལྟ་པའི་བསདུས་མིང་འདི་ནང་བརིས་གནང"
+"དྲི་བའི་བསདུས་མིང་བརིས་བཇུག་གནང་ འདི་ PROM གཞི་རྐྱེན་ཕྱིར་དུས་བརྟག་གི་དོན་ལ་པན་ཐགས་ཡིན་ གཏང་སྲོལ་"
+"འགྲོ་འབྲས་ལམ་སྟོན་ཡོད་པའིན་ལམ་སྟོན་ནང་བལྟ་པའི་བསདུས་མིང་འདི་ནང་བརིས་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:378
 msgid ""
@@ -8847,19 +8789,18 @@ msgid ""
 "the root - In the past 7 days. If such a root is present it is important to "
 "include this root in the question text for accuracy."
 msgstr ""
-"འདི་དྲི་བའི་ཡིགེ་ཚང་མ་བརིས་པའི་ས་གམ་ཡིན་ "
-"ལོག་གཞི་གི་འདྲི་ཞུ་ལ་དྲི་བའི་རཚ་བ་སོ་སོ་བཞག་ - དཔེར་ན EORTC "
-"འདྲི་ཞུ་ནང་དྲི་བ་མང་བར་ལ་རཚ་བ - ཉིན་ 7 ངོ་མ་ནང་ཡོད་ "
-"རཚ་བ་འདི་ཡོད་པའིན་ཡང་དག་པོ་གི་དོན་ལ་དྲི་བའི་ཡིགེ་ནང་རཚ་བ་འདི་བཚུགས་གནང"
+"འདི་དྲི་བའི་ཡིགེ་ཚང་མ་བརིས་པའི་ས་གམ་ཡིན་ ལོག་གཞི་གི་འདྲི་ཞུ་ལ་དྲི་བའི་རཚ་བ་སོ་སོ་བཞག་ - དཔེར་ན "
+"EORTC འདྲི་ཞུ་ནང་དྲི་བ་མང་བར་ལ་རཚ་བ - ཉིན་ 7 ངོ་མ་ནང་ཡོད་ རཚ་བ་འདི་ཡོད་པའིན་ཡང་དག་པོ་གི་"
+"དོན་ལ་དྲི་བའི་ཡིགེ་ནང་རཚ་བ་འདི་བཚུགས་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:379
 msgid ""
 "This allows you to upload a media file like a image / audio / video which "
-"will be displayed below the question. This can be used to provide a detailed"
-" help as well as to guide users with limited literacy."
+"will be displayed below the question. This can be used to provide a detailed "
+"help as well as to guide users with limited literacy."
 msgstr ""
-"དྲི་བའི་འོག་ལ་པར / སྒྲ / བརྔན་གཞི་བརྔན་གཞི་བཚུགས་བཇུག་གནང་ "
-"འདི་གིས་ཞིབ་ཐུང་རོགས་བར་ཡིགེ་ཀལོག་ཐུང་པའི་བལྟ་པ་ལ་ལམ་སྟོན་གི་དོན་ལ་བལྟ་ཐོབ"
+"དྲི་བའི་འོག་ལ་པར / སྒྲ / བརྔན་གཞི་བརྔན་གཞི་བཚུགས་བཇུག་གནང་ འདི་གིས་ཞིབ་ཐུང་རོགས་བར་ཡིགེ་ཀལོག་ཐུང་"
+"པའི་བལྟ་པ་ལ་ལམ་སྟོན་གི་དོན་ལ་བལྟ་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:380
 msgid ""
@@ -8874,12 +8815,11 @@ msgid ""
 "slider is displayed while for the media field a audio/video recording "
 "element is displayed."
 msgstr ""
-"དྲི་བ་བར་དོན་ཚན་རེ་རེ་ལ་ལན་རིགས་ཡོད་ ལན་རིགས་གིས་བལྟ་པ་གིས་ལན་གང་རིགས་བཞག་ "
-"རགྱུད་གིས་འོག་གི་ལན་རིགས: ཡིགེ་ གྲངས་ཀྱི་ Likert་ རེནཇ་འཚད་པ་དང་བརྔན་གཞི་ "
-"ལན་རིགས་གཏོགས་པའིན་ང་གསོ་བ་ལ་གང་བསྟན་གི་བཞག་ "
-"དཔེར་ན་ཡིགེ་བར་གྲངས་ཀྱི་ལན་རིགས་གཏོགས་པའིན་ང་གསོ་བ་ལ་ཡིགེ་ས་གམ་བསྟན་ Likert "
-"ལན་རིགས་ལ་མཞེས་པའི་མཞེས་གཏོགས་བསྟན་ "
-"རེནཇ་འཚད་པ་ལ་བརྒྱུད་འདྲེན་བསྟན་དེ་བརྔན་གཞི་ལ་སྒྲ/བརྔན་བཞུང་རཀྱེན་བསྟན"
+"དྲི་བ་བར་དོན་ཚན་རེ་རེ་ལ་ལན་རིགས་ཡོད་ ལན་རིགས་གིས་བལྟ་པ་གིས་ལན་གང་རིགས་བཞག་ རགྱུད་གིས་འོག་གི་"
+"ལན་རིགས: ཡིགེ་ གྲངས་ཀྱི་ Likert་ རེནཇ་འཚད་པ་དང་བརྔན་གཞི་ ལན་རིགས་གཏོགས་པའིན་ང་གསོ་བ་ལ་གང་"
+"བསྟན་གི་བཞག་ དཔེར་ན་ཡིགེ་བར་གྲངས་ཀྱི་ལན་རིགས་གཏོགས་པའིན་ང་གསོ་བ་ལ་ཡིགེ་ས་གམ་བསྟན་ Likert ལན་"
+"རིགས་ལ་མཞེས་པའི་མཞེས་གཏོགས་བསྟན་ རེནཇ་འཚད་པ་ལ་བརྒྱུད་འདྲེན་བསྟན་དེ་བརྔན་གཞི་ལ་སྒྲ/བརྔན་བཞུང་རཀྱེན་"
+"བསྟན"
 
 #: templates/promapp/questionnaire_guidance.html:384
 msgid ""
@@ -8892,8 +8832,8 @@ msgid ""
 "This is used to define if a higher score is better or vice versa. This is "
 "applicable for numeric, range and likert scales only."
 msgstr ""
-"འགྲོ་འབྲས་མཐོ་བར་ཡག་པོ་མཞད་བར་ཡག་པོ་བཞག་གི་དོན་ལ་བལྟ་ འདི་གྲངས་ཀྱི་རེནཇ་དང་ "
-"Likert འཚད་པ་ལ་གཅིག་བལྟ"
+"འགྲོ་འབྲས་མཐོ་བར་ཡག་པོ་མཞད་བར་ཡག་པོ་བཞག་གི་དོན་ལ་བལྟ་ འདི་གྲངས་ཀྱི་རེནཇ་དང་ Likert འཚད་པ་ལ་"
+"གཅིག་བལྟ"
 
 #: templates/promapp/questionnaire_guidance.html:390
 msgid ""
@@ -8914,17 +8854,17 @@ msgid ""
 "provided for few quesionnaires only but if available is used to define the "
 "normal value expected for the question or item."
 msgstr ""
-"དོན་ཚན་གི་གཏང་སྲོལ་འགྲོ་འབྲས་བར་མ་ "
-"འདི་འདྲི་ཞུ་ཉུང་ལ་གཅིག་བསྟན་པའིན་ཡོད་པའིན་དྲི་བ་བར་དོན་ཚན་གི་གཏང་སྲོལ་གརིན་ཐག་བཞག་གི་དོན་ལ་བལྟ"
+"དོན་ཚན་གི་གཏང་སྲོལ་འགྲོ་འབྲས་བར་མ་ འདི་འདྲི་ཞུ་ཉུང་ལ་གཅིག་བསྟན་པའིན་ཡོད་པའིན་དྲི་བ་བར་དོན་ཚན་གི་"
+"གཏང་སྲོལ་གརིན་ཐག་བཞག་གི་དོན་ལ་བལྟ"
 
 #: templates/promapp/questionnaire_guidance.html:393
 msgid ""
-"The standard deviation of the normative score for the item. Please note that"
-" this is provided for few quesionnaires only but if available is used to "
+"The standard deviation of the normative score for the item. Please note that "
+"this is provided for few quesionnaires only but if available is used to "
 "define the normal value expected for the question or item."
 msgstr ""
-"དོན་ཚན་གི་གཏང་སྲོལ་འགྲོ་འབྲས་གི་གཏང་སྲོལ་བར་ཐག་ "
-"འདི་འདྲི་ཞུ་ཉུང་ལ་གཅིག་བསྟན་པའིན་ཡོད་པའིན་དྲི་བ་བར་དོན་ཚན་གི་གཏང་སྲོལ་གརིན་ཐག་བཞག་གི་དོན་ལ་བལྟ"
+"དོན་ཚན་གི་གཏང་སྲོལ་འགྲོ་འབྲས་གི་གཏང་སྲོལ་བར་ཐག་ འདི་འདྲི་ཞུ་ཉུང་ལ་གཅིག་བསྟན་པའིན་ཡོད་པའིན་དྲི་བ་བར་"
+"དོན་ཚན་གི་གཏང་སྲོལ་གརིན་ཐག་བཞག་གི་དོན་ལ་བལྟ"
 
 #: templates/promapp/questionnaire_guidance.html:396
 msgid "Response Types:"
@@ -8978,8 +8918,7 @@ msgstr "དྲི་བ་བར་དོན་ཚན་རེ་རེ་སྐ
 msgid ""
 "The questions once defined can be used in multiple different types of "
 "questionnaires. This allows us to develop a question bank of questions."
-msgstr ""
-"དྲི་བ་བཞག་ཚར་འདྲི་ཞུ་རིགས་གཞན་ནང་བལྟ་ཐོབ་ འདི་གིས་དྲི་བའི་བང་མཛོད་གསར་བཇུག"
+msgstr "དྲི་བ་བཞག་ཚར་འདྲི་ཞུ་རིགས་གཞན་ནང་བལྟ་ཐོབ་ འདི་གིས་དྲི་བའི་བང་མཛོད་གསར་བཇུག"
 
 #: templates/promapp/questionnaire_guidance.html:413
 msgid ""
@@ -8987,8 +8926,8 @@ msgid ""
 "Similarly it is possible to choose a subset of questions which are used to "
 "define a construct for a given questionnaire."
 msgstr ""
-"འདྲི་ཞུ་རེ་རེ་ལ་དྲི་བའི་གོ་རིམ་བརྗེ་ཐོབ་ "
-"གཅིག་པར་འདྲི་ཞུ་གཅིག་གི་གཞི་བརཇོད་བཞག་གི་དོན་ལ་དྲི་བའི་ཚོགས་གཅིག་གཏོགས་ཐོབ"
+"འདྲི་ཞུ་རེ་རེ་ལ་དྲི་བའི་གོ་རིམ་བརྗེ་ཐོབ་ གཅིག་པར་འདྲི་ཞུ་གཅིག་གི་གཞི་བརཇོད་བཞག་གི་དོན་ལ་དྲི་བའི་ཚོགས་"
+"གཅིག་གཏོགས་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:419
 msgid "Manage Items"
@@ -9000,8 +8939,8 @@ msgstr "དྲི་བ (དོན་ཚན) དབྱིགས་ཚ་ནང�
 
 #: templates/promapp/questionnaire_guidance.html:439
 msgid ""
-"A questionnaire is collection of questions (Items) which is displayed to the"
-" patient and can be answered by them. Technically a collection of questions "
+"A questionnaire is collection of questions (Items) which is displayed to the "
+"patient and can be answered by them. Technically a collection of questions "
 "in a questionnaire is also known as a Instrument. Each questionnaire can "
 "comprise of a single or multiple questions. These questions can be related "
 "to one or multiple constructs measuring the respective latent trait.  Each "
@@ -9009,11 +8948,10 @@ msgid ""
 "this matches that used in official patient reported outcome measure "
 "instrument. "
 msgstr ""
-"འདྲི་ཞུ་ནི་ང་གསོ་བ་ལ་བསྟན་ནས་ལན་བརིས་ཐོབ་པའི་དྲི་བ (དོན་ཚན) ཚོགས་གཅིག་ཡིན་ "
-"ཐད་གྲོས་གིས་འདྲི་ཞུ་ནང་དྲི་བའི་ཚོགས་གཅིག་ལ་དབྱིགས་ཚ་བརཇོད་ "
-"འདྲི་ཞུ་རེ་རེ་ལ་དྲི་བ་གཅིག་བར་མང་པོ་ཡོད་ཐོབ་ "
-"དྲི་བ་འདི་གཞི་བརཇོད་གཅིག་བར་མང་པོ་ལ་འབྲེལ་ཐོབ་ "
-"འདྲི་ཞུ་རེ་རེ་ལ་དྲི་བའི་གོ་རིམ་དམིགས་པའི་ཡོད་ཐོབ་དེ་གཏང་སྲོལ་ང་གསོ་བ་སྔར་གི་འབྲས་བུ་འཚད་པའི་དབྱིགས་ཚ་དང་མཐུན་པའིན་ཡག་པོ་ཡིན"
+"འདྲི་ཞུ་ནི་ང་གསོ་བ་ལ་བསྟན་ནས་ལན་བརིས་ཐོབ་པའི་དྲི་བ (དོན་ཚན) ཚོགས་གཅིག་ཡིན་ ཐད་གྲོས་གིས་འདྲི་ཞུ་ནང་"
+"དྲི་བའི་ཚོགས་གཅིག་ལ་དབྱིགས་ཚ་བརཇོད་ འདྲི་ཞུ་རེ་རེ་ལ་དྲི་བ་གཅིག་བར་མང་པོ་ཡོད་ཐོབ་ དྲི་བ་འདི་གཞི་བརཇོད་"
+"གཅིག་བར་མང་པོ་ལ་འབྲེལ་ཐོབ་ འདྲི་ཞུ་རེ་རེ་ལ་དྲི་བའི་གོ་རིམ་དམིགས་པའི་ཡོད་ཐོབ་དེ་གཏང་སྲོལ་ང་གསོ་བ་སྔར་"
+"གི་འབྲས་བུ་འཚད་པའི་དབྱིགས་ཚ་དང་མཐུན་པའིན་ཡག་པོ་ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:442
 msgid "Creating a New Questionnaire:"
@@ -9023,8 +8961,7 @@ msgstr "འདྲི་ཞུ་གསར་པ:"
 msgid ""
 "Name: Please enter the name of the questionnaire. This can be the name of "
 "the PROM instrument or something more creative if you desire."
-msgstr ""
-"མིང: འདྲི་ཞུའི་མིང་བརིས་གནང་ འདི་ PROM དབྱིགས་ཚའི་མིང་བར་གཞན་གཏོགས་ཐོབ"
+msgstr "མིང: འདྲི་ཞུའི་མིང་བརིས་གནང་ འདི་ PROM དབྱིགས་ཚའི་མིང་བར་གཞན་གཏོགས་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:445
 msgid ""
@@ -9034,9 +8971,8 @@ msgid ""
 "is this questionnaire being used. This description will be visible to the "
 "patients so it is useful to use langage that is easy to understand."
 msgstr ""
-"བརཇོད་དོན: འདྲི་ཞུའི་བརཇོད་དོན་བརིས་གནང་ "
-"བརཇོད་དོན་ནང་དྲི་བའི་གྲངས་ལན་བརིས་གི་དུས་ཚོད་དང་འདྲི་ཞུ་གང་ལ་བལྟ་བརིས་ཐོབ་ "
-"བརཇོད་དོན་འདི་ང་གསོ་བ་ལ་བསྟན་པའིན་གོ་བདེ་པའི་སྐད་བལྟ་གནང"
+"བརཇོད་དོན: འདྲི་ཞུའི་བརཇོད་དོན་བརིས་གནང་ བརཇོད་དོན་ནང་དྲི་བའི་གྲངས་ལན་བརིས་གི་དུས་ཚོད་དང་འདྲི་ཞུ་"
+"གང་ལ་བལྟ་བརིས་ཐོབ་ བརཇོད་དོན་འདི་ང་གསོ་བ་ལ་བསྟན་པའིན་གོ་བདེ་པའི་སྐད་བལྟ་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:446
 msgid ""
@@ -9044,17 +8980,17 @@ msgid ""
 "answers for the questionnaire. This is useful to prevent patients from "
 "answering the questionnaire too often."
 msgstr ""
-"འདྲི་ཞུ་ལན་བར་ཐག: འདྲི་ཞུའི་ལན་བར་མཞད་བར་བརིས་གནང་ "
-"འདི་ང་གསོ་བ་འདྲི་ཞུ་ཡང་བསྐྱར་ལན་བརིས་བཀག་གི་པན་ཐགས་ཡིན"
+"འདྲི་ཞུ་ལན་བར་ཐག: འདྲི་ཞུའི་ལན་བར་མཞད་བར་བརིས་གནང་ འདི་ང་གསོ་བ་འདྲི་ཞུ་ཡང་བསྐྱར་ལན་བརིས་བཀག་"
+"གི་པན་ཐགས་ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:447
 msgid ""
 "Questionnaire Order: Enter a number to define the order in which the "
-"questionnaire will be displayed to the patients. This is useful for ensuring"
-" that patients answer the questionnaire in turn."
+"questionnaire will be displayed to the patients. This is useful for ensuring "
+"that patients answer the questionnaire in turn."
 msgstr ""
-"འདྲི་ཞུ་གོ་རིམ: "
-"ང་གསོ་བ་ལ་འདྲི་ཞུ་བསྟན་གི་གོ་རིམ་བཞག་གི་གྲངས་བརིས་གནང་འདི་ང་གསོ་བ་གོ་རིམ་བཞིན་འདྲི་ཞུ་ལན་བརིས་གི་པན་ཐགས་ཡིན"
+"འདྲི་ཞུ་གོ་རིམ: ང་གསོ་བ་ལ་འདྲི་ཞུ་བསྟན་གི་གོ་རིམ་བཞག་གི་གྲངས་བརིས་གནང་འདི་ང་གསོ་བ་གོ་རིམ་བཞིན་འདྲི་"
+"ཞུ་ལན་བརིས་གི་པན་ཐགས་ཡིན"
 
 #: templates/promapp/questionnaire_guidance.html:448
 msgid ""
@@ -9063,9 +8999,8 @@ msgid ""
 "completed answering this questionnaire. This reduces the need to manually "
 "navigate to the next questionnaire."
 msgstr ""
-"འདྲི་ཞུ་བསྐྱུར་འདྲེན: "
-"འདྲི་ཞུ་འདི་ལན་བརིས་ཚར་ང་གསོ་བ་རང་བསྐྱུར་གི་འདྲི་ཞུ་གཞན་གཏོགས་ཐོབ་ "
-"འདི་གིས་ལག་པར་འདྲི་ཞུ་གཞན་ལ་བསྐྱུར་གི་དགོས་པ་ཉུང་གནང"
+"འདྲི་ཞུ་བསྐྱུར་འདྲེན: འདྲི་ཞུ་འདི་ལན་བརིས་ཚར་ང་གསོ་བ་རང་བསྐྱུར་གི་འདྲི་ཞུ་གཞན་གཏོགས་ཐོབ་ འདི་གིས་ལག་"
+"པར་འདྲི་ཞུ་གཞན་ལ་བསྐྱུར་གི་དགོས་པ་ཉུང་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:451
 msgid "Adding Items to the Questionnaire"
@@ -9078,9 +9013,8 @@ msgid ""
 "on the right. You can filter the list of items by the construct scale and "
 "also search for text in the item."
 msgstr ""
-"འདྲི་ཞུ་ནང་དོན་ཚན་བར་དྲི་བ་བཚུགས་གི་དོན་ལ་དོན་ཚན་གི་ཁྲི་བརྟག་ས་གམ་བརྟག་གནང་ "
-"རང་བཞིན་བཚུགས་ནས་གྱས་ཕྱོགས་གི་གཞུ་བསྟན་ལ་མཐོང་ "
-"གཞི་བརཇོད་འཚད་པ་གིས་དོན་ཚན་བརྟག་ཐོབ་དང་དོན་ཚན་ནང་ཡིགེ་འཚོལ་ཐོབ"
+"འདྲི་ཞུ་ནང་དོན་ཚན་བར་དྲི་བ་བཚུགས་གི་དོན་ལ་དོན་ཚན་གི་ཁྲི་བརྟག་ས་གམ་བརྟག་གནང་ རང་བཞིན་བཚུགས་ནས་"
+"གྱས་ཕྱོགས་གི་གཞུ་བསྟན་ལ་མཐོང་ གཞི་བརཇོད་འཚད་པ་གིས་དོན་ཚན་བརྟག་ཐོབ་དང་དོན་ཚན་ནང་ཡིགེ་འཚོལ་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:457
 msgid ""
@@ -9090,10 +9024,9 @@ msgstr "འདྲི་ཞུ་ནང་དོན་ཚན་བཚུགས་
 
 #: templates/promapp/questionnaire_guidance.html:460
 msgid ""
-"To remove the question, you can click on the cross sign to deselect the item"
-" (question)"
-msgstr ""
-"དྲི་བ་བསལ་གི་དོན་ལ་དོན་ཚན (དྲི་བ) གཏོགས་བསལ་གི་དོན་ལ་རྒྱའ་རྟགས་བརྟག་གནང"
+"To remove the question, you can click on the cross sign to deselect the item "
+"(question)"
+msgstr "དྲི་བ་བསལ་གི་དོན་ལ་དོན་ཚན (དྲི་བ) གཏོགས་བསལ་གི་དོན་ལ་རྒྱའ་རྟགས་བརྟག་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:483
 msgid "Enhanced Functionality for Complex Questionnaires"
@@ -9110,9 +9043,8 @@ msgid ""
 "data integrity and scoring consistency. The set of languages that be used "
 "for translations can be configured in the settings by the administrator."
 msgstr ""
-"རགྱུད་གིས་སྐད་མང་པོ་བྱའ་གཞི་འོག་ "
-"གཞི་རྐྱེན་གི་ཡང་དག་དང་འགྲོ་འབྲས་གཏང་སྲོལ་བཞག་ནས་འདྲི་ཞུ་སྐད་གཞན་ནང་བལྟ་བཇུག་"
-" བསྒྱུར་གི་དོན་ལ་བལྟ་པའི་སྐད་ཚོགས་དབུས་པ་གིས་བཞག་བརྗེ་ནང་བཞག་ཐོབ"
+"རགྱུད་གིས་སྐད་མང་པོ་བྱའ་གཞི་འོག་ གཞི་རྐྱེན་གི་ཡང་དག་དང་འགྲོ་འབྲས་གཏང་སྲོལ་བཞག་ནས་འདྲི་ཞུ་སྐད་གཞན་"
+"ནང་བལྟ་བཇུག་ བསྒྱུར་གི་དོན་ལ་བལྟ་པའི་སྐད་ཚོགས་དབུས་པ་གིས་བཞག་བརྗེ་ནང་བཞག་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:494
 msgid "Key Translatable Fields:"
@@ -9144,8 +9076,8 @@ msgid ""
 "construct scores from item responses. The equation editor supports complex "
 "mathematical operations and validation."
 msgstr ""
-"དོན་ཚན་གི་ལན་ལས་གཞི་བརཇོད་འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་རཚིས་བརཇོད་བལྟ་པའི་མཐོ་བར་འགྲོ་འབྲས་ནུས་"
-" རཚིས་བརཇོད་བརྗེ་བྱེད་གིས་རགྱས་པའི་རཚིས་བྱའ་གཞི་དང་བརྟག་གི་འོག"
+"དོན་ཚན་གི་ལན་ལས་གཞི་བརཇོད་འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་རཚིས་བརཇོད་བལྟ་པའི་མཐོ་བར་འགྲོ་འབྲས་ནུས་ རཚིས་"
+"བརཇོད་བརྗེ་བྱེད་གིས་རགྱས་པའི་རཚིས་བྱའ་གཞི་དང་བརྟག་གི་འོག"
 
 #: templates/promapp/questionnaire_guidance.html:512
 msgid "Equation Features:"
@@ -9198,8 +9130,8 @@ msgid ""
 "This can be used to hide or display a specific question based on the "
 "response to a previous question."
 msgstr ""
-"འདྲི་ཞུ་གསར་ཚར་ང་གསོ་བའི་ལན་བཞིན་དྲི་བ་བསྟན་གི་དོན་ལ་བཀག་གི་རིམ་གཞི་དང་རིམ་ཚོགས་བཞག་ཐོབ་"
-" འདི་སྔོན་གི་དྲི་བའི་ལན་བཞིན་དྲི་བ་དམིགས་པ་བསྟན་བར་བསབ་གི་དོན་ལ་བལྟ་ཐོབ"
+"འདྲི་ཞུ་གསར་ཚར་ང་གསོ་བའི་ལན་བཞིན་དྲི་བ་བསྟན་གི་དོན་ལ་བཀག་གི་རིམ་གཞི་དང་རིམ་ཚོགས་བཞག་ཐོབ་ འདི་"
+"སྔོན་གི་དྲི་བའི་ལན་བཞིན་དྲི་བ་དམིགས་པ་བསྟན་བར་བསབ་གི་དོན་ལ་བལྟ་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:546
 msgid "Composite Scoring"
@@ -9215,18 +9147,17 @@ msgid ""
 "construct scores. This allows you to create higher-level measurements that "
 "combine multiple related constructs into a single meaningful score."
 msgstr ""
-"བསདུས་མ་གཞི་བརཇོད་འགྲོ་འབྲས་ནི་གཞི་བརཇོད་འགྲོ་འབྲས་གཅིག་བར་མང་པོ་ལས་རཚིས་ "
-"འདི་གིས་གཞི་བརཇོད་འབྲེལ་བ་མང་པོ་གཅིག་གི་འགྲོ་འབྲས་དོན་དང་བསདུས་ནས་མཐོ་བར་འཚད་གསར་ཐོབ"
+"བསདུས་མ་གཞི་བརཇོད་འགྲོ་འབྲས་ནི་གཞི་བརཇོད་འགྲོ་འབྲས་གཅིག་བར་མང་པོ་ལས་རཚིས་ འདི་གིས་གཞི་བརཇོད་འབྲེལ་"
+"བ་མང་པོ་གཅིག་གི་འགྲོ་འབྲས་དོན་དང་བསདུས་ནས་མཐོ་བར་འཚད་གསར་ཐོབ"
 
 #: templates/promapp/questionnaire_guidance.html:569
 msgid ""
 "The FACT TOI (Trial Outcome Index) score is calculated as the sum of three "
-"individual construct scores: FACT-G (General) + FACT-B (Breast Cancer) + BCS"
-" (Breast Cancer Subscale)."
+"individual construct scores: FACT-G (General) + FACT-B (Breast Cancer) + BCS "
+"(Breast Cancer Subscale)."
 msgstr ""
-"FACT TOI (བརྟག་གི་འབྲས་བུ་འགྲོ་འབྲས) "
-"གི་འགྲོ་འབྲས་ནི་གཞི་བརཇོད་འགྲོ་འབྲས་གསུམ་གི་བསདོམས་ལས་རཚིས: FACT-G (སྔི་བར) "
-"+ FACT-B (ནུ་བའི་ང་ནད) + BCS (ནུ་བའི་ང་ནད་འཚད་པ་ཉུང)"
+"FACT TOI (བརྟག་གི་འབྲས་བུ་འགྲོ་འབྲས) གི་འགྲོ་འབྲས་ནི་གཞི་བརཇོད་འགྲོ་འབྲས་གསུམ་གི་བསདོམས་ལས་རཚིས: "
+"FACT-G (སྔི་བར) + FACT-B (ནུ་བའི་ང་ནད) + BCS (ནུ་བའི་ང་ནད་འཚད་པ་ཉུང)"
 
 #: templates/promapp/questionnaire_guidance.html:573
 msgid "Creating a Composite Construct Score:"
@@ -9234,8 +9165,7 @@ msgstr "བསདུས་མ་གཞི་བརཇོད་འགྲོ་འ
 
 #: templates/promapp/questionnaire_guidance.html:575
 msgid ""
-"When creating a composite construct score, you need to specify the "
-"following:"
+"When creating a composite construct score, you need to specify the following:"
 msgstr "བསདུས་མ་གཞི་བརཇོད་འགྲོ་འབྲས་གསར་དུས་འོག་གི་བཞག་གནང:"
 
 #: templates/promapp/questionnaire_guidance.html:579
@@ -9322,11 +9252,11 @@ msgstr "རགྱས་པའི་འདྲི་ཞུ་ལས་བསདུ
 #: templates/promapp/questionnaire_guidance.html:607
 msgid ""
 "Composite construct scores should only be created when there is theoretical "
-"and statistical justification for combining the individual constructs. Refer"
-" to the original questionnaire validation papers for guidance."
+"and statistical justification for combining the individual constructs. Refer "
+"to the original questionnaire validation papers for guidance."
 msgstr ""
-"བསདུས་མ་གཞི་བརཇོད་འགྲོ་འབྲས་ནི་གཞི་བརཇོད་རེ་རེ་བསདུས་གི་ཐད་གྲོས་དང་རིམ་པའི་ཡང་དག་ཡོད་པའིན་གཅིག་གསར་གནང་"
-" ལམ་སྟོན་གི་དོན་ལ་རཚ་བའི་འདྲི་ཞུ་བརྟག་ལོག་ཡིགེ་བལྟ་གནང"
+"བསདུས་མ་གཞི་བརཇོད་འགྲོ་འབྲས་ནི་གཞི་བརཇོད་རེ་རེ་བསདུས་གི་ཐད་གྲོས་དང་རིམ་པའི་ཡང་དག་ཡོད་པའིན་གཅིག་"
+"གསར་གནང་ ལམ་སྟོན་གི་དོན་ལ་རཚ་བའི་འདྲི་ཞུ་བརྟག་ལོག་ཡིགེ་བལྟ་གནང"
 
 #: templates/promapp/questionnaire_guidance.html:612
 msgid "Create Composite Construct Score"
@@ -9375,12 +9305,12 @@ msgstr "རིམ་གཞི་གསར་མི་ཐོབ"
 
 #: templates/promapp/questionnaire_item_rule_form.html:66
 msgid ""
-"This question is marked as required for scoring. Rules cannot be created for"
-" required items as they might prevent the item from being displayed, which "
+"This question is marked as required for scoring. Rules cannot be created for "
+"required items as they might prevent the item from being displayed, which "
 "would make score calculation impossible."
 msgstr ""
-"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ "
-"དགོས་པའི་དོན་ཚན་ལ་རིམ་གཞི་གསར་མི་ཐོབ་དོན་ཚན་བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
+"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ དགོས་པའི་དོན་ཚན་ལ་རིམ་གཞི་གསར་མི་ཐོབ་དོན་ཚན་"
+"བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
 
 #: templates/promapp/questionnaire_item_rule_form.html:69
 msgid "To create rules for this question, you must first:"
@@ -9443,8 +9373,8 @@ msgid ""
 "created for required items as they might prevent the item from being "
 "displayed, which would make score calculation impossible."
 msgstr ""
-"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ "
-"དགོས་པའི་དོན་ཚན་ལ་རིམ་ཚོགས་གསར་མི་ཐོབ་དོན་ཚན་བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
+"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ དགོས་པའི་དོན་ཚན་ལ་རིམ་ཚོགས་གསར་མི་ཐོབ་དོན་ཚན་"
+"བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
 
 #: templates/promapp/questionnaire_item_rule_group_form.html:69
 msgid "To create rule groups for this question, you must first:"
@@ -9498,8 +9428,8 @@ msgid ""
 "created for required items because they might prevent the item from being "
 "displayed, making score calculation impossible."
 msgstr ""
-"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ "
-"དགོས་པའི་དོན་ཚན་ལ་རིམ་ཚོགས་གསར་མི་ཐོབ་དོན་ཚན་བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
+"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ དགོས་པའི་དོན་ཚན་ལ་རིམ་ཚོགས་གསར་མི་ཐོབ་དོན་ཚན་"
+"བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
 
 #: templates/promapp/questionnaire_item_rule_groups_list.html:83
 msgid "To enable rule group creation:"
@@ -9557,12 +9487,12 @@ msgstr "དགོས་པའི་དོན་ཚན་ལ་རིམ་གཞ
 
 #: templates/promapp/questionnaire_item_rules_list.html:87
 msgid ""
-"This question is marked as required for scoring. Rules cannot be created for"
-" required items because they might prevent the item from being displayed, "
+"This question is marked as required for scoring. Rules cannot be created for "
+"required items because they might prevent the item from being displayed, "
 "making score calculation impossible."
 msgstr ""
-"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ "
-"དགོས་པའི་དོན་ཚན་ལ་རིམ་གཞི་གསར་མི་ཐོབ་དོན་ཚན་བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
+"དྲི་བ་འདི་འགྲོ་འབྲས་གི་དོན་ལ་དགོས་བར་རྟགས་བཞག་ཡོད་ དགོས་པའི་དོན་ཚན་ལ་རིམ་གཞི་གསར་མི་ཐོབ་དོན་ཚན་"
+"བསྟན་བཀག་ནས་འགྲོ་འབྲས་རཚིས་མི་ཐོབ་པའིན"
 
 #: templates/promapp/questionnaire_item_rules_list.html:90
 msgid "To enable rule creation:"
@@ -9619,8 +9549,8 @@ msgid ""
 "You cannot answer this questionnaire yet. You can answer it again in "
 "%(next_available|timeuntil)s."
 msgstr ""
-"འདྲི་ཞུ་འདི་ད་ལྟ་ལན་བརིས་མི་ཐོབ་ "
-"ཡང་བསྐྱར་ལན་བརིས་གི་དུས་ཚོད་%(next_available|timeuntil)s ཡིན"
+"འདྲི་ཞུ་འདི་ད་ལྟ་ལན་བརིས་མི་ཐོབ་ ཡང་བསྐྱར་ལན་བརིས་གི་དུས་ཚོད་%(next_available|timeuntil)s "
+"ཡིན"
 
 #: templates/promapp/questionnaire_response.html:579
 msgid "Day"
@@ -9707,12 +9637,12 @@ msgstr ""
 
 #: templates/promapp/questionnaire_response.html:729
 msgid ""
-"You may now submit your answers by clicking on the red submit button. If you"
-" wish to review your answers please click on the back to questionnaire "
-"button which will allow you to review all your responses."
+"You may now submit your answers by clicking on the red submit button. If you "
+"wish to review your answers please click on the back to questionnaire button "
+"which will allow you to review all your responses."
 msgstr ""
-"དམར་པོའི་བསྐུར་གི་བརྟག་བརྟག་ནས་ལན་བསྐུར་གནང་ "
-"ལན་བལྟ་དགོས་ན་འདྲི་ཞུ་ལ་ལོག་གི་བརྟག་བརྟག་གནང་ འདི་གིས་ལན་ཚང་མ་བལྟ་ཐོབ"
+"དམར་པོའི་བསྐུར་གི་བརྟག་བརྟག་ནས་ལན་བསྐུར་གནང་ ལན་བལྟ་དགོས་ན་འདྲི་ཞུ་ལ་ལོག་གི་བརྟག་བརྟག་གནང་ འདི་"
+"གིས་ལན་ཚང་མ་བལྟ་ཐོབ"
 
 #: templates/promapp/questionnaire_response.html:739
 #: templates/promapp/questionnaire_rules.html:35
@@ -9747,9 +9677,7 @@ msgstr "ཁྱེད་ཀྱི་མུ་མཐུད་ད་ལྟ་མི
 
 #: templates/promapp/questionnaire_response.html:1121
 msgid "The recorded file is too large to save. Please record a shorter file."
-msgstr ""
-"བརྙན་ལེན་བཟོས་པའི་ཡིག་ཆ་ཡང་དུ་ཆེ་བས་སྐྱུར་བཞག་མི་ཐུབ། "
-"ཐུང་མོ་ཞིག་བརྙན་ལེན་གནང་རོགས།"
+msgstr "བརྙན་ལེན་བཟོས་པའི་ཡིག་ཆ་ཡང་དུ་ཆེ་བས་སྐྱུར་བཞག་མི་ཐུབ། ཐུང་མོ་ཞིག་བརྙན་ལེན་གནང་རོགས།"
 
 #: templates/promapp/questionnaire_response.html:1124
 msgid "Could not save your progress."
@@ -9802,74 +9730,50 @@ msgid "Could not discard the saved answers."
 msgstr "བཞག་པའི་ལན་བསུབ་མི་ཐུབ།"
 
 #: templates/promapp/questionnaire_response.html:1704
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:25
-#: venv/lib/python3.13/site-packages/tornado/locale.py:282
 msgid "January"
 msgstr "ཟླ་བ་དང་པོ།"
 
 #: templates/promapp/questionnaire_response.html:1704
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:26
-#: venv/lib/python3.13/site-packages/tornado/locale.py:283
 msgid "February"
 msgstr "ཟླ་བ་གཉིས་པ།"
 
 #: templates/promapp/questionnaire_response.html:1704
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:27
-#: venv/lib/python3.13/site-packages/tornado/locale.py:284
 msgid "March"
 msgstr "ཟླ་བ་གསུམ་པ།"
 
 #: templates/promapp/questionnaire_response.html:1705
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:28
-#: venv/lib/python3.13/site-packages/tornado/locale.py:285
 msgid "April"
 msgstr "ཟླ་བ་བཞི་པ།"
 
 #: templates/promapp/questionnaire_response.html:1705
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:29
-#: venv/lib/python3.13/site-packages/tornado/locale.py:286
 msgid "May"
 msgstr "མེ"
 
 #: templates/promapp/questionnaire_response.html:1705
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:30
-#: venv/lib/python3.13/site-packages/tornado/locale.py:287
 msgid "June"
 msgstr "ཟླ་བ་དྲུག་པ།"
 
 #: templates/promapp/questionnaire_response.html:1706
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:31
-#: venv/lib/python3.13/site-packages/tornado/locale.py:288
 msgid "July"
 msgstr "ཟླ་བ་བདུན་པ།"
 
 #: templates/promapp/questionnaire_response.html:1706
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:32
-#: venv/lib/python3.13/site-packages/tornado/locale.py:289
 msgid "August"
 msgstr "ཟླ་བ་བརྒྱད་པ།"
 
 #: templates/promapp/questionnaire_response.html:1706
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:33
-#: venv/lib/python3.13/site-packages/tornado/locale.py:290
 msgid "September"
 msgstr "ཟླ་བ་དགུ་པ།"
 
 #: templates/promapp/questionnaire_response.html:1707
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:34
-#: venv/lib/python3.13/site-packages/tornado/locale.py:291
 msgid "October"
 msgstr "ཟླ་བ་བཅུ་པ།"
 
 #: templates/promapp/questionnaire_response.html:1707
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:35
-#: venv/lib/python3.13/site-packages/tornado/locale.py:292
 msgid "November"
 msgstr "ཟླ་བ་བཅུ་གཅིག་པ།"
 
 #: templates/promapp/questionnaire_response.html:1707
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:36
-#: venv/lib/python3.13/site-packages/tornado/locale.py:293
 msgid "December"
 msgstr "ཟླ་བ་བཅུ་གཉིས་པ།"
 
@@ -9880,11 +9784,11 @@ msgstr "འདྲི་ཞུ་རིམ་གཞི་གི་དོན་ལ
 
 #: templates/promapp/questionnaire_rules.html:56
 msgid ""
-"Questions marked as 'Required for Scoring' cannot have rules created as they"
-" must always be visible for score calculation."
+"Questions marked as 'Required for Scoring' cannot have rules created as they "
+"must always be visible for score calculation."
 msgstr ""
-"'འགྲོ་འབྲས་གི་དོན་ལ་དགོས' བར་རྟགས་བཞག་པའི་དྲི་བ་ལ་རིམ་གཞི་གསར་མི་ཐོབ་ "
-"འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་རྟག་པར་བསྟན་དགོས"
+"'འགྲོ་འབྲས་གི་དོན་ལ་དགོས' བར་རྟགས་བཞག་པའི་དྲི་བ་ལ་རིམ་གཞི་གསར་མི་ཐོབ་ འགྲོ་འབྲས་རཚིས་གི་དོན་ལ་རྟག་"
+"པར་བསྟན་དགོས"
 
 #: templates/promapp/questionnaire_rules.html:106
 #: templates/promapp/questionnaire_rules.html:209
@@ -10299,8 +10203,8 @@ msgstr "ནད་བརྟག་སཞིང"
 #: templates/promapp/schedule_statistics.html:284
 msgid ""
 "Schedule delay = submission time - scheduled time (negative = early). Data-"
-"entry lag = record-created time - claimed submission time (mainly meaningful"
-" for staff-entered retrospective submissions)."
+"entry lag = record-created time - claimed submission time (mainly meaningful "
+"for staff-entered retrospective submissions)."
 msgstr ""
 
 #: templates/promapp/schedule_statistics.html:291
@@ -10382,21 +10286,22 @@ msgstr "འགྲོ་འབྲས་བརྟག་ནང་ནོར་བྱ
 msgid "Please select a patient before submitting."
 msgstr "བསྐུར་སྔོན་ལ་ང་གསོ་བ་གཏོགས་གནང"
 
-#: templates/socialaccount/connections.html:15
-msgid "Social account connections are not available"
-msgstr "སྔི་ཚོགས་གི་བརྟག་འབྲེལ་ཡོད་མེད"
-
-#: templates/socialaccount/connections.html:30
+#: templates/socialaccount/connections.html:24
 msgid "Social account connections are not enabled for this application."
 msgstr "འགྲོ་བྱའ་འདི་ལ་སྔི་ཚོགས་གི་བརྟག་འབྲེལ་བཀག་བཞག"
 
-#: templates/usersessions/usersession_list.html:14
+#: templates/usersessions/usersession_list.html:11
+#, fuzzy
+#| msgid "Sessions"
+msgid "Active Sessions"
+msgstr "གཏམ་ཐོགས"
+
+#: templates/usersessions/usersession_list.html:13
 msgid ""
 "These are the devices and locations where you are currently signed in. You "
 "can sign out of other sessions for security."
 msgstr ""
-"འདི་ང་ད་ལྟ་བརྟགས་བཞག་པའི་བྱའ་ཁུནས་དང་ས་གནས་ཡིན་ "
-"བདེ་འཇགས་གི་དོན་ལ་ཞུགས་གཞན་ལས་ཕྱི་ལོག་ཐོབ"
+"འདི་ང་ད་ལྟ་བརྟགས་བཞག་པའི་བྱའ་ཁུནས་དང་ས་གནས་ཡིན་ བདེ་འཇགས་གི་དོན་ལ་ཞུགས་གཞན་ལས་ཕྱི་ལོག་ཐོབ"
 
 #: templates/usersessions/usersession_list.html:33
 msgid "Started At"
@@ -10423,19 +10328,29 @@ msgid "Sign Out Other Sessions"
 msgstr "ཞུགས་གཞན་ལས་ཕྱི་ལོག"
 
 #: templates/usersessions/usersession_list.html:122
-msgid "Back to Account Settings"
-msgstr "རྒྱས་ཐོ་བརྗེ་བཞག་ལ་ལོག"
+#, fuzzy
+#| msgid "Back to Home"
+msgid "Back to Profile"
+msgstr "ཁྱིམ་ལ་ལོག"
 
 #: templates/usersessions/usersession_list.html:136
-#, python-format
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                  You have %(counter)s active session.\n"
+#| "                "
+#| msgid_plural ""
+#| "\n"
+#| "                  You have %(counter)s active sessions.\n"
+#| "                "
 msgid ""
 "\n"
-"                  You have %(counter)s active session.\n"
-"                "
+"                You have %(counter)s active session.\n"
+"              "
 msgid_plural ""
 "\n"
-"                  You have %(counter)s active sessions.\n"
-"                "
+"                You have %(counter)s active sessions.\n"
+"              "
 msgstr[0] ""
 "\n"
 "                  ཁྱོད་ལ་ %(counter)s བྱའ་འགུལ་ཞུགས་ཡོད\n"
@@ -10447,1849 +10362,502 @@ msgstr[1] ""
 
 #: templates/usersessions/usersession_list.html:144
 msgid ""
-"For your security, sign out of sessions you don't recognize or no longer "
-"use."
+"For your security, sign out of sessions you don't recognize or no longer use."
 msgstr "བདེ་འཇགས་གི་དོན་ལ་ངོས་མི་འཛིན་པ་བར་བལྟ་མི་གནང་པའི་ཞུགས་ལས་ཕྱི་ལོག་གནང"
 
-#: venv/lib/python3.13/site-packages/alabaster/layout.html:99
 #, fuzzy
-#| msgid "Average score"
-msgid "Page source"
-msgstr "བར་མ་འགྲོ་འབྲས"
+#~| msgid "SATHI"
+#~ msgid "SATHI user"
+#~ msgstr "SATHI"
 
-#: venv/lib/python3.13/site-packages/alabaster/navigation.html:1
+#~ msgid "Account Settings"
+#~ msgstr "འཀའུངས་སྒྲིག་གཞི"
+
+#~ msgid "Change Email"
+#~ msgstr "འི་མེལ་བརཇེ་གནང"
+
+#~ msgid "Security"
+#~ msgstr "བདག་པོ"
+
+#~ msgid "Social account connections are not available"
+#~ msgstr "སྔི་ཚོགས་གི་བརྟག་འབྲེལ་ཡོད་མེད"
+
+#~ msgid "Back to Account Settings"
+#~ msgstr "རྒྱས་ཐོ་བརྗེ་བཞག་ལ་ལོག"
+
 #, fuzzy
-#| msgid "aggregation"
-msgid "Navigation"
-msgstr "བསདུས"
+#~| msgid "Average score"
+#~ msgid "Page source"
+#~ msgstr "བར་མ་འགྲོ་འབྲས"
 
-#: venv/lib/python3.13/site-packages/alabaster/relations.html:2
 #, fuzzy
-#| msgid "Related items:"
-msgid "Related Topics"
-msgstr "འབྲེལ་བའི་དོན་ཚན:"
+#~| msgid "aggregation"
+#~ msgid "Navigation"
+#~ msgstr "བསདུས"
 
-#: venv/lib/python3.13/site-packages/alabaster/relations.html:4
 #, fuzzy
-#| msgid "Documentation"
-msgid "Documentation overview"
-msgstr "ཡིག་ཚགས"
+#~| msgid "Related items:"
+#~ msgid "Related Topics"
+#~ msgstr "འབྲེལ་བའི་དོན་ཚན:"
 
-#: venv/lib/python3.13/site-packages/click/_termui_impl.py:186
-msgid "d"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/_termui_impl.py:734
-#, python-brace-format
-msgid "{editor}: Editing failed"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/_termui_impl.py:738
-#, python-brace-format
-msgid "{editor}: Editing failed: {e}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/_winconsole.py:151
-#: venv/lib/python3.13/site-packages/click/_winconsole.py:168
-#, python-brace-format
-msgid "Windows error: {error}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:104
-msgid "Aborted!"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:109
 #, fuzzy
-#| msgid "Created"
-msgid "deprecated"
-msgstr "གསར་དུས"
+#~| msgid "Documentation"
+#~ msgid "Documentation overview"
+#~ msgstr "ཡིག་ཚགས"
 
-#: venv/lib/python3.13/site-packages/click/core.py:1305
 #, fuzzy
-#| msgid "options"
-msgid "Options"
-msgstr "གཏོགས"
+#~| msgid "Created"
+#~ msgid "deprecated"
+#~ msgstr "གསར་དུས"
 
-#: venv/lib/python3.13/site-packages/click/core.py:1318
 #, fuzzy
-#| msgid "Additional Features:"
-msgid "Positional arguments"
-msgstr "གཞན་ཐོགས:"
+#~| msgid "options"
+#~ msgid "Options"
+#~ msgstr "གཏོགས"
 
-#: venv/lib/python3.13/site-packages/click/core.py:1390
-#, python-brace-format
-msgid "Got unexpected extra argument ({args})"
-msgid_plural "Got unexpected extra arguments ({args})"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:1406
-msgid "DeprecationWarning: The command {name!r} is deprecated.{extra_message}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:2003
-msgid "Commands"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:2034
 #, fuzzy
-#| msgid "Missing Value"
-msgid "Missing command."
-msgstr "གརིན་ཐག་མེད་པ"
+#~| msgid "Additional Features:"
+#~ msgid "Positional arguments"
+#~ msgstr "གཞན་ཐོགས:"
 
-#: venv/lib/python3.13/site-packages/click/core.py:2584
 #, fuzzy
-#| msgid "Value must be between {} and {}."
-msgid "Value must be an iterable."
-msgstr "ཚད་{} དང་{} གི་བར་ལ་འབབ་དགོས"
+#~| msgid "Missing Value"
+#~ msgid "Missing command."
+#~ msgstr "གརིན་ཐག་མེད་པ"
 
-#: venv/lib/python3.13/site-packages/click/core.py:2607
-#, python-brace-format
-msgid "Takes {nargs} values but 1 was given."
-msgid_plural "Takes {nargs} values but {len} were given."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:2800
-msgid ""
-"DeprecationWarning: The {param_type} {name!r} is deprecated.{extra_message}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:3275
-#, python-brace-format
-msgid "Name '{name}' defined twice"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:3291
-msgid "Boolean option {decl!r} cannot use the same flag for true/false."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:3310
-msgid "Could not determine name for option with declarations {decls!r}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:3317
-#, python-brace-format
-msgid ""
-"No options defined but a name was passed ({name}). Did you mean to declare "
-"an argument instead? Did you mean to pass '--{name}'?"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:3408
-#, python-brace-format
-msgid "env var: {var}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:3411
-#, python-brace-format
-msgid "default: {default}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:3474
-msgid "(dynamic)"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/core.py:3773
-#, python-brace-format
-msgid ""
-"Arguments take exactly one parameter declaration, got {length}: {decls}."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/decorators.py:399
 #, fuzzy
-#| msgid "Please confirm your identity to continue"
-msgid "Do you want to continue?"
-msgstr "མཐུད་གི་དོན་ལ་ཁྱོད་ཀྱི་ངོ་བོ་གཏན་ཁ་གནང"
+#~| msgid "Value must be between {} and {}."
+#~ msgid "Value must be an iterable."
+#~ msgstr "ཚད་{} དང་{} གི་བར་ལ་འབབ་དགོས"
 
-#: venv/lib/python3.13/site-packages/click/decorators.py:400
-msgid "Confirm the action without prompting."
-msgstr ""
+#, fuzzy
+#~| msgid "Please confirm your identity to continue"
+#~ msgid "Do you want to continue?"
+#~ msgstr "མཐུད་གི་དོན་ལ་ཁྱོད་ཀྱི་ངོ་བོ་གཏན་ཁ་གནང"
 
-#: venv/lib/python3.13/site-packages/click/decorators.py:480
-#, python-format
-msgid "%(prog)s, version %(version)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/decorators.py:554
-#: venv/lib/python3.13/site-packages/click/decorators.py:596
-msgid "Show the version and exit."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/decorators.py:622
-msgid "Show this message and exit."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/exceptions.py:29
-#, python-brace-format
-msgid "Did you mean {possibility}?"
-msgid_plural "(Did you mean one of: {possibilities}?)"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/click/exceptions.py:62
-#: venv/lib/python3.13/site-packages/click/exceptions.py:108
-#: venv/lib/python3.13/site-packages/click/termui.py:275
 #, fuzzy, python-brace-format
-#| msgid "Error: "
-msgid "Error: {message}"
-msgstr "ནོར: "
+#~| msgid "Error: "
+#~ msgid "Error: {message}"
+#~ msgstr "ནོར: "
 
-#: venv/lib/python3.13/site-packages/click/exceptions.py:99
-#, python-brace-format
-msgid "Try '{command} {option}' for help."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/exceptions.py:152
-#, python-brace-format
-msgid "Invalid value: {message}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/exceptions.py:154
-#, python-brace-format
-msgid "Invalid value for {param_hint}: {message}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/exceptions.py:214
 #, fuzzy
-#| msgid "Missing Value"
-msgid "Missing argument"
-msgstr "གརིན་ཐག་མེད་པ"
+#~| msgid "Missing Value"
+#~ msgid "Missing argument"
+#~ msgstr "གརིན་ཐག་མེད་པ"
 
-#: venv/lib/python3.13/site-packages/click/exceptions.py:216
 #, fuzzy
-#| msgid "Missing Value"
-msgid "Missing option"
-msgstr "གརིན་ཐག་མེད་པ"
+#~| msgid "Missing Value"
+#~ msgid "Missing option"
+#~ msgstr "གརིན་ཐག་མེད་པ"
 
-#: venv/lib/python3.13/site-packages/click/exceptions.py:218
 #, fuzzy
-#| msgid "Missing Value"
-msgid "Missing parameter"
-msgstr "གརིན་ཐག་མེད་པ"
+#~| msgid "Missing Value"
+#~ msgid "Missing parameter"
+#~ msgstr "གརིན་ཐག་མེད་པ"
 
-#: venv/lib/python3.13/site-packages/click/exceptions.py:220
 #, fuzzy, python-brace-format
-#| msgid "Missing Value"
-msgid "Missing {param_type}"
-msgstr "གརིན་ཐག་མེད་པ"
+#~| msgid "Missing Value"
+#~ msgid "Missing {param_type}"
+#~ msgstr "གརིན་ཐག་མེད་པ"
 
-#: venv/lib/python3.13/site-packages/click/exceptions.py:227
-#, python-brace-format
-msgid "Missing parameter: {param_name}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/exceptions.py:249
-msgid "No such option {name!r}."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/exceptions.py:285
-msgid "No such command {name!r}."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/exceptions.py:350
-msgid "unknown error"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/exceptions.py:357
-msgid "Could not open file {filename!r}: {message}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/formatting.py:167
-msgid "Usage:"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/parser.py:145
-#, python-brace-format
-msgid "Invalid start character for option ({option})"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/parser.py:203
-msgid "Argument {name!r} takes {nargs} values."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/parser.py:382
-msgid "Option {name!r} does not take a value."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/parser.py:445
-msgid "Option {name!r} requires an argument."
-msgid_plural "Option {name!r} requires {nargs} arguments."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/click/shell_completion.py:416
-msgid "Shell completion is not supported for Bash versions older than 4.4."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/shell_completion.py:423
-msgid "Couldn't detect Bash version, shell completion is not supported."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/termui.py:256
 #, fuzzy
-#| msgid "New password confirmation"
-msgid "Repeat for confirmation"
-msgstr "གསང་བ་གསང་ཚིག་གསར་པ་གཏན་ཁ"
+#~| msgid "New password confirmation"
+#~ msgid "Repeat for confirmation"
+#~ msgstr "གསང་བ་གསང་ཚིག་གསར་པ་གཏན་ཁ"
 
-#: venv/lib/python3.13/site-packages/click/termui.py:286
-msgid "Error: The two entered values do not match."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/termui.py:340
 #, fuzzy
-#| msgid "Error validating rules."
-msgid "Error: invalid input"
-msgstr "སྒྲིག་ཀྲིམས་བདག་བརྟག་སྐབས་ངོར་བྱུང"
+#~| msgid "Error validating rules."
+#~ msgid "Error: invalid input"
+#~ msgstr "སྒྲིག་ཀྲིམས་བདག་བརྟག་སྐབས་ངོར་བྱུང"
 
-#: venv/lib/python3.13/site-packages/click/termui.py:638
-msgid "Unknown color {colour!r}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/termui.py:1013
 #, fuzzy
-#| msgid "Please confirm your identity to continue"
-msgid "Press any key to continue..."
-msgstr "མཐུད་གི་དོན་ལ་ཁྱོད་ཀྱི་ངོ་བོ་གཏན་ཁ་གནང"
+#~| msgid "Please confirm your identity to continue"
+#~ msgid "Press any key to continue..."
+#~ msgstr "མཐུད་གི་དོན་ལ་ཁྱོད་ཀྱི་ངོ་བོ་གཏན་ཁ་གནང"
 
-#: venv/lib/python3.13/site-packages/click/types.py:450
-#, python-brace-format
-msgid ""
-"Choose from:\n"
-"\t{choices}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:487
-msgid "{value!r} is not {choice}."
-msgid_plural "{value!r} is not one of {choices}."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:493
-#, python-brace-format
-msgid "Choice({choices})"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:581
-msgid "{value!r} does not match the format {format}."
-msgid_plural "{value!r} does not match the formats {formats}."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:605
 #, fuzzy
-#| msgid "Please enter a valid number."
-msgid "{value!r} is not a valid {number_type}."
-msgstr "གྲངས་ཀ་འཐད་པ་བརིས་གནང"
+#~| msgid "Please enter a valid number."
+#~ msgid "{value!r} is not a valid {number_type}."
+#~ msgstr "གྲངས་ཀ་འཐད་པ་བརིས་གནང"
 
-#: venv/lib/python3.13/site-packages/click/types.py:690
-#, python-brace-format
-msgid "{value} is not in the range {range}."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:877
-msgid "{value!r} is not a valid boolean. Recognized values: {states}"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:903
-msgid "{value!r} is not a valid UUID."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:1130
-msgid "file"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:1132
-msgid "directory"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:1134
-msgid "path"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:1182
-msgid "{name} {filename!r} does not exist."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:1191
-msgid "{name} {filename!r} is a file."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:1199
-msgid "{name} {filename!r} is a directory."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:1208
-msgid "{name} {filename!r} is not readable."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:1217
-msgid "{name} {filename!r} is not writable."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:1226
-msgid "{name} {filename!r} is not executable."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/click/types.py:1298
-#, python-brace-format
-msgid "{len_type} values are required, but {len_value} was given."
-msgid_plural "{len_type} values are required, but {len_value} were given."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/click/utils.py:350
-#: venv/lib/python3.13/site-packages/click/utils.py:377
-#, python-brace-format
-msgid "Unknown standard stream '{name}'"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/contrib/messages/apps.py:16
-msgid "Messages"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/contrib/sitemaps/apps.py:8
 #, fuzzy
-#| msgid "Save Changes"
-msgid "Site Maps"
-msgstr "བརྗེ་བཞག་གནང"
+#~| msgid "Save Changes"
+#~ msgid "Site Maps"
+#~ msgstr "བརྗེ་བཞག་གནང"
 
-#: venv/lib/python3.13/site-packages/django/contrib/staticfiles/apps.py:9
 #, fuzzy
-#| msgid "Statistics"
-msgid "Static Files"
-msgstr "གྲངས་འཛིན"
+#~| msgid "Statistics"
+#~ msgid "Static Files"
+#~ msgstr "གྲངས་འཛིན"
 
-#: venv/lib/python3.13/site-packages/django/contrib/syndication/apps.py:7
-msgid "Syndication"
-msgstr ""
-
-#. Translators: String used to replace omitted page numbers in elided page
-#. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
-#: venv/lib/python3.13/site-packages/django/core/paginator.py:33
-msgid "…"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/paginator.py:35
-msgid "That page number is not an integer"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/paginator.py:36
-msgid "That page number is less than 1"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/paginator.py:37
-msgid "That page contains no results"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:22
 #, fuzzy
-#| msgid "Enter maximum value"
-msgid "Enter a valid value."
-msgstr "མཐོ་བར་གརིན་ཐག་བརིས་གནང"
+#~| msgid "Enter maximum value"
+#~ msgid "Enter a valid value."
+#~ msgstr "མཐོ་བར་གརིན་ཐག་བརིས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/core/validators.py:70
 #, fuzzy
-#| msgid "Please enter a valid Likert scale value."
-msgid "Enter a valid domain name."
-msgstr "ལི་ཀརྟ་འཚད་པའི་ཚད་འཐད་པ་བརིས་གནང"
+#~| msgid "Please enter a valid Likert scale value."
+#~ msgid "Enter a valid domain name."
+#~ msgstr "ལི་ཀརྟ་འཚད་པའི་ཚད་འཐད་པ་བརིས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/core/validators.py:153
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:775
 #, fuzzy
-#| msgid "Please enter a valid number."
-msgid "Enter a valid URL."
-msgstr "གྲངས་ཀ་འཐད་པ་བརིས་གནང"
+#~| msgid "Please enter a valid number."
+#~ msgid "Enter a valid URL."
+#~ msgstr "གྲངས་ཀ་འཐད་པ་བརིས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/core/validators.py:200
 #, fuzzy
-#| msgid "Please enter a valid number."
-msgid "Enter a valid integer."
-msgstr "གྲངས་ཀ་འཐད་པ་བརིས་གནང"
+#~| msgid "Please enter a valid number."
+#~ msgid "Enter a valid integer."
+#~ msgstr "གྲངས་ཀ་འཐད་པ་བརིས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/core/validators.py:211
 #, fuzzy
-#| msgid "Enter your email address"
-msgid "Enter a valid email address."
-msgstr "ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང"
+#~| msgid "Enter your email address"
+#~ msgid "Enter a valid email address."
+#~ msgstr "ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང"
 
-#. Translators: "letters" means latin letters: a-z and A-Z.
-#: venv/lib/python3.13/site-packages/django/core/validators.py:289
 #, fuzzy
-#| msgid "Variable names can contain letters, numbers, and underscores"
-msgid ""
-"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
-msgstr "བརཇོད་ནམ་མིང་ནང་ཡིགེ་གྲངས་དང་འོག་ཐིག་བཚུགས་ཐོབ"
+#~| msgid "Variable names can contain letters, numbers, and underscores"
+#~ msgid ""
+#~ "Enter a valid “slug” consisting of letters, numbers, underscores or "
+#~ "hyphens."
+#~ msgstr "བརཇོད་ནམ་མིང་ནང་ཡིགེ་གྲངས་དང་འོག་ཐིག་བཚུགས་ཐོབ"
 
-#: venv/lib/python3.13/site-packages/django/core/validators.py:297
-msgid ""
-"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or"
-" hyphens."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:309
-#: venv/lib/python3.13/site-packages/django/core/validators.py:318
-#: venv/lib/python3.13/site-packages/django/core/validators.py:332
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2299
 #, fuzzy, python-format
-#| msgid "Enter your email address"
-msgid "Enter a valid %(protocol)s address."
-msgstr "ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང"
+#~| msgid "Enter your email address"
+#~ msgid "Enter a valid %(protocol)s address."
+#~ msgstr "ཁྱོད་ཀྱི་འི་མེལ་གནས་སིང་བརིས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/core/validators.py:311
-msgid "IPv4"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:320
-#: venv/lib/python3.13/site-packages/django/utils/ipv6.py:43
-msgid "IPv6"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:334
-msgid "IPv4 or IPv6"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:375
-msgid "Enter only digits separated by commas."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:381
-#, python-format
-msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:416
-#, python-format
-msgid "Ensure this value is less than or equal to %(limit_value)s."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:425
-#, python-format
-msgid "Ensure this value is greater than or equal to %(limit_value)s."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:434
-#, python-format
-msgid "Ensure this value is a multiple of step size %(limit_value)s."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:441
-#, python-format
-msgid ""
-"Ensure this value is a multiple of step size %(limit_value)s, starting from "
-"%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:473
-#, python-format
-msgid ""
-"Ensure this value has at least %(limit_value)d character (it has "
-"%(show_value)d)."
-msgid_plural ""
-"Ensure this value has at least %(limit_value)d characters (it has "
-"%(show_value)d)."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:491
-#, python-format
-msgid ""
-"Ensure this value has at most %(limit_value)d character (it has "
-"%(show_value)d)."
-msgid_plural ""
-"Ensure this value has at most %(limit_value)d characters (it has "
-"%(show_value)d)."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:514
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:366
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:405
 #, fuzzy
-#| msgid "Enter a number..."
-msgid "Enter a number."
-msgstr "གྲངས་ཀ་བརིས་གནང..."
+#~| msgid "Enter a number..."
+#~ msgid "Enter a number."
+#~ msgstr "གྲངས་ཀ་བརིས་གནང..."
 
-#: venv/lib/python3.13/site-packages/django/core/validators.py:516
-#, python-format
-msgid "Ensure that there are no more than %(max)s digit in total."
-msgid_plural "Ensure that there are no more than %(max)s digits in total."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:521
-#, python-format
-msgid "Ensure that there are no more than %(max)s decimal place."
-msgid_plural "Ensure that there are no more than %(max)s decimal places."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:526
-#, python-format
-msgid ""
-"Ensure that there are no more than %(max)s digit before the decimal point."
-msgid_plural ""
-"Ensure that there are no more than %(max)s digits before the decimal point."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:597
-#, python-format
-msgid ""
-"File extension “%(extension)s” is not allowed. Allowed extensions are: "
-"%(allowed_extensions)s."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/core/validators.py:659
-msgid "Null characters are not allowed."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/base.py:1668
 #, fuzzy, python-format
-#| msgid "A user with that email already exists."
-msgid "%(model_name)s with this %(field_labels)s already exists."
-msgstr "བལྟ་སྤྱོད་མིང་དཇ་དང་བཅས་པའི་འི་མེལ་དཇ་སྔ་ལ་༡ད་ག"
+#~| msgid "A user with that email already exists."
+#~ msgid "%(model_name)s with this %(field_labels)s already exists."
+#~ msgstr "བལྟ་སྤྱོད་མིང་དཇ་དང་བཅས་པའི་འི་མེལ་དཇ་སྔ་ལ་༡ད་ག"
 
-#: venv/lib/python3.13/site-packages/django/db/models/constraints.py:22
-#, python-format
-msgid "Constraint “%(name)s” is violated."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:94
 #, fuzzy
-#| msgid "-- Search and select a patient --"
-msgid "- Select an option -"
-msgstr "-- ང་གསོ་བ་འཚོལ་ནས་གཏོགས་གནང --"
+#~| msgid "-- Search and select a patient --"
+#~ msgid "- Select an option -"
+#~ msgstr "-- ང་གསོ་བ་འཚོལ་ནས་གཏོགས་གནང --"
 
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:143
-#, python-format
-msgid "Value %(value)r is not a valid choice."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:144
 #, fuzzy
-#| msgid "Each code can only be used once"
-msgid "This field cannot be null."
-msgstr "ཀོཊ་རེ་རེ་ལན་གཅིག་བལྟ་ཐོབ"
+#~| msgid "Each code can only be used once"
+#~ msgid "This field cannot be null."
+#~ msgstr "ཀོཊ་རེ་རེ་ལན་གཅིག་བལྟ་ཐོབ"
 
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:145
 #, fuzzy
-#| msgid "Each code can only be used once"
-msgid "This field cannot be blank."
-msgstr "ཀོཊ་རེ་རེ་ལན་གཅིག་བལྟ་ཐོབ"
+#~| msgid "Each code can only be used once"
+#~ msgid "This field cannot be blank."
+#~ msgstr "ཀོཊ་རེ་རེ་ལན་གཅིག་བལྟ་ཐོབ"
 
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:146
 #, fuzzy, python-format
-#| msgid "A user with that email already exists."
-msgid "%(model_name)s with this %(field_label)s already exists."
-msgstr "བལྟ་སྤྱོད་མིང་དཇ་དང་བཅས་པའི་འི་མེལ་དཇ་སྔ་ལ་༡ད་ག"
+#~| msgid "A user with that email already exists."
+#~ msgid "%(model_name)s with this %(field_label)s already exists."
+#~ msgstr "བལྟ་སྤྱོད་མིང་དཇ་དང་བཅས་པའི་འི་མེལ་དཇ་སྔ་ལ་༡ད་ག"
 
-#. Translators: The 'lookup_type' is one of 'date', 'year' or
-#. 'month'. Eg: "Title must be unique for pub_date year"
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:150
-#, python-format
-msgid ""
-"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:187
-#, python-format
-msgid "Field of type: %(field_type)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1203
-#, python-format
-msgid "“%(value)s” value must be either True or False."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1204
-#, python-format
-msgid "“%(value)s” value must be either True, False, or None."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1206
-msgid "Boolean (Either True or False)"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1256
-#, python-format
-msgid "String (up to %(max_length)s)"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1258
-msgid "String (unlimited)"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1367
-msgid "Comma-separated integers"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1468
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
-"format."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1472
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1607
-#, python-format
-msgid ""
-"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
-"date."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1476
-msgid "Date (without time)"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1603
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD "
-"HH:MM[:ss[.uuuuuu]][TZ] format."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1611
-#, python-format
-msgid ""
-"“%(value)s” value has the correct format (YYYY-MM-DD "
-"HH:MM[:ss[.uuuuuu]][TZ]) but it is an invalid date/time."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1616
-msgid "Date (with time)"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1743
-#, python-format
-msgid "“%(value)s” value must be a decimal number."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1745
 #, fuzzy
-#| msgid "December"
-msgid "Decimal number"
-msgstr "ཟླ་བ་བཅུ་གཉིས་པ།"
+#~| msgid "December"
+#~ msgid "Decimal number"
+#~ msgstr "ཟླ་བ་བཅུ་གཉིས་པ།"
 
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1947
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid format. It must be in [DD] "
-"[[HH:]MM:]ss[.uuuuuu] format."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:1951
 #, fuzzy
-#| msgid "Documentation"
-msgid "Duration"
-msgstr "ཡིག་ཚགས"
+#~| msgid "Documentation"
+#~ msgid "Duration"
+#~ msgstr "ཡིག་ཚགས"
 
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2024
 #, fuzzy
-#| msgid "Filter by instrument"
-msgid "File path"
-msgstr "དབྱིགས་ཚ་གིས་སཞིང"
+#~| msgid "Filter by instrument"
+#~ msgid "File path"
+#~ msgstr "དབྱིགས་ཚ་གིས་སཞིང"
 
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2102
-#, python-format
-msgid "“%(value)s” value must be a float."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2104
-msgid "Floating point number"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2144
-#, python-format
-msgid "“%(value)s” value must be an integer."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2146
 #, fuzzy
-#| msgid "Intervals"
-msgid "Integer"
-msgstr "བར་ཐག"
+#~| msgid "Intervals"
+#~ msgid "Integer"
+#~ msgstr "བར་ཐག"
 
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2242
-msgid "Big (8 byte) integer"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2259
-msgid "Small integer"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2267
 #, fuzzy
-#| msgid "IP Address"
-msgid "IPv4 address"
-msgstr "IP གནས་ས"
+#~| msgid "IP Address"
+#~ msgid "IPv4 address"
+#~ msgstr "IP གནས་ས"
 
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2298
 #, fuzzy
-#| msgid "IP Address"
-msgid "IP address"
-msgstr "IP གནས་ས"
+#~| msgid "IP Address"
+#~ msgid "IP address"
+#~ msgstr "IP གནས་ས"
 
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2389
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2390
-#, python-format
-msgid "“%(value)s” value must be either None, True or False."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2392
-msgid "Boolean (Either True, False or None)"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2443
-msgid "Positive big integer"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2458
-msgid "Positive integer"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2473
-msgid "Positive small integer"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2489
-#, python-format
-msgid "Slug (up to %(max_length)s)"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2605
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
-"format."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2609
-#, python-format
-msgid ""
-"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
-"invalid time."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2721
-msgid "URL"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2745
-msgid "Raw binary data"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2748
-#, python-format
-msgid "“%(value)s” is not a valid binary value."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2821
-#, python-format
-msgid "“%(value)s” is not a valid UUID."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/__init__.py:2823
-msgid "Universally unique identifier"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/files.py:247
-msgid "File"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/json.py:26
-msgid "A JSON object"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/json.py:28
 #, fuzzy
-#| msgid "Value must be between {} and {}."
-msgid "Value must be valid JSON."
-msgstr "ཚད་{} དང་{} གི་བར་ལ་འབབ་དགོས"
+#~| msgid "Value must be between {} and {}."
+#~ msgid "Value must be valid JSON."
+#~ msgstr "ཚད་{} དང་{} གི་བར་ལ་འབབ་དགོས"
 
-#: venv/lib/python3.13/site-packages/django/db/models/fields/related.py:991
-#, python-format
-msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/related.py:994
-msgid "Foreign Key (type determined by related field)"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/related.py:1369
-msgid "One-to-one relationship"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/related.py:1426
-#, python-format
-msgid "%(from)s-%(to)s relationship"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/related.py:1428
-#, python-format
-msgid "%(from)s-%(to)s relationships"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/db/models/fields/related.py:1476
-msgid "Many-to-many relationship"
-msgstr ""
-
-#. Translators: If found as last label character, these punctuation
-#. characters will prevent the default label_suffix to be appended to
-#. the label
-#: venv/lib/python3.13/site-packages/django/forms/boundfield.py:188
-msgid ":?.!"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:93
-msgid "This field is required."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:315
 #, fuzzy
-#| msgid "Enter a number..."
-msgid "Enter a whole number."
-msgstr "གྲངས་ཀ་བརིས་གནང..."
+#~| msgid "Enter a number..."
+#~ msgid "Enter a whole number."
+#~ msgstr "གྲངས་ཀ་བརིས་གནང..."
 
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:486
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:1246
 #, fuzzy
-#| msgid "Please enter a valid Likert scale value."
-msgid "Enter a valid date."
-msgstr "ལི་ཀརྟ་འཚད་པའི་ཚད་འཐད་པ་བརིས་གནང"
+#~| msgid "Please enter a valid Likert scale value."
+#~ msgid "Enter a valid date."
+#~ msgstr "ལི་ཀརྟ་འཚད་པའི་ཚད་འཐད་པ་བརིས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:509
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:1247
 #, fuzzy
-#| msgid "Please enter a valid number."
-msgid "Enter a valid time."
-msgstr "གྲངས་ཀ་འཐད་པ་བརིས་གནང"
+#~| msgid "Please enter a valid number."
+#~ msgid "Enter a valid time."
+#~ msgstr "གྲངས་ཀ་འཐད་པ་བརིས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:536
 #, fuzzy
-#| msgid "Please enter a valid Likert scale value."
-msgid "Enter a valid date/time."
-msgstr "ལི་ཀརྟ་འཚད་པའི་ཚད་འཐད་པ་བརིས་གནང"
+#~| msgid "Please enter a valid Likert scale value."
+#~ msgid "Enter a valid date/time."
+#~ msgstr "ལི་ཀརྟ་འཚད་པའི་ཚད་འཐད་པ་བརིས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:570
 #, fuzzy
-#| msgid "Please enter a valid number."
-msgid "Enter a valid duration."
-msgstr "གྲངས་ཀ་འཐད་པ་བརིས་གནང"
+#~| msgid "Please enter a valid number."
+#~ msgid "Enter a valid duration."
+#~ msgstr "གྲངས་ཀ་འཐད་པ་བརིས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:571
 #, fuzzy, python-brace-format
-#| msgid "Value must be between {} and {}."
-msgid "The number of days must be between {min_days} and {max_days}."
-msgstr "ཚད་{} དང་{} གི་བར་ལ་འབབ་དགོས"
+#~| msgid "Value must be between {} and {}."
+#~ msgid "The number of days must be between {min_days} and {max_days}."
+#~ msgstr "ཚད་{} དང་{} གི་བར་ལ་འབབ་དགོས"
 
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:640
-msgid "No file was submitted. Check the encoding type on the form."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:641
-msgid "No file was submitted."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:642
-msgid "The submitted file is empty."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:644
-#, python-format
-msgid ""
-"Ensure this filename has at most %(max)d character (it has %(length)d)."
-msgid_plural ""
-"Ensure this filename has at most %(max)d characters (it has %(length)d)."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:649
-msgid "Please either submit a file or check the clear checkbox, not both."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:717
-msgid ""
-"Upload a valid image. The file you uploaded was either not an image or a "
-"corrupted image."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:864
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:951
-#: venv/lib/python3.13/site-packages/django/forms/models.py:1625
-#, python-format
-msgid "Select a valid choice. %(value)s is not one of the available choices."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:953
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:1073
-#: venv/lib/python3.13/site-packages/django/forms/models.py:1623
 #, fuzzy
-#| msgid "Enter maximum value"
-msgid "Enter a list of values."
-msgstr "མཐོ་བར་གརིན་ཐག་བརིས་གནང"
+#~| msgid "Enter maximum value"
+#~ msgid "Enter a list of values."
+#~ msgstr "མཐོ་བར་གརིན་ཐག་བརིས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:1074
 #, fuzzy
-#| msgid "Enter maximum value"
-msgid "Enter a complete value."
-msgstr "མཐོ་བར་གརིན་ཐག་བརིས་གནང"
+#~| msgid "Enter maximum value"
+#~ msgid "Enter a complete value."
+#~ msgstr "མཐོ་བར་གརིན་ཐག་བརིས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:1318
-msgid "Enter a valid UUID."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/fields.py:1348
-msgid "Enter a valid JSON."
-msgstr ""
-
-#. Translators: This is the default suffix added to form field labels
-#: venv/lib/python3.13/site-packages/django/forms/forms.py:97
-msgid ":"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/forms.py:239
-#, python-format
-msgid "(Hidden field %(name)s) %(error)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/formsets.py:61
-#, python-format
-msgid ""
-"ManagementForm data is missing or has been tampered with. Missing fields: "
-"%(field_names)s. You may need to file a bug report if the issue persists."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/formsets.py:65
-#, python-format
-msgid "Please submit at most %(num)d form."
-msgid_plural "Please submit at most %(num)d forms."
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/forms/formsets.py:70
 #, fuzzy, python-format
-#| msgid "Please select at least one rule."
-msgid "Please submit at least %(num)d form."
-msgid_plural "Please submit at least %(num)d forms."
-msgstr[0] "སྒྲིག་ཀྲིམས་གཅིག་ཕར་གཏོགས་གནང"
-msgstr[1] "སྒྲིག་ཀྲིམས་གཅིག་ཕར་གཏོགས་གནང"
+#~| msgid "Please select at least one rule."
+#~ msgid "Please submit at least %(num)d form."
+#~ msgid_plural "Please submit at least %(num)d forms."
+#~ msgstr[0] "སྒྲིག་ཀྲིམས་གཅིག་ཕར་གཏོགས་གནང"
+#~ msgstr[1] "སྒྲིག་ཀྲིམས་གཅིག་ཕར་གཏོགས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/forms/models.py:926
 #, fuzzy, python-format
-#| msgid "Please correct the errors below."
-msgid "Please correct the duplicate data for %(field)s."
-msgstr "འོག་གི་ངོར་འཁྲུལ་བཅོས་གནང"
+#~| msgid "Please correct the errors below."
+#~ msgid "Please correct the duplicate data for %(field)s."
+#~ msgstr "འོག་གི་ངོར་འཁྲུལ་བཅོས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/forms/models.py:931
-#, python-format
-msgid "Please correct the duplicate data for %(field)s, which must be unique."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/models.py:938
-#, python-format
-msgid ""
-"Please correct the duplicate data for %(field_name)s which must be unique "
-"for the %(lookup)s in %(date_field)s."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/models.py:947
 #, fuzzy
-#| msgid "Please correct the errors below."
-msgid "Please correct the duplicate values below."
-msgstr "འོག་གི་ངོར་འཁྲུལ་བཅོས་གནང"
+#~| msgid "Please correct the errors below."
+#~ msgid "Please correct the duplicate values below."
+#~ msgstr "འོག་གི་ངོར་འཁྲུལ་བཅོས་གནང"
 
-#: venv/lib/python3.13/site-packages/django/forms/models.py:1385
-msgid "The inline value did not match the parent instance."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/models.py:1476
-msgid ""
-"Select a valid choice. That choice is not one of the available choices."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/models.py:1627
-#, python-format
-msgid "“%(pk)s” is not a valid value."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/utils.py:229
-#, python-format
-msgid ""
-"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
-"may be ambiguous or it may not exist."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/forms/widgets.py:573
 #, fuzzy
-#| msgid "Clear All"
-msgid "Clear"
-msgstr "ཐམས་ཅད་གསལ"
+#~| msgid "Clear All"
+#~ msgid "Clear"
+#~ msgstr "ཐམས་ཅད་གསལ"
 
-#: venv/lib/python3.13/site-packages/django/forms/widgets.py:574
 #, fuzzy
-#| msgid "Current"
-msgid "Currently"
-msgstr "ད་ལྟ"
+#~| msgid "Current"
+#~ msgid "Currently"
+#~ msgstr "ད་ལྟ"
 
-#: venv/lib/python3.13/site-packages/django/forms/widgets.py:575
 #, fuzzy
-#| msgid "Range"
-msgid "Change"
-msgstr "རེནཇ"
+#~| msgid "Range"
+#~ msgid "Change"
+#~ msgstr "རེནཇ"
 
-#: venv/lib/python3.13/site-packages/django/forms/widgets.py:914
-msgid "Unknown"
-msgstr ""
-
-#. Translators: %s is the name of a model, e.g. "No City matches the
-#. given query."
-#: venv/lib/python3.13/site-packages/django/shortcuts.py:105
-#: venv/lib/python3.13/site-packages/django/shortcuts.py:125
-#: venv/lib/python3.13/site-packages/django/shortcuts.py:149
-#: venv/lib/python3.13/site-packages/django/shortcuts.py:168
-#, python-format
-msgid "No %s matches the given query."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/tasks/base.py:35
-msgctxt "Task"
-msgid "Ready"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/tasks/base.py:37
-msgctxt "Task"
-msgid "Running"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/tasks/base.py:39
-msgctxt "Task"
-msgid "Failed"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/tasks/base.py:41
-msgctxt "Task"
-msgid "Successful"
-msgstr ""
-
-#. Translators: Please do not add spaces around commas.
-#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:879
-msgid "yes,no,maybe"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:909
-#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:926
-#, python-format
-msgid "%(size)d byte"
-msgid_plural "%(size)d bytes"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:928
-#, python-format
-msgid "%s KB"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:930
-#, python-format
-msgid "%s MB"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:932
-#, python-format
-msgid "%s GB"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:934
-#, python-format
-msgid "%s TB"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/template/defaultfilters.py:936
-#, python-format
-msgid "%s PB"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dateformat.py:74
-msgid "p.m."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dateformat.py:75
-msgid "a.m."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dateformat.py:80
-msgid "PM"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dateformat.py:81
-msgid "AM"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dateformat.py:153
-msgid "midnight"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dateformat.py:155
-msgid "noon"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:7
-#: venv/lib/python3.13/site-packages/tornado/locale.py:296
-msgid "Monday"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:8
-#: venv/lib/python3.13/site-packages/tornado/locale.py:297
-msgid "Tuesday"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:9
-#: venv/lib/python3.13/site-packages/tornado/locale.py:298
-msgid "Wednesday"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:10
-#: venv/lib/python3.13/site-packages/tornado/locale.py:299
-msgid "Thursday"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:11
-#: venv/lib/python3.13/site-packages/tornado/locale.py:300
-msgid "Friday"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:12
-#: venv/lib/python3.13/site-packages/tornado/locale.py:301
-msgid "Saturday"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:13
-#: venv/lib/python3.13/site-packages/tornado/locale.py:302
-msgid "Sunday"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:16
 #, fuzzy
-#| msgid "Month"
-msgid "Mon"
-msgstr "ཟླ་བ"
+#~| msgid "Month"
+#~ msgid "Mon"
+#~ msgstr "ཟླ་བ"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:17
-msgid "Tue"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:18
-msgid "Wed"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:19
-msgid "Thu"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:20
-msgid "Fri"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:21
 #, fuzzy
-#| msgid "Status"
-msgid "Sat"
-msgstr "གནས་ཚུལ"
+#~| msgid "Status"
+#~ msgid "Sat"
+#~ msgstr "གནས་ཚུལ"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:22
 #, fuzzy
-#| msgid "Sum"
-msgid "Sun"
-msgstr "བསདོམས"
+#~| msgid "Sum"
+#~ msgid "Sun"
+#~ msgstr "བསདོམས"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:39
 #, fuzzy
-#| msgid "and"
-msgid "jan"
-msgstr "དང"
+#~| msgid "and"
+#~ msgid "jan"
+#~ msgstr "དང"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:40
-msgid "feb"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:41
 #, fuzzy
-#| msgid "are"
-msgid "mar"
-msgstr "ཡིན"
+#~| msgid "are"
+#~ msgid "mar"
+#~ msgstr "ཡིན"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:42
 #, fuzzy
-#| msgid "are"
-msgid "apr"
-msgstr "ཡིན"
+#~| msgid "are"
+#~ msgid "apr"
+#~ msgstr "ཡིན"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:43
 #, fuzzy
-#| msgid "Day"
-msgid "may"
-msgstr "ཉིན"
+#~| msgid "Day"
+#~ msgid "may"
+#~ msgstr "ཉིན"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:44
-msgid "jun"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:45
-msgid "jul"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:46
 #, fuzzy
-#| msgid "ago"
-msgid "aug"
-msgstr "སྔོན"
+#~| msgid "ago"
+#~ msgid "aug"
+#~ msgstr "སྔོན"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:47
-msgid "sep"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:48
-msgid "oct"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:49
-msgid "nov"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:50
-msgid "dec"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:53
-msgctxt "abbrev. month"
-msgid "Jan."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:54
-msgctxt "abbrev. month"
-msgid "Feb."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:55
 #, fuzzy
-#| msgid "March"
-msgctxt "abbrev. month"
-msgid "March"
-msgstr "ཟླ་བ་གསུམ་པ།"
+#~| msgid "March"
+#~ msgctxt "abbrev. month"
+#~ msgid "March"
+#~ msgstr "ཟླ་བ་གསུམ་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:56
 #, fuzzy
-#| msgid "April"
-msgctxt "abbrev. month"
-msgid "April"
-msgstr "ཟླ་བ་བཞི་པ།"
+#~| msgid "April"
+#~ msgctxt "abbrev. month"
+#~ msgid "April"
+#~ msgstr "ཟླ་བ་བཞི་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:57
 #, fuzzy
-#| msgid "May"
-msgctxt "abbrev. month"
-msgid "May"
-msgstr "མེ"
+#~| msgid "May"
+#~ msgctxt "abbrev. month"
+#~ msgid "May"
+#~ msgstr "མེ"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:58
 #, fuzzy
-#| msgid "June"
-msgctxt "abbrev. month"
-msgid "June"
-msgstr "ཟླ་བ་དྲུག་པ།"
+#~| msgid "June"
+#~ msgctxt "abbrev. month"
+#~ msgid "June"
+#~ msgstr "ཟླ་བ་དྲུག་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:59
 #, fuzzy
-#| msgid "July"
-msgctxt "abbrev. month"
-msgid "July"
-msgstr "ཟླ་བ་བདུན་པ།"
+#~| msgid "July"
+#~ msgctxt "abbrev. month"
+#~ msgid "July"
+#~ msgstr "ཟླ་བ་བདུན་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:60
-msgctxt "abbrev. month"
-msgid "Aug."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:61
-msgctxt "abbrev. month"
-msgid "Sept."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:62
-msgctxt "abbrev. month"
-msgid "Oct."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:63
-msgctxt "abbrev. month"
-msgid "Nov."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:64
-msgctxt "abbrev. month"
-msgid "Dec."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:67
 #, fuzzy
-#| msgid "January"
-msgctxt "alt. month"
-msgid "January"
-msgstr "ཟླ་བ་དང་པོ།"
+#~| msgid "January"
+#~ msgctxt "alt. month"
+#~ msgid "January"
+#~ msgstr "ཟླ་བ་དང་པོ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:68
 #, fuzzy
-#| msgid "February"
-msgctxt "alt. month"
-msgid "February"
-msgstr "ཟླ་བ་གཉིས་པ།"
+#~| msgid "February"
+#~ msgctxt "alt. month"
+#~ msgid "February"
+#~ msgstr "ཟླ་བ་གཉིས་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:69
 #, fuzzy
-#| msgid "March"
-msgctxt "alt. month"
-msgid "March"
-msgstr "ཟླ་བ་གསུམ་པ།"
+#~| msgid "March"
+#~ msgctxt "alt. month"
+#~ msgid "March"
+#~ msgstr "ཟླ་བ་གསུམ་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:70
 #, fuzzy
-#| msgid "April"
-msgctxt "alt. month"
-msgid "April"
-msgstr "ཟླ་བ་བཞི་པ།"
+#~| msgid "April"
+#~ msgctxt "alt. month"
+#~ msgid "April"
+#~ msgstr "ཟླ་བ་བཞི་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:71
 #, fuzzy
-#| msgid "May"
-msgctxt "alt. month"
-msgid "May"
-msgstr "མེ"
+#~| msgid "May"
+#~ msgctxt "alt. month"
+#~ msgid "May"
+#~ msgstr "མེ"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:72
 #, fuzzy
-#| msgid "June"
-msgctxt "alt. month"
-msgid "June"
-msgstr "ཟླ་བ་དྲུག་པ།"
+#~| msgid "June"
+#~ msgctxt "alt. month"
+#~ msgid "June"
+#~ msgstr "ཟླ་བ་དྲུག་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:73
 #, fuzzy
-#| msgid "July"
-msgctxt "alt. month"
-msgid "July"
-msgstr "ཟླ་བ་བདུན་པ།"
+#~| msgid "July"
+#~ msgctxt "alt. month"
+#~ msgid "July"
+#~ msgstr "ཟླ་བ་བདུན་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:74
 #, fuzzy
-#| msgid "August"
-msgctxt "alt. month"
-msgid "August"
-msgstr "ཟླ་བ་བརྒྱད་པ།"
+#~| msgid "August"
+#~ msgctxt "alt. month"
+#~ msgid "August"
+#~ msgstr "ཟླ་བ་བརྒྱད་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:75
 #, fuzzy
-#| msgid "September"
-msgctxt "alt. month"
-msgid "September"
-msgstr "ཟླ་བ་དགུ་པ།"
+#~| msgid "September"
+#~ msgctxt "alt. month"
+#~ msgid "September"
+#~ msgstr "ཟླ་བ་དགུ་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:76
 #, fuzzy
-#| msgid "October"
-msgctxt "alt. month"
-msgid "October"
-msgstr "ཟླ་བ་བཅུ་པ།"
+#~| msgid "October"
+#~ msgctxt "alt. month"
+#~ msgid "October"
+#~ msgstr "ཟླ་བ་བཅུ་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:77
 #, fuzzy
-#| msgid "November"
-msgctxt "alt. month"
-msgid "November"
-msgstr "ཟླ་བ་བཅུ་གཅིག་པ།"
+#~| msgid "November"
+#~ msgctxt "alt. month"
+#~ msgid "November"
+#~ msgstr "ཟླ་བ་བཅུ་གཅིག་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/dates.py:78
 #, fuzzy
-#| msgid "December"
-msgctxt "alt. month"
-msgid "December"
-msgstr "ཟླ་བ་བཅུ་གཉིས་པ།"
+#~| msgid "December"
+#~ msgctxt "alt. month"
+#~ msgid "December"
+#~ msgstr "ཟླ་བ་བཅུ་གཉིས་པ།"
 
-#: venv/lib/python3.13/site-packages/django/utils/ipv6.py:20
-msgid "This is not a valid IPv6 address."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/text.py:76
-#, python-format
-msgctxt "String to return when truncating text"
-msgid "%(truncated_text)s…"
-msgstr ""
-
-#. Translators: This string is used as a separator between list elements
-#: venv/lib/python3.13/site-packages/django/utils/text.py:318
-#: venv/lib/python3.13/site-packages/django/utils/timesince.py:135
-msgid ", "
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/utils/timesince.py:8
-#, python-format
-msgid "%(num)d year"
-msgid_plural "%(num)d years"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/utils/timesince.py:9
-#, python-format
-msgid "%(num)d month"
-msgid_plural "%(num)d months"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/utils/timesince.py:10
-#, python-format
-msgid "%(num)d week"
-msgid_plural "%(num)d weeks"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/utils/timesince.py:11
-#, python-format
-msgid "%(num)d day"
-msgid_plural "%(num)d days"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/utils/timesince.py:12
-#, python-format
-msgid "%(num)d hour"
-msgid_plural "%(num)d hours"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/utils/timesince.py:13
-#, python-format
-msgid "%(num)d minute"
-msgid_plural "%(num)d minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-#: venv/lib/python3.13/site-packages/django/views/csrf.py:30
 #, fuzzy
-#| msgid "Hidden"
-msgid "Forbidden"
-msgstr "སབེད་པ"
+#~| msgid "Hidden"
+#~ msgid "Forbidden"
+#~ msgstr "སབེད་པ"
 
-#: venv/lib/python3.13/site-packages/django/views/csrf.py:31
-msgid "CSRF verification failed. Request aborted."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/csrf.py:35
-msgid ""
-"You are seeing this message because this HTTPS site requires a “Referer "
-"header” to be sent by your web browser, but none was sent. This header is "
-"required for security reasons, to ensure that your browser is not being "
-"hijacked by third parties."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/csrf.py:41
-msgid ""
-"If you have configured your browser to disable “Referer” headers, please re-"
-"enable them, at least for this site, or for HTTPS connections, or for “same-"
-"origin” requests."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/csrf.py:46
-msgid ""
-"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or"
-" including the “Referrer-Policy: no-referrer” header, please remove them. "
-"The CSRF protection requires the “Referer” header to do strict referer "
-"checking. If you’re concerned about privacy, use alternatives like <a "
-"rel=\"noreferrer\" …> for links to third-party sites."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/csrf.py:55
-msgid ""
-"You are seeing this message because this site requires a CSRF cookie when "
-"submitting forms. This cookie is required for security reasons, to ensure "
-"that your browser is not being hijacked by third parties."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/csrf.py:61
-msgid ""
-"If you have configured your browser to disable cookies, please re-enable "
-"them, at least for this site, or for “same-origin” requests."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/csrf.py:67
-msgid "More information is available with DEBUG=True."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:44
-msgid "No year specified"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:64
-#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:115
-#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:214
 #, fuzzy
-#| msgid "Delete Treatment"
-msgid "Date out of range"
-msgstr "བཅོས་ཐབས་བསུབ་གནང"
+#~| msgid "Delete Treatment"
+#~ msgid "Date out of range"
+#~ msgstr "བཅོས་ཐབས་བསུབ་གནང"
 
-#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:94
-msgid "No month specified"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:147
-msgid "No day specified"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:194
-msgid "No week specified"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:353
-#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:384
 #, fuzzy, python-format
-#| msgid "No questionnaires available"
-msgid "No %(verbose_name_plural)s available"
-msgstr "འདྲི་ཞུ་གང་ཡང་མེད"
+#~| msgid "No questionnaires available"
+#~ msgid "No %(verbose_name_plural)s available"
+#~ msgstr "འདྲི་ཞུ་གང་ཡང་མེད"
 
-#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:680
-#, python-format
-msgid ""
-"Future %(verbose_name_plural)s not available because "
-"%(class_name)s.allow_future is False."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/generic/dates.py:720
-#, python-format
-msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/generic/detail.py:56
 #, fuzzy, python-format
-#| msgid "No items found matching"
-msgid "No %(verbose_name)s found matching the query"
-msgstr "མཐུན་པའི་དོན་ཚན་མ་རྔེད"
+#~| msgid "No items found matching"
+#~ msgid "No %(verbose_name)s found matching the query"
+#~ msgstr "མཐུན་པའི་དོན་ཚན་མ་རྔེད"
 
-#: venv/lib/python3.13/site-packages/django/views/generic/list.py:70
-msgid "Page is not “last”, nor can it be converted to an int."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/generic/list.py:77
-#, python-format
-msgid "Invalid page (%(page_number)s): %(message)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/generic/list.py:173
-#, python-format
-msgid "Empty list and “%(class_name)s.allow_empty” is False."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/static.py:49
-msgid "Directory indexes are not allowed here."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/static.py:51
-#, python-format
-msgid "“%(path)s” does not exist"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/static.py:68
-#: venv/lib/python3.13/site-packages/django/views/templates/directory_index.html:9
-#: venv/lib/python3.13/site-packages/django/views/templates/directory_index.html:12
-#, python-format
-msgid "Index of %(directory)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:7
-#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:197
-msgid "The install worked successfully! Congratulations!"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:199
-#, python-format
-msgid ""
-"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
-"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:201
-#, python-format
-msgid ""
-"You are seeing this page because <a "
-"href=\"https://docs.djangoproject.com/en/%(version)s/ref/settings/#debug\" "
-"target=\"_blank\" rel=\"noopener\">DEBUG=True</a> is in your settings file "
-"and you have not configured any URLs."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:220
 #, fuzzy
-#| msgid "Documentation"
-msgid "Django Documentation"
-msgstr "ཡིག་ཚགས"
+#~| msgid "Documentation"
+#~ msgid "Django Documentation"
+#~ msgstr "ཡིག་ཚགས"
 
-#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:221
-msgid "Topics, references, &amp; how-to’s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:229
-msgid "Tutorial: A Polling App"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:230
-msgid "Get started with Django"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:238
-msgid "Django Community"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/django/views/templates/default_urlconf.html:239
-msgid "Connect, get help, or contribute"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/docs/views.py:41
-msgid "Log in"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/kombu/transport/qpid.py:1311
-#, python-format
-msgid "Attempting to connect to qpid with SASL mechanism %s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/kombu/transport/qpid.py:1316
-#, python-format
-msgid "Connected to qpid with SASL mechanism %s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/kombu/transport/qpid.py:1334
-#, python-format
-msgid "Unable to connect to qpid with SASL mechanism %s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/semantic_version/django_fields.py:50
-msgid "Enter a valid version number in X.Y.Z format."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/semantic_version/django_fields.py:52
 #, fuzzy
-#| msgid "Version:"
-msgid "Version"
-msgstr "པར་གཞི:"
+#~| msgid "Version:"
+#~ msgid "Version"
+#~ msgstr "པར་གཞི:"
 
-#: venv/lib/python3.13/site-packages/semantic_version/django_fields.py:86
-msgid "Enter a valid version number spec list in ==X.Y.Z,>=A.B.C format."
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/semantic_version/django_fields.py:88
 #, fuzzy
-#| msgid "Re-send Verification"
-msgid "Version specification list"
-msgstr "བདག་བརྟག་བསྐྱར་བསྐུར"
+#~| msgid "Re-send Verification"
+#~ msgid "Version specification list"
+#~ msgstr "བདག་བརྟག་བསྐྱར་བསྐུར"
 
-#: venv/lib/python3.13/site-packages/tornado/locale.py:378
-msgid "1 second ago"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/locale.py:384
-msgid "1 minute ago"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/locale.py:389
-msgid "1 hour ago"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/locale.py:392
-#, python-format
-msgid "%(time)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/locale.py:394
 #, fuzzy
-#| msgid "Yesterday"
-msgid "yesterday"
-msgstr "ཁ་སང"
+#~| msgid "Yesterday"
+#~ msgid "yesterday"
+#~ msgstr "ཁ་སང"
 
-#: venv/lib/python3.13/site-packages/tornado/locale.py:394
-#, python-format
-msgid "yesterday at %(time)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/locale.py:396
 #, fuzzy, python-format
-#| msgid "weeks"
-msgid "%(weekday)s"
-msgstr "བདུན་ཕྲག"
-
-#: venv/lib/python3.13/site-packages/tornado/locale.py:396
-#, python-format
-msgid "%(weekday)s at %(time)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/locale.py:399
-#: venv/lib/python3.13/site-packages/tornado/locale.py:452
-#, python-format
-msgid "%(month_name)s %(day)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/locale.py:401
-#, python-format
-msgid "%(month_name)s %(day)s at %(time)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/locale.py:406
-#, python-format
-msgid "%(month_name)s %(day)s, %(year)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/locale.py:408
-#, python-format
-msgid "%(month_name)s %(day)s, %(year)s at %(time)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/locale.py:446
-#, python-format
-msgid "%(weekday)s, %(month_name)s %(day)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/locale.py:469
-#, python-format
-msgid "%(commas)s and %(last)s"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/test/locale_test.py:70
-msgctxt "law"
-msgid "right"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/test/locale_test.py:71
-msgctxt "good"
-msgid "right"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/test/locale_test.py:72
-#: venv/lib/python3.13/site-packages/tornado/test/locale_test.py:74
-msgctxt "organization"
-msgid "club"
-msgstr ""
-
-#: venv/lib/python3.13/site-packages/tornado/test/locale_test.py:76
-#: venv/lib/python3.13/site-packages/tornado/test/locale_test.py:77
-msgctxt "stick"
-msgid "club"
-msgstr ""
+#~| msgid "weeks"
+#~ msgid "%(weekday)s"
+#~ msgstr "བདུན་ཕྲག"
 
 #, python-format
 #~ msgid ""
-#~ "Draft in progress — last saved %(saved_ago)s ago. Your button below resumes "
-#~ "it, it does not start over."
+#~ "Draft in progress — last saved %(saved_ago)s ago. Your button below "
+#~ "resumes it, it does not start over."
 #~ msgstr ""
-#~ "བྱེད་བཞིན་ཡོད — མཐའ་མ་ %(saved_ago)s ནམ་གྱི་བཞག་ཟིན། "
-#~ "མཐའ་མཐའ་གཞིག་གི་བརྒྱུད་སྤྱོད་ཐོག་མཐའ་འདི་བསྐྱར་མཇལ་བྱེད་པ་ཡིན། "
-#~ "སླར་ཡང་འགོ་བཙུགས་མིན"
+#~ "བྱེད་བཞིན་ཡོད — མཐའ་མ་ %(saved_ago)s ནམ་གྱི་བཞག་ཟིན། མཐའ་མཐའ་གཞིག་གི་བརྒྱུད་སྤྱོད་ཐོག་མཐའ་"
+#~ "འདི་བསྐྱར་མཇལ་བྱེད་པ་ཡིན། སླར་ཡང་འགོ་བཙུགས་མིན"
 
 #~ msgid "Not Available"
 #~ msgstr "མེད"

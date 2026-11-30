@@ -1,5 +1,6 @@
 from allauth.account.views import LoginView as AllAuthLoginView
 
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.conf import settings
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
@@ -31,7 +32,6 @@ class IndexView(TemplateView):
     Main index/home page view that displays system statistics.
     """
     template_name = 'index.html'
-    
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         
@@ -44,3 +44,10 @@ class IndexView(TemplateView):
             context['submission_count'] = get_questionnaire_submission_count()
         
         return context
+
+
+class ProfileView(LoginRequiredMixin, TemplateView):
+    """Profile overview page that displays the signed-in user's own data."""
+
+    template_name = 'account/profile.html'
+    login_url = 'account_login'

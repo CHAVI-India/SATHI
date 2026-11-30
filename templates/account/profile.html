@@ -1,0 +1,50 @@
+{% extends "account/profile_base.html" %}
+{% load i18n %}
+
+{% block profile_title %}{% translate "My Profile" %}{% endblock %}
+
+{% block profile_content %}
+<div class="space-y-6">
+  <div>
+    <h2 class="text-xl font-semibold text-gray-900">
+      {% blocktranslate with name=user.get_full_name|default:user.username %}Welcome, {{ name }}{% endblocktranslate %}
+    </h2>
+    <p class="mt-1 text-sm text-gray-600">
+      {% translate "Here is an overview of your account." %}
+    </p>
+  </div>
+
+  <!-- Profile data -->
+  <div class="bg-white rounded-md shadow-md ring-1 ring-black ring-opacity-5 border border-gray-200 p-6">
+    <div class="flex items-center space-x-4">
+      <div class="flex-shrink-0 w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center">
+        <span class="text-xl font-semibold text-blue-700 uppercase">{{ user.username|first }}</span>
+      </div>
+      <div class="min-w-0">
+        <p class="text-lg font-semibold text-gray-900 truncate">{{ user.get_full_name|default:user.username }}</p>
+        <p class="text-sm text-gray-600 truncate">{{ user.username }}</p>
+      </div>
+    </div>
+    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 mt-5">
+      <div class="flex items-baseline justify-between sm:block">
+        <dt class="text-xs font-semibold text-gray-500 uppercase tracking-wider">{% translate "E-mail" %}</dt>
+        <dd class="text-sm text-gray-900 mt-0 sm:mt-1">{% if user.email %}{{ user.email }}{% else %}—{% endif %}</dd>
+      </div>
+      <div class="flex items-baseline justify-between sm:block">
+        <dt class="text-xs font-semibold text-gray-500 uppercase tracking-wider">{% translate "Member since" %}</dt>
+        <dd class="text-sm text-gray-900 mt-0 sm:mt-1">{{ user.date_joined|date:"M d, Y" }}</dd>
+      </div>
+      <div class="flex items-baseline justify-between sm:block">
+        <dt class="text-xs font-semibold text-gray-500 uppercase tracking-wider">{% translate "Last login" %}</dt>
+        <dd class="text-sm text-gray-900 mt-0 sm:mt-1">{% if user.last_login %}{{ user.last_login|date:"M d, Y H:i" }}{% else %}—{% endif %}</dd>
+      </div>
+      <div class="flex items-baseline justify-between sm:block">
+        <dt class="text-xs font-semibold text-gray-500 uppercase tracking-wider">{% translate "Role" %}</dt>
+        <dd class="text-sm text-gray-900 mt-0 sm:mt-1">
+          {% if user.is_staff %}{% translate "Staff" %}{% elif user.patient %}{% translate "Patient" %}{% else %}{% translate "User" %}{% endif %}
+        </dd>
+      </div>
+    </dl>
+  </div>
+</div>
+{% endblock %}
