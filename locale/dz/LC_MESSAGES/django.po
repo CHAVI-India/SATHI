@@ -909,7 +909,7 @@ msgstr "བསདུས་འཚད་པ་འདིའི་དོན་ལ་
 #: templates/promapp/schedule_statistics.html:197
 #: templates/promapp/schedule_statistics.html:289
 msgid "Patient"
-msgstr "ང་གསོ་བ"
+msgstr "ནད་པ"
 
 #: promapp/forms.py:1481
 msgid "Submission Date and Time"
@@ -1607,64 +1607,50 @@ msgstr "དེས་བོརཊ་ལ་ལོག"
 #: templates/account/profile_base.html:10
 #: templates/account/profile_base.html:22 templates/navbar.html:126
 #: templates/navbar.html:246
-#, fuzzy
-#| msgid "My Portal"
 msgid "My Profile"
-msgstr "ངའི་སྒོ་མོ"
+msgstr "ངའི་ཐོ་ག"
 
 #: templates/account/profile.html:10 templates/navbar.html:124
 #: templates/navbar.html:244
 #, python-format
 msgid "Welcome, %(name)s"
-msgstr ""
+msgstr "%(name)s ལ་དགའ་བསུའི་"
 
 #: templates/account/profile.html:13
-#, fuzzy
-#| msgid "Set a password for your account"
 msgid "Here is an overview of your account."
-msgstr "ཁྱོད་ཀྱི་འཀའུངས་གི་དོན་ལ་གསང་བ་གསང་ཚིག་བཞག་གནང"
+msgstr "ཁྱེད་ཀྱི་ཐོ་ག་གི་དེ་བསྐྱར་བཤད་སྙིད་དུ་གསལ་བསྟན་ཡོད།"
 
 #: templates/account/profile.html:30
-#, fuzzy
-#| msgid "Add E-mail"
 msgid "E-mail"
-msgstr "འི་མེལ་བཚུགས"
+msgstr "འི་མེལ"
 
 #: templates/account/profile.html:34
-#, fuzzy
-#| msgid "Remember me"
 msgid "Member since"
-msgstr "ང་དྲན་གནང"
+msgstr "ཚོགས་མི་ཆོག་པའི་ཚེ"
 
 #: templates/account/profile.html:38
-#, fuzzy
-#| msgid "Login"
 msgid "Last login"
-msgstr "ལོག་གིན"
+msgstr "ལོག་གིན་མཐའ་མ"
 
 #: templates/account/profile.html:42
 msgid "Role"
-msgstr ""
+msgstr "ལས་དབྱེ"
 
 #: templates/account/profile.html:44
-#, fuzzy
-#| msgid "Staff Entry"
 msgid "Staff"
-msgstr "ལས་བྱེད་པའི་བརིས་འཞུག"
+msgstr "ལས་སྣ"
 
 #: templates/account/profile.html:44
 msgid "User"
-msgstr ""
+msgstr "གྲ་སྤྱོད་པ"
 
 #: templates/account/profile_base.html:16
 msgid "Profile sections"
-msgstr ""
+msgstr "ཐོ་ག་གི་ཆ་སྐོར"
 
 #: templates/account/profile_base.html:29
-#, fuzzy
-#| msgid "E-mail Addresses"
 msgid "E-mail Address"
-msgstr "འི་མེལ་གནས་སིང"
+msgstr "འི་མེལ་གནས"
 
 #: templates/account/profile_base.html:43
 #: templates/socialaccount/connections.html:5
@@ -2706,7 +2692,7 @@ msgstr "ཡིག་ཚགས"
 
 #: templates/navbar.html:130 templates/navbar.html:250
 msgid "Logout"
-msgstr ""
+msgstr "ལོག་འཐོན"
 
 #: templates/navbar.html:134 templates/navbar.html:254
 msgid "Login"

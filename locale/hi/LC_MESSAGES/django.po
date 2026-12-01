@@ -1615,64 +1615,50 @@ msgstr "डैशबोर्ड पर वापस जाएं"
 #: templates/account/profile_base.html:10
 #: templates/account/profile_base.html:22 templates/navbar.html:126
 #: templates/navbar.html:246
-#, fuzzy
-#| msgid "My Portal"
 msgid "My Profile"
-msgstr "मेरा पोर्टल"
+msgstr "मेरी प्रोफ़ाइल"
 
 #: templates/account/profile.html:10 templates/navbar.html:124
 #: templates/navbar.html:244
 #, python-format
 msgid "Welcome, %(name)s"
-msgstr ""
+msgstr "स्वागत है, %(name)s"
 
 #: templates/account/profile.html:13
-#, fuzzy
-#| msgid "Set a password for your account"
 msgid "Here is an overview of your account."
-msgstr "आपके खाते के लिए एक पासवर्ड सेट करें"
+msgstr "यहाँ आपके खाते का अवलोकन दिया गया है।"
 
 #: templates/account/profile.html:30
-#, fuzzy
-#| msgid "Add E-mail"
 msgid "E-mail"
-msgstr "ईमेल जोड़ें"
+msgstr "ईमेल"
 
 #: templates/account/profile.html:34
-#, fuzzy
-#| msgid "Remember me"
 msgid "Member since"
-msgstr "मुझे याद रखें"
+msgstr "सदस्यता तिथि"
 
 #: templates/account/profile.html:38
-#, fuzzy
-#| msgid "Login"
 msgid "Last login"
-msgstr "लॉगिन"
+msgstr "अंतिम लॉगिन"
 
 #: templates/account/profile.html:42
 msgid "Role"
-msgstr ""
+msgstr "भूमिका"
 
 #: templates/account/profile.html:44
-#, fuzzy
-#| msgid "Staff Entry"
 msgid "Staff"
-msgstr "कर्मचारी प्रविष्टि"
+msgstr "स्टाफ़"
 
 #: templates/account/profile.html:44
 msgid "User"
-msgstr ""
+msgstr "उपयोगकर्ता"
 
 #: templates/account/profile_base.html:16
 msgid "Profile sections"
-msgstr ""
+msgstr "प्रोफ़ाइल अनुभाग"
 
 #: templates/account/profile_base.html:29
-#, fuzzy
-#| msgid "E-mail Addresses"
 msgid "E-mail Address"
-msgstr "ईमेल"
+msgstr "ईमेल पता"
 
 #: templates/account/profile_base.html:43
 #: templates/socialaccount/connections.html:5
@@ -2735,7 +2721,7 @@ msgstr "दस्तावेज़"
 
 #: templates/navbar.html:130 templates/navbar.html:250
 msgid "Logout"
-msgstr ""
+msgstr "लॉगआउट"
 
 #: templates/navbar.html:134 templates/navbar.html:254
 msgid "Login"

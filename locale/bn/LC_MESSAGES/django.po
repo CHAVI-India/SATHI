@@ -1620,62 +1620,48 @@ msgstr "ড্যাশবোর্ডে ফিরে যান"
 #: templates/account/profile_base.html:10
 #: templates/account/profile_base.html:22 templates/navbar.html:126
 #: templates/navbar.html:246
-#, fuzzy
-#| msgid "My Portal"
 msgid "My Profile"
-msgstr "আমার পোর্টাল"
+msgstr "আমার প্রোফাইল"
 
 #: templates/account/profile.html:10 templates/navbar.html:124
 #: templates/navbar.html:244
 #, python-format
 msgid "Welcome, %(name)s"
-msgstr ""
+msgstr "স্বাগতম, %(name)s"
 
 #: templates/account/profile.html:13
-#, fuzzy
-#| msgid "Set a password for your account"
 msgid "Here is an overview of your account."
-msgstr "আপনার অ্যাকাউন্টে একটি পাসওয়ার্ড সেট করুন"
+msgstr "এখানে আপনার অ্যাকাউন্টের সারাংশ দেখানো হয়েছে।"
 
 #: templates/account/profile.html:30
-#, fuzzy
-#| msgid "Add E-mail"
 msgid "E-mail"
-msgstr "ইমেল যোগ করুন"
+msgstr "ইমেইল"
 
 #: templates/account/profile.html:34
-#, fuzzy
-#| msgid "Remember me"
 msgid "Member since"
-msgstr "আমাকে মনে রাখুন"
+msgstr "সদস্য হওয়ার তারিখ"
 
 #: templates/account/profile.html:38
-#, fuzzy
-#| msgid "Login"
 msgid "Last login"
-msgstr "লগইন"
+msgstr "শেষ লগইন"
 
 #: templates/account/profile.html:42
 msgid "Role"
-msgstr ""
+msgstr "ভূমিকা"
 
 #: templates/account/profile.html:44
-#, fuzzy
-#| msgid "Staff Entry"
 msgid "Staff"
-msgstr "কর্মী ঎ন্ট্রি"
+msgstr "কর্মী"
 
 #: templates/account/profile.html:44
 msgid "User"
-msgstr ""
+msgstr "ব্যবহারকারী"
 
 #: templates/account/profile_base.html:16
 msgid "Profile sections"
-msgstr ""
+msgstr "প্রোফাইল বিভাগ"
 
 #: templates/account/profile_base.html:29
-#, fuzzy
-#| msgid "E-mail Addresses"
 msgid "E-mail Address"
 msgstr "ইমেল ঠিকানা"
 
