@@ -153,3 +153,35 @@ class UnauthenticatedReadEndpointsTest(TestCase):
             reverse('evaluate_question_rules', args=[qi.id]),
             data='{}', content_type='application/json')
         self.assertEqual(resp.status_code, 200, resp.content)
+
+
+class QuestionnaireResponseAuthOrderTest(TestCase):
+    """Anonymous users must get a login redirect, never a 500 (F12)."""
+
+    def test_anon_get_redirects_to_login_not_500(self):
+        resp = self.client.get(reverse('questionnaire_response', args=[
+            Questionnaire.objects.create().id]))
+        self.assertEqual(resp.status_code, 302)
+        self.assertTrue(resp.headers['Location'].startswith(reverse('account_login')))
+
+    def test_authenticated_user_without_patient_profile_gets_403_or_302(self):
+        """No patient profile -> test_func fails -> 403 (not 500)."""
+        u = User.objects.create_user('qr_nopatient', 'qr_np@t.test', 'Pass123!')
+        for c in ('view_patientquestionnaire', 'add_questionnaireitemresponse',
+                  'add_questionnairesubmission'):
+            u.user_permissions.add(
+                Permission.objects.get(content_type__app_label='promapp', codename=c))
+        self.client.force_login(u)
+        resp = self.client.get(reverse('questionnaire_response', args=[
+            Questionnaire.objects.create().id]))
+        self.assertIn(resp.status_code, (302, 403))
+        self.assertNotEqual(resp.status_code, 500)
+
+
+class PatientPortalRedirectTest(TestCase):
+    """Anonymous visitors to my-portal must redirect to login, not 500 (F13)."""
+
+    def test_anon_my_portal_redirects(self):
+        resp = self.client.get(reverse('patient_portal'))
+        self.assertEqual(resp.status_code, 302)
+        self.assertTrue(resp.headers['Location'].startswith(reverse('account_login')))

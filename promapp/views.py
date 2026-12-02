@@ -1689,6 +1689,20 @@ class QuestionnaireResponseView(LoginRequiredMixin, PermissionRequiredMixin, Use
         return check_questionnaire_interval(patient_questionnaire)
 
     def dispatch(self, request, *args, **kwargs):
+        # Enforce auth/permission/patient-profile checks BEFORE touching the
+        # object: get_queryset() reads request.user.patient, which would raise
+        # AttributeError (500) if reached by anonymous/non-patient users.
+        # This dispatch override sits first in the MRO, so the mixin checks
+        # only run later inside super().dispatch(); we mirror them here.
+        if not request.user.is_authenticated:
+            # anonymous -> redirect to login (handle_no_permission does that)
+            return self.handle_no_permission()
+        for perm in self.permission_required:
+            if not request.user.has_perm(perm):
+                return self.handle_no_permission()
+        if not self.test_func():
+            return self.handle_no_permission()
+
         # Check if the questionnaire can be answered before proceeding with any view logic
         self.object = self.get_object()
         can_answer, next_available = self.check_interval(self.object)

@@ -1660,7 +1660,7 @@ def patient_portal(request):
     - Security is enforced by checking request.user.patient exists and matches
     """
     if not request.user.is_authenticated:
-        return redirect('login')
+        return redirect('account_login')
     
     # Ensure the user is a patient
     try:
