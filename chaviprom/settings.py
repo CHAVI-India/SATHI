@@ -39,7 +39,10 @@ DEBUG = os.getenv('DJANGO_DEBUG', 'False') != 'False'
 
 ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS','localhost').split(',')
 
-CSRF_TRUSTED_ORIGINS = os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS','*').split(',')
+# An empty default means "no extra trusted origins" (CSRF is NOT disabled).
+# A bare '*' is inert on Django 6.1 (matches no origin) but is a footgun that
+# invites 'https://*' style mistakes — require explicit origins (audit F14).
+CSRF_TRUSTED_ORIGINS = [o for o in os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if o]
 
 
 # Application definition
@@ -55,8 +58,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'allauth',
     'allauth.account',
-    'allauth.socialaccount',
-    'allauth.socialaccount.providers.google',
+    # Social login is not configured (no Google client credentials in the
+    # deployment) — leaving the provider apps installed routed
+    # /account/google/* views that 500 for anonymous users (audit F25).
+    # Re-add 'allauth.socialaccount' (+ provider) and the matching template
+    # snippets (login.html, profile_base.html) when a provider is configured.
     'allauth.mfa',
     'django.contrib.humanize',
     'allauth.usersessions',
@@ -298,8 +304,32 @@ def process_key(key_str):
         logger.error(f"Error processing key: {e}")
         return None
 
-# Get the key from environment (with dummy default for documentation builds)
-key = os.getenv('DJANGO_SECURED_FIELDS_KEY', 'WZpOFCbhA7sV8FQZPnEAwEZWxSu4g0c44JJxw6gxRpA=')
+# Patient data is encrypted at rest (django-secured-fields / Fernet).
+# Fail CLOSED when the key is missing or blank (security audit F15):
+# a repo-committed fallback key (former behaviour) meant anyone with the
+# codebase could decrypt every patient record.
+# Generate a key with:  python manage.py generate_key
+# For key rotation, provide a comma-separated list of keys (newest first).
+key = os.getenv('DJANGO_SECURED_FIELDS_KEY', '').strip()
+if not key:
+    raise ValueError(
+        'DJANGO_SECURED_FIELDS_KEY is not set. Refusing to start: patient '
+        'data encryption requires an explicit, environment-provided Fernet key '
+        '(generate one with `python manage.py generate_key`).'
+    )
+
+# Salt for the searchable (exact-match) index (audit F16). Must be set
+# explicitly so the index is not a plain unsalted SHA-256 (precomputable for
+# low-entropy values such as patient IDs and dates). Changing the salt
+# invalidates existing searchable lookups until the re-salt data migration
+# (patientapp/migrations/0033_resalt_searchable_fields.py) has run.
+hash_salt = os.getenv('DJANGO_SECURED_FIELDS_HASH_SALT', '').strip()
+if not hash_salt:
+    raise ValueError(
+        'DJANGO_SECURED_FIELDS_HASH_SALT is not set. Refusing to start: the '
+        'searchable index must be salted (security audit F16).'
+    )
+SECURED_FIELDS_HASH_SALT = hash_salt
 
 # Process the key
 processed_key = process_key(key)

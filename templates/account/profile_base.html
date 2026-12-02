@@ -10,7 +10,6 @@ Provides:
     My Profile                -> profile (chaviprom.views.ProfileView)
     E-mail Address            -> account_email
     Change Password           -> account_change_password
-    Account Connections       -> socialaccount_connections
     Two-Factor Authentication -> mfa_index
     Sessions                  -> usersessions_list
 - The active tab is highlighted by comparing request.path with the
@@ -22,7 +21,7 @@ Blocks for child templates:
 
 Child templates: account/profile.html (overview), account/email.html,
 account/password_change.html, mfa/index.html,
-socialaccount/connections.html, usersessions/usersession_list.html.
+socialaccount/connections.html removed (social login disabled, audit F25); usersessions/usersession_list.html.
 {% endcomment %}
 
 {% block title %}{% block profile_title %}{% translate "My Profile" %}{% endblock %}{% endblock %}
@@ -58,13 +57,6 @@ socialaccount/connections.html, usersessions/usersession_list.html.
               <a href="{{ tab_password }}"
                  class="flex items-center px-4 py-3 text-sm font-medium whitespace-nowrap border-l-4 {% if request.path == tab_password %}border-blue-600 bg-blue-50 text-blue-700 font-semibold{% else %}border-transparent text-gray-700 hover:bg-gray-50 hover:text-gray-900{% endif %}">
                 {% translate "Change Password" %}
-              </a>
-            </li>
-            {% url 'socialaccount_connections' as tab_connections %}
-            <li>
-              <a href="{{ tab_connections }}"
-                 class="flex items-center px-4 py-3 text-sm font-medium whitespace-nowrap border-l-4 {% if request.path == tab_connections %}border-blue-600 bg-blue-50 text-blue-700 font-semibold{% else %}border-transparent text-gray-700 hover:bg-gray-50 hover:text-gray-900{% endif %}">
-                {% translate "Account Connections" %}
               </a>
             </li>
             {% url 'mfa_index' as tab_mfa %}
