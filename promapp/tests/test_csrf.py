@@ -117,6 +117,9 @@ class CsrfTokenRegressionTest(TestCase):
     def test_resolved_token_passes_csrf_and_empty_fails(self):
         # Representative AJAX endpoint that enforces CSRF and returns JSON. With no
         # visibility rules it returns 200 {'should_show': True}.
+        # (The endpoint requires login since the security audit F8 fix; the CSRF
+        # behaviour under test is unaffected by authentication.)
+        from django.contrib.auth.models import User
         questionnaire = Questionnaire.objects.create()
         item = Item.objects.create(response_type='Text')
         qi = QuestionnaireItem.objects.create(
@@ -127,6 +130,9 @@ class CsrfTokenRegressionTest(TestCase):
         html = self._fetch_page_with_token()
         token = js_get_csrf_token(html)
         self.assertTrue(token)
+
+        user = User.objects.create_user('csrf_test', 'csrf@t.test', 'Pass123!')
+        self.client.force_login(user)
 
         # 1) POST with the token exactly as the JS would resolve/send it -> 200.
         ok = self.client.post(
