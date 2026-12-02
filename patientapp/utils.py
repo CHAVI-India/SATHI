@@ -2600,6 +2600,31 @@ def check_patient_access(user, patient):
     # Only providers should be submitting questionnaires
     return False
 
+def ensure_patient_access(user, patient):
+    """
+    Enforce institution scoping for a specific patient; raise on violation.
+
+    Policy (security audit F5): superusers and staff are unrestricted;
+    provider users are limited to patients of their own institution; any
+    other user is denied.
+
+    Unlike check_patient_access (which returns a bool and is too easy to
+    ignore), this function raises, so the check cannot be silently dropped.
+
+    Returns the patient on success so call sites can use it directly:
+        patient = ensure_patient_access(request.user, patient)
+    """
+    if user.is_superuser or user.is_staff:
+        return patient
+    user_institution = get_user_institution(user)
+    if user_institution is None or patient.institution != user_institution:
+        from django.core.exceptions import PermissionDenied
+        raise PermissionDenied(
+            "You do not have permission to access patients from other institutions."
+        )
+    return patient
+
+
 def get_accessible_patient_or_404(user, pk):
     """
     Get a patient by pk, ensuring the user has access to it.
@@ -2643,6 +2668,6 @@ class InstitutionFilterMixin:
         
         # Only check access if the object is a Patient
         if isinstance(obj, Patient):
-            check_patient_access(self.request.user, obj)
+            ensure_patient_access(self.request.user, obj)
         
         return obj

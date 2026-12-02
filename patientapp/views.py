@@ -42,7 +42,8 @@ from .utils import (
     get_interval_label, calculate_time_interval_value,
     # Institution filtering utilities
     get_user_institution, is_provider_user, filter_patients_by_institution, 
-    check_patient_access, get_accessible_patient_or_404, InstitutionFilterMixin
+    check_patient_access, get_accessible_patient_or_404, ensure_patient_access,
+    InstitutionFilterMixin
 )
 import logging
 import csv
@@ -2600,7 +2601,7 @@ class DiagnosisUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateVie
         """Get the diagnosis and check patient access."""
         obj = super().get_object(queryset)
         # Check that the user can access this patient
-        check_patient_access(self.request.user, obj.patient)
+        ensure_patient_access(self.request.user, obj.patient)
         return obj
 
     def get_context_data(self, **kwargs):
@@ -2661,7 +2662,7 @@ class TreatmentCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateVie
         context = super().get_context_data(**kwargs)
         # Check patient access through diagnosis
         diagnosis = get_object_or_404(Diagnosis, pk=self.kwargs['diagnosis_pk'])
-        check_patient_access(self.request.user, diagnosis.patient)
+        ensure_patient_access(self.request.user, diagnosis.patient)
         context['diagnosis'] = diagnosis
         context['treatment_types'] = TreatmentType.objects.all()
         context['treatment_intents'] = TreatmentIntentChoices.choices
@@ -2671,7 +2672,7 @@ class TreatmentCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateVie
     def form_valid(self, form):
         # Check patient access before saving
         diagnosis = get_object_or_404(Diagnosis, pk=self.kwargs['diagnosis_pk'])
-        check_patient_access(self.request.user, diagnosis.patient)
+        ensure_patient_access(self.request.user, diagnosis.patient)
         form.instance.diagnosis = diagnosis
         messages.success(self.request, _('Treatment added successfully.'))
         return super().form_valid(form)
@@ -2689,7 +2690,7 @@ class TreatmentUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateVie
         """Get the treatment and check patient access."""
         obj = super().get_object(queryset)
         # Check that the user can access this patient through the diagnosis
-        check_patient_access(self.request.user, obj.diagnosis.patient)
+        ensure_patient_access(self.request.user, obj.diagnosis.patient)
         return obj
 
     def get_context_data(self, **kwargs):
