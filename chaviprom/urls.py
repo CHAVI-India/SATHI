@@ -15,7 +15,9 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, include, re_path
+from django.contrib.auth.decorators import login_required
+from celery_progress.views import get_progress, get_group_progress
 from django.views.generic import TemplateView
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib.auth import views as auth_views
@@ -28,8 +30,12 @@ from chaviprom.views import IndexView, PatientLoginView, ProfileView
 
 urlpatterns = [
     path('i18n/', include('django.conf.urls.i18n')),
-    # Celery progress tracking endpoint (not i18n prefixed)
-    path('celery-progress/', include('celery_progress.urls')),
+    # Celery progress tracking endpoint (not i18n prefixed).
+    # login_required wrapper: the celery_progress package ships no auth (F11).
+    re_path(r'^celery-progress/(?P<task_id>[\w-]+)/$',
+            login_required(get_progress), name='celery_task_status'),
+    re_path(r'^celery-progress/g/(?P<group_id>[\w-]+)/$',
+            login_required(get_group_progress), name='celery_group_status'),
 ]
 
 urlpatterns += i18n_patterns(
@@ -42,7 +48,10 @@ urlpatterns += i18n_patterns(
     path('account/profile/', ProfileView.as_view(), name='profile'),
     path('', IndexView.as_view(), name='index'),
     path('admin/', admin.site.urls),
-    path('schema-viewer/', include('schema_viewer.urls')),
+    # schema_viewer is a dev-only tool; never expose the DB schema in production
+    # (it has no built-in auth and dumps the full schema as JSON).
+    # Re-enable behind a staff gate if needed: see security audit plan.
+    # path('schema-viewer/', include('schema_viewer.urls')),
     path('docs/', include('docs.urls')),
     # App URLs
     path('promapp/', include('promapp.urls')),
