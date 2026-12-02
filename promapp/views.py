@@ -16,6 +16,7 @@ from django.utils.html import escape
 from django.utils.http import url_has_allowed_host_and_scheme
 from promapp.models import * 
 from patientapp.models import Project, Patient
+from patientapp.utils import get_user_institution
 from .forms import (
     QuestionnaireForm, ItemForm, QuestionnaireItemForm, 
     LikertScaleForm, LikertScaleResponseOptionFormSet,
@@ -31,7 +32,7 @@ from django.views.decorators.http import require_POST
 import os
 from django.utils.translation import get_language
 from django.db import models
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.db.models import Prefetch, Q
 import json
 import logging
@@ -3292,6 +3293,22 @@ class ProjectQuestionnaireExportListView(LoginRequiredMixin, PermissionRequiredM
         return context
 
 
+def _assert_export_scope(request):
+    """
+    Enforce export scope (security audit F6).
+
+    Superusers and staff: unrestricted (returns None).
+    Provider users: own institution (returns the institution).
+    Anyone else: PermissionDenied (403).
+    """
+    if request.user.is_superuser or request.user.is_staff:
+        return None
+    institution = get_user_institution(request.user)
+    if institution is None:
+        raise PermissionDenied('Only staff or providers may export responses.')
+    return institution
+
+
 class QuestionnaireExportPatientListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
     """View for listing patients who have submitted a specific questionnaire."""
     model = Patient
@@ -3323,11 +3340,10 @@ class QuestionnaireExportPatientListView(LoginRequiredMixin, PermissionRequiredM
             ).values_list('patient', flat=True)
             queryset = queryset.filter(id__in=project_patient_ids)
         
-        # If user is not admin, filter by their institution
-        if not self.request.user.is_superuser:
-            # Assuming there's a relationship between user and institution
-            user_institutions = self.request.user.institutions.all()
-            queryset = queryset.filter(institution__in=user_institutions)
+        # Scope exports to the user's institution (superuser/staff: all)
+        institution = _assert_export_scope(self.request)
+        if institution is not None:
+            queryset = queryset.filter(institution=institution)
             
         # Apply search filter if provided
         search = self.request.GET.get('search')
@@ -3447,10 +3463,11 @@ def export_questionnaire_responses(request, questionnaire_id, patient_id=None):
         ).values_list('patient', flat=True)
         submissions_query = submissions_query.filter(patient__id__in=project_patient_ids)
         
-    # Filter by institution if user is not admin
-    if not request.user.is_superuser:
-        user_institutions = request.user.institutions.all()
-        submissions_query = submissions_query.filter(patient__institution__in=user_institutions)
+    # Scope exports to the user's institution (superuser/staff: all)
+    institution = _assert_export_scope(request)
+    if institution is not None:
+        submissions_query = submissions_query.filter(
+            patient__institution=institution)
         
     submissions = submissions_query.order_by('-submission_date')
     
