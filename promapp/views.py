@@ -757,6 +757,8 @@ def get_response_fields(request):
 # not wired to any URL or template reference (Part 14 of
 # docs/DATE_TIME_QUESTION_TYPES_PLAN.md).
 
+@login_required
+@permission_required('promapp.add_likertscale', raise_exception=True)
 def create_likert_scale(request):
     '''
     View to create a new likert scale
@@ -997,6 +999,8 @@ def create_likert_scale(request):
     return render(request, 'promapp/likert_scale_form.html', context)
 
 
+@login_required
+@permission_required('promapp.add_constructscale', raise_exception=True)
 def create_construct_scale(request):
     """
     Function-based view for creating construct scales
@@ -1329,6 +1333,8 @@ class LikertScaleListView(LoginRequiredMixin, PermissionRequiredMixin, ListView)
         # Otherwise, return the full page as usual
         return super().get(request, *args, **kwargs)
 
+@login_required
+@permission_required('promapp.add_rangescale', raise_exception=True)
 def create_range_scale(request):
     # Check if we're editing an existing Range scale
     edit_id = request.GET.get('edit')
@@ -3656,6 +3662,8 @@ def rule_group_summary(request, questionnaire_item_id):
         'rule_groups': rule_groups
     })
 
+@login_required
+@permission_required('promapp.change_questionnaireitem', raise_exception=True)
 def save_question_numbers(request, pk):
     """View to handle saving question numbers via AJAX."""
     if request.method != 'POST':
