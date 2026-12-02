@@ -724,6 +724,8 @@ class ItemUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
             return self.form_invalid(form)
 
 
+@login_required
+@permission_required('promapp.view_item', raise_exception=True)
 def get_response_fields(request):
     '''
     Get the response fields based on the selected response type
@@ -1027,6 +1029,8 @@ def create_construct_scale(request):
         'referrer': request.META.get('HTTP_REFERER', '')
     })
 
+@login_required
+@permission_required('promapp.view_likertscale', raise_exception=True)
 def add_likert_option(request):
     """Add a new empty row to the Likert scale formset."""
     # Extract all parameters from the request for debugging
@@ -1089,6 +1093,8 @@ def add_likert_option(request):
     
     return render(request, 'promapp/likert_option_row.html', context)
 
+@login_required
+@permission_required('promapp.view_likertscale', raise_exception=True)
 def remove_likert_option(request):
     """Remove a row from the Likert scale formset."""
     # Return an empty response to remove the row
@@ -3514,6 +3520,8 @@ def export_questionnaire_responses(request, questionnaire_id, patient_id=None):
     return http_response
 
 # HTMX Views for Rule Forms
+@login_required
+@permission_required('promapp.view_questionnaireitemrule', raise_exception=True)
 def validate_dependent_item(request):
     """Validate the selected dependent item and return appropriate feedback."""
     item_id = request.GET.get('dependent_item')
@@ -3526,6 +3534,8 @@ def validate_dependent_item(request):
     except QuestionnaireItem.DoesNotExist:
         return HttpResponse(_("Invalid item selected."))
 
+@login_required
+@permission_required('promapp.view_questionnaireitemrule', raise_exception=True)
 def validate_rule_operator(request):
     """Validate the selected operator and return appropriate feedback."""
     operator = request.GET.get('operator')
@@ -3548,6 +3558,8 @@ def validate_rule_operator(request):
     except QuestionnaireItem.DoesNotExist:
         return HttpResponse(_("Invalid dependent item."))
 
+@login_required
+@permission_required('promapp.view_questionnaireitemrule', raise_exception=True)
 def validate_comparison_value(request):
     """Validate the comparison value based on the dependent item's response type."""
     value = request.GET.get('comparison_value')
@@ -3604,6 +3616,8 @@ def validate_comparison_value(request):
     except QuestionnaireItem.DoesNotExist:
         return HttpResponse(_("Invalid dependent item."))
 
+@login_required
+@permission_required('promapp.view_questionnaireitemrule', raise_exception=True)
 def validate_logical_operator(request):
     """Validate the logical operator selection."""
     operator = request.GET.get('logical_operator')
@@ -3611,6 +3625,8 @@ def validate_logical_operator(request):
         return HttpResponse(_("Please select a logical operator."))
     return HttpResponse(_("Valid logical operator."))
 
+@login_required
+@permission_required('promapp.view_questionnaireitemrule', raise_exception=True)
 def validate_rule_order(request):
     """Validate the rule order."""
     order = request.GET.get('rule_order')
@@ -3624,6 +3640,8 @@ def validate_rule_order(request):
     except ValueError:
         return HttpResponse(_("Please enter a valid number."))
 
+@login_required
+@permission_required('promapp.view_questionnaireitemrule', raise_exception=True)
 def validate_group_order(request):
     """Validate the group order."""
     order = request.GET.get('group_order')
@@ -3637,6 +3655,8 @@ def validate_group_order(request):
     except ValueError:
         return HttpResponse(_("Please enter a valid number."))
 
+@login_required
+@permission_required('promapp.view_questionnaireitemrule', raise_exception=True)
 def validate_rule_selection(request):
     """Validate the selected rules for a rule group."""
     rule_ids = request.GET.getlist('rules')
@@ -3657,6 +3677,8 @@ def validate_rule_selection(request):
     except Exception:
         return HttpResponse(_("Error validating rules."))
 
+@login_required
+@permission_required('promapp.view_questionnaireitemrule', raise_exception=True)
 def rule_summary(request, questionnaire_item_id):
     """Return a summary of rules for a questionnaire item."""
     questionnaire_item = get_object_or_404(QuestionnaireItem, pk=questionnaire_item_id)
@@ -3668,6 +3690,8 @@ def rule_summary(request, questionnaire_item_id):
         'rules': rules
     })
 
+@login_required
+@permission_required('promapp.view_questionnaireitemrule', raise_exception=True)
 def rule_group_summary(request, questionnaire_item_id):
     """Return a summary of rule groups for a questionnaire item."""
     questionnaire_item = get_object_or_404(QuestionnaireItem, pk=questionnaire_item_id)
@@ -3867,6 +3891,7 @@ class QuestionnaireRulesView(LoginRequiredMixin, PermissionRequiredMixin, Detail
         context['questionnaire_items_structured'] = questionnaire_items_structured
         return context
 
+@login_required
 def evaluate_question_rules(request, questionnaire_item_id):
     """
     View to evaluate rules for a questionnaire item.
@@ -5078,6 +5103,8 @@ class TranslationsDashboardView(LoginRequiredMixin, PermissionRequiredMixin, Tem
         context['current_language'] = self.request.GET.get('language', settings.LANGUAGE_CODE)
         return context
 
+@login_required
+@permission_required('promapp.view_constructscale', raise_exception=True)
 def search_construct_scales(request):
     """Search construct scales and return matching results as JSON."""
     search_query = request.GET.get('q', '')
@@ -5200,6 +5227,8 @@ class ConstructScaleDeleteView(LoginRequiredMixin, PermissionRequiredMixin, Dele
         messages.success(self.request, _('Construct scale deleted successfully.'))
         return super().delete(request, *args, **kwargs)
 
+@login_required
+@permission_required('promapp.view_constructscale', raise_exception=True)
 def validate_equation(request):
     """
     HTMX endpoint to validate an equation in real-time.
@@ -5244,6 +5273,8 @@ def validate_equation(request):
         logger.error(f"Unexpected error validating equation '{equation}': {str(e)}")
         return HttpResponse('<div class="text-red-600">✗ Invalid equation format</div>')
 
+@login_required
+@permission_required('promapp.view_constructscale', raise_exception=True)
 def add_to_equation(request):
     """
     HTMX endpoint to add a question reference to the equation.
