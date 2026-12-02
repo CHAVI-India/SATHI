@@ -80,7 +80,11 @@ class CsrfTrustedOriginsDefaultTest(TestCase):
 
 
 class EncryptionKeyFailClosedTest(TestCase):
-    """F15/F16: boot must fail closed without a Fernet key or a hash salt."""
+    """F15: boot must fail closed without a Fernet key.
+
+    (F16 salt enforcement was rolled back by owner decision — the searchable
+    index runs unsalted again; see the plan's Decision Log.)
+    """
 
     def _boot_subprocess(self, env_overrides):
         import os
@@ -105,27 +109,7 @@ class EncryptionKeyFailClosedTest(TestCase):
         self.assertNotEqual(result.returncode, 0, result.stderr[:400])
         self.assertIn('DJANGO_SECURED_FIELDS_KEY', result.stderr)
 
-    def test_boot_without_hash_salt_fails(self):
-        from django.conf import settings as dj_settings
-        # A real key value so only the salt guard can trip.
-        key_from_env = os.environ.get('DJANGO_SECURED_FIELDS_KEY') or \
-            self._read_env_value('DJANGO_SECURED_FIELDS_KEY')
-        self.assertTrue(key_from_env, 'test environment must provide a key')
-        result = self._boot_subprocess(
-            {'DJANGO_SECURED_FIELDS_KEY': key_from_env,
-             'DJANGO_SECURED_FIELDS_HASH_SALT': ''})
-        self.assertNotEqual(result.returncode, 0, result.stderr[:400])
-        self.assertIn('DJANGO_SECURED_FIELDS_HASH_SALT', result.stderr)
-
     def test_no_repo_committed_fallback_key(self):
         from django.conf import settings as dj_settings
         src = (dj_settings.BASE_DIR / 'chaviprom' / 'settings.py').read_text()
         self.assertNotIn('WZpOFCbhA7sV8FQZPnEAwEZWxSu4g0c44JJxw6gxRpA=', src)
-
-    @staticmethod
-    def _read_env_value(name):
-        from django.conf import settings as dj_settings
-        for line in (dj_settings.BASE_DIR / '.env').read_text().splitlines():
-            if line.startswith(f'{name}='):
-                return line.split('=', 1)[1].strip()
-        return ''

@@ -2049,10 +2049,11 @@ All of the previous Part 1 criteria, plus:
 
 **Implemented** (this session, all tasks committed; post-fix sweep + full suite green):
 - Tasks 1–9 (F1–F14): unauthenticated-write protection, institution scoping, export scoping, read-endpoint auth, dead-view removal, auth-ordering fix, celery-progress gate, regression locks, CSRF default.
-- Task 10 (F15, F16): fail-closed Fernet key + hash salt; migration `0033_resalt_searchable_fields` applied to the dev DB (7 patients / 4 dates / 1 diagnosis / 1 treatment re-salted; verified hashes valid, lookups working, idempotent).
+- Task 10 (F15): fail-closed Fernet key (the F16 half was rolled back — see accepted risk above).
 - F25 (social login): `allauth.socialaccount` + google provider removed from `INSTALLED_APPS` (in allauth 65 `SOCIALACCOUNT_ENABLED` means "is installed", so the flag alone cannot work); `login.html`/`profile_base.html` updated; `templates/socialaccount/connections.html` deleted. `/en-gb/account/google/*` now 404.
 
 **Accepted risk — explicitly NOT fixed** (owner decision, 2026-12-02):
+- F16 (searchable-index salt) — **initially implemented, then rolled back at owner request** (it blocked a production deploy because the env var had to be provisioned before boot). The fail-closed guard, `SECURED_FIELDS_HASH_SALT` setting, salt env vars, and the salt-specific test were removed; the searchable index runs unsalted again (original behaviour). The key fail-closed guard (F15) remains. Migration `0033_resalt_searchable_fields` stays in the codebase as a harmless no-op without a salt (it was re-run on the dev DB after the rollback to restore the unsalted hashes); if a salt is ever configured later, re-run it against each database (see the note in `settings.py`).
 - F17 (X-Real-IP trusted-header trust model) — deployment checklist item only.
 - F18 (MFA enforcement for staff) — `allauth.mfa` remains enrollment-based.
 - F19 (rate limiting on custom AJAX endpoints).

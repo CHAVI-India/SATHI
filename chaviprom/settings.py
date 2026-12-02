@@ -318,18 +318,12 @@ if not key:
         '(generate one with `python manage.py generate_key`).'
     )
 
-# Salt for the searchable (exact-match) index (audit F16). Must be set
-# explicitly so the index is not a plain unsalted SHA-256 (precomputable for
-# low-entropy values such as patient IDs and dates). Changing the salt
-# invalidates existing searchable lookups until the re-salt data migration
-# (patientapp/migrations/0033_resalt_searchable_fields.py) has run.
-hash_salt = os.getenv('DJANGO_SECURED_FIELDS_HASH_SALT', '').strip()
-if not hash_salt:
-    raise ValueError(
-        'DJANGO_SECURED_FIELDS_HASH_SALT is not set. Refusing to start: the '
-        'searchable index must be salted (security audit F16).'
-    )
-SECURED_FIELDS_HASH_SALT = hash_salt
+# NOTE (security audit F16, accepted risk): the searchable index hash salt is
+# intentionally NOT enforced — django-secured-fields falls back to an unsalted
+# SHA-256 for the exact-match index. If a salt is ever configured later, set
+# DJANGO_SECURED_FIELDS_HASH_SALT, add SECURED_FIELDS_HASH_SALT to settings,
+# and re-run patientapp/migrations/0033_resalt_searchable_fields.py against
+# each database so existing rows are re-hashed under the new salt.
 
 # Process the key
 processed_key = process_key(key)
