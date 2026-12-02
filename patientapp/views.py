@@ -2264,21 +2264,6 @@ def patient_detail(request, pk):
     }
     return render(request, 'patientapp/patient_detail.html', context)
 
-def diagnosis_list(request):
-    diagnoses = Diagnosis.objects.all()
-    return render(request, 'patientapp/diagnosis_list.html', {'diagnoses': diagnoses})
-
-def diagnosis_detail(request, pk):
-    diagnosis = Diagnosis.objects.get(pk=pk)
-    return render(request, 'patientapp/diagnosis_detail.html', {'diagnosis': diagnosis})
-
-def treatment_list(request):
-    treatments = Treatment.objects.all()
-    return render(request, 'patientapp/treatment_list.html', {'treatments': treatments})
-
-def treatment_detail(request, pk):
-    treatment = Treatment.objects.get(pk=pk)
-    return render(request, 'patientapp/treatment_detail.html', {'treatment': treatment})
 
 class PatientCreateView(InstitutionFilterMixin, LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = Patient
@@ -2761,6 +2746,8 @@ class TreatmentTypeUpdateView(LoginRequiredMixin, PermissionRequiredMixin, Updat
 
 # TreatmentTypeDeleteView removed as per request to restrict delete to admin only.
 
+@login_required
+@permission_required('patientapp.view_treatmenttype', raise_exception=True)
 def treatment_type_list(request):
     treatment_types = TreatmentType.objects.all()
     return render(request, 'patientapp/treatment_type_list.html', {

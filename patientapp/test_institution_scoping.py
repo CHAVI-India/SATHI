@@ -93,6 +93,20 @@ class TreatmentCreateScopingTest(ScopingFixtures, TestCase):
         self.assertIn(resp.status_code, (200, 302))
 
 
+class TreatmentTypeListAuthTest(TestCase):
+    def test_anon_get_denied(self):
+        resp = self.client.get(reverse('treatment_type_list'))
+        self.assertEqual(resp.status_code, 302)
+        self.assertTrue(
+            resp.headers['Location'].startswith(reverse('account_login')))
+
+    def test_user_without_permission_gets_403(self):
+        user = User.objects.create_user('tty', 'tty@t.test', 'Pass123!')
+        self.client.force_login(user)
+        resp = self.client.get(reverse('treatment_type_list'))
+        self.assertEqual(resp.status_code, 403)
+
+
 class TreatmentUpdateScopingTest(ScopingFixtures, TestCase):
     def setUp(self):
         super().setUp()
