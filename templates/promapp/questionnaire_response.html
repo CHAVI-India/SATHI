@@ -61,7 +61,10 @@
             <span id="current-question-number">1</span> {% translate "of" %} <span id="total-questions">{{ items_with_translations|length }}</span>
           </div>
         </div>
-        <div class="mt-2 w-full bg-gray-200 rounded-full h-2">
+        <div class="mt-2 w-full bg-gray-200 rounded-full h-2"
+             role="progressbar" id="questionnaire-progress"
+             aria-valuemin="0" aria-valuemax="{{ items_with_translations|length }}" aria-valuenow="1"
+             aria-label="{% translate 'Questionnaire progress' %}">
           <div id="progress-bar" class="bg-blue-600 h-2 rounded-full" style="width: 0%"></div>
         </div>
       </div>
@@ -104,7 +107,7 @@
               {{ qi.question_number }}
             </div>
             <div class="flex-1">
-              <h3 id="question-heading-{{ qi.question_number }}" tabindex="-1"
+              <h2 id="question-heading-{{ qi.question_number }}" tabindex="-1"
                   class="text-xl font-medium text-gray-900 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded">
                 {% with item_name=qi.item.name %}
                   {% if item_name %}
@@ -1226,6 +1229,8 @@
       // Update progress bar
       const progress = ((index + 1) / questions.length) * 100;
       progressBar.style.width = progress + '%';
+      const progressRegion = document.getElementById('questionnaire-progress');
+      if (progressRegion) progressRegion.setAttribute('aria-valuenow', String(index + 1));
       progressText.textContent = `${index + 1}`;
       
       // 2.4.3/2.4.7: keyboard/SR users must land ON the new question.
@@ -1305,7 +1310,7 @@
         body.className = 'flex-1 min-w-0';
 
         // Question text (already server-side translated in the item markup)
-        const qHeading = q.querySelector('h3');
+        const qHeading = q.querySelector('[id^="question-heading-"]');
         if (qHeading) {
           const qLabel = document.createElement('p');
           qLabel.className = 'text-sm font-semibold text-gray-600 mb-1';

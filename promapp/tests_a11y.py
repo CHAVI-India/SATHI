@@ -190,3 +190,26 @@ class MediaRecorderA11yTest(A11yBaseTest):
     def test_recording_area_text_contrast(self):
         src = self._recorder_src()
         self.assertNotIn('text-gray-500', src)  # "Audio Recording Area" -> gray-600
+
+
+class ResponseProgressAndHeadingsTest(A11yBaseTest):
+    """R5/R6: progress bar is an exposed progressbar; headings never skip."""
+
+    @staticmethod
+    def _src():
+        return _template_source('promapp/questionnaire_response.html')
+
+    def test_progress_bar_has_progressbar_semantics(self):
+        src = self._src()
+        self.assertIn('role="progressbar"', src)
+        self.assertIn('aria-valuemin="0"', src)
+        self.assertIn('aria-valuemax="{{ items_with_translations|length }}"', src)
+        self.assertIn('aria-valuenow="1"', src)
+        self.assertIn('aria-label="{% translate \'Questionnaire progress\' %}"', src)
+        # JS keeps aria-valuenow in sync
+        self.assertIn("setAttribute('aria-valuenow'", src)
+
+    def test_question_headings_are_h2_under_h1(self):
+        src = self._src()
+        self.assertNotIn('<h3 id="question-heading-{{', src)
+        self.assertIn('<h2 id="question-heading-{{', src)
