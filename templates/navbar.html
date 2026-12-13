@@ -151,11 +151,11 @@ not re-add them here.
         </div>
       </div>
       <div class="-mr-2 flex lg:hidden">
-        <button type="button" 
-                class="bg-blue-700 inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-blue-800 focus:outline-none" 
-                aria-controls="mobile-menu" 
-                aria-expanded="false"
-                onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+        <button type="button"
+                id="mobile-menu-toggle"
+                class="bg-blue-700 inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-700"
+                aria-controls="mobile-menu"
+                aria-expanded="false">
           <span class="sr-only">{% translate "Open main menu" %}</span>
           <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -273,13 +273,25 @@ not re-add them here.
 </nav>
 
 <script>
+  // Hamburger toggle: sync aria-expanded with the menu's hidden state so
+  // assistive technology reports the correct state (WCAG 4.1.2).
+  const toggle = document.getElementById('mobile-menu-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      const menu = document.getElementById('mobile-menu');
+      const hidden = menu.classList.toggle('hidden');
+      toggle.setAttribute('aria-expanded', String(!hidden));
+    });
+  }
+
   // Add event listener to close mobile menu when clicking outside
   document.addEventListener('click', function(event) {
     const mobileMenu = document.getElementById('mobile-menu');
-    const hamburgerButton = document.querySelector('[aria-controls="mobile-menu"]');
+    const hamburgerButton = document.getElementById('mobile-menu-toggle');
     
     if (!mobileMenu.contains(event.target) && !hamburgerButton.contains(event.target)) {
       mobileMenu.classList.add('hidden');
+      if (hamburgerButton) hamburgerButton.setAttribute('aria-expanded', 'false');
     }
   });
 

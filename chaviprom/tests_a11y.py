@@ -45,3 +45,15 @@ class ToastLiveRegionTest(A11yBaseTest):
         with open(os.path.join(settings.BASE_DIR, 'templates', 'base.html')) as f:
             src = f.read()
         self.assertIn('toast-dismiss', src)
+
+
+class NavbarHamburgerTest(A11yBaseTest):
+    """G4: 2.4.7 + 4.1.2 — visible focus and state on the menu button."""
+
+    def test_hamburger_has_focus_ring_and_labelled_nav(self):
+        resp = self.client.get('/en-gb/account/login/')
+        content = resp.content.decode()
+        self.assertIn('id="mobile-menu-toggle"', content)
+        self.assertIn('focus:ring-2 focus:ring-white', content)
+        # static aria-expanded is fine as initial state; the JS must sync it:
+        self.assertIn("setAttribute('aria-expanded'", content)
