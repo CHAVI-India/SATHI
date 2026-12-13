@@ -22,3 +22,26 @@ class SkipLinkTest(A11yBaseTest):
         # The link must come before the <nav> so it is the first tab stop.
         self.assertLess(
             content.find('href="#main-content"'), content.find('<nav'))
+
+
+class ToastLiveRegionTest(A11yBaseTest):
+    """G3: 4.1.3 + 2.2.1 — toasts announced and dismissible.
+
+    Contract: the status container is rendered UNCONDITIONALLY on every page
+    (empty when there are no messages), so the live region always exists and
+    flash messages added by HTMX/fetch responses can never be missed.
+    """
+
+    def test_toast_container_is_an_always_present_status_region(self):
+        resp = self.client.get('/en-gb/account/login/')
+        content = resp.content.decode()
+        self.assertIn('id="toast-container"', content)
+        self.assertIn('role="status"', content)
+        self.assertIn('aria-live="polite"', content)
+
+    def test_toast_template_contract_includes_dismiss_button(self):
+        import os
+        from django.conf import settings
+        with open(os.path.join(settings.BASE_DIR, 'templates', 'base.html')) as f:
+            src = f.read()
+        self.assertIn('toast-dismiss', src)

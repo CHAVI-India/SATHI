@@ -116,11 +116,13 @@
         </div>
     </div>
 
-    <!-- Toast Notifications -->
-    {% if messages %}
-        <div class="fixed top-4 left-0 right-0 z-50 flex flex-col items-center space-y-3 pointer-events-none">
-            <div id="toast-container" class="space-y-3 pointer-events-auto">
-            {% for message in messages %}
+    <!-- Toast Notifications: the status container is ALWAYS present so screen
+         readers announce messages added later (full page reloads and HTMX
+         updates alike). Toasts auto-dismiss after 6s; the timer pauses while
+         a toast is hovered or focused (WCAG 2.2.1 Timing Adjustability). -->
+    <div class="fixed top-4 left-0 right-0 z-50 flex flex-col items-center space-y-3 pointer-events-none">
+        <div id="toast-container" class="space-y-3 pointer-events-auto" role="status" aria-live="polite">
+        {% for message in messages %}
                 <div class="toast-message bg-white rounded-lg shadow-lg border-l-4 p-4 w-80 sm:w-96 opacity-0 transition-all duration-300 ease-in-out pointer-events-auto
                     {% if message.tags == 'error' %}
                         border-red-500
@@ -179,12 +181,20 @@
                             </p>
                             <p class="text-sm text-gray-600 mt-1">{{ message }}</p>
                         </div>
+                        <button
+                            type="button"
+                            class="toast-dismiss ml-2 flex-shrink-0 text-gray-500 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-400 rounded p-0.5"
+                            aria-label="{% translate 'Dismiss notification' %}"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
                     </div>
                 </div>
-            {% endfor %}
-            </div>
+        {% endfor %}
         </div>
-    {% endif %}
+    </div>
 
     <footer class="bg-gray-800 text-white p-4 mt-auto">
         <div class="container mx-auto">
@@ -223,37 +233,69 @@
             toast.style.opacity = '0';
             setTimeout(() => {
                 toast.remove();
-                // Remove containers if no toasts left
-                const container = document.getElementById('toast-container');
-                if (container && container.children.length === 0) {
-                    const wrapper = container.parentElement;
-                    if (wrapper) {
-                        wrapper.remove();
-                    }
-                }
+                // The container stays in the DOM on purpose: it is the page's
+                // persistent aria-live region (WCAG 4.1.3).
             }, 300);
         }
 
-        // Auto-show and auto-dismiss toasts
+        // Auto-show toasts. Auto-dismiss after 6s (WCAG 2.2.1: >=3s), and the
+        // timer pauses while the toast is hovered or focused so users can
+        // read it at their own pace.
         document.addEventListener('DOMContentLoaded', function() {
-            const toasts = document.querySelectorAll('.toast-message');
-            
-            toasts.forEach((toast, index) => {
-                // Set initial state
+            function showToast(toast) {
+                toast.style.transform = 'scale(1)';
+                toast.style.opacity = '1';
+            }
+
+            const container = document.getElementById('toast-container');
+
+            // Wire dismiss buttons on toasts that already exist.
+            container.querySelectorAll('.toast-message').forEach(function(toast, index) {
                 toast.style.transform = 'scale(0.95)';
-                
-                // Stagger the appearance of multiple toasts
-                setTimeout(() => {
-                    toast.style.transform = 'scale(1)';
-                    toast.style.opacity = '1';
-                    
-                    // Auto-dismiss after 2 seconds
-                    setTimeout(() => {
-                        if (toast.parentNode) { // Check if still exists
-                            dismissToast(toast);
-                        }
-                    }, 2000);
-                }, index * 200); // 200ms delay between each toast
+                setTimeout(() => showToast(toast), index * 200);
+
+                const dismissBtn = toast.querySelector('.toast-dismiss');
+                if (dismissBtn) {
+                    dismissBtn.addEventListener('click', function() {
+                        if (toast.parentNode) dismissToast(toast);
+                    });
+                }
+
+                let autoDismiss = setTimeout(function() {
+                    if (toast.parentNode) dismissToast(toast);
+                }, 6000);
+
+                function pauseAutoDismiss() {
+                    clearTimeout(autoDismiss);
+                }
+                function resumeAutoDismiss() {
+                    autoDismiss = setTimeout(function() {
+                        if (toast.parentNode) dismissToast(toast);
+                    }, 6000);
+                }
+                toast.addEventListener('mouseenter', pauseAutoDismiss);
+                toast.addEventListener('mouseleave', resumeAutoDismiss);
+                toast.addEventListener('focusin', pauseAutoDismiss);
+                toast.addEventListener('focusout', resumeAutoDismiss);
+            });
+
+            // Wire toasts injected later (e.g. via HTMX updates).
+            container.addEventListener('htmx:afterSwap', function() {
+                container.querySelectorAll('.toast-message').forEach(function(toast) {
+                    if (toast.dataset.a11yWired) return;
+                    toast.dataset.a11yWired = 'true';
+                    toast.style.transform = 'scale(0.95)';
+                    setTimeout(() => showToast(toast), 50);
+                    const dismissBtn = toast.querySelector('.toast-dismiss');
+                    if (dismissBtn) {
+                        dismissBtn.addEventListener('click', function() {
+                            if (toast.parentNode) dismissToast(toast);
+                        });
+                    }
+                    setTimeout(function() {
+                        if (toast.parentNode) dismissToast(toast);
+                    }, 6000);
+                });
             });
         });
 
