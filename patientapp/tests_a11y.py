@@ -59,3 +59,24 @@ class PortalItemFilterTest(PortalA11yBase):
         m = re.search(r'<input[^>]*id="item-search"[^>]*>', content)
         self.assertIsNotNone(m, 'search input not found')
         self.assertIn('aria-label=', m.group(0))
+
+
+class PortalStatusAndTableTest(PortalA11yBase):
+    """P4/P5/P6: HTMX updates announced; toggle state exposed; table scoped."""
+
+    def test_plots_container_has_live_status_region(self):
+        content = self._portal_html()
+        self.assertIn('id="plots-status"', content)
+        self.assertIn('aria-live="polite"', content)
+        # the htmx update handler restores focus to the filter button
+        self.assertIn('itemFilterButton.focus()', content)
+
+    def test_history_toggle_exposes_expanded_state(self):
+        content = self._portal_html()
+        self.assertIn('id="toggle-response-history"', content)
+        self.assertIn('aria-expanded="false"', content)
+
+    def test_history_table_cells_are_scoped(self):
+        content = self._portal_html()
+        self.assertIn('scope="col"', content)
+        self.assertIn('aria-hidden="true"', content)  # decorative section icons
