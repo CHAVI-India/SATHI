@@ -130,3 +130,14 @@ class HeadingOrderTest(A11yBaseTest):
         for prev, nxt in zip(levels, levels[1:]):
             self.assertLessEqual(nxt, prev + 1,
                                  f'heading level jump {prev} -> {nxt}')
+
+
+class LoginTargetSizeTest(A11yBaseTest):
+    """L4: 2.5.8 — remember-me checkbox hit area >= 24x24 CSS px."""
+
+    def test_checkbox_meets_minimum_target_size(self):
+        resp = self.client.get('/en-gb/account/login/')
+        content = resp.content.decode()
+        # the checkbox must no longer be the 16px (h-4 w-4) size
+        self.assertNotIn('h-4 w-4 text-blue-600', content)
+        self.assertIn('h-6 w-6', content)
