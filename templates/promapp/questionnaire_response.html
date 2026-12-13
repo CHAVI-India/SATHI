@@ -62,11 +62,12 @@
       </div>
     </div>
 
-    <!-- Messages -->
+    <!-- Messages: R11 (3.3.1/4.1.3) — the banner is a focusable alert so the
+         focus-on-load script can move keyboard/SR users to it. -->
     {% if messages %}
       <div class="mb-6">
         {% for message in messages %}
-          <div class="{% if message.tags == 'error' %}bg-red-100 border-red-400 text-red-700{% elif message.tags == 'success' %}bg-green-100 border-green-400 text-green-700{% else %}bg-blue-100 border-blue-400 text-blue-700{% endif %} px-4 py-3 rounded border" role="alert">
+          <div class="{% if message.tags == 'error' %}bg-red-100 border-red-400 text-red-700{% elif message.tags == 'success' %}bg-green-100 border-green-400 text-green-700{% else %}bg-blue-100 border-blue-400 text-blue-700{% endif %} px-4 py-3 rounded border" role="alert" tabindex="-1" data-message-type="{{ message.tags }}">
             {{ message }}
           </div>
         {% endfor %}
@@ -989,6 +990,17 @@
 
   document.addEventListener('DOMContentLoaded', function() {
     applyLikertHues();
+
+    // R11 (3.3.1): when the page re-rendered with an error banner
+    // (e.g. server-side validation failure after submit), move focus to the
+    // first error so keyboard/screen-reader users land on it.
+    function focusFirstError() {
+      const banners = document.querySelectorAll('[role="alert"][tabindex="-1"][data-message-type]');
+      banners.forEach(function (banner) {
+        if (banner.dataset.messageType === 'error') banner.focus();
+      });
+    }
+    focusFirstError();
     // In-progress draft (partially filled answers) restored by the server:
     // {responses: {qid: value|'media_file_uploaded'}, media: {qid: {url,type}},
     //  resume_index, saved_at, attempt_id}

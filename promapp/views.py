@@ -2011,13 +2011,13 @@ class QuestionnaireResponseView(LoginRequiredMixin, PermissionRequiredMixin, Use
                 # Log detailed error but show generic message
                 logger = logging.getLogger("promapp.questionnaire_responses")
                 logger.error(f"Error saving questionnaire responses for patient {request.user.patient.id if hasattr(request.user, 'patient') else 'unknown'}: {str(e)}")
-                messages.error(request, _('An error occurred while saving your responses. Please try again or contact support if the problem persists.'))
+                messages.error(request, _('An error occurred while saving your responses. Please check the fields highlighted below and try again. If the problem persists, contact your care team.'))
                 # Pass items_with_translations in the context for error cases
                 context = self.get_context_data(form=form)
                 context['items_with_translations'] = items_with_translations
                 return self.render_to_response(context)
         else:
-            messages.error(request, _('There was an error saving your responses. Please try again.'))
+            messages.error(request, _('There was an error saving your responses. Please check the fields highlighted below and try again. If the problem persists, contact your care team.'))
             # Pass items_with_translations in the context for error cases
             context = self.get_context_data(form=form)
             context['items_with_translations'] = items_with_translations

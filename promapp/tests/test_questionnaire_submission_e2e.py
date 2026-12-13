@@ -545,7 +545,9 @@ class ValidationFailureTests(E2EBase):
     view does NOT render per-field errors) and MUST NOT create a submission
     or any score row."""
 
-    ERROR_MSG = 'There was an error saving your responses. Please try again.'
+    ERROR_MSG = ('There was an error saving your responses. Please check the '
+                 'fields highlighted below and try again. If the problem '
+                 'persists, contact your care team.')
 
     def _assert_rejected(self, response):
         self.assertEqual(response.status_code, 200)

@@ -75,3 +75,34 @@ class LoginAutocompleteTest(A11yBaseTest):
         self.assertEqual(resp.status_code, 200)
         content = resp.content.decode()
         self.assertIn('autocomplete="email"', content)
+
+
+class LoginErrorAssociationTest(A11yBaseTest):
+    """L2: 3.3.1/4.1.3 — login errors identified, described, announced, focused.
+
+    allauth reports credential failure as a NON-FIELD error, so both fields
+    must be marked invalid and described by the focusable summary; field-level
+    errors (e.g. required) get their own associated alert paragraph.
+    """
+
+    def test_wrong_password_marks_fields_invalid_and_summary(self):
+        self.create_patient_user()
+        resp = self.client.post('/en-gb/account/login/', {
+            'login': 'a11y_patient', 'password': 'WrongPass!1', 'remember': '1'},
+            follow=False)
+        content = resp.content.decode()
+        self.assertIn('aria-invalid="true"', content)
+        self.assertIn('aria-describedby="login-error-focus-target"', content)
+        self.assertIn('id="login-error-focus-target"', content)
+        self.assertIn('role="alert"', content)
+        # on-load focus hook present
+        self.assertIn('login-error-focus-target', content)
+
+    def test_field_level_error_is_associated(self):
+        self.create_patient_user()
+        resp = self.client.post('/en-gb/account/login/', {
+            'login': '', 'password': 'x', 'remember': '1'}, follow=False)
+        content = resp.content.decode()
+        self.assertIn('id="login-username-error"', content)
+        self.assertIn('aria-describedby="login-username-error"', content)
+        self.assertIn('role="alert"', content)
