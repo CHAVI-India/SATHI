@@ -85,27 +85,29 @@ class PortalStatusAndTableTest(PortalA11yBase):
 class PortalPlotA11yTest(A11yBaseTest):
     """P7: 1.1.1/4.1.2 — plots named; loading state announced; data alternative.
 
-    Note: Bokeh 3.10 has no ARIA pass-through on figures, so the figure
-    attributes are future-proofing; the real alternative is the visible
-    card text (item name, latest response, count) plus a per-plot caption.
+    Bokeh 3.10 figures reject unknown attributes (`aria_label` raises
+    AttributeError at plot build time — verified in Task 23), so the
+    accessible name lives in the DOM: a per-card sr-only caption plus the
+    visible card text (item name, latest response, response count).
     """
 
-    def test_plot_figure_carries_aria_label(self):
+    def test_figure_does_not_set_unsupported_aria_attributes(self):
         import inspect
         import patientapp.utils as u
         src = inspect.getsource(u)
-        self.assertIn('.aria_label =', src)
-        self.assertIn('.aria_roledescription =', src)
-        self.assertGreaterEqual(src.count('.aria_label ='), 4, 'all four figure() call sites')
+        # Bokeh 3.10 raises AttributeError for figure.aria_* — must not set them
+        self.assertNotIn('.aria_label', src)
+        self.assertNotIn('.aria_roledescription', src)
 
     def test_plot_container_marks_busy_while_loading(self):
         from promapp.tests_a11y import _template_source
         src = _template_source('patientapp/partials/patient_portal_plots.html')
         self.assertIn('aria-busy', src)
         self.assertIn('aria-live', src)
-        # non-visual data alternative: the latest-value box + response count
-        # already exist; assert the plot card also exposes the series name as text
+        # non-visual data alternative: sr-only caption names the series; the
+        # latest-value box + response count carry the visible data
         self.assertIn('plot_data.item.name', src)
+        self.assertIn('sr-only', src)
 
 
 def _tpl(path):

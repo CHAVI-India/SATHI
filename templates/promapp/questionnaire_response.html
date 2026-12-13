@@ -990,27 +990,33 @@
       });
 
       // Listen for selection changes — apply green to checked, restore hue to others
-      container.querySelectorAll('input[type="radio"]').forEach(function(radio) {
-        radio.addEventListener('change', function() {
-          options.forEach(function(el) {
-            const label = el.closest('label');
-            const paired = label ? label.querySelector('input[type="radio"]') : null;
-            if (paired && paired.checked) {
-              // Explicitly set green so it overrides the hue inline style
-              el.style.setProperty('background-color', '#15803d', 'important');
-              el.style.setProperty('border-color',     '#15803d', 'important');
-              el.style.setProperty('color',            '#ffffff', 'important');
-            } else {
-              // Restore hue tint and default text colour
-              el.style.removeProperty('background-color');
-              el.style.removeProperty('border-color');
-              el.style.removeProperty('color');
-              el.style.backgroundColor = el.dataset.hueBg || '';
-              el.style.borderColor     = el.dataset.hueBorder || '';
-            }
-          });
+      function refreshHueSelection() {
+        options.forEach(function(el) {
+          const label = el.closest('label');
+          const paired = label ? label.querySelector('input[type="radio"]') : null;
+          if (paired && paired.checked) {
+            // Explicitly set green so it overrides the hue inline style
+            el.style.setProperty('background-color', '#15803d', 'important');
+            el.style.setProperty('border-color',     '#15803d', 'important');
+            el.style.setProperty('color',            '#ffffff', 'important');
+          } else {
+            // Restore hue tint and default text colour
+            el.style.removeProperty('background-color');
+            el.style.removeProperty('border-color');
+            el.style.removeProperty('color');
+            el.style.backgroundColor = el.dataset.hueBg || '';
+            el.style.borderColor     = el.dataset.hueBorder || '';
+          }
         });
+      }
+      container.querySelectorAll('input[type="radio"]').forEach(function(radio) {
+        radio.addEventListener('change', refreshHueSelection);
       });
+      // Reconcile on load: restored drafts carry the checked attribute from
+      // the server, so no change event fires for them. Without this, the
+      // checked card keeps its light inline hue tint under white
+      // peer-checked text (WCAG 1.4.3 contrast failure — Task 23 finding).
+      refreshHueSelection();
     });
   }
 

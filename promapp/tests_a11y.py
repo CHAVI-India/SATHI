@@ -64,6 +64,11 @@ class QuestionnaireListTabsTest(A11yBaseTest):
         self.assertIn('aria-labelledby="tab-questionnaires"', content)
         self.assertIn('aria-labelledby="tab-schedule"', content)
         self.assertIn('selectTab', content)  # roving-tabindex + arrow-key JS
+        # 1.4.8: tabs must wrap, not overflow, at 320 px
+        import re
+        m = re.search(r'<div role="tablist"[^>]*>', content)
+        self.assertIsNotNone(m)
+        self.assertIn('flex-wrap', m.group(0))
 
     def test_tab_icons_are_aria_hidden(self):
         content = self._list_html()
@@ -129,6 +134,20 @@ class ResponseSelectionAndContrastTest(A11yBaseTest):
         self.assertNotIn('bg-orange-600', src)  # Skip to Submit
         self.assertIn('bg-green-700', src)
         self.assertIn('bg-orange-700', src)
+
+    def test_selected_card_hue_reconciled_on_load(self):
+        # Task 23 regression: applyLikertHues() writes inline hue backgrounds;
+        # the checked-card green override must run once on load (restored
+        # drafts have server-side checked radios and fire no change event),
+        # else white peer-checked text sits on a light inline hue (< 1.4.3).
+        src = self._src()
+        self.assertIn('function refreshHueSelection()', src)
+        self.assertIn("radio.addEventListener('change', refreshHueSelection)", src)
+        # the on-load call sits after listener wiring, not inside a handler
+        idx_fn = src.index('function refreshHueSelection()')
+        idx_listen = src.index("radio.addEventListener('change', refreshHueSelection)")
+        idx_call = src.index('refreshHueSelection();')
+        self.assertGreater(idx_call, idx_listen)
 
 
 class ResponseInputNamesTest(A11yBaseTest):
