@@ -129,3 +129,33 @@ class ResponseSelectionAndContrastTest(A11yBaseTest):
         self.assertNotIn('bg-orange-600', src)  # Skip to Submit
         self.assertIn('bg-green-700', src)
         self.assertIn('bg-orange-700', src)
+
+
+class ResponseInputNamesTest(A11yBaseTest):
+    """R3: 3.3.2/4.1.2 — every answer control has an accessible name tied to
+    its question; Likert group is a named fieldset; no dead template refs."""
+
+    @staticmethod
+    def _src():
+        return _template_source('promapp/questionnaire_response.html')
+
+    def test_text_and_number_inputs_are_labelled(self):
+        src = self._src()
+        self.assertIn('aria-labelledby="question-heading-{{ qi.question_number }}"', src)
+
+    def test_range_slider_is_labelled(self):
+        src = self._src()
+        self.assertIn('aria-labelledby="question-heading-{{ qi.question_number }}" aria-valuetext', src)
+
+    def test_likert_options_are_in_a_named_fieldset(self):
+        src = self._src()
+        self.assertIn('<fieldset class="border-0 p-0 m-0">', src)
+        self.assertIn('<legend class="sr-only">', src)
+
+    def test_dead_form_reference_removed(self):
+        src = self._src()
+        self.assertNotIn('{{ form.response_qi.id }}', src)
+
+    def test_media_file_input_has_name(self):
+        src = _template_source('promapp/components/media_recorder.html')
+        self.assertIn('media-file-input" aria-label=', src)

@@ -235,8 +235,8 @@
           <div class="response-field mb-6">
             {% if qi.item.response_type == 'Text' %}
               <div class="form-group">
-                {{ form.response_qi.id }}
-                <textarea name="response_{{ qi.id }}" 
+                <textarea name="response_{{ qi.id }}"
+                          aria-labelledby="question-heading-{{ qi.question_number }}"
                           class="w-full px-4 py-3 text-lg border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                           rows="3"
                           placeholder="{% translate 'Enter your response here...' %}">{{ item_data.draft_value|default:'' }}</textarea>
@@ -244,9 +244,9 @@
 
             {% elif qi.item.response_type == 'Number' %}
               <div class="form-group">
-                {{ form.response_qi.id }}
-                <input type="number" 
+                <input type="number"
                        name="response_{{ qi.id }}"
+                       aria-labelledby="question-heading-{{ qi.question_number }}"
                        value="{{ item_data.draft_value|default:'' }}"
                        class="w-full px-4 py-3 text-lg border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                        placeholder="{% translate 'Enter a number...' %}">
@@ -254,11 +254,12 @@
 
             {% elif qi.item.response_type == 'Likert' %}
               <div class="form-group">
-                {{ form.response_qi.id }}
                 {% with option_count=item_data.translated_options|length %}
                   {% if option_count <= 6 %}
                     {% with col_count=option_count %}
-                      <div class="likert-options grid 
+                      <fieldset class="border-0 p-0 m-0">
+                        <legend class="sr-only">{% blocktranslate with n=qi.question_number %}Question {{ n }}{% endblocktranslate %}</legend>
+                        <div class="likert-options grid 
                         grid-cols-1 
                         sm:grid-cols-2 
                         md:grid-cols-3 
@@ -392,11 +393,14 @@
                             </div>
                           </label>
                         {% endfor %}
-                      </div>
+                        </div>
+                      </fieldset>
                     {% endwith %}
                   {% else %}
                     {% with col_count=6 %}
-                      <div class="likert-options grid 
+                      <fieldset class="border-0 p-0 m-0">
+                        <legend class="sr-only">{% blocktranslate with n=qi.question_number %}Question {{ n }}{% endblocktranslate %}</legend>
+                        <div class="likert-options grid 
                         grid-cols-1 
                         sm:grid-cols-2 
                         md:grid-cols-3 
@@ -531,6 +535,7 @@
                           </label>
                         {% endfor %}
                       </div>
+                    </fieldset>
                     {% endwith %}
                   {% endif %}
                 {% endwith %}
@@ -538,10 +543,10 @@
 
             {% elif qi.item.response_type == 'Range' %}
               <div class="form-group">
-                {{ form.response_qi.id }}
                 <div class="range-slider-container">
                   <input type="range"
                          name="response_{{ qi.id }}"
+                         aria-labelledby="question-heading-{{ qi.question_number }}" aria-valuetext="{{ item_data.draft_value|default:qi.item.range_response.min_value }}{% if item_data.translated_range_scale.min_value_text %} — {{ item_data.translated_range_scale.min_value_text }}{% endif %}"
                          value="{{ item_data.draft_value|default:qi.item.range_response.min_value }}"
                          min="{{ qi.item.range_response.min_value }}"
                          max="{{ qi.item.range_response.max_value }}"
@@ -654,7 +659,6 @@
 
             {% elif qi.item.response_type == 'Media' %}
               <div class="form-group">
-                {{ form.response_qi.id }}
                 {% if item_data.draft_media_url %}
                   <div class="saved-media-preview mb-4 p-4 bg-green-50 border border-green-200 rounded-md">
                     <p class="text-sm font-medium text-green-800 mb-2">{% translate "You have a saved recording for this question." %}</p>
