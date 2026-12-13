@@ -277,7 +277,7 @@
                                    value="{{ option.option_value }}"
                                    {% if item_data.draft_value == option.option_value|stringformat:"s" %}checked{% endif %}
                                    class="peer sr-only">
-                            <div class="option-content relative p-2 min-w-[120px] h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-blue-50 border-blue-200 text-blue-700 peer-checked:bg-green-700 peer-checked:border-green-700 peer-checked:text-white hover:bg-blue-100 peer-checked:hover:bg-green-800 transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600 peer-focus-visible:ring-offset-2"
+                            <div class="option-content relative p-2 min-w-0 h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-blue-50 border-blue-200 text-blue-700 peer-checked:bg-green-700 peer-checked:border-green-700 peer-checked:text-white hover:bg-blue-100 peer-checked:hover:bg-green-800 transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600 peer-focus-visible:ring-offset-2"
                                  data-value="{{ option.option_value }}">
                               <span class="opt-check absolute top-1 right-1 hidden items-center justify-center w-5 h-5 rounded-full bg-white text-green-700 border border-green-700" aria-hidden="true">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -293,7 +293,7 @@
                                     {% elif media_type == 'audio' %}
                                       {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                     {% elif media_type == 'video' %}
-                                      <video controls class="w-full max-w-[100px] h-auto rounded">
+                                      <video controls class="w-full max-w-[96px] h-auto rounded">
                                         <source src="{{ media_url }}" type="video/mp4">
                                         Your browser does not support the video element.
                                       </video>
@@ -317,7 +317,7 @@
                                         {% elif media_type == 'audio' %}
                                           {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                         {% elif media_type == 'video' %}
-                                          <video controls class="w-full max-w-[100px] h-auto rounded">
+                                          <video controls class="w-full max-w-[96px] h-auto rounded">
                                             <source src="{{ media_url }}" type="video/mp4">
                                             Your browser does not support the video element.
                                           </video>
@@ -341,7 +341,7 @@
                                             {% elif media_type == 'audio' %}
                                               {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                             {% elif media_type == 'video' %}
-                                              <video controls class="w-full max-w-[100px] h-auto rounded">
+                                              <video controls class="w-full max-w-[96px] h-auto rounded">
                                                 <source src="{{ media_url }}" type="video/mp4">
                                                 Your browser does not support the video element.
                                               </video>
@@ -365,7 +365,7 @@
                                                 {% elif media_type == 'audio' %}
                                                   {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                                 {% elif media_type == 'video' %}
-                                                  <video controls class="w-full max-w-[100px] h-auto rounded">
+                                                  <video controls class="w-full max-w-[96px] h-auto rounded">
                                                     <source src="{{ media_url }}" type="video/mp4">
                                                     Your browser does not support the video element.
                                                   </video>
@@ -385,7 +385,7 @@
                                   {% endif %}
                                 {% endwith %}
                               {% endif %}
-                              <span class="text-2xl font-medium"
+                              <span class="text-2xl font-medium break-words"
                                      {% if item_data.option_lang %}lang="{{ item_data.option_lang }}"{% endif %}>
                                 {% if option.option_emoji %}
                                   <span class="mr-2">{{ option.option_emoji }}</span>
@@ -419,7 +419,7 @@
                                    value="{{ option.option_value }}"
                                    {% if item_data.draft_value == option.option_value|stringformat:"s" %}checked{% endif %}
                                    class="peer sr-only">
-                            <div class="option-content relative p-2 min-w-[120px] h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-blue-50 border-blue-200 text-blue-700 peer-checked:bg-green-700 peer-checked:border-green-700 peer-checked:text-white hover:bg-blue-100 peer-checked:hover:bg-green-800 transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600 peer-focus-visible:ring-offset-2"
+                            <div class="option-content relative p-2 min-w-0 h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-blue-50 border-blue-200 text-blue-700 peer-checked:bg-green-700 peer-checked:border-green-700 peer-checked:text-white hover:bg-blue-100 peer-checked:hover:bg-green-800 transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600 peer-focus-visible:ring-offset-2"
                                  data-value="{{ option.option_value }}">
                               <span class="opt-check absolute top-1 right-1 hidden items-center justify-center w-5 h-5 rounded-full bg-white text-green-700 border border-green-700" aria-hidden="true">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -435,7 +435,7 @@
                                     {% elif media_type == 'audio' %}
                                       {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                     {% elif media_type == 'video' %}
-                                      <video controls class="w-full max-w-[100px] h-auto rounded">
+                                      <video controls class="w-full max-w-[96px] h-auto rounded">
                                         <source src="{{ media_url }}" type="video/mp4">
                                         Your browser does not support the video element.
                                       </video>
@@ -459,7 +459,7 @@
                                         {% elif media_type == 'audio' %}
                                           {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                         {% elif media_type == 'video' %}
-                                          <video controls class="w-full max-w-[100px] h-auto rounded">
+                                          <video controls class="w-full max-w-[96px] h-auto rounded">
                                             <source src="{{ media_url }}" type="video/mp4">
                                             Your browser does not support the video element.
                                           </video>
@@ -483,7 +483,7 @@
                                             {% elif media_type == 'audio' %}
                                               {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                             {% elif media_type == 'video' %}
-                                              <video controls class="w-full max-w-[100px] h-auto rounded">
+                                              <video controls class="w-full max-w-[96px] h-auto rounded">
                                                 <source src="{{ media_url }}" type="video/mp4">
                                                 Your browser does not support the video element.
                                               </video>
@@ -507,7 +507,7 @@
                                                 {% elif media_type == 'audio' %}
                                                   {% include "promapp/components/simple_audio_player.html" with media_url=media_url icon_only=True %}
                                                 {% elif media_type == 'video' %}
-                                                  <video controls class="w-full max-w-[100px] h-auto rounded">
+                                                  <video controls class="w-full max-w-[96px] h-auto rounded">
                                                     <source src="{{ media_url }}" type="video/mp4">
                                                     Your browser does not support the video element.
                                                   </video>
@@ -527,7 +527,7 @@
                                   {% endif %}
                                 {% endwith %}
                               {% endif %}
-                              <span class="text-2xl font-medium"
+                              <span class="text-2xl font-medium break-words"
                                      {% if item_data.option_lang %}lang="{{ item_data.option_lang }}"{% endif %}>
                                 {% if option.option_emoji %}
                                   <span class="mr-2">{{ option.option_emoji }}</span>

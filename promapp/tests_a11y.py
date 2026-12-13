@@ -240,3 +240,18 @@ class ResponseLanguageFallbackTest(A11yBaseTest):
         _items, data = view.get_translated_items(questionnaire)
         self.assertEqual(data[0]['item_lang'], 'en-gb')
         self.assertNotEqual(data[0]['item_lang'], 'hi')
+
+
+class ResponseReflowTest(A11yBaseTest):
+    """R9: 1.4.10 — Likert cards must be able to shrink at 320 px."""
+
+    @staticmethod
+    def _src():
+        return _template_source('promapp/questionnaire_response.html')
+
+    def test_option_cards_allow_shrink_and_wrap(self):
+        src = self._src()
+        # min-w-[120px] is what forces the 348px overflow; replace with
+        # min-w-0 + wrapping text on the option text span.
+        self.assertNotIn('min-w-[120px]', src)
+        self.assertIn('break-words', src)
