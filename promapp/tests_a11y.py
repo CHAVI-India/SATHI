@@ -213,3 +213,30 @@ class ResponseProgressAndHeadingsTest(A11yBaseTest):
         src = self._src()
         self.assertNotIn('<h3 id="question-heading-{{', src)
         self.assertIn('<h2 id="question-heading-{{', src)
+
+
+class ResponseLanguageFallbackTest(A11yBaseTest):
+    """R10: 3.1.2 — when item text falls back to another language, the context
+    records which language it is so the template can set lang="…"."""
+
+    def test_item_lang_is_tracked_on_fallback(self):
+        from django.utils import translation
+        from promapp.models import PatientQuestionnaire
+        from promapp.tests.test_questionnaire_drafts import make_questionnaire, make_item
+        from promapp.views import QuestionnaireResponseView
+
+        user = self.create_patient_user()
+        # Item translation exists only in the test's default language (en-gb).
+        questionnaire = make_questionnaire('A11yFallback')
+        make_item(questionnaire, 1, 'What is your favourite colour?',
+                  response_type='Text')
+        pq = PatientQuestionnaire.objects.create(
+            patient=user.patient, questionnaire=questionnaire)
+
+        translation.activate('hi')
+        self.addCleanup(translation.deactivate)
+        view = QuestionnaireResponseView()
+        view.object = pq
+        _items, data = view.get_translated_items(questionnaire)
+        self.assertEqual(data[0]['item_lang'], 'en-gb')
+        self.assertNotEqual(data[0]['item_lang'], 'hi')

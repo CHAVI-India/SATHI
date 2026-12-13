@@ -1754,17 +1754,20 @@ class QuestionnaireResponseView(LoginRequiredMixin, PermissionRequiredMixin, Use
             
             # If this is a Likert type question, get translated options
             if qi.item.response_type == 'Likert' and qi.item.likert_response:
-                try:
-                    # Try to get options in current language
-                    options = qi.item.likert_response.likertscaleresponseoption_set.language(current_language).order_by('option_order')
-                except:
-                    # Fallback to English or any available language
-                    try:
-                        options = qi.item.likert_response.likertscaleresponseoption_set.language('en-gb').order_by('option_order')
-                    except:
-                        # Last fallback to all options
-                        options = qi.item.likert_response.likertscaleresponseoption_set.all().order_by('option_order')
-                
+                option_manager = qi.item.likert_response.likertscaleresponseoption_set
+                option_lang = None
+                for code in (current_language, 'en-gb'):
+                    candidate = option_manager.language(code).order_by('option_order')
+                    if candidate.exists():
+                        options = candidate
+                        option_lang = code
+                        break
+                if option_lang is None:
+                    # Last fallback: any available language (record which one).
+                    options = option_manager.all().order_by('option_order')
+                    first_opt = option_manager.all().order_by('language_code').first()
+                    option_lang = first_opt.language_code if first_opt else current_language
+                item_data['option_lang'] = option_lang
                 item_data['translated_options'] = options
             
             # If this is a Range type question, get translated range scale
@@ -1784,9 +1787,33 @@ class QuestionnaireResponseView(LoginRequiredMixin, PermissionRequiredMixin, Use
                         # Last fallback to original range scale
                         item_data['translated_range_scale'] = qi.item.range_response
             
+            # R10 (3.1.2): record which language the item text will actually
+            # render in, so the template can mark the fallback with lang="…".
+            item_data['item_lang'] = self._resolve_item_lang(qi.item)
+
             items_with_translations.append(item_data)
         
         return questionnaire_items, items_with_translations
+
+    @staticmethod
+    def _resolve_item_lang(item):
+        """Which language will the template actually render for this item?
+
+        Mirrors the template fallback chain: current language -> en-gb ->
+        first available translation.
+        """
+        from django.conf import settings
+        translations = item.translations
+        try:
+            current = get_language()
+        except Exception:
+            current = settings.LANGUAGE_CODE
+        for code in (current, 'en-gb'):
+            found = translations.filter(language_code=code).first()
+            if found is not None:
+                return code
+        first = translations.order_by('language_code').first()
+        return first.language_code if first is not None else current
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
