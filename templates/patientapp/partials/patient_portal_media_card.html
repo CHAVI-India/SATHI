@@ -41,7 +41,7 @@
                             {% translate "Your browser does not support the audio element." %}
                         </audio>
                         <div class="mt-2 text-xs text-gray-500">
-                            <i class="fas fa-music mr-1"></i>
+                            <i class="fas fa-music mr-1" aria-hidden="true"></i>
                             {% translate "Audio Response" %}
                         </div>
                     </div>
@@ -55,19 +55,24 @@
                             {% translate "Your browser does not support the video element." %}
                         </video>
                         <div class="mt-2 text-xs text-gray-500">
-                            <i class="fas fa-video mr-1"></i>
+                            <i class="fas fa-video mr-1" aria-hidden="true"></i>
                             {% translate "Video Response" %}
                         </div>
                     </div>
                 {% elif media_type == 'image' %}
-                    <!-- Image Display -->
+                    <!-- Image Display: P8 (2.1.1) — enlarge is a real button so
+                         it works from the keyboard; the dialog it opens has
+                         proper role/aria/focus handling (see patient_portal.html). -->
                     <div class="image-display">
-                        <img src="{{ media_data.most_recent_response.response_media.url }}" 
-                             alt="{% translate 'Image Response' %}" 
-                             class="w-full max-h-48 object-contain rounded cursor-pointer"
-                             onclick="openImageModal('{{ media_data.most_recent_response.response_media.url }}', 'Image Response')">
+                        <button type="button" class="media-enlarge block w-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+                                aria-label="{% blocktranslate with item_name=media_data.item.name %}Enlarge {{ item_name }} image response{% endblocktranslate %}"
+                                onclick="openImageModal('{{ media_data.most_recent_response.response_media.url }}', '{% translate 'Image Response' %}', '{{ media_data.item.name|escapejs }}')">
+                            <img src="{{ media_data.most_recent_response.response_media.url }}"
+                                 alt="{% translate 'Image Response' %}"
+                                 class="w-full max-h-48 object-contain rounded">
+                        </button>
                         <div class="mt-2 text-xs text-gray-500">
-                            <i class="fas fa-image mr-1"></i>
+                            <i class="fas fa-image mr-1" aria-hidden="true"></i>
                             {% translate "Image Response" %} • {% translate "Click to enlarge" %}
                         </div>
                     </div>
@@ -76,14 +81,14 @@
                     <div class="file-display">
                         <div class="flex items-center justify-center p-4 border-2 border-dashed border-gray-300 rounded">
                             <div class="text-center">
-                                <i class="fas fa-file-alt text-2xl text-gray-400 mb-2"></i>
+                                <i class="fas fa-file-alt text-2xl text-gray-400 mb-2" aria-hidden="true"></i>
                                 <p class="text-sm text-gray-600">
                                     <a href="{{ media_data.most_recent_response.response_media.url }}" target="_blank" class="text-blue-600 hover:text-blue-800 underline">
                                         {% translate "Download Media File" %}
                                     </a>
                                 </p>
                                 <div class="mt-1 text-xs text-gray-500">
-                                    <i class="fas fa-file mr-1"></i>
+                                    <i class="fas fa-file mr-1" aria-hidden="true"></i>
                                     {% translate "Media Response" %}
                                 </div>
                             </div>
@@ -94,8 +99,8 @@
         {% else %}
             <div class="flex items-center justify-center p-4 border-2 border-dashed border-gray-300 rounded">
                 <div class="text-center">
-                    <i class="fas fa-file-alt text-2xl text-gray-400 mb-2"></i>
-                    <p class="text-sm text-gray-400 italic">{% translate "No media response provided" %}</p>
+                    <i class="fas fa-file-alt text-2xl text-gray-400 mb-2" aria-hidden="true"></i>
+                    <p class="text-sm text-gray-600 italic">{% translate "No media response provided" %}</p>
                 </div>
             </div>
         {% endif %}
@@ -103,7 +108,7 @@
 </div>
 {% else %}
 <div class="p-3 bg-gray-50 rounded-lg text-center">
-    <i class="fas fa-file-alt text-2xl text-gray-400 mb-2"></i>
+    <i class="fas fa-file-alt text-2xl text-gray-400 mb-2" aria-hidden="true"></i>
     <p class="text-sm text-gray-500">{% translate "No responses yet" %}</p>
 </div>
 {% endif %}

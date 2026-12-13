@@ -518,27 +518,49 @@
         });
     }
 
-    // Function to open image in modal (for media responses)
-    function openImageModal(imageSrc, imageAlt) {
-        // Create modal overlay
-        const modal = document.createElement('div');
-        modal.className = 'fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50';
-        modal.onclick = function() { document.body.removeChild(modal); };
-        
-        // Create image container
-        const imageContainer = document.createElement('div');
-        imageContainer.className = 'max-w-4xl max-h-4xl p-4';
-        imageContainer.onclick = function(e) { e.stopPropagation(); };
-        
-        // Create image
-        const image = document.createElement('img');
-        image.src = imageSrc;
-        image.alt = imageAlt;
-        image.className = 'max-w-full max-h-full rounded';
-        
-        imageContainer.appendChild(image);
-        modal.appendChild(imageContainer);
-        document.body.appendChild(modal);
+    // Function to open image in modal (for media responses).
+    // P8 (4.1.2): a real dialog — role/aria-modal/labelled title, focus moves
+    // to the close button, Escape closes, focus returns to the trigger.
+    function openImageModal(imageSrc, imageAlt, itemLabel) {
+        const prevFocus = document.activeElement;
+        const overlay = document.createElement('div');
+        overlay.className = 'fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-labelledby', 'media-modal-title');
+
+        const title = document.createElement('h2');
+        title.id = 'media-modal-title';
+        title.className = 'sr-only';
+        title.textContent = (itemLabel || '') + ' — ' + imageAlt;
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.id = 'media-modal-close';
+        closeBtn.className = 'absolute top-4 right-4 text-white bg-black/40 rounded-full p-2 focus:outline-none focus:ring-2 focus:ring-white';
+        closeBtn.setAttribute('aria-label', '{% translate 'Close enlarged image' %}');
+        closeBtn.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>';
+
+        const img = document.createElement('img');
+        img.src = imageSrc;
+        img.alt = imageAlt;
+        img.className = 'max-w-4xl max-h-[85vh] rounded';
+
+        overlay.appendChild(title);
+        overlay.appendChild(closeBtn);
+        overlay.appendChild(img);
+        document.body.appendChild(overlay);
+        closeBtn.focus();
+
+        function close() {
+          overlay.remove();
+          if (prevFocus && prevFocus.focus) prevFocus.focus();
+          document.removeEventListener('keydown', onKey);
+        }
+        function onKey(e) { if (e.key === 'Escape') close(); }
+        closeBtn.addEventListener('click', close);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+        document.addEventListener('keydown', onKey);
     }
 </script>
 {% endblock %} 

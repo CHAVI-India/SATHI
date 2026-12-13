@@ -106,3 +106,53 @@ class PortalPlotA11yTest(A11yBaseTest):
         # non-visual data alternative: the latest-value box + response count
         # already exist; assert the plot card also exposes the series name as text
         self.assertIn('plot_data.item.name', src)
+
+
+def _tpl(path):
+    import os
+    from django.conf import settings
+    for entry in settings.TEMPLATES:
+        for d in entry.get('DIRS', []):
+            p = os.path.join(d, path)
+            if os.path.exists(p):
+                with open(p) as f:
+                    return f.read()
+    raise FileNotFoundError(path)
+
+
+class PortalMediaCardTest(A11yBaseTest):
+    """P8/P9/P10: keyboard-enlarge, dialog semantics, contrast, quiet icons."""
+
+    def setUp(self):
+        self.user = self.create_patient_user()
+        self.client.force_login(self.user)
+
+    @staticmethod
+    def _card_src():
+        return _tpl('patientapp/partials/patient_portal_media_card.html')
+
+    def test_enlarge_is_a_real_button(self):
+        import re
+        src = self._card_src()
+        # image wrapped in a <button> (keyboard + SR), not onclick on <img>
+        self.assertIn('<button type="button" class="media-enlarge', src)
+        self.assertIsNone(re.search(r'<img[^>]*onclick=', src))
+
+    def test_modal_is_a_dialog_with_close_and_esc(self):
+        src = _tpl('patientapp/patient_portal.html')
+        # the dialog is built in JS; the contract is on the setAttribute calls
+        self.assertIn("setAttribute('role', 'dialog')", src)
+        self.assertIn("setAttribute('aria-modal', 'true')", src)
+        self.assertIn("setAttribute('aria-labelledby', 'media-modal-title')", src)
+        self.assertIn('media-modal-close', src)
+        self.assertIn("'Escape'", src)
+        self.assertIn('prevFocus.focus()', src)
+
+    def test_empty_state_contrast_fixed(self):
+        src = self._card_src()
+        self.assertNotIn('text-gray-400 italic', src)
+        self.assertIn('text-gray-600 italic', src)
+
+    def test_heading_icons_are_aria_hidden(self):
+        src = self._card_src()
+        self.assertTrue(src.count('aria-hidden="true"') >= 3)  # fas icons
