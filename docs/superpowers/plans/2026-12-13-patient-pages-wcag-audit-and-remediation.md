@@ -4,6 +4,8 @@
 
 **Goal:** Document a page-by-page WCAG 2.2 audit of the five patient-facing pages (login, my questionnaires, questionnaire response, patient portal, profile) and provide the bite-sized tasks to remediate every gap found.
 
+**Verification results (Task 23):** `docs/superpowers/plans/2026-12-13-patient-a11y-verification-results.md` — harness re-run: 0 axe violations + 0 pa11y errors on all five pages, no 320 px overflow, 5/5 keyboard journeys pass; three verification-time regressions found and fixed (commit `400bd4c`).
+
 **Architecture:** Part 1 of this document is the audit: each page is assessed against every success criterion in `docs/WCAG_2.2_Accessibility_Checklist.md`, with a status per criterion (Compliant / Partially Compliant / Non-compliant / Not Applicable) and a justification for every N/A. Part 2 is the remediation plan: one task per finding-cluster, each with failing test → fix → passing test → commit. The audit is static (template + view + JS code review) and is cross-referenced with the prior runtime audit in `templates/AUDIT-ACCESSIBILITY.md` (axe-core + pa11y + Playwright reflow/zoom + SR-walker, 2026-12); findings verified there are marked *(runtime-verified)*.
 
 **Tech Stack:** Django 5/6 (allauth), django-cotton components, Tailwind CSS v4 (compiled `static/src/output.css`), HTMX, Bokeh, vanilla JS in templates.
@@ -2340,21 +2342,21 @@ git commit -m "a11y(profile/mfa): links stay links, Deactivate contrast [F1]"
 **Interfaces:**
 - Consumes: everything from Tasks 1–22; the harnesses from `templates/AUDIT-ACCESSIBILITY.md` (`/tmp/a11y-audit/audit.js`, `phase3/extend.js`, `phase3/pa11y-run.js`, `phase3/sr-journey.js`; reinstall/restart per its notes — dev server on `127.0.0.1:8001`, accounts `a11y_patient`/`a11y_staff`).
 
-- [ ] **Step 1: Run the unit suites**
+- [x] **Step 1: Run the unit suites**
 
 Run: `./manage.py test chaviprom.tests_a11y chaviprom.tests promapp.tests_a11y patientapp.tests_a11y patientapp.tests`
 Expected: all PASS. (Any failure means a Task 1–22 regression — fix before continuing.)
 
-- [ ] **Step 2: axe + pa11y on the five pages**
+- [x] **Step 2: axe + pa11y on the five pages**
 
 Start the dev server; run the Phase-2 axe harness and `phase3/pa11y-run.js` limited to: `/en-gb/account/login/`, `/en-gb/promapp/my-questionnaires/`, the response page of `a11y_patient` (Likert+Media + Date/Time questionnaires), `/en-gb/patientapp/my-portal/`, `/en-gb/account/profile/`.
 Pass bar: **0 critical/serious** axe violations; specifically 0 of `html-has-lang`, `select-name`, `button-name`, `aria-required-parent`, `label`, `scrollable-region-focusable`; contrast failures ≤ 0 on the five pages.
 
-- [ ] **Step 3: reflow + zoom emulation**
+- [x] **Step 3: reflow + zoom emulation**
 
 Run `phase3/extend.js` (320 px + 200 %). Pass bar: response page `scrollWidth ≤ 320`; all five pages pass both.
 
-- [ ] **Step 4: SR-walker journeys**
+- [x] **Step 4: SR-walker journeys**
 
 Run `phase3/sr-journey.js` journeys:
 1. Login wrong password → focus lands on the error summary.
@@ -2363,11 +2365,11 @@ Run `phase3/sr-journey.js` journeys:
 4. Media card: Enter on enlarge → dialog (focus on Close; Esc restores).
 5. My Questionnaires: arrow keys switch tabs; panels announced.
 
-- [ ] **Step 5: Write the verification addendum**
+- [x] **Step 5: Write the verification addendum**
 
 Create `docs/superpowers/plans/2026-12-13-patient-a11y-verification-results.md` with: date, tool versions, per-page results table (violation counts before → after, from this plan's Part 1 register), the journey outcomes, and any residual notes (e.g. AAA items deliberately not addressed: 1.3.6, 2.4.8, 2.4.12/13, 2.5.5/6, 3.1.3–3.1.6, 3.3.5/6 — justified by the audit). Reference it from the plan's front matter on commit.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add docs/superpowers/plans/2026-12-13-patient-a11y-verification-results.md
