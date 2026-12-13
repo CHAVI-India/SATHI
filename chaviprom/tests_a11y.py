@@ -106,3 +106,27 @@ class LoginErrorAssociationTest(A11yBaseTest):
         self.assertIn('id="login-username-error"', content)
         self.assertIn('aria-describedby="login-username-error"', content)
         self.assertIn('role="alert"', content)
+
+
+class HeadingOrderTest(A11yBaseTest):
+    """L3/G5: 2.4.10 — no skipped or out-of-order heading levels."""
+
+    @staticmethod
+    def heading_levels(html):
+        import re
+        return [int(m) for m in re.findall(r'<h([1-6])[ >]', html)]
+
+    def test_login_headings_do_not_start_at_h3(self):
+        resp = self.client.get('/en-gb/account/login/')
+        levels = self.heading_levels(resp.content.decode())
+        self.assertTrue(levels)
+        self.assertEqual(levels[0], 1, f'page must open with an h1, got {levels}')
+
+    def test_login_heading_order_is_monotone(self):
+        resp = self.client.get('/en-gb/account/login/')
+        levels = self.heading_levels(resp.content.decode())
+        # h1 (page) then h2 (language section) — no 1->3/4 skips.
+        self.assertLessEqual(levels[0], 1)
+        for prev, nxt in zip(levels, levels[1:]):
+            self.assertLessEqual(nxt, prev + 1,
+                                 f'heading level jump {prev} -> {nxt}')
