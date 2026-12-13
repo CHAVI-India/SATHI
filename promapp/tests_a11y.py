@@ -108,3 +108,24 @@ class LikertFocusTest(A11yBaseTest):
         self.assertIn('tabindex="-1"', src)
         # showQuestion must move focus to the new question heading
         self.assertIn('if (moveFocus && questionHeading) questionHeading.focus()', src)
+
+
+class ResponseSelectionAndContrastTest(A11yBaseTest):
+    """R7/R8: 1.4.1 + 1.4.3 — selection state non-colour; CTAs >= 4.5:1."""
+
+    @staticmethod
+    def _src():
+        return _template_source('promapp/questionnaire_response.html')
+
+    def test_selection_has_shape_indicator(self):
+        src = self._src()
+        self.assertIn('.option-content.is-selected', src)      # outline rule
+        self.assertIn('opt-check', src)                       # check icon
+        self.assertIn('is-selected', src)                     # JS toggles it
+
+    def test_nav_buttons_use_contrast_passing_backgrounds(self):
+        src = self._src()
+        self.assertNotIn('bg-green-600', src)   # Next Question / selected option
+        self.assertNotIn('bg-orange-600', src)  # Skip to Submit
+        self.assertIn('bg-green-700', src)
+        self.assertIn('bg-orange-700', src)
