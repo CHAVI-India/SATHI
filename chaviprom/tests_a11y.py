@@ -141,3 +141,24 @@ class LoginTargetSizeTest(A11yBaseTest):
         # the checkbox must no longer be the 16px (h-4 w-4) size
         self.assertNotIn('h-4 w-4 text-blue-600', content)
         self.assertIn('h-6 w-6', content)
+
+
+class MfaTabA11yTest(A11yBaseTest):
+    """F1: 4.1.2/1.4.3 — MFA actions are links (they navigate) and pass contrast."""
+
+    def test_no_role_button_on_navigating_links(self):
+        user = self.create_patient_user()
+        self.client.force_login(user)
+        resp = self.client.get('/en-gb/account/2fa/')
+        self.assertEqual(resp.status_code, 200)
+        content = resp.content.decode()
+        self.assertNotIn('role="button"', content)
+
+    def test_deactivate_button_contrast(self):
+        import os
+        from django.conf import settings
+        with open(os.path.join(settings.BASE_DIR, 'templates', 'mfa', 'index.html')) as f:
+            src = f.read()
+        # white-on-yellow-600 is 2.85:1; use dark text on the same fill
+        self.assertIn('text-gray-900', src)
+        self.assertNotIn('text-white bg-yellow-600', src)
