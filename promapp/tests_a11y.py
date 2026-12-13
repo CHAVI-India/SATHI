@@ -87,3 +87,24 @@ class QuestionnaireListContrastTest(A11yBaseTest):
         self.assertNotIn('bg-green-600', content)
         self.assertNotIn('bg-amber-600', content)
         self.assertIn('bg-green-700 hover:bg-green-800', content)
+
+
+class LikertFocusTest(A11yBaseTest):
+    """R1/R2: 2.4.7 + 2.4.3 — visible focus on Likert cards; focus follows the
+    question on every navigation (auto-advance included)."""
+
+    @staticmethod
+    def _src():
+        return _template_source('promapp/questionnaire_response.html')
+
+    def test_likert_option_cards_have_focus_ring(self):
+        src = self._src()
+        self.assertIn('peer-focus-visible:ring-2', src)
+        self.assertIn('peer-focus-visible:ring-blue-600', src)
+
+    def test_question_heading_is_focusable_and_focus_is_moved(self):
+        src = self._src()
+        self.assertIn('id="question-heading-', src)
+        self.assertIn('tabindex="-1"', src)
+        # showQuestion must move focus to the new question heading
+        self.assertIn('if (moveFocus && questionHeading) questionHeading.focus()', src)

@@ -99,7 +99,8 @@
               {{ qi.question_number }}
             </div>
             <div class="flex-1">
-              <h3 class="text-xl font-medium text-gray-900 mb-4">
+              <h3 id="question-heading-{{ qi.question_number }}" tabindex="-1"
+                  class="text-xl font-medium text-gray-900 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-600 rounded">
                 {% with item_name=qi.item.name %}
                   {% if item_name %}
                     {{ item_name }}
@@ -266,7 +267,7 @@
                                    value="{{ option.option_value }}"
                                    {% if item_data.draft_value == option.option_value|stringformat:"s" %}checked{% endif %}
                                    class="peer sr-only">
-                            <div class="option-content p-2 min-w-[120px] h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-blue-50 border-blue-200 text-blue-700 peer-checked:bg-green-600 peer-checked:border-green-600 peer-checked:text-white hover:bg-blue-100 peer-checked:hover:bg-green-700 transition-colors duration-200"
+                            <div class="option-content p-2 min-w-[120px] h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-blue-50 border-blue-200 text-blue-700 peer-checked:bg-green-600 peer-checked:border-green-600 peer-checked:text-white hover:bg-blue-100 peer-checked:hover:bg-green-700 transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600 peer-focus-visible:ring-offset-2"
                                  data-value="{{ option.option_value }}">
                               {% comment %}Option media display with translation fallback{% endcomment %}
                               {% if option.option_media %}
@@ -399,7 +400,7 @@
                                    value="{{ option.option_value }}"
                                    {% if item_data.draft_value == option.option_value|stringformat:"s" %}checked{% endif %}
                                    class="peer sr-only">
-                            <div class="option-content p-2 min-w-[120px] h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-blue-50 border-blue-200 text-blue-700 peer-checked:bg-green-600 peer-checked:border-green-600 peer-checked:text-white hover:bg-blue-100 peer-checked:hover:bg-green-700 transition-colors duration-200"
+                            <div class="option-content p-2 min-w-[120px] h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-blue-50 border-blue-200 text-blue-700 peer-checked:bg-green-600 peer-checked:border-green-600 peer-checked:text-white hover:bg-blue-100 peer-checked:hover:bg-green-700 transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600 peer-focus-visible:ring-offset-2"
                                  data-value="{{ option.option_value }}">
                               {% comment %}Option media display with translation fallback{% endcomment %}
                               {% if option.option_media %}
@@ -1150,7 +1151,7 @@
     }
 
     // Function to show a specific question with fade effect
-    async function showQuestion(index) {
+    async function showQuestion(index, moveFocus = true) {
       // Hide thank you and preview sections if visible
       thankYouSection.style.display = 'none';
       previewSection.style.display = 'none';
@@ -1184,6 +1185,10 @@
       const progress = ((index + 1) / questions.length) * 100;
       progressBar.style.width = progress + '%';
       progressText.textContent = `${index + 1}`;
+      
+      // 2.4.3/2.4.7: keyboard/SR users must land ON the new question.
+      const questionHeading = newQuestion.querySelector('[id^="question-heading-"]');
+      if (moveFocus && questionHeading) questionHeading.focus();
       
       // Update button visibility for current question
       const prevBtn = newQuestion.querySelector('.prev-btn');
@@ -1683,7 +1688,7 @@
         if (!shouldShow) {
           for (let i = start + 1; i < questions.length; i++) {
             if (await evaluateRules(questions[i].dataset.questionId)) {
-              showQuestion(i);
+              showQuestion(i, false);
               return;
             }
           }
@@ -1691,7 +1696,7 @@
           return;
         }
       }
-      showQuestion(start);
+      showQuestion(start, false);
     })();
   });
 </script>
