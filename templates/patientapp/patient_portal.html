@@ -220,7 +220,7 @@
                 
                 <!-- Item Filter -->
                 <div class="relative">
-                    <button id="item-filter-button" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    <button id="item-filter-button" type="button" aria-expanded="false" aria-controls="item-filter-dropdown" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.707A1 1 0 013 7V4z"></path>
                         </svg>
@@ -236,6 +236,7 @@
                             <div class="mb-3">
                                 <input type="text" 
                                        id="item-search" 
+                                       aria-label="{% translate 'Search items' %}"
                                        placeholder="{% translate 'Search items...' %}"
                                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                             </div>
@@ -254,16 +255,14 @@
                             <!-- Available items list -->
                             <div class="max-h-60 overflow-y-auto">
                                 {% for item in available_items %}
-                                <div class="item-option cursor-pointer p-2 hover:bg-gray-100 rounded text-sm border-b border-gray-100 last:border-b-0"
-                                     data-item-id="{{ item.id }}"
-                                     data-item-name="{{ item.name }}">
-                                    <div class="font-medium">{{ item.name }}</div>
+                                <button type="button" class="item-option w-full text-left cursor-pointer p-2 hover:bg-gray-100 rounded text-sm border-b border-gray-100 last:border-b-0 focus:outline-none focus:ring-2 focus:ring-blue-500" aria-pressed="false" data-item-id="{{ item.id }}" data-item-name="{{ item.name }}">
+                                    <span class="font-medium">{{ item.name }}</span>
                                     {% with first_scale=item.construct_scale.first %}
                                         {% if first_scale %}
-                                            <div class="text-xs text-gray-500">{{ first_scale.name }}</div>
+                                            <span class="block text-xs text-gray-500">{{ first_scale.name }}</span>
                                         {% endif %}
                                     {% endwith %}
-                                </div>
+                                </button>
                                 {% endfor %}
                             </div>
                             
@@ -308,15 +307,27 @@
         const applyFilterButton = document.getElementById('apply-filter');
         const clearFilterButton = document.getElementById('clear-filter');
 
-        // Toggle dropdown
+        // Toggle dropdown (aria-expanded stays in sync — WCAG 4.1.2)
+        function setDropdown(open) {
+            itemFilterDropdown.classList.toggle('hidden', !open);
+            itemFilterButton.setAttribute('aria-expanded', String(open));
+        }
         itemFilterButton.addEventListener('click', function() {
-            itemFilterDropdown.classList.toggle('hidden');
+            setDropdown(itemFilterDropdown.classList.contains('hidden'));
         });
 
         // Close dropdown when clicking outside
         document.addEventListener('click', function(event) {
             if (!itemFilterButton.contains(event.target) && !itemFilterDropdown.contains(event.target)) {
-                itemFilterDropdown.classList.add('hidden');
+                setDropdown(false);
+            }
+        });
+
+        // P1 (2.1.1): Escape closes the dropdown and returns focus to the trigger.
+        itemFilterDropdown.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                setDropdown(false);
+                itemFilterButton.focus();
             }
         });
 
@@ -351,6 +362,7 @@
                     // Remove selection
                     existingInput.remove();
                     itemOption.classList.remove('bg-blue-100', 'text-blue-700');
+                    itemOption.setAttribute('aria-pressed', 'false');
                 } else {
                     // Add selection
                     const hiddenInput = document.createElement('input');
@@ -361,6 +373,7 @@
                     document.getElementById('item-filter-inputs').appendChild(hiddenInput);
                     
                     itemOption.classList.add('bg-blue-100', 'text-blue-700');
+                    itemOption.setAttribute('aria-pressed', 'true');
                 }
                 
                 updateSelectedItemsSummary();
@@ -416,7 +429,7 @@
                 swap: 'innerHTML'
             });
             
-            itemFilterDropdown.classList.add('hidden');
+            setDropdown(false);
         });
 
         // Clear filter
@@ -429,6 +442,7 @@
             const selectedOptions = document.querySelectorAll('.item-option.bg-blue-100');
             selectedOptions.forEach(option => {
                 option.classList.remove('bg-blue-100', 'text-blue-700');
+                option.setAttribute('aria-pressed', 'false');
             });
             
             updateSelectedItemsSummary();
@@ -442,7 +456,7 @@
                 swap: 'innerHTML'
             });
             
-            itemFilterDropdown.classList.add('hidden');
+            setDropdown(false);
         });
 
         // Initialize selected items display
@@ -452,6 +466,7 @@
             const itemOption = document.querySelector(`.item-option[data-item-id="${itemId}"]`);
             if (itemOption) {
                 itemOption.classList.add('bg-blue-100', 'text-blue-700');
+                itemOption.setAttribute('aria-pressed', 'true');
             }
         });
         
