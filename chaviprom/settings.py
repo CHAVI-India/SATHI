@@ -124,6 +124,9 @@ TEMPLATES = [
                 # `{{ csrf_token }}` in templates is guaranteed to resolve and the
                 # intent is self-documenting (and version-independent).
                 'django.template.context_processors.csrf',
+                # Provides {{ LANGUAGE_CODE }} — without it <html lang=""> renders
+                # empty on every page (WCAG 3.1.1; a11y audit finding G1).
+                'django.template.context_processors.i18n',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'chaviprom.context_processors.language_fonts',
