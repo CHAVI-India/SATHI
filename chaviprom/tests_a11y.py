@@ -57,3 +57,21 @@ class NavbarHamburgerTest(A11yBaseTest):
         self.assertIn('focus:ring-2 focus:ring-white', content)
         # static aria-expanded is fine as initial state; the JS must sync it:
         self.assertIn("setAttribute('aria-expanded'", content)
+
+
+class LoginAutocompleteTest(A11yBaseTest):
+    """L1/L5: 1.3.5 — identity fields must carry autocomplete."""
+
+    def test_login_fields_have_autocomplete(self):
+        resp = self.client.get('/en-gb/account/login/')
+        content = resp.content.decode()
+        self.assertIn('autocomplete="username"', content)
+        self.assertIn('autocomplete="current-password"', content)
+
+    def test_login_by_code_email_has_autocomplete(self):
+        # The routed URL for the email-code flow is account_request_login_code;
+        # the template is request_login_code.html.
+        resp = self.client.get('/en-gb/account/login/code/')
+        self.assertEqual(resp.status_code, 200)
+        content = resp.content.decode()
+        self.assertIn('autocomplete="email"', content)
