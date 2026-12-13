@@ -24,14 +24,16 @@
 
   {% if all_schedules_consolidated %}
     <!-- Tab bar -->
-    <div class="flex items-center gap-2 border-b border-gray-300 mb-6">
-      <button type="button" role="tab" aria-selected="true" aria-controls="panel-questionnaires" data-target="panel-questionnaires"
+    <div role="tablist" aria-label="{% translate 'My questionnaires and assessment schedule' %}" class="flex items-center gap-2 border-b border-gray-300 mb-6">
+      <button type="button" id="tab-questionnaires" role="tab" tabindex="0"
+              aria-selected="true" aria-controls="panel-questionnaires" data-target="panel-questionnaires"
               class="mn-tab px-4 py-2 font-semibold border-b-2 -mb-px transition-colors border-blue-600 text-blue-700">
         {% translate "My Questionnaires" %}
       </button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="panel-schedule" data-target="panel-schedule"
+      <button type="button" id="tab-schedule" role="tab" tabindex="-1"
+              aria-selected="false" aria-controls="panel-schedule" data-target="panel-schedule"
               class="mn-tab px-4 py-2 font-semibold border-b-2 -mb-px transition-colors border-transparent text-gray-500 hover:text-gray-700 flex items-center gap-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
         </svg>
         {% translate "Assessment Schedule" %}
@@ -45,7 +47,7 @@
   {% endif %}
 
   <!-- ===================== Tab 1: My Questionnaires (active by default) ===================== -->
-  <div id="panel-questionnaires" role="tabpanel">
+  <div id="panel-questionnaires" role="tabpanel" tabindex="-1" aria-labelledby="tab-questionnaires">
     {% if patient_questionnaires %}
       <div class="space-y-6">
         {% for pq in patient_questionnaires %}
@@ -139,7 +141,7 @@
 
   <!-- ===================== Tab 2: Assessment Schedule (questionnaires listed against scheduled dates) ===================== -->
   {% if all_schedules_consolidated %}
-    <div id="panel-schedule" role="tabpanel" class="hidden">
+    <div id="panel-schedule" role="tabpanel" tabindex="-1" aria-labelledby="tab-schedule" class="hidden">
       <!-- Schedule Legend -->
       <div class="flex flex-wrap gap-4 mb-4 text-sm text-gray-600">
         <span class="inline-flex items-center gap-1.5">
@@ -239,28 +241,36 @@ document.addEventListener('DOMContentLoaded', function() {
         if (e.persisted) { window.location.reload(); }
     });
 
-    // Simple tab switching between "My Questionnaires" and "Assessment Schedule"
-    var tabs = document.querySelectorAll('.mn-tab');
+    // WAI-ARIA tabs: click + arrow keys + roving tabindex (WCAG 4.1.2 / APG)
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.mn-tab'));
     if (tabs.length < 2) return;
 
-    tabs.forEach(function(tab) {
-        tab.addEventListener('click', function() {
-            tabs.forEach(function(t) {
-                var active = (t === tab);
-                var target = t.getAttribute('data-target');
-                var panel = document.getElementById(target);
+    function selectTab(tab, moveFocus) {
+        tabs.forEach(function (t) {
+            var active = (t === tab);
+            var panel = document.getElementById(t.getAttribute('data-target'));
+            t.setAttribute('aria-selected', String(active));
+            t.tabIndex = active ? 0 : -1;
+            t.classList.toggle('border-blue-600', active);
+            t.classList.toggle('text-blue-700', active);
+            t.classList.toggle('border-transparent', !active);
+            t.classList.toggle('text-gray-500', !active);
+            t.classList.toggle('hover:text-gray-700', !active);
+            if (panel) panel.classList.toggle('hidden', !active);
+        });
+        if (moveFocus) tab.focus();
+    }
 
-                t.setAttribute('aria-selected', String(active));
-                t.classList.toggle('border-blue-600', active);
-                t.classList.toggle('text-blue-700', active);
-                t.classList.toggle('border-transparent', !active);
-                t.classList.toggle('text-gray-500', !active);
-                t.classList.toggle('hover:text-gray-700', !active);
-
-                if (panel) {
-                    panel.classList.toggle('hidden', !active);
-                }
-            });
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () { selectTab(tab, false); });
+        tab.addEventListener('keydown', function (e) {
+            var idx = tabs.indexOf(tab);
+            var next = null;
+            if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+            else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+            else if (e.key === 'Home') next = tabs[0];
+            else if (e.key === 'End') next = tabs[tabs.length - 1];
+            if (next) { e.preventDefault(); selectTab(next, true); }
         });
     });
 });

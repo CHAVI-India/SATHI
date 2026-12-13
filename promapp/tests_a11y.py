@@ -31,3 +31,40 @@ class ResponsePageErrorFocusTest(A11yBaseTest):
     def test_post_error_message_is_actionable(self):
         src = open(os.path.join(settings.BASE_DIR, 'promapp', 'views.py')).read()
         self.assertIn('Please check the fields highlighted', src)
+
+
+class QuestionnaireListTabsTest(A11yBaseTest):
+    """Q1: 4.1.2 — WAI-ARIA tabs: tablist parent, labelled panels, roving tabindex."""
+
+    def setUp(self):
+        # The tab bar only renders when all_schedules_consolidated is non-empty,
+        # which needs a QuestionnairePatientSchedule row.
+        from promapp.models import PatientQuestionnaire, QuestionnairePatientSchedule
+        from promapp.tests.test_questionnaire_drafts import make_questionnaire
+        from django.utils import timezone
+
+        self.user = self.create_patient_user()
+        self.client.force_login(self.user)
+        self.q = make_questionnaire('TabsA11y')
+        self.pq = PatientQuestionnaire.objects.create(
+            patient=self.user.patient, questionnaire=self.q,
+            display_questionnaire=True)
+        QuestionnairePatientSchedule.objects.create(
+            patient_questionnaire=self.pq,
+            date_assessment=timezone.now())
+
+    def _list_html(self):
+        return self.client.get('/en-gb/promapp/my-questionnaires/').content.decode()
+
+    def test_tablist_semantics_present(self):
+        content = self._list_html()
+        self.assertIn('role="tablist"', content)
+        self.assertIn('id="tab-questionnaires"', content)
+        self.assertIn('id="tab-schedule"', content)
+        self.assertIn('aria-labelledby="tab-questionnaires"', content)
+        self.assertIn('aria-labelledby="tab-schedule"', content)
+        self.assertIn('selectTab', content)  # roving-tabindex + arrow-key JS
+
+    def test_tab_icons_are_aria_hidden(self):
+        content = self._list_html()
+        self.assertIn('aria-hidden="true"', content)
