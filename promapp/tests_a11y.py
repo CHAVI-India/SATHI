@@ -68,3 +68,22 @@ class QuestionnaireListTabsTest(A11yBaseTest):
     def test_tab_icons_are_aria_hidden(self):
         content = self._list_html()
         self.assertIn('aria-hidden="true"', content)
+
+
+class QuestionnaireListContrastTest(A11yBaseTest):
+    """Q2: 1.4.3 — CTA buttons must meet 4.5:1 (white on green-700/amber-700)."""
+
+    def test_cta_uses_dark_enough_backgrounds(self):
+        from promapp.models import PatientQuestionnaire
+        from promapp.tests.test_questionnaire_drafts import make_questionnaire
+
+        user = self.create_patient_user()
+        self.client.force_login(user)
+        q = make_questionnaire('ContrastA11y')
+        PatientQuestionnaire.objects.create(
+            patient=user.patient, questionnaire=q, display_questionnaire=True)
+        resp = self.client.get('/en-gb/promapp/my-questionnaires/')
+        content = resp.content.decode()
+        self.assertNotIn('bg-green-600', content)
+        self.assertNotIn('bg-amber-600', content)
+        self.assertIn('bg-green-700 hover:bg-green-800', content)
