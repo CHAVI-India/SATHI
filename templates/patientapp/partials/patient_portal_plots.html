@@ -50,8 +50,11 @@
             </div>
             {% endif %}
 
-            <!-- Plot -->
-            <div class="plot-container">
+            <!-- Plot: P7 (1.1.1/4.1.2/4.1.3) — aria-live announces when the
+                 chart finishes loading; the sr-only caption names the series
+                 because Bokeh's SVG has no accessible name of its own. -->
+            <div class="plot-container" aria-busy="true" aria-live="polite">
+                <p class="sr-only">{% blocktranslate with name=plot_data.item.name %}Line graph of {{ name }} scores over time. The latest response and response count are shown above the chart.{% endblocktranslate %}</p>
                 {{ plot_data.plot_html|safe }}
             </div>
 
@@ -69,6 +72,27 @@
         </div>
         {% endfor %}
     </div>
+
+    <script>
+        // P7 (4.1.3): clear the busy flag once the plot containers hold
+        // rendered Bokeh output (initial load and after HTMX filter swaps).
+        (function () {
+            function clearPlotBusy(root) {
+                (root || document).querySelectorAll('.plot-container').forEach(function (el) {
+                    if (el.firstElementChild) el.setAttribute('aria-busy', 'false');
+                });
+            }
+            clearPlotBusy(document);
+            if (window.htmx) {
+                htmx.on('htmx:afterSwap', function (evt) {
+                    if (evt.target && (evt.target.id === 'plots-container' ||
+                        document.getElementById('plots-container').contains(evt.target))) {
+                        clearPlotBusy(document.getElementById('plots-container'));
+                    }
+                });
+            }
+        })();
+    </script>
 
     <!-- Reference Lines Legend -->
     <div class="mt-6 p-4 bg-gray-50 rounded-lg">

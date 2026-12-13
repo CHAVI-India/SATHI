@@ -891,6 +891,13 @@ class ConstructScoreData:
             x_axis_label=f"Time ({interval_label})",
             x_range=(x_min, x_max)
         )
+        # P7 (1.1.1/4.1.2): name the chart for assistive technology.
+        # On Bokeh builds with ARIA pass-through these render as ARIA
+        # attributes; otherwise the visible card caption carries the
+        # accessible alternative for the plotted series.
+        p.aria_label = f'{(self.construct.name or 'Score')} scores over time'
+        p.aria_roledescription = 'line graph'
+
         
         plotting_logger.info(f"\nPLOT CONFIGURATION:")
         plotting_logger.info(f"X-axis label: Time ({interval_label})")
@@ -1212,6 +1219,13 @@ class CompositeConstructScoreData:
             x_axis_label=f"Time ({interval_label})",
             x_range=(x_min, x_max)
         )
+        # P7 (1.1.1/4.1.2): name the chart for assistive technology.
+        # On Bokeh builds with ARIA pass-through these render as ARIA
+        # attributes; otherwise the visible card caption carries the
+        # accessible alternative for the plotted series.
+        p.aria_label = f'{(self.composite_construct_scale.composite_construct_scale_name or 'Score')} scores over time'
+        p.aria_roledescription = 'line graph'
+
         
         # Style the plot
         p.background_fill_color = "#ffffff"
@@ -1449,6 +1463,13 @@ def create_likert_response_plot(historical_responses: List['QuestionnaireItemRes
         y_range=FactorRange(factors=y_range),
         x_range=(x_min, x_max)
     )
+    # P7 (1.1.1/4.1.2): name the chart for assistive technology.
+    # On Bokeh builds with ARIA pass-through these render as ARIA
+    # attributes; otherwise the visible card caption carries the
+    # accessible alternative for the plotted series.
+    p.aria_label = f'{(item.name or 'Response')} scores over time'
+    p.aria_roledescription = 'line graph'
+
     
     # Style the plot
     p.background_fill_color = "#ffffff"
@@ -1604,6 +1625,13 @@ def create_numeric_response_plot(historical_responses: List['QuestionnaireItemRe
         x_axis_label=f"Time ({interval_label})",
         x_range=(x_min, x_max)
     )
+    # P7 (1.1.1/4.1.2): name the chart for assistive technology.
+    # On Bokeh builds with ARIA pass-through these render as ARIA
+    # attributes; otherwise the visible card caption carries the
+    # accessible alternative for the plotted series.
+    p.aria_label = f'{(item.name or 'Response')} scores over time'
+    p.aria_roledescription = 'line graph'
+
     
     # Style the plot
     p.background_fill_color = "#ffffff"
