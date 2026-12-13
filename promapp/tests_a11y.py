@@ -159,3 +159,34 @@ class ResponseInputNamesTest(A11yBaseTest):
     def test_media_file_input_has_name(self):
         src = _template_source('promapp/components/media_recorder.html')
         self.assertIn('media-file-input" aria-label=', src)
+
+
+class MediaRecorderA11yTest(A11yBaseTest):
+    """R4/R12/R13: recorder controls named; toggle state exposed; status announced."""
+
+    @staticmethod
+    def _recorder_src():
+        return _template_source('promapp/components/media_recorder.html')
+
+    def test_record_stop_pause_have_accessible_names(self):
+        src = self._recorder_src()
+        for needle in ('aria-label="{% translate \'Record\' %}"',
+                       'aria-label="{% translate \'Stop recording\' %}"',
+                       'aria-label="{% translate \'Pause recording\' %}"'):
+            self.assertIn(needle, src)
+
+    def test_audio_video_toggle_exposes_pressed_state(self):
+        src = self._recorder_src()
+        self.assertIn('aria-pressed="true"', src)
+        self.assertIn('aria-pressed="false"', src)
+        script = _template_source('promapp/components/media_recorder_script.html')
+        self.assertIn('aria-pressed', script)
+
+    def test_status_and_progress_are_announced(self):
+        src = self._recorder_src()
+        self.assertIn('aria-live="polite"', src)
+        self.assertIn('role="status"', src)
+
+    def test_recording_area_text_contrast(self):
+        src = self._recorder_src()
+        self.assertNotIn('text-gray-500', src)  # "Audio Recording Area" -> gray-600

@@ -53,9 +53,11 @@ class MediaRecorderComponent {
   selectMediaType(type) {
     this.mediaType = type;
     
-    // Update button states
+    // Update button states (aria-pressed exposes the toggle to AT, 4.1.2)
     this.mediaTypeBtns.forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.type === type);
+      const active = btn.dataset.type === type;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
     });
     
     // Show/hide appropriate preview
