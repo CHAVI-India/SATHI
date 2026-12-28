@@ -1,14 +1,14 @@
 alabaster==1.0.0
 amqp==5.4.2
-annotated-types==0.8.0
+annotated-types==0.9.0
 anyio==4.16.0
 asgiref==3.14.0
 babel==2.19.0
 beautifulsoup4==4.15.0
 billiard==4.3.2
 bokeh==3.10.2
-boto3==1.45.7
-botocore==1.45.7
+boto3==1.45.8
+botocore==1.45.8
 celery==5.7.0
 celery-progress==0.5
 certifi==2026.11.20
@@ -23,7 +23,7 @@ crispy-tailwind==1.0.3
 cryptography==51.0.1
 diff-match-patch==20241021
 Django==6.1.4
-django-allauth==65.23.3
+django-allauth==65.23.4
 django-cotton==2.10.0
 django-crispy-forms==2.7
 django-csp==4.0
@@ -53,7 +53,7 @@ h11==0.16.0
 httpcore==1.0.9
 httpx==0.29.0
 idna==3.22
-imagesize==2.0.1
+imagesize==2.0.2
 Jinja2==3.1.6
 jmespath==1.1.0
 jwt==1.4.0
@@ -80,7 +80,7 @@ Pygments==2.21.1
 pymemcache==4.0.0
 pypng==0.20220715.0
 python-dateutil==2.9.0.post0
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 python-magic==0.4.27
 pytz==2026.6
 PyYAML==6.0.5
