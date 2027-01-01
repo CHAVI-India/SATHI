@@ -1,1 +1,34 @@
 @import "tailwindcss";
+
+/* ── WCAG 2.2 SC 1.4.8 (AAA) — line height ───────────────────────────────
+   Line height must be at least 1.5x the font size in text content.
+   Tailwind's text-* utilities (text-xs … text-5xl) bundle line-heights
+   below 1.5 (e.g. text-xs → 1.33, text-sm → 1.43, text-2xl → 1.33), and a
+   few templates use tight leading-* classes. This unlayered :where()
+   rule (specificity 0, but outside all layers) overrides those for text
+   elements while leaving icon-only and flex-centered layouts intact. */
+:where(h1,h2,h3,h4,h5,h6,p,li,dd,dt,blockquote,figcaption,caption,td,th,span,a,button,label,legend,select,textarea,input) {
+  line-height: 1.5;
+}
+
+/* ── WCAG 2.2 SC 2.5.5 (AAA) — target size (enhanced) ───────────────────
+   Interactive targets must be at least 44x44 CSS px. FullCalendar's
+   toolbar renders its own compact buttons, so enforce the minimum here.
+   Discrete controls in the templates carry explicit py-3 / min-h-[44px]
+   padding to reach the same minimum. */
+.fc .fc-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Select2 (patient list search): its rendered widgets are plain divs, so
+   enforce the 44px target minimum on the selection box and the inline
+   search field. */
+.select2-container .select2-selection {
+  min-height: 44px;
+}
+.select2-search--inline,
+.select2-search--inline .select2-search__field,
+.select2-search--dropdown .select2-search__field {
+  min-height: 44px;
+}

@@ -558,16 +558,99 @@ Legend: ✅ pass on all audited pages · ⚠️ partial / page-specific failure 
 ## Prioritized remediation plan
 
 > **Resolution status (2026-12-31):** All 19 items below are **implemented and runtime-verified**
-> (axe WCAG 2.2 A+AA + 320-px reflow + keyboard/modal probes, patient and staff contexts). See
-> `tmp/a11y-fixes/TRACKER.md` for the per-fix evidence log. Final sweep result: **0 A/AA
-> violations** on all in-scope patient-facing and account pages. The single remaining axe flag is a
-> confirmed **axe-core OKLCH contrast false positive** on the shared navbar Logout button (real
-> browser contrast 5.25:1, passing) — not a defect, and outside patient-page scope.
-> Implementation notes vs. plan: (13) Bokeh plots were named via the rendered container
-> (`role="img"` + `aria-label`) rather than `utils.py`, because Bokeh 3.10 has no `p.aria_label`;
-> (1) the calendar keyboard alternative is a reflowing, toggleable **schedule-list table** (not a
-> `dayGridMonth` focusable grid); FullCalendar's inconsistent internal ARIA is normalised to native
-> table semantics so axe is clean.
+> (axe WCAG 2.2 A+AA + 320-px reflow + keyboard/modal probes, patient and staff contexts) and are
+> **committed** (`279f674`). Final sweep result: **0 A/AA violations** on all in-scope patient-facing
+> and account pages. Implementation notes vs. plan: (13) Bokeh plots were named via the rendered
+> container (`role="img"` + `aria-label`) rather than `utils.py`, because Bokeh 3.10 has no
+> `p.aria_label`; (1) the calendar keyboard alternative is a reflowing, toggleable **schedule-list
+> table** (not a `dayGridMonth` focusable grid); FullCalendar's inconsistent internal ARIA is
+> normalised to native table semantics so axe is clean.
+
+## Round 2 — production audit follow-up (2026-01-02)
+
+After deploying round 1 to production, a screen-reader (Orca/Firefox) walk-through plus a
+Siteimprove scan surfaced the following. **Three real items were fixed and runtime-verified**
+(`templates/base.html`, `templates/index.html`); two are documented false-positives/out-of-scope.
+
+### Fixed (in-scope, verified)
+- **2.4.1 Bypass Blocks — skip link target was not focusable.** The skip link
+  ("Skip to main content") is the **first tab stop on every page** and becomes visible on focus,
+  but activating it did not move focus to the content because `<main id="main-content">` was not
+  focusable. Fixed: added `tabindex="-1"` to `<main id="main-content">`. Verified live: after
+  pressing the skip link, `document.activeElement` is now `#main-content` on all tested pages.
+- **ARIA landmark — language selector text was outside any landmark (site-wide).** The
+  "Select Language" section in `base.html` sat after `</main>`, in no landmark. Fixed: wrapped it
+  in `<nav aria-label="Language selection">`. Verified: the `nav[aria-label]` now contains all 6
+  language buttons on every page.
+- **7.1 Link clarity/uniqueness — three identical "Login to Start" links (landing).** All three
+  pointed to the same `account_login` URL with identical text, so a screen-reader link list showed
+  three indistinguishable links. Fixed: added an `sr-only` differentiator to each — "…as a
+  patient" / "…as a healthcare provider" / "…as a questionnaire creator" (visible text unchanged).
+  Verified: accessible names are now distinct.
+
+### Documented — not a defect / out of scope
+- **False positive (Firefox a11y inspector): "Clickable elements must be focusable and should have
+  interactive semantics" on the login + language `<form>`s.** The bundled `htmx`
+  (`static/django_htmx/htmx.js:2868`, `initButtonTracking`) attaches a `click` listener to **every
+  `<form>`** to track the last-clicked submit button. Firefox's keyboard check reads that listener
+  as "clickable" and flags the (non-interactive) form. This is **not a WCAG violation** — every
+  control inside each form is natively keyboard-operable; the form itself has no mouse-only action.
+  No code change (removing the listener would break htmx button tracking).
+- **AAA items (2.5.5 target size, 1.4.8 line height):** initially documented as out of the agreed
+  A+AA scope; subsequently **remediated site-wide** at the client's request — see
+  **Round 3** below.
+- **Known tool limitation (round 1):** axe-core does not correctly convert CSS **OKLCH** colours for
+  its `color-contrast` rule, so white text on Tailwind v4 `bg-blue-600` (oklch) is flagged even
+  though the real browser-rendered contrast is 5.25:1 (passing). This affects the shared navbar
+  Logout button on staff pages only.
+
+## Round 3 — AAA remediation: 2.5.5 Target Size (Enhanced) + 1.4.8 Line Height (2026-01-03)
+
+Both AAA criteria were remediated site-wide (not just the landing page), so the whole
+patient-facing surface — shared components included — now meets the enhanced minimums.
+
+### 1.4.8 — line height ≥ 1.5× font size
+- **Implementation:** one unlayered `:where(h1,…,td,th,span,a,button,label,legend,select,textarea,
+  input) { line-height: 1.5; }` rule appended to `static/src/input.css` (rebuilt with
+  `@tailwindcss/cli`). Unlayered, it overrides Tailwind's bundled `text-*` line-heights
+  (text-xs 1.33 … text-5xl ≈1.04) and the few explicit `leading-*` classes.
+- **Verified:** live-measured line-height ratio ≥1.5 on every text element of all 9 audited pages
+  (landing, login, signup-closed, my-questionnaires, patient-portal, response, schedule-calendar,
+  schedule-statistics, patient-list) — **0 failures**.
+
+### 2.5.5 — target size ≥ 44×44 CSS px
+- **Shared components** (`base.html`, `navbar.html`, `cotton/button.html`, `cotton/link_button.html`,
+  `cotton/create_button.html`, `cotton/filter_dropdown.html`): padding bumps `py-2 → py-3`
+  (navbar links, mobile menu, dropdown items, hamburger `p-2 → p-3`, c-button/c-link_button default
+  + `sm` sizes, c-create_button, filter-dropdown selects); skip link `focus:py-2 → focus:py-3`;
+  language buttons `py-2 → py-3`; footer GitHub link `px-3 py-3`.
+- **Page-specific:** login inputs `py-2 → py-3`, "Forgot…" / "email code" links `py-3`;
+  my-questionnaires tab buttons `py-2 → py-3` and CTA links `py-2 → py-3`; patient-portal
+  toggle/filter/item/apply/clear buttons and search input bumped, media-enlarge button
+  `min-h-[44px]` + JS media-modal close button `p-2 → p-3`; response page nav buttons `py-2 → py-3`,
+  date-presets `py-1 → py-3`, "Start over" link `min-h-[44px] min-w-[44px]`;
+  schedule-calendar toolbar/toggle/modal buttons `py-2 → py-3`, modal close X `p-3`,
+  table action links `px-2 py-3`; statistics date inputs `px-3 py-3`; patient-list header action
+  links `py-2 → py-3`.
+- **FullCalendar:** `.fc .fc-button { min-width: 44px; min-height: 44px }` (its toolbar renders
+  compact buttons outside Tailwind classes).
+- **Select2 (patient list):** `min-height: 44px` on `.select2-selection` and the inline/dropdown
+  search fields (its widgets are plain divs, so template classes can't reach them).
+- **Login "Remember me" checkbox (special case):** Chromium **ignores padding on native
+  `input[type=checkbox]`** (verified: inline `padding:10px` still yields a 24×24 box), so the
+  classic padded-input trick is impossible. Rebuilt as the W3C-recommended pattern: a real
+  (transparent, `absolute inset-0`) checkbox covering a **44×44 hit area** inside a clickable
+  label, with the visual box drawn by a sibling span driven by `peer-checked:` /
+  `peer-focus-visible:` (blue fill + check glyph when checked, focus ring when focused). Input box
+  measured **44×44** live; toggling, checked-state styling and focus ring all verified.
+- **Verified:** live-measured target-size probe over all 9 audited pages — **0 targets < 44×44**
+  (sr-only controls excluded; their effective target is the associated ≥44px label). Full
+  axe WCAG 2.2 A+AA re-run after the changes: **0 non-contrast violations** (no regressions).
+  Screenshots of landing, login, calendar, patient list and patient portal reviewed: no visual
+  breakage.
+
+**Remaining known non-defects:** (1) the OKLCH axe false positive (round 1 note); (2) the htmx
+form-listener false positive (round 2 note).
 
 **Tier 1 — A-level (Level 1) fixes, patient-facing or directly in scope (do first):**
 1. **Calendar keyboard access (2.1.1, P5)** — add a `dayGridMonth` fallback with focusable day

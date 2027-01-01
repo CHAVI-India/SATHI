@@ -20,12 +20,12 @@
       <!-- Date from (no cotton component for date inputs — plain HTML) -->
       <div>
         <label class="block text-sm font-medium text-gray-700" for="date_from">{% translate "Schedule date from" %}</label>
-        <input type="date" id="date_from" name="date_from" value="{{ date_from }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+        <input type="date" id="date_from" name="date_from" value="{{ date_from }}" class="mt-1 block w-full px-3 py-3 border-gray-300 rounded-md shadow-sm">
       </div>
       <!-- Date to -->
       <div>
         <label class="block text-sm font-medium text-gray-700" for="date_to">{% translate "Schedule date to" %}</label>
-        <input type="date" id="date_to" name="date_to" value="{{ date_to }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+        <input type="date" id="date_to" name="date_to" value="{{ date_to }}" class="mt-1 block w-full px-3 py-3 border-gray-300 rounded-md shadow-sm">
       </div>
       <!-- Questionnaire filter (cotton component) -->
       <c-filter_dropdown

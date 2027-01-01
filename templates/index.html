@@ -55,7 +55,7 @@
                     </p>
                     <a href="{% url 'account_login' %}" 
                        class="inline-block w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg mt-auto">
-                        {% translate "Login to Start" %}
+                        {% translate "Login to Start" %}<span class="sr-only">{% translate " as a patient" %}</span>
                     </a>
                 </div>
             </div>
@@ -76,7 +76,7 @@
                     </p>
                     <a href="{% url 'account_login' %}" 
                        class="inline-block w-full bg-green-700 text-white py-3 px-6 rounded-lg font-semibold hover:bg-green-800 transition-colors shadow-md hover:shadow-lg mt-auto">
-                        {% translate "Login to Start" %}
+                        {% translate "Login to Start" %}<span class="sr-only">{% translate " as a healthcare provider" %}</span>
                     </a>
                 </div>
             </div>
@@ -97,7 +97,7 @@
                     </p>
                     <a href="{% url 'account_login' %}" 
                        class="inline-block w-full bg-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-purple-700 transition-colors shadow-md hover:shadow-lg mt-auto">
-                        {% translate "Login to Start" %}
+                        {% translate "Login to Start" %}<span class="sr-only">{% translate " as a questionnaire creator" %}</span>
                     </a>
                 </div>
             </div>

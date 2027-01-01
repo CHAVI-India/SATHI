@@ -64,7 +64,7 @@
                          it works from the keyboard; the dialog it opens has
                          proper role/aria/focus handling (see patient_portal.html). -->
                     <div class="image-display">
-                        <button type="button" class="media-enlarge block w-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+                        <button type="button" class="media-enlarge flex w-full items-center min-h-[44px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
                                 aria-label="{% blocktranslate with item_name=media_data.item.name %}Enlarge {{ item_name }} image response{% endblocktranslate %}"
                                 onclick="openImageModal('{{ media_data.most_recent_response.response_media.url }}', '{% translate 'Image Response' %}', '{{ media_data.item.name|escapejs }}')">
                             <img src="{{ media_data.most_recent_response.response_media.url }}"

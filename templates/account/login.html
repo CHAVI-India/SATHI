@@ -25,7 +25,7 @@
               id="{{ form.login.id_for_label }}"
               autocomplete="username"
               {% if form.login.errors %}aria-invalid="true" aria-describedby="login-username-error"{% elif form.non_field_errors %}aria-invalid="true" aria-describedby="login-error-focus-target"{% endif %}
-              class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
+              class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
               placeholder="{% translate 'Username or Email' %}"
               value="{{ form.login.value|default:'' }}"
               required
@@ -47,7 +47,7 @@
               id="{{ form.password.id_for_label }}"
               autocomplete="current-password"
               {% if form.password.errors %}aria-invalid="true" aria-describedby="login-password-error"{% elif form.non_field_errors %}aria-invalid="true" aria-describedby="login-error-focus-target"{% endif %}
-              class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
+              class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
               placeholder="{% translate 'Password' %}"
               required
             >
@@ -61,26 +61,33 @@
 
         <div class="flex items-center justify-between">
           <div class="flex items-center">
-            <input 
-              type="checkbox" 
-              name="{{ form.remember.name }}" 
-              id="{{ form.remember.id_for_label }}"
-              class="h-6 w-6 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-              {% if form.remember.value %}checked{% endif %}
-            >
-            <label for="{{ form.remember.id_for_label }}" class="ml-2 block text-sm text-gray-900">
-              {% translate "Remember me" %}
+            <label class="flex items-center gap-2 min-h-[44px] min-w-[44px] cursor-pointer">
+              <span class="relative flex h-11 w-11 items-center justify-center">
+                <input 
+                  type="checkbox" 
+                  name="{{ form.remember.name }}" 
+                  id="{{ form.remember.id_for_label }}"
+                  class="peer absolute inset-0 h-full w-full opacity-0 cursor-pointer"
+                  {% if form.remember.value %}checked{% endif %}
+                >
+                <span class="flex h-6 w-6 items-center justify-center rounded border border-gray-300 bg-white transition-colors peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:[&_svg]:block peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500 peer-focus-visible:ring-offset-1" aria-hidden="true">
+                  <svg class="hidden h-4 w-4 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.015l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+              </span>
+              <span class="text-sm text-gray-900">{% translate "Remember me" %}</span>
             </label>
           </div>
 
           <div class="text-center space-y-2">
-            <a href="{% url 'account_reset_password' %}" class="font-medium text-blue-600 hover:text-blue-500">
+            <a href="{% url 'account_reset_password' %}" class="py-3 font-medium text-blue-600 hover:text-blue-500">
               {% translate "Forgot your password?" %}
             </a>
             <div class="text-sm text-gray-500">
               {% translate "or" %}
             </div>
-            <a href="{% url 'account_request_login_code' %}" class="font-medium text-blue-600 hover:text-blue-500">
+            <a href="{% url 'account_request_login_code' %}" class="py-3 font-medium text-blue-600 hover:text-blue-500">
               {% translate "Sign in with email code" %}
             </a>
           </div>

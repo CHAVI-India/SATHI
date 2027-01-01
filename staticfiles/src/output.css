@@ -747,6 +747,9 @@
   .h-10 {
     height: calc(var(--spacing) * 10);
   }
+  .h-11 {
+    height: calc(var(--spacing) * 11);
+  }
   .h-12 {
     height: calc(var(--spacing) * 12);
   }
@@ -800,6 +803,9 @@
   }
   .min-h-\[2rem\] {
     min-height: 2rem;
+  }
+  .min-h-\[44px\] {
+    min-height: 44px;
   }
   .min-h-\[300px\] {
     min-height: 300px;
@@ -860,6 +866,9 @@
   }
   .w-10 {
     width: calc(var(--spacing) * 10);
+  }
+  .w-11 {
+    width: calc(var(--spacing) * 11);
   }
   .w-11\/12 {
     width: calc(11/12 * 100%);
@@ -959,6 +968,9 @@
   }
   .min-w-\[12rem\] {
     min-width: 12rem;
+  }
+  .min-w-\[44px\] {
+    min-width: 44px;
   }
   .min-w-\[120px\] {
     min-width: 120px;
@@ -1636,6 +1648,15 @@
   }
   .bg-green-700 {
     background-color: var(--color-green-700);
+  }
+  .bg-green-700\/800 {
+    background-color: color-mix(in srgb, oklch(52.7% 0.154 150.069) 800%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-green-700) 800%, transparent);
+    }
+  }
+  .bg-green-800 {
+    background-color: var(--color-green-800);
   }
   .bg-indigo-50 {
     background-color: var(--color-indigo-50);
@@ -2395,6 +2416,9 @@
   .ring-blue-200 {
     --tw-ring-color: var(--color-blue-200);
   }
+  .ring-blue-600 {
+    --tw-ring-color: var(--color-blue-600);
+  }
   .outline {
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
@@ -2581,6 +2605,12 @@
   .peer-focus-visible\:ring-blue-600 {
     &:is(:where(.peer):focus-visible ~ *) {
       --tw-ring-color: var(--color-blue-600);
+    }
+  }
+  .peer-focus-visible\:ring-offset-1 {
+    &:is(:where(.peer):focus-visible ~ *) {
+      --tw-ring-offset-width: 1px;
+      --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
     }
   }
   .peer-focus-visible\:ring-offset-2 {
@@ -3166,6 +3196,11 @@
   .focus\:py-2 {
     &:focus {
       padding-block: calc(var(--spacing) * 2);
+    }
+  }
+  .focus\:py-3 {
+    &:focus {
+      padding-block: calc(var(--spacing) * 3);
     }
   }
   .focus\:text-blue-700 {
@@ -3807,6 +3842,26 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
+  .peer-checked\:\[\&_svg\]\:block {
+    &:is(:where(.peer):checked ~ *) {
+      & svg {
+        display: block;
+      }
+    }
+  }
+}
+:where(h1,h2,h3,h4,h5,h6,p,li,dd,dt,blockquote,figcaption,caption,td,th,span,a,button,label,legend,select,textarea,input) {
+  line-height: 1.5;
+}
+.fc .fc-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.select2-container .select2-selection {
+  min-height: 44px;
+}
+.select2-search--inline, .select2-search--inline .select2-search__field, .select2-search--dropdown .select2-search__field {
+  min-height: 44px;
 }
 @property --tw-translate-x {
   syntax: "*";

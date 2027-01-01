@@ -27,12 +27,12 @@
     <div role="tablist" aria-label="{% translate 'My questionnaires and assessment schedule' %}" class="flex flex-wrap items-center gap-2 border-b border-gray-300 mb-6">
       <button type="button" id="tab-questionnaires" role="tab" tabindex="0"
               aria-selected="true" aria-controls="panel-questionnaires" data-target="panel-questionnaires"
-              class="mn-tab px-4 py-2 font-semibold border-b-2 -mb-px transition-colors border-blue-600 text-blue-700">
+              class="mn-tab px-4 py-3 font-semibold border-b-2 -mb-px transition-colors border-blue-600 text-blue-700">
         {% translate "My Questionnaires" %}
       </button>
       <button type="button" id="tab-schedule" role="tab" tabindex="-1"
               aria-selected="false" aria-controls="panel-schedule" data-target="panel-schedule"
-              class="mn-tab px-4 py-2 font-semibold border-b-2 -mb-px transition-colors border-transparent text-gray-500 hover:text-gray-700 flex items-center gap-2">
+              class="mn-tab px-4 py-3 font-semibold border-b-2 -mb-px transition-colors border-transparent text-gray-500 hover:text-gray-700 flex items-center gap-2">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
         </svg>
@@ -109,7 +109,7 @@
 
               {% if pq.can_answer %}
                 <div class="flex flex-wrap items-center gap-3">
-                  <a href="{% url 'questionnaire_response' pq.id %}" class="inline-block {% if pq.in_progress %}bg-amber-700 hover:bg-amber-800{% else %}bg-green-700 hover:bg-green-800{% endif %} text-white py-2 px-4 rounded transition-colors font-semibold">
+                  <a href="{% url 'questionnaire_response' pq.id %}" class="inline-block {% if pq.in_progress %}bg-amber-700 hover:bg-amber-800{% else %}bg-green-700 hover:bg-green-800{% endif %} text-white py-3 px-4 rounded transition-colors font-semibold">
                     {% if pq.in_progress %}{% translate "Resume answering" %}{% else %}{% translate "Answer Questionnaire" %}{% endif %}
                   </a>
                   {% if pq.in_progress %}
@@ -117,14 +117,14 @@
                           data-confirm="{% translate 'Discard your saved answers and start a new attempt? You will be taken to a fresh questionnaire.' %}"
                           class="inline">
                       {% csrf_token %}
-                      <button type="submit" class="inline-block bg-green-700 hover:bg-green-800 text-white py-2 px-4 rounded transition-colors font-semibold">
+                      <button type="submit" class="inline-block bg-green-700 hover:bg-green-800 text-white py-3 px-4 rounded transition-colors font-semibold">
                         {% translate "Answer New Questionnaire" %}
                       </button>
                     </form>
                   {% endif %}
                 </div>
               {% else %}
-                <button disabled class="inline-block bg-gray-500 text-white py-2 px-4 rounded cursor-not-allowed">
+                <button disabled class="inline-block bg-gray-500 text-white py-3 px-4 rounded cursor-not-allowed">
                   {% translate "Answer Questionnaire" %}
                 </button>
               {% endif %}

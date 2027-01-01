@@ -624,9 +624,9 @@
                       </div>
                     </div>
                     <div class="dt-quick mt-3 flex flex-wrap justify-center gap-2">
-                      <button type="button" class="px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500" data-dt-preset="today">{% translate "Today" %}</button>
-                      <button type="button" class="px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500" data-dt-preset="yesterday">{% translate "Yesterday" %}</button>
-                      <button type="button" class="px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500" data-dt-preset="week-ago">{% translate "One week ago" %}</button>
+                      <button type="button" class="px-3 py-3 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500" data-dt-preset="today">{% translate "Today" %}</button>
+                      <button type="button" class="px-3 py-3 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500" data-dt-preset="yesterday">{% translate "Yesterday" %}</button>
+                      <button type="button" class="px-3 py-3 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500" data-dt-preset="week-ago">{% translate "One week ago" %}</button>
                     </div>
                   </fieldset>
                   {% endif %}
@@ -658,7 +658,7 @@
                     </div>
                     {% if qi.item.response_type == 'Time' %}
                     <div class="flex flex-wrap justify-center mt-3">
-                      <button type="button" class="px-3 py-1 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500" data-dt-preset="now">{% translate "Now" %}</button>
+                      <button type="button" class="px-3 py-3 text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500" data-dt-preset="now">{% translate "Now" %}</button>
                     </div>
                     {% endif %}
                     <div class="flex flex-wrap items-center justify-center gap-x-3 mt-1">
@@ -692,23 +692,23 @@
 
           <!-- Navigation Buttons: Previous (left), Save & Continue (center), Next/Skip (right) -->
           <div class="flex flex-col sm:grid sm:grid-cols-3 sm:items-center gap-3 mt-6 pt-4 border-t border-gray-200">
-            <button type="button" class="prev-btn self-start sm:justify-self-start px-4 py-2 text-base font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center">
+            <button type="button" class="prev-btn self-start sm:justify-self-start px-4 py-3 text-base font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center">
               <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
               </svg>
               {% translate "Previous Question" %}
             </button>
-            <button type="button" class="save-draft-btn self-center sm:justify-self-center px-4 py-2 text-base font-medium text-white bg-gray-600 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 flex items-center">
+            <button type="button" class="save-draft-btn self-center sm:justify-self-center px-4 py-3 text-base font-medium text-white bg-gray-600 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 flex items-center">
               {% translate "Save & Continue" %}
             </button>
             <div class="flex space-x-3 justify-center sm:justify-self-end">
-              <button type="button" class="next-btn px-4 py-2 text-base font-medium text-white bg-green-700 rounded-md hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 flex items-center">
+              <button type="button" class="next-btn px-4 py-3 text-base font-medium text-white bg-green-700 rounded-md hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 flex items-center">
                 {% translate "Next Question" %}
                 <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                 </svg>
               </button>
-              <button type="button" class="skip-to-submit-btn px-4 py-2 text-base font-medium text-white bg-orange-700 rounded-md hover:bg-orange-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 flex items-center" style="display: none;">
+              <button type="button" class="skip-to-submit-btn px-4 py-3 text-base font-medium text-white bg-orange-700 rounded-md hover:bg-orange-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 flex items-center" style="display: none;">
                 {% translate "Skip to Submit" %}
                 <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5-5 5M6 12h12"></path>
@@ -726,7 +726,7 @@
         <span id="draft-autosave-label">{% translate "Your answers are saved automatically as you go" %}</span>
         <span id="draft-status" class="font-medium"></span>
         {% if draft %}<button type="button" id="start-over-draft"
-              class="text-xs text-gray-500 underline hover:text-gray-700 ml-2">
+              class="inline-flex items-center min-h-[44px] min-w-[44px] px-2 text-xs text-gray-500 underline hover:text-gray-700 ml-2">
           {% translate "Start over" %}
         </button>{% endif %}
       </div>

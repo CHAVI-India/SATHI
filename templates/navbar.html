@@ -27,18 +27,18 @@ not re-add them here.
         </div>
         <div class="hidden lg:block">
           <div class="ml-10 flex items-baseline space-x-4">
-            <a href="/" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">{% translate "Home" %}</a>
+            <a href="/" class="text-white hover:bg-blue-700 px-3 py-3 rounded-md text-sm font-medium">{% translate "Home" %}</a>
             {% if user.is_authenticated and perms.patientapp.view_patient %}
-            <a href="{% url 'patient_list' %}" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">{% translate "Patients" %}</a>
-            <a href="{% url 'global_schedule_calendar' %}" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">{% translate "Schedule Calendar" %}</a>
+            <a href="{% url 'patient_list' %}" class="text-white hover:bg-blue-700 px-3 py-3 rounded-md text-sm font-medium">{% translate "Patients" %}</a>
+            <a href="{% url 'global_schedule_calendar' %}" class="text-white hover:bg-blue-700 px-3 py-3 rounded-md text-sm font-medium">{% translate "Schedule Calendar" %}</a>
             {% if user.is_staff %}
-            <a href="{% url 'schedule_statistics' %}" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">{% translate "Statistics" %}</a>
+            <a href="{% url 'schedule_statistics' %}" class="text-white hover:bg-blue-700 px-3 py-3 rounded-md text-sm font-medium">{% translate "Statistics" %}</a>
             {% endif %}
             {% endif %}
             {% if user.is_authenticated and perms.promapp.view_questionnaire %}
             <div class="relative group inline-block">
               <button type="button" id="instruments-menu-toggle"
-                      class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium flex items-center"
+                      class="text-white hover:bg-blue-700 px-3 py-3 rounded-md text-sm font-medium flex items-center"
                       aria-haspopup="true" aria-controls="instruments-menu" aria-expanded="false">
                 {% translate "Instruments" %}
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" viewBox="0 0 20 20" fill="currentColor">
@@ -52,30 +52,30 @@ not re-add them here.
                     {% translate "Create Questionnaire" %}
                   </div>
                   {% if perms.promapp.view_constructscale %}
-                  <a href="{% url 'construct_scale_list' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                  <a href="{% url 'construct_scale_list' %}" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-100">
                     {% translate "Construct Scales" %}
                   </a>
                   {% endif %}
                   {% if perms.promapp.view_compositeconstructscalescoring %}
-                  <a href="{% url 'composite_construct_scale_scoring_list' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                  <a href="{% url 'composite_construct_scale_scoring_list' %}" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-100">
                     {% translate "Composite Construct Scales" %}
                   </a>
                   {% endif %}
                   {% if perms.promapp.view_item %}
-                  <a href="{% url 'item_list' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                  <a href="{% url 'item_list' %}" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-100">
                     {% translate "Items (Questions)" %}
                   </a>
                   {% endif %}
-                  <a href="{% url 'questionnaire_list' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                  <a href="{% url 'questionnaire_list' %}" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-100">
                     {% translate "Questionnaires" %}
                   </a>
                   {% if perms.promapp.view_likertscale %}
-                  <a href="{% url 'likert_scale_list' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                  <a href="{% url 'likert_scale_list' %}" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-100">
                     {% translate "Likert Scales" %}
                   </a>
                   {% endif %}
                   {% if perms.promapp.view_rangescale %}
-                  <a href="{% url 'range_scale_list' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                  <a href="{% url 'range_scale_list' %}" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-100">
                     {% translate "Range Scales" %}
                   </a>
                   {% endif %}
@@ -87,7 +87,7 @@ not re-add them here.
                   <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     {% translate "Help & Guidance" %}
                   </div>
-                  <a href="{% url 'questionnaire_guidance' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                  <a href="{% url 'questionnaire_guidance' %}" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-100">
                     {% translate "Questionnaire Guidance" %}
                   </a>
                   
@@ -99,13 +99,13 @@ not re-add them here.
                     {% translate "Manage Questionnaire" %}
                   </div>
                   {% if user.is_authenticated and perms.patientapp.view_patient and perms.promapp.add_patientquestionnaire %}
-                  <a href="{% url 'patient_list' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                  <a href="{% url 'patient_list' %}" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-100">
                     {% translate "Assign Questionnaire to Patient" %}
                   </a>
                   {% endif %}
                   
                   {% if user.is_authenticated and perms.promapp.view_questionnaireitemresponse %}
-                  <a href="{% url 'questionnaire_export_list' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                  <a href="{% url 'questionnaire_export_list' %}" class="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-100">
                     {% translate "Export Questionnaire Responses" %}
                   </a>
                   {% endif %}
@@ -116,17 +116,17 @@ not re-add them here.
             </div>
             {% endif %}
             {% if user.is_staff %}
-            <a href="{% url 'project_list' %}" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">{% translate "Projects" %}</a>
-            <a href="{% url 'admin:index' %}" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">{% translate "Admin" %}</a>
+            <a href="{% url 'project_list' %}" class="text-white hover:bg-blue-700 px-3 py-3 rounded-md text-sm font-medium">{% translate "Projects" %}</a>
+            <a href="{% url 'admin:index' %}" class="text-white hover:bg-blue-700 px-3 py-3 rounded-md text-sm font-medium">{% translate "Admin" %}</a>
             {% endif %}
             {% if user.is_staff or not user.patient %}
-            <a href="/docs/" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium" target="_blank">{% translate "Documentation" %}</a>
+            <a href="/docs/" class="text-white hover:bg-blue-700 px-3 py-3 rounded-md text-sm font-medium" target="_blank">{% translate "Documentation" %}</a>
             {% endif %}
             {% if user.is_authenticated and user.patient %}
-            <a href="{% url 'my_questionnaire_list' %}" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">
+            <a href="{% url 'my_questionnaire_list' %}" class="text-white hover:bg-blue-700 px-3 py-3 rounded-md text-sm font-medium">
               {% translate "My Questionnaires" %}
             </a>
-            <a href="{% url 'patient_portal' %}" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">
+            <a href="{% url 'patient_portal' %}" class="text-white hover:bg-blue-700 px-3 py-3 rounded-md text-sm font-medium">
               {% translate "My Portal" %}
             </a>
             {% endif %}
@@ -137,25 +137,25 @@ not re-add them here.
         <!-- Authentication Links -->
         <div class="ml-4 flex items-center">
           {% if user.is_authenticated %}
-            <span class="text-white px-3 py-2 rounded-md text-sm font-medium opacity-90">
+            <span class="text-white px-3 py-3 rounded-md text-sm font-medium opacity-90">
               {% blocktranslate with name=user.get_full_name|default:user.username %}Welcome, {{ name }}{% endblocktranslate %}
             </span>
-            <a href="{% url 'profile' %}" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">{% translate "My Profile" %}</a>
+            <a href="{% url 'profile' %}" class="text-white hover:bg-blue-700 px-3 py-3 rounded-md text-sm font-medium">{% translate "My Profile" %}</a>
             <form method="post" action="{% url 'account_logout' %}">
               {% csrf_token %}
-              <button type="submit" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">
+              <button type="submit" class="text-white hover:bg-blue-700 px-3 py-3 rounded-md text-sm font-medium">
                 {% translate "Logout" %}
               </button>
             </form>
           {% else %}
-            <a href="{% url 'account_login' %}" class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium">{% translate "Login" %}</a>
+            <a href="{% url 'account_login' %}" class="text-white hover:bg-blue-700 px-3 py-3 rounded-md text-sm font-medium">{% translate "Login" %}</a>
           {% endif %}
         </div>
       </div>
       <div class="-mr-2 flex lg:hidden">
         <button type="button"
                 id="mobile-menu-toggle"
-                class="bg-blue-700 inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-700"
+                class="bg-blue-700 inline-flex items-center justify-center p-3 rounded-md text-white hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-700"
                 aria-controls="mobile-menu"
                 aria-expanded="false">
           <span class="sr-only">{% translate "Open main menu" %}</span>
@@ -170,12 +170,12 @@ not re-add them here.
   <!-- Mobile menu, show/hide based on menu state -->
   <div class="hidden lg:hidden" id="mobile-menu">
     <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-blue-600">
-      <a href="/" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">{% translate "Home" %}</a>
+      <a href="/" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">{% translate "Home" %}</a>
       {% if user.is_authenticated and perms.patientapp.view_patient %}
-      <a href="{% url 'patient_list' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">{% translate "Patients" %}</a>
-      <a href="{% url 'global_schedule_calendar' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">{% translate "Schedule Calendar" %}</a>
+      <a href="{% url 'patient_list' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">{% translate "Patients" %}</a>
+      <a href="{% url 'global_schedule_calendar' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">{% translate "Schedule Calendar" %}</a>
       {% if user.is_staff %}
-      <a href="{% url 'schedule_statistics' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">{% translate "Statistics" %}</a>
+      <a href="{% url 'schedule_statistics' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">{% translate "Statistics" %}</a>
       {% endif %}
       {% endif %}
       {% if user.is_authenticated and perms.promapp.view_questionnaire %}
@@ -185,30 +185,30 @@ not re-add them here.
           <!-- Create Questionnaire Section -->
           <div class="text-white px-3 py-1 text-sm font-medium opacity-75">{% translate "Create Questionnaire" %}</div>
           {% if perms.promapp.view_constructscale %}
-          <a href="{% url 'construct_scale_list' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">
+          <a href="{% url 'construct_scale_list' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">
             {% translate "Construct Scales" %}
           </a>
           {% endif %}
           {% if perms.promapp.view_compositeconstructscalescoring %}
-          <a href="{% url 'composite_construct_scale_scoring_list' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">
+          <a href="{% url 'composite_construct_scale_scoring_list' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">
             {% translate "Composite Construct Scales" %}
           </a>
           {% endif %}
           {% if perms.promapp.view_item %}
-          <a href="{% url 'item_list' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">
+          <a href="{% url 'item_list' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">
             {% translate "Items" %}
           </a>
           {% endif %}
-          <a href="{% url 'questionnaire_list' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">
+          <a href="{% url 'questionnaire_list' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">
             {% translate "Questionnaires" %}
           </a>
           {% if perms.promapp.view_likertscale %}
-          <a href="{% url 'likert_scale_list' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">
+          <a href="{% url 'likert_scale_list' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">
             {% translate "Likert Scales" %}
           </a>
           {% endif %}
           {% if perms.promapp.view_rangescale %}
-          <a href="{% url 'range_scale_list' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">
+          <a href="{% url 'range_scale_list' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">
             {% translate "Range Scales" %}
           </a>
           {% endif %}
@@ -218,7 +218,7 @@ not re-add them here.
           
           <!-- Help & Guidance Section -->
           <div class="text-white px-3 py-1 text-sm font-medium opacity-75">{% translate "Help & Guidance" %}</div>
-          <a href="{% url 'questionnaire_guidance' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">
+          <a href="{% url 'questionnaire_guidance' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">
             {% translate "Questionnaire Guidance" %}
           </a>
           
@@ -228,13 +228,13 @@ not re-add them here.
           <!-- Manage Questionnaire Section -->
           <div class="text-white px-3 py-1 text-sm font-medium opacity-75">{% translate "Manage Questionnaire" %}</div>
           {% if user.is_authenticated and perms.patientapp.view_patient and perms.promapp.add_patientquestionnaire %}
-          <a href="{% url 'patient_list' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">
+          <a href="{% url 'patient_list' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">
             {% translate "Assign Questionnaire to Patient" %}
           </a>
           {% endif %}
           
           {% if user.is_authenticated and perms.promapp.view_questionnaireitemresponse %}
-          <a href="{% url 'questionnaire_export_list' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">
+          <a href="{% url 'questionnaire_export_list' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">
             {% translate "Export Questionnaire Responses" %}
           </a>
           {% endif %}
@@ -242,17 +242,17 @@ not re-add them here.
       </div>
       {% endif %}
       {% if user.is_staff %}
-      <a href="{% url 'project_list' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">{% translate "Projects" %}</a>
-      <a href="{% url 'admin:index' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">{% translate "Admin" %}</a>
+      <a href="{% url 'project_list' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">{% translate "Projects" %}</a>
+      <a href="{% url 'admin:index' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">{% translate "Admin" %}</a>
       {% endif %}
       {% if user.is_staff or not user.patient %}
-      <a href="/docs/" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium" target="_blank">{% translate "Documentation" %}</a>
+      <a href="/docs/" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium" target="_blank">{% translate "Documentation" %}</a>
       {% endif %}
       {% if user.is_authenticated and user.patient %}
-      <a href="{% url 'my_questionnaire_list' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">
+      <a href="{% url 'my_questionnaire_list' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">
         {% translate "My Questionnaires" %}
       </a>
-      <a href="{% url 'patient_portal' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">
+      <a href="{% url 'patient_portal' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">
         {% translate "My Portal" %}
       </a>
       {% endif %}
@@ -260,15 +260,15 @@ not re-add them here.
         <div class="text-white px-3 py-1 text-sm opacity-75">
           {% blocktranslate with name=user.get_full_name|default:user.username %}Welcome, {{ name }}{% endblocktranslate %}
         </div>
-        <a href="{% url 'profile' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">{% translate "My Profile" %}</a>
+        <a href="{% url 'profile' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">{% translate "My Profile" %}</a>
         <form method="post" action="{% url 'account_logout' %}">
           {% csrf_token %}
-          <button type="submit" class="text-white hover:bg-blue-700 block w-full text-left px-3 py-2 rounded-md text-base font-medium">
+          <button type="submit" class="text-white hover:bg-blue-700 block w-full text-left px-3 py-3 rounded-md text-base font-medium">
             {% translate "Logout" %}
           </button>
         </form>
       {% else %}
-        <a href="{% url 'account_login' %}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">{% translate "Login" %}</a>
+        <a href="{% url 'account_login' %}" class="text-white hover:bg-blue-700 block px-3 py-3 rounded-md text-base font-medium">{% translate "Login" %}</a>
       {% endif %}
     </div>
   </div>

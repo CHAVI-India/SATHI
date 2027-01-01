@@ -30,7 +30,7 @@
                 </div>
                 <!-- Complete Questionnaires Button -->
                 <a href="{% url 'my_questionnaire_list' %}" 
-                   class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-md transition duration-150 ease-in-out">
+                   class="inline-flex items-center px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-md transition duration-150 ease-in-out">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
                     </svg>
@@ -144,7 +144,7 @@
                     <span class="text-sm font-normal text-gray-500 ml-2">({{ submissions.count }} {% translate "responses" %})</span>
                 </h2>
                 
-                <button id="toggle-response-history" type="button" aria-expanded="false" aria-controls="response-history-content" class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                <button id="toggle-response-history" type="button" aria-expanded="false" aria-controls="response-history-content" class="inline-flex items-center px-3 py-3 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
                     <svg id="chevron-down" class="w-4 h-4 mr-1" fill="none" aria-hidden="true" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                     </svg>
@@ -221,7 +221,7 @@
                 
                 <!-- Item Filter -->
                 <div class="relative">
-                    <button id="item-filter-button" type="button" aria-expanded="false" aria-controls="item-filter-dropdown" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    <button id="item-filter-button" type="button" aria-expanded="false" aria-controls="item-filter-dropdown" class="inline-flex items-center px-4 py-3 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.707A1 1 0 013 7V4z"></path>
                         </svg>
@@ -239,7 +239,7 @@
                                        id="item-search" 
                                        aria-label="{% translate 'Search items' %}"
                                        placeholder="{% translate 'Search items...' %}"
-                                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                       class="w-full px-3 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                             </div>
                             
                             <!-- Selected items summary -->
@@ -256,7 +256,7 @@
                             <!-- Available items list -->
                             <div class="max-h-60 overflow-y-auto">
                                 {% for item in available_items %}
-                                <button type="button" class="item-option w-full text-left cursor-pointer p-2 hover:bg-gray-100 rounded text-sm border-b border-gray-100 last:border-b-0 focus:outline-none focus:ring-2 focus:ring-blue-500" aria-pressed="false" data-item-id="{{ item.id }}" data-item-name="{{ item.name }}">
+                                <button type="button" class="item-option w-full text-left cursor-pointer p-3 hover:bg-gray-100 rounded text-sm border-b border-gray-100 last:border-b-0 focus:outline-none focus:ring-2 focus:ring-blue-500" aria-pressed="false" data-item-id="{{ item.id }}" data-item-name="{{ item.name }}">
                                     <span class="font-medium">{{ item.name }}</span>
                                     {% with first_scale=item.construct_scale.first %}
                                         {% if first_scale %}
@@ -269,10 +269,10 @@
                             
                             <!-- Apply/Clear buttons -->
                             <div class="mt-3 flex space-x-2">
-                                <button id="apply-filter" class="flex-1 bg-blue-600 text-white px-3 py-2 rounded text-sm hover:bg-blue-700">
+                                <button id="apply-filter" class="flex-1 bg-blue-600 text-white px-3 py-3 rounded text-sm hover:bg-blue-700">
                                     {% translate "Apply Filter" %}
                                 </button>
-                                <button id="clear-filter" class="flex-1 bg-gray-200 text-gray-700 px-3 py-2 rounded text-sm hover:bg-gray-300">
+                                <button id="clear-filter" class="flex-1 bg-gray-200 text-gray-700 px-3 py-3 rounded text-sm hover:bg-gray-300">
                                     {% translate "Clear All" %}
                                 </button>
                             </div>
@@ -537,7 +537,7 @@
         const closeBtn = document.createElement('button');
         closeBtn.type = 'button';
         closeBtn.id = 'media-modal-close';
-        closeBtn.className = 'absolute top-4 right-4 text-white bg-black/40 rounded-full p-2 focus:outline-none focus:ring-2 focus:ring-white';
+        closeBtn.className = 'absolute top-4 right-4 text-white bg-black/40 rounded-full p-3 focus:outline-none focus:ring-2 focus:ring-white';
         closeBtn.setAttribute('aria-label', '{% translate 'Close enlarged image' %}');
         closeBtn.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>';
 
