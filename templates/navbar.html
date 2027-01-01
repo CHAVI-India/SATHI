@@ -37,13 +37,15 @@ not re-add them here.
             {% endif %}
             {% if user.is_authenticated and perms.promapp.view_questionnaire %}
             <div class="relative group inline-block">
-              <button class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium flex items-center" aria-haspopup="true">
+              <button type="button" id="instruments-menu-toggle"
+                      class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium flex items-center"
+                      aria-haspopup="true" aria-controls="instruments-menu" aria-expanded="false">
                 {% translate "Instruments" %}
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
                 </svg>
               </button>
-              <div class="absolute left-0 hidden pt-2 group-hover:block z-10">
+              <div id="instruments-menu" class="absolute left-0 hidden pt-2 group-hover:block z-10">
                 <div class="bg-white rounded-md shadow-lg py-1 min-w-max">
                   <!-- Create Questionnaire Section -->
                   <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
@@ -320,25 +322,41 @@ not re-add them here.
             if (otherMenu) {
               otherMenu.classList.add('hidden');
               otherMenu.classList.remove('block');
+              const otherButton = openDropdown.querySelector('button');
+              if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
             }
           }
           
-          // Toggle current dropdown
+          // Toggle current dropdown (aria-expanded stays in sync — WCAG 4.1.2)
           const isCurrentlyOpen = !menu.classList.contains('hidden');
           if (isCurrentlyOpen) {
             menu.classList.add('hidden');
             menu.classList.remove('block');
             openDropdown = null;
+            button.setAttribute('aria-expanded', 'false');
           } else {
             menu.classList.remove('hidden');
             menu.classList.add('block');
             openDropdown = dropdown;
+            button.setAttribute('aria-expanded', 'true');
+            // Focus stays on the trigger so keyboard users can Tab into the menu
           }
         });
         
         // Prevent menu clicks from closing the dropdown
         menu.addEventListener('click', function(e) {
           e.stopPropagation();
+        });
+        
+        // Escape closes the dropdown and returns focus to the trigger (WCAG 2.1.1)
+        menu.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') {
+            menu.classList.add('hidden');
+            menu.classList.remove('block');
+            openDropdown = null;
+            button.setAttribute('aria-expanded', 'false');
+            button.focus();
+          }
         });
       }
     });
@@ -351,6 +369,8 @@ not re-add them here.
           menu.classList.add('hidden');
           menu.classList.remove('block');
         }
+        const btn = openDropdown.querySelector('button');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
         openDropdown = null;
       }
     });

@@ -62,11 +62,12 @@
       {% endif %}
     </div>
 
-    <!-- Messages -->
+    <!-- Messages: the banner is a focusable alert (4.1.3) so the
+         focus-on-load script can move keyboard/SR users to an error. -->
     {% if messages %}
       <div class="mb-6">
         {% for message in messages %}
-          <div class="{% if message.tags == 'error' %}bg-red-100 border-red-400 text-red-700{% elif message.tags == 'success' %}bg-green-100 border-green-400 text-green-700{% else %}bg-blue-100 border-blue-400 text-blue-700{% endif %} px-4 py-3 rounded border mb-4" role="alert">
+          <div class="{% if message.tags == 'error' %}bg-red-100 border-red-400 text-red-700{% elif message.tags == 'success' %}bg-green-100 border-green-400 text-green-700{% else %}bg-blue-100 border-blue-400 text-blue-700{% endif %} px-4 py-3 rounded border mb-4" role="alert" tabindex="-1" data-message-type="{{ message.tags }}">
             {{ message }}
           </div>
         {% endfor %}
@@ -121,7 +122,8 @@
                 {{ qi.question_number }}
               </div>
               <div class="flex-1">
-                <h3 class="text-lg font-medium text-gray-900 mb-3">
+                <h3 id="question-heading-{{ qi.question_number }}" tabindex="-1"
+                    class="text-lg font-medium text-gray-900 mb-3">
                   {% with item_name=qi.item.name %}
                     {% if item_name %}
                       {{ item_name }}
@@ -179,53 +181,61 @@
             <!-- Response Field -->
             <div class="response-field ml-14">
               {% if qi.item.response_type == 'Text' %}
-                <textarea name="response_{{ qi.id }}" 
+                <textarea name="response_{{ qi.id }}"
+                          aria-labelledby="question-heading-{{ qi.question_number }}"
                           class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                           rows="3"
                           placeholder="{% translate 'Enter response here...' %}"></textarea>
 
               {% elif qi.item.response_type == 'Number' %}
-                <input type="number" 
+                <input type="number"
                        name="response_{{ qi.id }}"
+                       aria-labelledby="question-heading-{{ qi.question_number }}"
                        class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                        placeholder="{% translate 'Enter a number...' %}">
 
               {% elif qi.item.response_type == 'Likert' %}
                 {% with option_count=item_data.translated_options|length %}
                   {% if option_count <= 6 %}
-                    <div class="likert-options grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-{{ option_count }} gap-4">
-                      {% for option in item_data.translated_options %}
-                        <label class="likert-option relative">
-                          <input type="radio" 
-                                 name="response_{{ qi.id }}" 
-                                 value="{{ option.option_value }}"
-                                 class="peer sr-only">
-                          <div class="option-content p-4 h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-white border-gray-300 text-gray-700 peer-checked:bg-blue-600 peer-checked:border-blue-600 peer-checked:text-white hover:border-blue-400 peer-checked:hover:bg-blue-700 transition-colors duration-200">
-                            {% if option.option_emoji %}
-                              <span class="text-3xl mb-2">{{ option.option_emoji }}</span>
-                            {% endif %}
-                            <span class="text-base font-medium">{{ option.option_text }}</span>
-                          </div>
-                        </label>
-                      {% endfor %}
-                    </div>
+                    <fieldset class="border-0 p-0 m-0">
+                      <legend class="sr-only">{% blocktranslate with n=qi.question_number %}Question {{ n }}{% endblocktranslate %}</legend>
+                      <div class="likert-options grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-{{ option_count }} gap-4">
+                        {% for option in item_data.translated_options %}
+                          <label class="likert-option relative">
+                            <input type="radio"
+                                   name="response_{{ qi.id }}"
+                                   value="{{ option.option_value }}"
+                                   class="peer sr-only">
+                            <div class="option-content p-4 h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-white border-gray-300 text-gray-700 peer-checked:bg-blue-600 peer-checked:border-blue-600 peer-checked:text-white hover:border-blue-400 peer-checked:hover:bg-blue-700 transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600 peer-focus-visible:ring-offset-2">
+                              {% if option.option_emoji %}
+                                <span class="text-3xl mb-2">{{ option.option_emoji }}</span>
+                              {% endif %}
+                              <span class="text-base font-medium">{{ option.option_text }}</span>
+                            </div>
+                          </label>
+                        {% endfor %}
+                      </div>
+                    </fieldset>
                   {% else %}
-                    <div class="likert-options grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                      {% for option in item_data.translated_options %}
-                        <label class="likert-option relative">
-                          <input type="radio" 
-                                 name="response_{{ qi.id }}" 
-                                 value="{{ option.option_value }}"
-                                 class="peer sr-only">
-                          <div class="option-content p-4 h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-white border-gray-300 text-gray-700 peer-checked:bg-blue-600 peer-checked:border-blue-600 peer-checked:text-white hover:border-blue-400 peer-checked:hover:bg-blue-700 transition-colors duration-200">
-                            {% if option.option_emoji %}
-                              <span class="text-3xl mb-2">{{ option.option_emoji }}</span>
-                            {% endif %}
-                            <span class="text-base font-medium">{{ option.option_text }}</span>
-                          </div>
-                        </label>
-                      {% endfor %}
-                    </div>
+                    <fieldset class="border-0 p-0 m-0">
+                      <legend class="sr-only">{% blocktranslate with n=qi.question_number %}Question {{ n }}{% endblocktranslate %}</legend>
+                      <div class="likert-options grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        {% for option in item_data.translated_options %}
+                          <label class="likert-option relative">
+                            <input type="radio"
+                                   name="response_{{ qi.id }}"
+                                   value="{{ option.option_value }}"
+                                   class="peer sr-only">
+                            <div class="option-content p-4 h-full flex flex-col items-center justify-center text-center border-2 rounded-md cursor-pointer bg-white border-gray-300 text-gray-700 peer-checked:bg-blue-600 peer-checked:border-blue-600 peer-checked:text-white hover:border-blue-400 peer-checked:hover:bg-blue-700 transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600 peer-focus-visible:ring-offset-2">
+                              {% if option.option_emoji %}
+                                <span class="text-3xl mb-2">{{ option.option_emoji }}</span>
+                              {% endif %}
+                              <span class="text-base font-medium">{{ option.option_text }}</span>
+                            </div>
+                          </label>
+                        {% endfor %}
+                      </div>
+                    </fieldset>
                   {% endif %}
                 {% endwith %}
 
@@ -397,5 +407,19 @@ $(document).ready(function() {
     }
   });
 });
+</script>
+
+<!-- 4.1.3/3.3.1: when the page re-renders with an error banner (e.g. after a
+     server-side validation failure on submit), move focus to the first error
+     so keyboard/screen-reader users land on it (mirrors the patient template). -->
+<script>
+(function () {
+  function focusFirstError() {
+    document.querySelectorAll('[role="alert"][tabindex="-1"][data-message-type]').forEach(function (banner) {
+      if (banner.dataset.messageType === 'error') banner.focus();
+    });
+  }
+  focusFirstError();
+})();
 </script>
 {% endblock %}

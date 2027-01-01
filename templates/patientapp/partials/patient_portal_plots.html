@@ -7,7 +7,7 @@
 {% if item_plots %}
 <div>
     <h3 class="text-lg font-medium text-gray-900 mb-4">
-        <i class="fas fa-chart-line mr-2 text-gray-600"></i>
+        <i class="fas fa-chart-line mr-2 text-gray-600" aria-hidden="true"></i>
         {% translate "Response Trends" %}
     </h3>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -53,7 +53,8 @@
             <!-- Plot: P7 (1.1.1/4.1.2/4.1.3) — aria-live announces when the
                  chart finishes loading; the sr-only caption names the series
                  because Bokeh's SVG has no accessible name of its own. -->
-            <div class="plot-container" aria-busy="true" aria-live="polite">
+            <div class="plot-container" role="img" aria-busy="true" aria-live="polite"
+                 aria-label="{% blocktranslate with name=plot_data.item.name %}Line graph of {{ name }} scores over time. The latest response and response count are shown above the chart.{% endblocktranslate %}">
                 <p class="sr-only">{% blocktranslate with name=plot_data.item.name %}Line graph of {{ name }} scores over time. The latest response and response count are shown above the chart.{% endblocktranslate %}</p>
                 {{ plot_data.plot_html|safe }}
             </div>
@@ -123,7 +124,7 @@
 {% if media_items %}
 <div class="mb-8">
     <h3 class="text-lg font-medium text-gray-900 mb-4">
-        <i class="fas fa-file-video mr-2 text-gray-600"></i>
+        <i class="fas fa-file-video mr-2 text-gray-600" aria-hidden="true"></i>
         {% translate "Media Responses" %}
     </h3>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">

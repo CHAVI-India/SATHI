@@ -1,14 +1,14 @@
 alabaster==1.0.0
 amqp==5.4.2
 annotated-types==0.9.0
-anyio==4.16.0
+anyio==4.17.0
 asgiref==3.14.0
 babel==2.19.0
 beautifulsoup4==4.15.0
 billiard==4.3.2
 bokeh==3.10.2
-boto3==1.45.8
-botocore==1.45.8
+boto3==1.45.11
+botocore==1.45.11
 celery==5.7.0
 celery-progress==0.5
 certifi==2026.11.20
@@ -63,7 +63,7 @@ markdown-it-py==4.4.0
 MarkupSafe==3.0.4
 mdurl==0.1.2
 narwhals==2.31.0
-numpy==2.5.5
+numpy==2.6.0
 packaging==26.4
 pandas==3.1.2
 phonenumbers==9.0.46
@@ -116,7 +116,7 @@ tzdata==2026.6
 tzlocal==5.4.5
 urllib3==2.8.1
 vine==5.1.0
-wcwidth==0.9.6
+wcwidth==0.9.7
 webencodings==0.6.1
 websockets==17.4
 xyzservices==2026.9.1

@@ -12,21 +12,64 @@
     max-width: 100%;
     margin: 0 auto;
   }
+
+  /* On narrow screens let the visual calendar scroll horizontally instead of
+     clipping, so no scheduled content is unreachable (WCAG 1.4.10). The
+     reflowing schedule-list view is the default on small screens; this guards
+     the case where a user explicitly chooses the visual calendar. */
+  @media (max-width: 640px) {
+    .calendar-container {
+      overflow-x: auto;
+    }
+  }
+
+  /* On narrow screens the schedule list reflows into stacked cards so no
+     horizontal scrolling is required (WCAG 1.4.10). The DOM stays a <table>,
+     so screen readers still receive the row structure; each cell's column is
+     shown via its data-label. */
+  @media (max-width: 640px) {
+    #schedule-list-view thead { display: none; }
+    #schedule-list-view table,
+    #schedule-list-view tbody { display: block; width: 100%; }
+    #schedule-list-view tbody tr {
+      display: block;
+      border: 1px solid #E5E7EB;
+      border-radius: 0.5rem;
+      margin-bottom: 0.75rem;
+      padding: 0.25rem 0;
+    }
+    #schedule-list-view tbody td {
+      display: block;
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    #schedule-list-view tbody td:last-child { border-bottom: none; }
+    #schedule-list-view tbody td::before {
+      content: attr(data-label);
+      display: block;
+      font-weight: 600;
+      color: #4B5563;
+      margin-bottom: 0.125rem;
+    }
+  }
   
   /* Event color classes */
+  /* blue-600 background so white event text stays >= 4.5:1 (WCAG 1.4.3) */
   .fc-event-available {
-    background-color: #3B82F6 !important;
-    border-color: #2563EB !important;
+    background-color: #2563EB !important;
+    border-color: #1D4ED8 !important;
     color: white !important;
     cursor: pointer !important;
   }
   
+  /* grey-500 background so white event text stays >= 4.5:1 (WCAG 1.4.3) */
   .fc-event-not-available {
-    background-color: #9CA3AF !important;
-    border-color: #6B7280 !important;
+    background-color: #6B7280 !important;
+    border-color: #4B5563 !important;
     color: white !important;
     cursor: not-allowed !important;
-    opacity: 0.8;
   }
   
   .calendar-legend {
@@ -90,9 +133,9 @@
 {% block content %}
 
 <div class="max-w-7xl mx-auto px-4 py-8">
-  <div class="mb-6 flex justify-between items-center">
+  <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
     <h1 class="text-2xl font-bold text-gray-900">{% translate "Global Schedule Calendar" %}</h1>
-    <div class="flex space-x-3">
+    <div class="flex flex-wrap gap-2 sm:space-x-3">
       {% if user.is_staff %}
       <c-link_button href="{% url 'schedule_statistics' %}" variant="secondary" size="sm">
         {% translate "Statistics" %}
@@ -119,19 +162,81 @@
       <!-- Calendar Legend -->
       <div class="calendar-legend text-gray-600">
         <div class="legend-item">
-          <div class="legend-box" style="background-color: #3B82F6; border-color: #2563EB;"></div>
+          <div class="legend-box" style="background-color: #2563EB; border-color: #1D4ED8;"></div>
           <span>{% translate "Available (Can Answer)" %}</span>
         </div>
         <div class="legend-item">
-          <div class="legend-box" style="background-color: #9CA3AF; border-color: #6B7280;"></div>
+          <div class="legend-box" style="background-color: #6B7280; border-color: #4B5563;"></div>
           <span>{% translate "Not Available (Completed/Future)" %}</span>
         </div>
       </div>
     </div>
     
+    <!-- View toggle: visual calendar <-> accessible schedule list -->
+    <div class="flex flex-wrap items-center gap-2 mb-4" role="group"
+         aria-label="{% translate 'Choose how to view the schedule' %}">
+      <button type="button" id="viewCalendarBtn" aria-pressed="true"
+              class="px-4 py-2 rounded-md text-sm font-medium border bg-blue-600 border-blue-600 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+        {% translate "Visual calendar" %}
+      </button>
+      <button type="button" id="viewListBtn" aria-pressed="false"
+              class="px-4 py-2 rounded-md text-sm font-medium border bg-white border-gray-300 text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+        {% translate "Schedule list" %}
+      </button>
+    </div>
+
     <!-- FullCalendar Container -->
-    <div class="calendar-container">
-      <div id="global-calendar"></div>
+    <div id="calendar-view">
+      <div class="calendar-container">
+        <div id="global-calendar"></div>
+      </div>
+    </div>
+
+    <!-- Accessible schedule list: keyboard operable, reflows at narrow widths (WCAG 2.1.1 / 1.4.10) -->
+    <div id="schedule-list-view" class="hidden">
+      <table class="w-full border-collapse text-left text-xs sm:text-sm">
+        <caption class="sr-only">{% translate "Table listing all scheduled assessments with date, time, patient, questionnaire, status and action" %}</caption>
+        <thead class="bg-gray-100">
+          <tr>
+            <th scope="col" class="px-2 py-2 border-b border-gray-200 font-semibold text-gray-700">{% translate "Date" %}</th>
+            <th scope="col" class="px-2 py-2 border-b border-gray-200 font-semibold text-gray-700">{% translate "Time" %}</th>
+            <th scope="col" class="px-2 py-2 border-b border-gray-200 font-semibold text-gray-700">{% translate "Patient" %}</th>
+            <th scope="col" class="px-2 py-2 border-b border-gray-200 font-semibold text-gray-700">{% translate "Questionnaire" %}</th>
+            <th scope="col" class="px-2 py-2 border-b border-gray-200 font-semibold text-gray-700">{% translate "Status" %}</th>
+            <th scope="col" class="px-2 py-2 border-b border-gray-200 font-semibold text-gray-700">{% translate "Action" %}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          {% for event in schedule_events %}
+          <tr class="align-top hover:bg-gray-50">
+            <td class="px-2 py-2 whitespace-nowrap text-gray-700" data-label='{% translate "Date" %}'>{{ event.datetime|date:"Y-m-d" }}</td>
+            <td class="px-2 py-2 whitespace-nowrap text-gray-700" data-label='{% translate "Time" %}'>{{ event.datetime|time:"H:i" }}</td>
+            <td class="px-2 py-2 text-gray-700" data-label='{% translate "Patient" %}'>{{ event.patient_name }} ({{ event.patient_id }})</td>
+            <td class="px-2 py-2 text-gray-700" data-label='{% translate "Questionnaire" %}'>{{ event.questionnaire_name }}{% if event.questionnaire_count > 1 %} <span class="text-gray-500">({{ event.questionnaire_count }} {% translate "scheduled that day" %})</span>{% endif %}</td>
+            <td class="px-2 py-2" data-label='{% translate "Status" %}'>
+              {% if event.is_completed %}
+              <span class="font-medium text-green-800">{% translate "Completed" %}</span>
+              {% elif event.is_available %}
+              <span class="font-medium text-blue-800">{% translate "Available" %}</span>
+              {% else %}
+              <span class="font-medium text-gray-700">{% translate "Future" %}</span>
+              {% endif %}
+            </td>
+            <td class="px-2 py-2 whitespace-nowrap" data-label='{% translate "Action" %}'>
+              {% if event.is_available %}
+              <a href="{% url 'patient_detail' event.patient_uuid %}" class="text-blue-700 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500 rounded">{% translate "Answer" %}</a>
+              {% else %}
+              <a href="{% url 'patient_detail' event.patient_uuid %}" class="text-blue-700 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500 rounded">{% translate "View patient" %}</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="px-2 py-4 text-center text-gray-500">{% translate "No scheduled assessments" %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
     
     <!-- Schedule Data for JavaScript -->
@@ -156,12 +261,14 @@
   </div>
   
   <!-- Modal for Event Details -->
-  <div id="eventModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+  <div id="eventModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+       class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
     <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
       <div class="flex justify-between items-center pb-3 border-b">
         <h3 class="text-xl font-semibold text-gray-900" id="modalTitle">{% translate "Assessment Details" %}</h3>
-        <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button id="modalCloseBtn" onclick="closeModal()" class="text-gray-500 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+                aria-label="{% translate 'Close assessment details' %}">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
         </button>
@@ -197,6 +304,17 @@ document.addEventListener('DOMContentLoaded', function() {
     
     const scheduleData = JSON.parse(scheduleDataElement.textContent);
     
+    // Translated strings for JS-built content
+    const STR = {
+        available: '{% translate "Available" %}',
+        completed: '{% translate "Completed" %}',
+        notAvailable: '{% translate "Not available" %}',
+        previous: '{% translate "Previous" %}',
+        next: '{% translate "Next" %}',
+        today: '{% translate "Today" %}',
+        scroller: '{% translate "Calendar time grid" %}'
+    };
+    
     // Group events by patient and date to show summary
     const eventsByPatientDate = {};
     scheduleData.forEach(item => {
@@ -227,7 +345,9 @@ document.addEventListener('DOMContentLoaded', function() {
         const hasAvailable = group.available_count > 0;
         const allCompleted = group.completed_count === group.total_count;
         
-        let title = `${group.patient_id} (${group.total_count})`;
+        // Status word in the title so availability is not conveyed by colour alone (WCAG 1.4.1)
+        const statusWord = hasAvailable ? STR.available : (allCompleted ? STR.completed : STR.notAvailable);
+        let title = `${group.patient_id} (${group.total_count}) \u2014 ${statusWord}`;
         let className = hasAvailable ? 'fc-event-available' : 'fc-event-not-available';
         
         return {
@@ -269,13 +389,9 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         eventMouseEnter: function(info) {
             const props = info.event.extendedProps;
-            if (props.interactive) {
-                info.el.style.cursor = 'pointer';
-                info.el.title = `${props.patient_name}: ${props.available_count} available, ${props.completed_count} completed`;
-            } else {
-                info.el.style.cursor = 'default';
-                info.el.title = `${props.patient_name}: All completed or future`;
-            }
+            // No native title tooltip: it is pointer-only and not keyboard reachable.
+            // The same info is available in the event modal and the schedule list table.
+            info.el.style.cursor = props.interactive ? 'pointer' : 'default';
         },
         displayEventTime: true,
         eventTextColor: '#ffffff',
@@ -283,13 +399,95 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     calendar.render();
+
+    // FIX-12: give the prev/next/today toolbar buttons accessible names;
+    // the chevron icons inside them are decorative.
+    const toolbar = calendarEl.querySelector('.fc-toolbar');
+    if (toolbar) {
+        [['.fc-prev-button', STR.previous], ['.fc-next-button', STR.next], ['.fc-today-button', STR.today]].forEach(([selector, label]) => {
+            const btn = toolbar.querySelector(selector);
+            if (btn) {
+                btn.setAttribute('aria-label', label);
+                btn.removeAttribute('title');
+            }
+        });
+        toolbar.querySelectorAll('.fc-icon-chevron-left, .fc-icon-chevron-right').forEach(icon => {
+            icon.removeAttribute('role');
+            icon.setAttribute('aria-hidden', 'true');
+        });
+    }
+
+    // FIX-12: make the time-grid scroller keyboard focusable, and normalise
+    // FullCalendar's ARIA. FullCalendar emits inconsistent roles (role=grid /
+    // rowgroup wrapping presentation rows) that fail axe's required-children
+    // check; stripping the explicit roles lets the markup fall back to native
+    // (implicit) table semantics, which is self-consistent. The accessible
+    // schedule-list table is the primary accessible representation of the data.
+    // Re-applied via MutationObserver because FullCalendar re-creates this DOM
+    // on every view/date change.
+    function fixCalendarA11y(root) {
+        root.querySelectorAll('.fc-scroller-liquid-absolute').forEach(function (scroller) {
+            if (scroller.scrollHeight > scroller.clientHeight + 1) {
+                scroller.setAttribute('tabindex', '0');
+                scroller.setAttribute('aria-label', STR.scroller);
+                scroller.setAttribute('role', 'region');
+            } else {
+                scroller.removeAttribute('tabindex');
+                scroller.removeAttribute('aria-label');
+                scroller.removeAttribute('role');
+            }
+        });
+        // Strip explicit ARIA roles and aria-labelledby (but keep the
+        // scroller's) so FullCalendar falls back to native table semantics,
+        // which is self-consistent and avoids required-children /
+        // label-content-name-mismatch violations.
+        root.querySelectorAll('[role], [aria-labelledby]').forEach(function (el) {
+            if (el.classList.contains('fc-scroller-liquid-absolute')) return;
+            el.removeAttribute('role');
+            el.removeAttribute('aria-labelledby');
+        });
+    }
+    fixCalendarA11y(calendarEl);
+    new MutationObserver(function () { fixCalendarA11y(calendarEl); }).observe(calendarEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['role', 'aria-labelledby', 'aria-label', 'tabindex'] });
+
+    // View toggle: visual calendar <-> accessible schedule list
+    const calendarView = document.getElementById('calendar-view');
+    const listView = document.getElementById('schedule-list-view');
+    const calendarBtn = document.getElementById('viewCalendarBtn');
+    const listBtn = document.getElementById('viewListBtn');
+    const BTN_BASE = 'px-4 py-2 rounded-md text-sm font-medium border focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2';
+    const BTN_ACTIVE = 'bg-blue-600 border-blue-600 text-white';
+    const BTN_INACTIVE = 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50';
+
+    function setView(showCalendar) {
+        calendarView.classList.toggle('hidden', !showCalendar);
+        listView.classList.toggle('hidden', showCalendar);
+        calendarBtn.setAttribute('aria-pressed', showCalendar ? 'true' : 'false');
+        listBtn.setAttribute('aria-pressed', showCalendar ? 'false' : 'true');
+        calendarBtn.className = BTN_BASE + ' ' + (showCalendar ? BTN_ACTIVE : BTN_INACTIVE);
+        listBtn.className = BTN_BASE + ' ' + (showCalendar ? BTN_INACTIVE : BTN_ACTIVE);
+        if (showCalendar) {
+            calendar.updateSize();
+        }
+    }
+
+    calendarBtn.addEventListener('click', function() { setView(true); });
+    listBtn.addEventListener('click', function() { setView(false); });
+
+    // On narrow screens default to the reflowing list view (WCAG 1.4.10)
+    if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) {
+        setView(false);
+    }
 });
 
 // Modal functions
+let lastFocusedElement = null;
+
 function showEventModal(props) {
     const modal = document.getElementById('eventModal');
     const modalContent = document.getElementById('modalContent');
     const viewPatientBtn = document.getElementById('viewPatientBtn');
+    const closeBtn = document.getElementById('modalCloseBtn');
     
     // Build modal content
     let content = `
@@ -309,7 +507,7 @@ function showEventModal(props) {
                     </div>
                     <div>
                         <p class="text-gray-600">{% translate "Completed" %}</p>
-                        <p class="text-2xl font-bold text-green-600">${props.completed_count}</p>
+                        <p class="text-2xl font-bold text-green-700">${props.completed_count}</p>
                     </div>
                     <div>
                         <p class="text-gray-600">{% translate "Available" %}</p>
@@ -356,13 +554,21 @@ function showEventModal(props) {
     // Set patient detail URL - use Django URL pattern
     viewPatientBtn.href = `{% url 'patient_detail' '00000000-0000-0000-0000-000000000000' %}`.replace('00000000-0000-0000-0000-000000000000', props.patient_uuid);
     
-    // Show modal
+    // Show modal; remember the triggering element so focus can be restored on close
+    lastFocusedElement = document.activeElement;
     modal.classList.remove('hidden');
+    if (closeBtn) closeBtn.focus();
 }
 
 function closeModal() {
     const modal = document.getElementById('eventModal');
+    if (modal.classList.contains('hidden')) return;
     modal.classList.add('hidden');
+    if (lastFocusedElement && document.contains(lastFocusedElement)) {
+        lastFocusedElement.focus();
+    } else {
+        lastFocusedElement = null;
+    }
 }
 
 // Close modal when clicking outside
@@ -378,5 +584,24 @@ document.addEventListener('keydown', function(e) {
         closeModal();
     }
 });
+
+// Trap Tab focus inside the dialog while it is open
+document.getElementById('eventModal')?.addEventListener('keydown', function(e) {
+    if (e.key !== 'Tab' || this.classList.contains('hidden')) return;
+    const focusable = Array.from(this.querySelectorAll(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    )).filter(el => el.getClientRects().length > 0);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+    }
+});
 </script>
 {% endblock %}
+
